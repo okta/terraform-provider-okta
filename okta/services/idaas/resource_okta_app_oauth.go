@@ -562,7 +562,7 @@ func resourceAppOAuthCreate(ctx context.Context, d *schema.ResourceData, meta in
 
 	appResp, _, err := client.ApplicationAPI.CreateApplication(ctx).Application(app).Activate(activate).Execute()
 	if err != nil {
-		return diag.Errorf("failed to create OAuth application: %v", err)
+		return diag.Errorf("failed to create OAuth application: %s", utils.APIErrorDetail(err))
 	}
 
 	oidcApp, err := verifyOidcAppTypeV6(*appResp)
@@ -977,7 +977,7 @@ func resourceAppOAuthUpdate(ctx context.Context, d *schema.ResourceData, meta in
 
 	appResp, _, err := client.ApplicationAPI.ReplaceApplication(ctx, d.Id()).Application(app).Execute()
 	if err != nil {
-		return diag.Errorf("failed to update OAuth application: %v", err)
+		return diag.Errorf("failed to update OAuth application: %s", utils.APIErrorDetail(err))
 	}
 
 	updatedApp, err := verifyOidcAppTypeV6(*appResp)
