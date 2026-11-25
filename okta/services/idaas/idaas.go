@@ -180,6 +180,7 @@ func FWProviderResources() []func() resource.Resource {
 		NewFirstPartyAppSettingsResource,
 		NewUserLockoutSettingsResource,
 		NewCertificateAuthorityMappingResource,
+		newBehaviorNewAsnResource,
 	}
 	// Wrap all resources with SafeResource for panic recovery
 	return resources.WrapResources(rawResources)
@@ -260,6 +261,7 @@ func FWProviderDataSources() []func() datasource.DataSource {
 		newAuthorizationServersCredentialsKeysDataSource,
 		newAuthorizationServersPoliciesRulesDataSource,
 		newPushProvidersDataSource,
+		newBehaviorNewAsnDataSource,
 	}
 }
 
