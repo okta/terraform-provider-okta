@@ -149,6 +149,131 @@ Read-Only:
 
 - `version` (String) Internal field.
 
+## Migrating from the previous schema
+
+Versions 8.0.0 and earlier implemented `okta_event_hook` with a different schema. The resource name is the same, but the provider **does not migrate existing state automatically**. If your state was written by an earlier version, the first `terraform plan` or `terraform apply` fails with:
+
+```text
+Error: Unable to Read Previously Saved State for UpgradeResourceState
+...
+AttributeName("events"): invalid JSON, expected "{", got "["
+```
+
+To fix this, remove the event hook from state and import it again, as described below. Neither step changes the event hook in Okta.
+
+### Attribute mapping
+
+| Previous attribute | New location | Notes |
+|--------------------|--------------|-------|
+| `name` | `name` | Unchanged. |
+| `events` (Set of String) | `events.items` | `events` is now a block. Set `type = "EVENT_TYPE"` and move the event types into `items`. |
+| `channel.type` | `channel.type` | `channel` is now a block, not a map. |
+| `channel.version` | `channel.version` | Now Required. |
+| `channel.uri` | `channel.config.uri` | Moved into the nested `config` block. |
+| `auth` (Map of String) | `channel.config.auth_scheme` | Now a block with `type`, `key` and `value`. |
+| `headers` (Block Set) | `channel.config.headers` (Block List) | Moved into `channel.config`. |
+| `status` (Optional) | `status` (Read-Only) | Can no longer be set. |
+| — | `description`, `events.filter`, `created_by`, `verification_status`, `channel.config.method` | New. See [Schema](#schema). |
+
+### Migration steps
+
+1. **Back up your state.**
+
+   ```shell
+   terraform state pull > backup.tfstate
+   ```
+
+2. **Record each event hook's ID.** Run this with the earlier provider version still installed:
+
+   ```shell
+   terraform state show okta_event_hook.<name>
+   ```
+
+   Note the `id`. You can also find it in the Admin Console under **Workflow** > **Event Hooks**.
+
+3. **Rewrite the configuration** using the [attribute mapping](#attribute-mapping). For example:
+
+   Before:
+
+   ```terraform
+   resource "okta_event_hook" "example" {
+     name = "example"
+     events = [
+       "user.lifecycle.create",
+       "user.lifecycle.delete.initiated",
+     ]
+
+     channel = {
+       type    = "HTTP"
+       version = "1.0.0"
+       uri     = "https://example.com/test"
+     }
+
+     auth = {
+       type  = "HEADER"
+       key   = "Authorization"
+       value = "123"
+     }
+
+     headers {
+       key   = "X-Other-Header"
+       value = "my-header-value"
+     }
+   }
+   ```
+
+   After:
+
+   ```terraform
+   resource "okta_event_hook" "example" {
+     name = "example"
+
+     channel {
+       type    = "HTTP"
+       version = "1.0.0"
+       config {
+         uri = "https://example.com/test"
+
+         auth_scheme {
+           type  = "HEADER"
+           key   = "Authorization"
+           value = "123"
+         }
+
+         headers {
+           key   = "X-Other-Header"
+           value = "my-header-value"
+         }
+       }
+     }
+
+     events {
+       type = "EVENT_TYPE"
+       items = [
+         "user.lifecycle.create",
+         "user.lifecycle.delete.initiated",
+       ]
+     }
+   }
+   ```
+
+4. **Upgrade the provider**, then remove the old state entry and import the event hook:
+
+   ```shell
+   terraform state rm okta_event_hook.<name>
+   terraform import okta_event_hook.<name> <event_hook_id>
+   ```
+
+   `terraform state rm` only removes the entry from state. It doesn't delete the event hook in Okta.
+
+5. **Review the plan.**
+
+   ```shell
+   terraform plan
+   ```
+
+   Okta never returns `channel.config.auth_scheme.value` or header values, so the first plan after import may show an in-place update for them. Applying that update re-sends the configured values and doesn't recreate the hook.
+
 ## Import
 
 Import is supported using the following syntax:
