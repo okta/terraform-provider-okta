@@ -98,7 +98,7 @@ func getBehaviorRules(ctx context.Context, meta any) ([]map[string]any, error) {
 	var behaviorRulesFromRawResp []map[string]any
 	_, rawResp, err := getOktaV5ClientFromMetadata(meta).BehaviorAPI.ListBehaviorDetectionRules(ctx).Execute()
 	if err != nil {
-		if 200 <= rawResp.StatusCode && rawResp.StatusCode <= 299 {
+		if rawResp != nil && rawResp.Response != nil && 200 <= rawResp.StatusCode && rawResp.StatusCode <= 299 {
 			if strings.HasPrefix(err.Error(), "parsing time") {
 				logger(meta).Info("error when parsing time, will process raw HTTP response")
 			}
