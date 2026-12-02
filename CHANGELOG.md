@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### BREAKING CHANGES
+
+* **`okta_event_hook`**: Migrated from SDKv2 to Terraform Plugin Framework with a schema that follows the Event Hook API, and adds support for event hook filters (`events.filter`). The resource name is unchanged, but existing configurations and state must be migrated: `events` is now a block with `type` and `items`; `channel` is now a block, and its `uri` moves to `channel.config.uri`; the top-level `auth` map moves to `channel.config.auth_scheme`; the top-level `headers` blocks move to `channel.config.headers`; `status` is now read-only. New attributes include `description`, `created_by`, `verification_status` and `channel.config.method`. **Existing state is not migrated automatically.** Planning with state written by an earlier provider version fails with `Unable to Read Previously Saved State for UpgradeResourceState` (`AttributeName("events"): invalid JSON, expected "{", got "["`). To migrate, rewrite the configuration, then run `terraform state rm okta_event_hook.<name>` and `terraform import okta_event_hook.<name> <event_hook_id>`. See [Migrating from the previous schema](https://registry.terraform.io/providers/okta/okta/latest/docs/resources/event_hook#migrating-from-the-previous-schema). [#2348](https://github.com/okta/terraform-provider-okta/issues/2348) by [dhiwakar-okta](https://github.com/dhiwakar-okta)
+
 ## 8.0.0 (Nov 23, 2026)
 
 ### BREAKING CHANGES
