@@ -767,6 +767,9 @@ func (r *connectionResource) Create(ctx context.Context, req resource.CreateRequ
 				}
 				if plan.Resource.AppInstance != nil {
 					nestedAppInstance := okta4aa.NewResourceConnectionAppInstanceV2WithDefaults()
+					if !plan.Resource.AppInstance.Orn.IsNull() && !plan.Resource.AppInstance.Orn.IsUnknown() {
+						nestedAppInstance.SetOrn(plan.Resource.AppInstance.Orn.ValueString())
+					}
 					nestedResource.SetAppInstance(*nestedAppInstance)
 				}
 				body.SetResource(okta4aa.ResourceConnectionApiServerResourceV2AsResourceConnectionResourceV2(nestedResource))
@@ -804,6 +807,9 @@ func (r *connectionResource) Create(ctx context.Context, req resource.CreateRequ
 				}
 				if plan.Resource.AppInstance != nil {
 					nestedAppInstance := okta4aa.NewResourceConnectionAppInstanceV2WithDefaults()
+					if !plan.Resource.AppInstance.Orn.IsNull() && !plan.Resource.AppInstance.Orn.IsUnknown() {
+						nestedAppInstance.SetOrn(plan.Resource.AppInstance.Orn.ValueString())
+					}
 					nestedResource.SetAppInstance(*nestedAppInstance)
 				}
 				body.SetResource(okta4aa.ResourceConnectionServiceAccountResourceV2AsResourceConnectionResourceV2(nestedResource))
