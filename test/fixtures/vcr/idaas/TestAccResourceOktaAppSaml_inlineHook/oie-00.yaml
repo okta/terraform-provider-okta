@@ -6,15 +6,10 @@ interactions:
         proto: HTTP/1.1
         proto_major: 1
         proto_minor: 1
-        content_length: 281
-        transfer_encoding: []
-        trailer: {}
+        content_length: 263
         host: oie-00.dne-okta.com
-        remote_addr: ""
-        request_uri: ""
         body: |
-            {"channel":{"config":{"authScheme":{"key":"Authorization","type":"HEADER","value":"secret"},"method":"POST","uri":"https://example.com/test1"},"type":"HTTP","version":"1.0.0"},"name":"testAcc_2513984478","status":"ACTIVE","type":"com.okta.saml.tokens.transform","version":"1.0.2"}
-        form: {}
+            {"channel":{"config":{"authScheme":{"key":"Authorization","type":"HEADER","value":"secret"},"method":"POST","uri":"https://example.com/test1"},"type":"HTTP","version":"1.0.0"},"name":"testAcc_2513984478","type":"com.okta.saml.tokens.transform","version":"1.0.2"}
         headers:
             Accept:
                 - application/json
@@ -28,78 +23,99 @@ interactions:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        transfer_encoding: []
-        trailer: {}
         content_length: -1
         uncompressed: true
-        body: '{"id":"calkwraux3XHVlzFl1d7","status":"ACTIVE","name":"testAcc_2513984478","type":"com.okta.saml.tokens.transform","version":"1.0.2","channel":{"type":"HTTP","version":"1.0.0","config":{"uri":"https://example.com/test1","headers":[],"method":"POST","authScheme":{"type":"HEADER","key":"Authorization"}}},"created":"2025-03-14T00:18:25.000Z","lastUpdated":"2025-03-14T00:18:25.000Z","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/calkwraux3XHVlzFl1d7"},"execute":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/calkwraux3XHVlzFl1d7/execute","hints":{"allow":["POST"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/calkwraux3XHVlzFl1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}}}'
+        body: '{"id":"cal16r30zndgDRkqG1d8","status":"ACTIVE","name":"testAcc_2513984478","type":"com.okta.saml.tokens.transform","version":"1.0.2","channel":{"type":"HTTP","version":"1.0.0","config":{"uri":"https://example.com/test1","headers":[],"method":"POST","authScheme":{"type":"HEADER","key":"Authorization"}}},"created":"2026-12-02T17:35:31.000Z","lastUpdated":"2026-12-02T17:35:31.000Z","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/cal16r30zndgDRkqG1d8"},"execute":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/cal16r30zndgDRkqG1d8/execute","hints":{"allow":["POST"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/cal16r30zndgDRkqG1d8/lifecycle/deactivate","hints":{"allow":["POST"]}}}}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Fri, 14 Mar 2025 00:18:25 GMT
+                - Wed, 02 Dec 2026 17:35:31 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 247.144792ms
+        duration: 1.686585667s
     - id: 1
       request:
         proto: HTTP/1.1
         proto_major: 1
         proto_minor: 1
         content_length: 0
-        transfer_encoding: []
-        trailer: {}
         host: oie-00.dne-okta.com
-        remote_addr: ""
-        request_uri: ""
-        body: ""
-        form: {}
         headers:
             Accept:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/api/v1/inlineHooks/calkwraux3XHVlzFl1d7
-        method: GET
+        url: https://oie-00.dne-okta.com/api/v1/inlineHooks/cal16r30zndgDRkqG1d8/lifecycle/activate
+        method: POST
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        transfer_encoding: []
-        trailer: {}
         content_length: -1
         uncompressed: true
-        body: '{"id":"calkwraux3XHVlzFl1d7","status":"ACTIVE","name":"testAcc_2513984478","type":"com.okta.saml.tokens.transform","version":"1.0.2","channel":{"type":"HTTP","version":"1.0.0","config":{"uri":"https://example.com/test1","headers":[],"method":"POST","authScheme":{"type":"HEADER","key":"Authorization"}}},"created":"2025-03-14T00:18:25.000Z","lastUpdated":"2025-03-14T00:18:25.000Z","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/calkwraux3XHVlzFl1d7"},"execute":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/calkwraux3XHVlzFl1d7/execute","hints":{"allow":["POST"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/calkwraux3XHVlzFl1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}}}'
+        body: '{"id":"cal16r30zndgDRkqG1d8","status":"ACTIVE","name":"testAcc_2513984478","type":"com.okta.saml.tokens.transform","version":"1.0.2","channel":{"type":"HTTP","version":"1.0.0","config":{"uri":"https://example.com/test1","headers":[],"method":"POST","authScheme":{"type":"HEADER","key":"Authorization"}}},"created":"2026-12-02T17:35:31.000Z","lastUpdated":"2026-12-02T17:35:31.000Z","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/cal16r30zndgDRkqG1d8"},"execute":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/cal16r30zndgDRkqG1d8/execute","hints":{"allow":["POST"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/cal16r30zndgDRkqG1d8/lifecycle/deactivate","hints":{"allow":["POST"]}}}}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Fri, 14 Mar 2025 00:18:25 GMT
+                - Wed, 02 Dec 2026 17:35:33 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 501.259958ms
+        duration: 1.472540167s
     - id: 2
       request:
         proto: HTTP/1.1
         proto_major: 1
         proto_minor: 1
-        content_length: 1257
-        transfer_encoding: []
-        trailer: {}
+        content_length: 0
         host: oie-00.dne-okta.com
-        remote_addr: ""
-        request_uri: ""
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/inlineHooks/cal16r30zndgDRkqG1d8
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"id":"cal16r30zndgDRkqG1d8","status":"ACTIVE","name":"testAcc_2513984478","type":"com.okta.saml.tokens.transform","version":"1.0.2","channel":{"type":"HTTP","version":"1.0.0","config":{"uri":"https://example.com/test1","headers":[],"method":"POST","authScheme":{"type":"HEADER","key":"Authorization"}}},"created":"2026-12-02T17:35:31.000Z","lastUpdated":"2026-12-02T17:35:31.000Z","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/cal16r30zndgDRkqG1d8"},"execute":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/cal16r30zndgDRkqG1d8/execute","hints":{"allow":["POST"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/cal16r30zndgDRkqG1d8/lifecycle/deactivate","hints":{"allow":["POST"]}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Wed, 02 Dec 2026 17:35:34 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.47363825s
+    - id: 3
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 1257
+        host: oie-00.dne-okta.com
         body: |
-            {"accessibility":{"selfService":false},"credentials":{"userNameTemplate":{"template":"${source.login}","type":"BUILT_IN"}},"label":"testAcc_2513984478","settings":{"app":{},"implicitAssignment":false,"notes":{"admin":null,"enduser":null},"signOn":{"allowMultipleAcsEndpoints":false,"assertionSigned":false,"attributeStatements":[{"filterType":"REGEX","filterValue":".*","name":"groups","namespace":"urn:oasis:names:tc:SAML:2.0:attrname-format:unspecified","type":"GROUP"}],"audience":"http://audience.com","audienceOverride":"","authnContextClassRef":"urn:oasis:names:tc:SAML:2.0:ac:classes:PasswordProtectedTransport","defaultRelayState":"","destination":"http://its-about-the-journey.com","destinationOverride":"","digestAlgorithm":"SHA256","honorForceAuthn":false,"inlineHooks":[{"id":"calkwraux3XHVlzFl1d7"}],"recipient":"http://here.com","recipientOverride":"","responseSigned":true,"samlSignedRequestEnabled":false,"signatureAlgorithm":"RSA_SHA256","slo":{"enabled":false},"ssoAcsUrl":"http://google.com","ssoAcsUrlOverride":"","subjectNameIdFormat":"urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress","subjectNameIdTemplate":"${user.userName}"}},"signOnMode":"SAML_2_0","visibility":{"autoSubmitToolbar":false,"hide":{"iOS":false,"web":false}}}
-        form: {}
+            {"accessibility":{"selfService":false},"credentials":{"userNameTemplate":{"template":"${source.login}","type":"BUILT_IN"}},"label":"testAcc_2513984478","settings":{"app":{},"implicitAssignment":false,"notes":{"admin":null,"enduser":null},"signOn":{"allowMultipleAcsEndpoints":false,"assertionSigned":false,"attributeStatements":[{"filterType":"REGEX","filterValue":".*","name":"groups","namespace":"urn:oasis:names:tc:SAML:2.0:attrname-format:unspecified","type":"GROUP"}],"audience":"http://audience.com","audienceOverride":"","authnContextClassRef":"urn:oasis:names:tc:SAML:2.0:ac:classes:PasswordProtectedTransport","defaultRelayState":"","destination":"http://its-about-the-journey.com","destinationOverride":"","digestAlgorithm":"SHA256","honorForceAuthn":false,"inlineHooks":[{"id":"cal16r30zndgDRkqG1d8"}],"recipient":"http://here.com","recipientOverride":"","responseSigned":true,"samlSignedRequestEnabled":false,"signatureAlgorithm":"RSA_SHA256","slo":{"enabled":false},"ssoAcsUrl":"http://google.com","ssoAcsUrlOverride":"","subjectNameIdFormat":"urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress","subjectNameIdTemplate":"${user.userName}"}},"signOnMode":"SAML_2_0","visibility":{"autoSubmitToolbar":false,"hide":{"iOS":false,"web":false}}}
+        form:
+            activate:
+                - "true"
         headers:
             Accept:
                 - application/json
@@ -113,36 +129,28 @@ interactions:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        transfer_encoding: []
-        trailer: {}
         content_length: -1
         uncompressed: true
-        body: '{"id":"0oakwrpctaNFMkBWG1d7","orn":"orn:oktapreview:idp:00o5qwjvg8hg7YpT81d7:apps:oie-00_testacc2513984478_10:0oakwrpctaNFMkBWG1d7","name":"oie-00_testacc2513984478_10","label":"testAcc_2513984478","status":"ACTIVE","lastUpdated":"2025-03-14T00:18:27.000Z","created":"2025-03-14T00:18:26.000Z","accessibility":{"selfService":false,"errorRedirectUrl":null,"loginRedirectUrl":null},"visibility":{"autoLaunch":false,"autoSubmitToolbar":false,"hide":{"iOS":false,"web":false},"appLinks":{"oie-00_testacc2513984478_10_link":true}},"features":[],"signOnMode":"SAML_2_0","credentials":{"userNameTemplate":{"template":"${source.login}","type":"BUILT_IN"},"signing":{"kid":"c6WPs5C6DcfnKRkQsPAybVU_Or5ioy_QxZzK8PYRIso"}},"settings":{"app":{},"notifications":{"vpn":{"network":{"connection":"DISABLED"},"message":null,"helpUrl":null}},"manualProvisioning":false,"implicitAssignment":false,"notes":{"admin":null,"enduser":null},"signOn":{"defaultRelayState":"","ssoAcsUrl":"http://google.com","idpIssuer":"http://www.okta.com/${org.externalKey}","audience":"http://audience.com","recipient":"http://here.com","destination":"http://its-about-the-journey.com","subjectNameIdTemplate":"${user.userName}","subjectNameIdFormat":"urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress","responseSigned":true,"assertionSigned":false,"signatureAlgorithm":"RSA_SHA256","digestAlgorithm":"SHA256","honorForceAuthn":false,"authnContextClassRef":"urn:oasis:names:tc:SAML:2.0:ac:classes:PasswordProtectedTransport","spIssuer":null,"requestCompressed":false,"attributeStatements":[{"type":"GROUP","name":"groups","namespace":"urn:oasis:names:tc:SAML:2.0:attrname-format:unspecified","filterType":"REGEX","filterValue":".*"}],"inlineHooks":[{"id":"calkwraux3XHVlzFl1d7","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/calkwraux3XHVlzFl1d7","hints":{"allow":["GET","PUT","DELETE"]}}}}],"assertionEncryption":{"enabled":false},"allowMultipleAcsEndpoints":false,"acsEndpoints":[],"samlSignedRequestEnabled":false,"slo":{"enabled":false}}},"_links":{"help":{"href":"https://oie-00-admin.dne-okta.com/app/oie-00_testacc2513984478_10/0oakwrpctaNFMkBWG1d7/setup/help/SAML_2_0/instructions","type":"text/html"},"metadata":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oakwrpctaNFMkBWG1d7/sso/saml/metadata","type":"application/xml"},"uploadLogo":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oakwrpctaNFMkBWG1d7/logo","hints":{"allow":["POST"]}},"appLinks":[{"name":"oie-00_testacc2513984478_10_link","href":"https://oie-00.dne-okta.com/home/oie-00_testacc2513984478_10/0oakwrpctaNFMkBWG1d7/alnkwrv0eqfAWwUTg1d7","type":"text/html"}],"profileEnrollment":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst5qwjvlxUHivL8a1d7"},"policies":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oakwrpctaNFMkBWG1d7/policies","hints":{"allow":["PUT"]}},"groups":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oakwrpctaNFMkBWG1d7/groups"},"logo":[{"name":"medium","href":"https://op3static.oktacdn.com/assets/img/logos/default.6770228fb0dab49a1695ef440a5279bb.png","type":"image/png"}],"accessPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst5qwjvlvS3G1WOU1d7"},"users":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oakwrpctaNFMkBWG1d7/users"},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oakwrpctaNFMkBWG1d7/lifecycle/deactivate"}}}'
+        body: '{"id":"0oa16r2tcqhDroxWd1d8","orn":"orn:oktapreview:idp:00onkw1sbuAh3Q06I1d7:apps:oie-00_testacc2513984478_1:0oa16r2tcqhDroxWd1d8","name":"oie-00_testacc2513984478_1","label":"testAcc_2513984478","status":"ACTIVE","lastUpdated":"2026-12-02T17:35:37.000Z","created":"2026-12-02T17:35:36.000Z","accessibility":{"selfService":false,"errorRedirectUrl":null,"loginRedirectUrl":null},"visibility":{"autoLaunch":false,"autoSubmitToolbar":false,"hide":{"iOS":false,"web":false},"appLinks":{"oie-00_testacc2513984478_1_link":true}},"features":[],"signOnMode":"SAML_2_0","credentials":{"userNameTemplate":{"template":"${source.login}","type":"BUILT_IN"},"signing":{"kid":"NE5lN7NjUFAjJ42QJ1AZm1T3ig575RHiUh9fjPudCIw"}},"universalLogout":{"status":"DISABLED","supportType":"FULL","identityStack":"NOT_SHARED","protocol":"GLOBAL_TOKEN_REVOCATION"},"settings":{"app":{},"notifications":{"vpn":{"network":{"connection":"DISABLED"},"message":null,"helpUrl":null}},"manualProvisioning":false,"implicitAssignment":false,"emOptInStatus":"NONE","notes":{"admin":null,"enduser":null},"signOn":{"defaultRelayState":null,"ssoAcsUrl":"http://google.com","idpIssuer":"http://www.okta.com/${org.externalKey}","audience":"http://audience.com","recipient":"http://here.com","destination":"http://its-about-the-journey.com","subjectNameIdTemplate":"${user.userName}","subjectNameIdFormat":"urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress","responseSigned":true,"assertionSigned":false,"signatureAlgorithm":"RSA_SHA256","digestAlgorithm":"SHA256","honorForceAuthn":false,"authnContextClassRef":"urn:oasis:names:tc:SAML:2.0:ac:classes:PasswordProtectedTransport","spIssuer":null,"requestCompressed":false,"attributeStatements":[{"type":"GROUP","name":"groups","namespace":"urn:oasis:names:tc:SAML:2.0:attrname-format:unspecified","filterType":"REGEX","filterValue":".*"}],"inlineHooks":[{"id":"cal16r30zndgDRkqG1d8","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/cal16r30zndgDRkqG1d8","hints":{"allow":["GET","PUT","DELETE"]}}}}],"assertionEncryption":{"enabled":false},"allowMultipleAcsEndpoints":false,"acsEndpoints":[],"samlSignedRequestEnabled":false,"slo":{"enabled":false}}},"_links":{"help":{"href":"https://oie-00-admin.dne-okta.com/app/oie-00_testacc2513984478_1/0oa16r2tcqhDroxWd1d8/setup/help/SAML_2_0/instructions","type":"text/html"},"metadata":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa16r2tcqhDroxWd1d8/sso/saml/metadata","type":"application/xml"},"uploadLogo":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa16r2tcqhDroxWd1d8/logo","hints":{"allow":["POST"]}},"appLinks":[{"name":"oie-00_testacc2513984478_1_link","href":"https://oie-00.dne-okta.com/home/oie-00_testacc2513984478_1/0oa16r2tcqhDroxWd1d8/aln16r3hd5viOzxQ31d8","type":"text/html"}],"profileEnrollment":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstnkw1sgzCwhJaUs1d7"},"policies":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa16r2tcqhDroxWd1d8/policies","hints":{"allow":["PUT"]}},"groups":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa16r2tcqhDroxWd1d8/groups"},"logo":[{"name":"medium","href":"https://op3static2.oktacdn.com/assets/img/logos/default.6770228fb0dab49a1695ef440a5279bb.png","type":"image/png"}],"accessPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstnkw1sgxfqkDUtx1d7"},"users":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa16r2tcqhDroxWd1d8/users"},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa16r2tcqhDroxWd1d8/lifecycle/deactivate"}}}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Fri, 14 Mar 2025 00:18:27 GMT
+                - Wed, 02 Dec 2026 17:35:37 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.659532s
-    - id: 3
+        duration: 3.149419542s
+    - id: 4
       request:
         proto: HTTP/1.1
         proto_major: 1
         proto_minor: 1
         content_length: 0
-        transfer_encoding: []
-        trailer: {}
         host: oie-00.dne-okta.com
-        remote_addr: ""
-        request_uri: ""
-        body: ""
-        form: {}
         headers:
             Accept:
                 - application/json
@@ -154,36 +162,30 @@ interactions:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        transfer_encoding: []
-        trailer: {}
         content_length: -1
-        uncompressed: false
-        body: '{"id":"00o5qwjvg8hg7YpT81d7","cell":"op3","_links":{"organization":{"href":"https://oie-00.dne-okta.com"}},"pipeline":"idx","settings":{"analyticsCollectionEnabled":false,"bugReportingEnabled":true,"omEnabled":false,"pssoEnabled":false,"desktopMFAEnabled":false,"itpEnabled":true,"op4wEnabled":true}}'
+        body: '{"id":"00onkw1sbuAh3Q06I1d7","cell":"op3","_links":{"organization":{"href":"https://oie-00.dne-okta.com"}},"pipeline":"idx","settings":{"analyticsCollectionEnabled":false,"bugReportingEnabled":true,"omEnabled":false,"pssoEnabled":true,"desktopMFAEnabled":true,"itpEnabled":true}}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Fri, 14 Mar 2025 00:18:27 GMT
+                - Wed, 02 Dec 2026 17:35:39 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 180.667666ms
-    - id: 4
+        duration: 1.432177875s
+    - id: 5
       request:
         proto: HTTP/1.1
         proto_major: 1
         proto_minor: 1
         content_length: 0
-        transfer_encoding: []
-        trailer: {}
         host: oie-00.dne-okta.com
-        remote_addr: ""
-        request_uri: ""
-        body: ""
-        form: {}
+        form:
+            type:
+                - ACCESS_POLICY
         headers:
             Accept:
                 - application/json
@@ -195,417 +197,344 @@ interactions:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        transfer_encoding: []
-        trailer: {}
         content_length: -1
         uncompressed: true
-        body: '[{"id":"rst5qwjvkl70Eb6xw1d7","status":"ACTIVE","name":"Okta Admin Applications","priority":1,"system":false,"conditions":null,"created":"2022-10-07T23:17:01.000Z","lastUpdated":"2024-07-18T11:01:12.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst5qwjvkl70Eb6xw1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst5qwjvkl70Eb6xw1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst5qwjvkl70Eb6xw1d7/rules","hints":{"allow":["GET","POST"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst5qwjvkl70Eb6xw1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rst5qwjvlvS3G1WOU1d7","status":"ACTIVE","name":"Any two factors","description":"Require two factors to access.","priority":1,"system":true,"conditions":null,"created":"2022-10-07T23:17:01.000Z","lastUpdated":"2022-10-07T23:17:01.000Z","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst5qwjvlvS3G1WOU1d7","hints":{"allow":["GET","PUT"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst5qwjvlvS3G1WOU1d7/rules","hints":{"allow":["GET","POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rst7a8k7jmedunOAK1d7","status":"ACTIVE","name":"Password only","description":"Require only a password. Suggested for low risk or consumer-facing applications.","priority":1,"system":false,"conditions":null,"created":"2023-03-08T00:50:03.000Z","lastUpdated":"2023-03-08T00:50:03.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst7a8k7jmedunOAK1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst7a8k7jmedunOAK1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst7a8k7jmedunOAK1d7/rules","hints":{"allow":["GET","POST"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst7a8k7jmedunOAK1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rst7a8k7jpVGikvie1d7","status":"ACTIVE","name":"One factor access","description":"Allow access with any one factor. Suggested for low risk or consumer-facing applications.","priority":1,"system":false,"conditions":null,"created":"2023-03-08T00:50:03.000Z","lastUpdated":"2023-03-08T00:50:03.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst7a8k7jpVGikvie1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst7a8k7jpVGikvie1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst7a8k7jpVGikvie1d7/rules","hints":{"allow":["GET","POST"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst7a8k7jpVGikvie1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rst7a8k7jreNuzwcY1d7","status":"ACTIVE","name":"Seamless access based on network context","description":"Require 2FA if the user is off network. Configure your network zones to include them here.","priority":1,"system":false,"conditions":null,"created":"2023-03-08T00:50:03.000Z","lastUpdated":"2023-03-08T00:50:03.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst7a8k7jreNuzwcY1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst7a8k7jreNuzwcY1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst7a8k7jreNuzwcY1d7/rules","hints":{"allow":["GET","POST"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst7a8k7jreNuzwcY1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstdc8xzbhQ2wQyKD1d7","status":"ACTIVE","name":"Okta End User Settings","priority":1,"system":false,"conditions":null,"created":"2024-03-08T11:01:30.000Z","lastUpdated":"2024-03-08T11:01:30.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstdc8xzbhQ2wQyKD1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstdc8xzbhQ2wQyKD1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstdc8xzbhQ2wQyKD1d7/rules","hints":{"allow":["GET","POST"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstdc8xzbhQ2wQyKD1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstg9y5omruqDxtqE1d7","status":"ACTIVE","name":"Okta Account Management Policy","description":"This policy defines how users must authenticate for authenticator enrollment, password reset, or unlock account. Password policy rules control whether to enforce this policy for password reset and unlock account.","priority":1,"system":false,"conditions":null,"created":"2024-08-02T11:01:08.000Z","lastUpdated":"2024-08-02T11:01:08.000Z","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstg9y5omruqDxtqE1d7","hints":{"allow":["GET"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstg9y5omruqDxtqE1d7/rules","hints":{"allow":["GET","POST"]}}},"_embedded":{"resourceType":"END_USER_ACCOUNT_MANAGEMENT"},"type":"ACCESS_POLICY"},{"id":"rstk8bvfw8GoolZHl1d7","status":"ACTIVE","name":"Okta Dashboard","priority":1,"system":false,"conditions":null,"created":"2025-02-06T00:40:54.000Z","lastUpdated":"2025-02-06T00:40:54.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstk8bvfw8GoolZHl1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstk8bvfw8GoolZHl1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstk8bvfw8GoolZHl1d7/rules","hints":{"allow":["GET","POST"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstk8bvfw8GoolZHl1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstkr427oyVmGWZhm1d7","status":"ACTIVE","name":"Example Access Policy","description":"An Example Of An Access Policy","priority":1,"system":false,"conditions":null,"created":"2025-03-05T15:07:32.000Z","lastUpdated":"2025-03-05T15:07:32.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstkr427oyVmGWZhm1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstkr427oyVmGWZhm1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstkr427oyVmGWZhm1d7/rules","hints":{"allow":["GET","POST"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstkr427oyVmGWZhm1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"}]'
+        body: '[{"id":"rstnkw1sg2fWHAvjK1d7","status":"ACTIVE","name":"Okta Admin Console","priority":1,"system":false,"conditions":null,"created":"2025-06-26T15:51:39.000Z","lastUpdated":"2025-06-26T15:51:39.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstnkw1sg2fWHAvjK1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstnkw1sg2fWHAvjK1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstnkw1sg2fWHAvjK1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq53b9I8pQW1d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstnkw1sg2fWHAvjK1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstnkw1sg9IQmPCLu1d7","status":"ACTIVE","name":"Okta Dashboard","priority":1,"system":false,"conditions":null,"created":"2025-06-26T15:51:39.000Z","lastUpdated":"2025-06-26T15:51:39.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstnkw1sg9IQmPCLu1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstnkw1sg9IQmPCLu1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstnkw1sg9IQmPCLu1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq53xZBfAGC1d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstnkw1sg9IQmPCLu1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstnkw1sgcakRr6vG1d7","status":"ACTIVE","name":"Okta Browser Plugin","priority":1,"system":false,"conditions":null,"created":"2025-06-26T15:51:39.000Z","lastUpdated":"2025-06-26T15:51:39.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstnkw1sgcakRr6vG1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstnkw1sgcakRr6vG1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstnkw1sgcakRr6vG1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq54bxi6gQa1d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstnkw1sgcakRr6vG1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstnkw1sgxfqkDUtx1d7","status":"ACTIVE","name":"Any two factors","description":"Require two factors to access.","priority":1,"system":true,"conditions":null,"created":"2025-06-26T15:51:39.000Z","lastUpdated":"2025-06-26T15:51:39.000Z","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstnkw1sgxfqkDUtx1d7","hints":{"allow":["GET","PUT"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstnkw1sgxfqkDUtx1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq52wLuP0Et1d8","hints":{"allow":["GET"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstnkwe1vlzSvyOpb1d7","status":"ACTIVE","name":"Okta Account Management Policy","description":"This policy defines how users must authenticate for authenticator enrollment, password reset, or unlock account. Password policy rules control whether to enforce this policy for password reset and unlock account.","priority":1,"system":false,"conditions":null,"created":"2025-06-26T15:51:41.000Z","lastUpdated":"2025-06-26T15:51:41.000Z","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstnkwe1vlzSvyOpb1d7","hints":{"allow":["GET"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstnkwe1vlzSvyOpb1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq553Pex9LV1d8","hints":{"allow":["GET"]}}},"_embedded":{"resourceType":"END_USER_ACCOUNT_MANAGEMENT"},"type":"ACCESS_POLICY"},{"id":"rstpbfm3a3IBq00o11d7","status":"ACTIVE","name":"app","priority":1,"system":false,"conditions":null,"created":"2025-08-20T15:15:14.000Z","lastUpdated":"2025-11-05T16:55:28.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstpbfm3a3IBq00o11d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstpbfm3a3IBq00o11d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstpbfm3a3IBq00o11d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq55fk0p81E1d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstpbfm3a3IBq00o11d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstptcolp9oveKe3d1d7","status":"ACTIVE","name":"tf-test","priority":1,"system":false,"conditions":null,"created":"2025-09-05T03:40:53.000Z","lastUpdated":"2025-09-05T03:40:53.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstptcolp9oveKe3d1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstptcolp9oveKe3d1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstptcolp9oveKe3d1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq55yStXuaQ1d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstptcolp9oveKe3d1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstqx747x9rjXYwjj1d7","status":"ACTIVE","name":"OKTA-1010693-1","priority":1,"system":false,"conditions":null,"created":"2025-10-13T08:06:10.000Z","lastUpdated":"2025-10-13T08:06:10.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstqx747x9rjXYwjj1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstqx747x9rjXYwjj1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstqx747x9rjXYwjj1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq56hcNKiLG1d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstqx747x9rjXYwjj1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstrdletj1K80Nggt1d7","status":"ACTIVE","name":"Partner Admin Portal","priority":1,"system":false,"conditions":null,"created":"2025-10-29T10:04:13.000Z","lastUpdated":"2025-10-29T10:04:13.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstrdletj1K80Nggt1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstrdletj1K80Nggt1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstrdletj1K80Nggt1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq573ilEIeF1d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstrdletj1K80Nggt1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstrjnmxgxO1EDrOd1d7","status":"ACTIVE","name":"dhiwakar_example","description":"Authentication Policy to be used on my app.","priority":1,"system":false,"conditions":null,"created":"2025-11-04T08:56:28.000Z","lastUpdated":"2025-11-06T09:39:15.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstrjnmxgxO1EDrOd1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstrjnmxgxO1EDrOd1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstrjnmxgxO1EDrOd1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq57tj8bBow1d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstrjnmxgxO1EDrOd1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstrm0wvxsAZerwOW1d7","status":"ACTIVE","name":"dhiwakar_example_002","description":"Authentication Policy to be used on my app.","priority":1,"system":false,"conditions":null,"created":"2025-11-06T09:53:07.000Z","lastUpdated":"2025-11-06T09:53:07.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstrm0wvxsAZerwOW1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstrm0wvxsAZerwOW1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstrm0wvxsAZerwOW1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq58aZ1isK91d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstrm0wvxsAZerwOW1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstrpm0angvCFmYaN1d7","status":"ACTIVE","name":"TF - AMichaels Test-34","description":"Test Policy.","priority":1,"system":false,"conditions":null,"created":"2025-11-10T08:48:58.000Z","lastUpdated":"2025-11-12T20:20:55.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstrpm0angvCFmYaN1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstrpm0angvCFmYaN1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstrpm0angvCFmYaN1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq58wnArpTQ1d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstrpm0angvCFmYaN1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rsts3b7i5nGuq6FII1d7","status":"ACTIVE","name":"Case:02502653","priority":1,"system":false,"conditions":null,"created":"2025-11-24T11:56:51.000Z","lastUpdated":"2025-11-24T11:56:51.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rsts3b7i5nGuq6FII1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rsts3b7i5nGuq6FII1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rsts3b7i5nGuq6FII1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq59l4YfoFZ1d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rsts3b7i5nGuq6FII1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstsfz8upwQL3U1wr1d7","status":"ACTIVE","name":"xxx","priority":1,"system":false,"conditions":null,"created":"2025-12-07T08:20:41.000Z","lastUpdated":"2025-12-07T08:20:41.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstsfz8upwQL3U1wr1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstsfz8upwQL3U1wr1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstsfz8upwQL3U1wr1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq5a4nEVdq11d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstsfz8upwQL3U1wr1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rsttnr1lke47WiZr71d7","status":"ACTIVE","name":"Okta End User Settings","priority":1,"system":false,"conditions":null,"created":"2026-01-09T03:07:20.000Z","lastUpdated":"2026-01-09T03:07:20.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rsttnr1lke47WiZr71d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rsttnr1lke47WiZr71d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rsttnr1lke47WiZr71d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq5atOqcTFu1d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rsttnr1lke47WiZr71d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstwpma1z6ykMpzCn1d7","status":"ACTIVE","name":"newpasswordpolicy001","priority":1,"system":false,"conditions":null,"created":"2026-03-25T17:05:16.000Z","lastUpdated":"2026-03-25T17:05:16.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwpma1z6ykMpzCn1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwpma1z6ykMpzCn1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwpma1z6ykMpzCn1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq5bhpy3U5O1d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwpma1z6ykMpzCn1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstwqeuuroOqEnG9d1d7","status":"ACTIVE","name":"Microsoft Office 365","priority":1,"system":false,"conditions":null,"created":"2026-03-26T04:36:03.000Z","lastUpdated":"2026-03-26T04:36:03.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwqeuuroOqEnG9d1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwqeuuroOqEnG9d1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwqeuuroOqEnG9d1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq5c2m96RWf1d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwqeuuroOqEnG9d1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstwqhuhqdkq7ojMF1d7","status":"ACTIVE","name":"Microsoft Office 365","priority":1,"system":false,"conditions":null,"created":"2026-03-26T05:51:03.000Z","lastUpdated":"2026-03-26T05:51:03.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwqhuhqdkq7ojMF1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwqhuhqdkq7ojMF1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwqhuhqdkq7ojMF1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq5curbaRHt1d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwqhuhqdkq7ojMF1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstwqjrl0cjrrBxLK1d7","status":"ACTIVE","name":"Microsoft Office 365","priority":1,"system":false,"conditions":null,"created":"2026-03-26T06:15:19.000Z","lastUpdated":"2026-03-26T06:15:19.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwqjrl0cjrrBxLK1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwqjrl0cjrrBxLK1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwqjrl0cjrrBxLK1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq5dmGbKQee1d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwqjrl0cjrrBxLK1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstwr5sclbui5m0qf1d7","status":"ACTIVE","name":"Microsoft Office 365","priority":1,"system":false,"conditions":null,"created":"2026-03-26T16:16:05.000Z","lastUpdated":"2026-03-26T16:16:05.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwr5sclbui5m0qf1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwr5sclbui5m0qf1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwr5sclbui5m0qf1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq5e90Mo3bi1d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwr5sclbui5m0qf1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstwr7h81mANWDLZl1d7","status":"ACTIVE","name":"Microsoft Office 365 SWA","priority":1,"system":false,"conditions":null,"created":"2026-03-26T17:01:29.000Z","lastUpdated":"2026-03-26T17:01:29.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwr7h81mANWDLZl1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwr7h81mANWDLZl1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwr7h81mANWDLZl1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq5frCfmwec1d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwr7h81mANWDLZl1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstwr7xvocuIZYBOl1d7","status":"ACTIVE","name":"Microsoft Office 365 SAML","priority":1,"system":false,"conditions":null,"created":"2026-03-26T17:01:28.000Z","lastUpdated":"2026-03-26T17:01:28.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwr7xvocuIZYBOl1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwr7xvocuIZYBOl1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwr7xvocuIZYBOl1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq5ezGJJx0r1d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwr7xvocuIZYBOl1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstwr9aoc9WVUuMWc1d7","status":"ACTIVE","name":"Microsoft Office 365 SWA","priority":1,"system":false,"conditions":null,"created":"2026-03-26T17:39:40.000Z","lastUpdated":"2026-03-26T17:39:40.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwr9aoc9WVUuMWc1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwr9aoc9WVUuMWc1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwr9aoc9WVUuMWc1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq5gai0isaz1d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwr9aoc9WVUuMWc1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstwr9fksmm5AKmYk1d7","status":"ACTIVE","name":"Microsoft Office 365 SWA 2","priority":1,"system":false,"conditions":null,"created":"2026-03-26T17:40:29.000Z","lastUpdated":"2026-03-26T17:40:29.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwr9fksmm5AKmYk1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwr9fksmm5AKmYk1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwr9fksmm5AKmYk1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq5gwbI8cIB1d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwr9fksmm5AKmYk1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstwr9l0bnn3fsTLq1d7","status":"ACTIVE","name":"Microsoft Office 365 SWA 3","priority":1,"system":false,"conditions":null,"created":"2026-03-26T17:41:29.000Z","lastUpdated":"2026-03-26T17:41:29.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwr9l0bnn3fsTLq1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwr9l0bnn3fsTLq1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwr9l0bnn3fsTLq1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq5hjeofhY31d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwr9l0bnn3fsTLq1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstwrvaa51PRjq4ao1d7","status":"ACTIVE","name":"Microsoft Office 365 SWA 3","priority":1,"system":false,"conditions":null,"created":"2026-03-27T02:49:10.000Z","lastUpdated":"2026-03-27T02:49:10.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwrvaa51PRjq4ao1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwrvaa51PRjq4ao1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwrvaa51PRjq4ao1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq5idmaF0C11d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwrvaa51PRjq4ao1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstwrvayupPX8zkjM1d7","status":"ACTIVE","name":"Microsoft Office 365 SWA 2","priority":1,"system":false,"conditions":null,"created":"2026-03-27T02:49:09.000Z","lastUpdated":"2026-03-27T02:49:09.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwrvayupPX8zkjM1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwrvayupPX8zkjM1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwrvayupPX8zkjM1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq5hvN2Tl6e1d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwrvayupPX8zkjM1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstwrvdna21sVWV491d7","status":"ACTIVE","name":"Microsoft Office 365 SWA 1","priority":1,"system":false,"conditions":null,"created":"2026-03-27T02:49:10.000Z","lastUpdated":"2026-03-27T02:49:10.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwrvdna21sVWV491d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwrvdna21sVWV491d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwrvdna21sVWV491d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq5il5jDH5M1d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwrvdna21sVWV491d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstwrwfmp6q3q1ZRs1d7","status":"ACTIVE","name":"Microsoft Office 365 SWA 1","priority":1,"system":false,"conditions":null,"created":"2026-03-27T03:13:15.000Z","lastUpdated":"2026-03-27T03:13:15.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwrwfmp6q3q1ZRs1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwrwfmp6q3q1ZRs1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwrwfmp6q3q1ZRs1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq5iwliAzPO1d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwrwfmp6q3q1ZRs1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstwrwm4xkxBWNfoi1d7","status":"ACTIVE","name":"Microsoft Office 365 SWA 3","priority":1,"system":false,"conditions":null,"created":"2026-03-27T03:13:16.000Z","lastUpdated":"2026-03-27T03:13:16.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwrwm4xkxBWNfoi1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwrwm4xkxBWNfoi1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwrwm4xkxBWNfoi1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq5j7TiY6Ue1d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwrwm4xkxBWNfoi1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstwrwq4mbnmHfMfJ1d7","status":"ACTIVE","name":"Microsoft Office 365 SWA 3","priority":1,"system":false,"conditions":null,"created":"2026-03-27T03:20:35.000Z","lastUpdated":"2026-03-27T03:20:35.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwrwq4mbnmHfMfJ1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwrwq4mbnmHfMfJ1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwrwq4mbnmHfMfJ1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq5jrOMROEl1d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwrwq4mbnmHfMfJ1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstwrwugib4wCCcSc1d7","status":"ACTIVE","name":"Microsoft Office 365 SWA 1","priority":1,"system":false,"conditions":null,"created":"2026-03-27T03:20:34.000Z","lastUpdated":"2026-03-27T03:20:34.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwrwugib4wCCcSc1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwrwugib4wCCcSc1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwrwugib4wCCcSc1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq5jgiqsMyV1d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwrwugib4wCCcSc1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstwrwxkjmzJR1nV61d7","status":"ACTIVE","name":"Microsoft Office 365 SWA 1","priority":1,"system":false,"conditions":null,"created":"2026-03-27T03:31:58.000Z","lastUpdated":"2026-03-27T03:31:58.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwrwxkjmzJR1nV61d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwrwxkjmzJR1nV61d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwrwxkjmzJR1nV61d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq5k2I44Bz41d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwrwxkjmzJR1nV61d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstwrwz6zeKSjS67r1d7","status":"ACTIVE","name":"Microsoft Office 365 SWA 2","priority":1,"system":false,"conditions":null,"created":"2026-03-27T03:31:59.000Z","lastUpdated":"2026-03-27T03:31:59.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwrwz6zeKSjS67r1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwrwz6zeKSjS67r1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwrwz6zeKSjS67r1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq5krOL3qeV1d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwrwz6zeKSjS67r1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstwrwzfkcq8AOatr1d7","status":"ACTIVE","name":"Microsoft Office 365 SWA 3","priority":1,"system":false,"conditions":null,"created":"2026-03-27T03:31:59.000Z","lastUpdated":"2026-03-27T03:31:59.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwrwzfkcq8AOatr1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwrwzfkcq8AOatr1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwrwzfkcq8AOatr1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq5kfOVOsIt1d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwrwzfkcq8AOatr1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstwrz5lqjrLuUr411d7","status":"ACTIVE","name":"Microsoft Office 365 SWA 3","priority":1,"system":false,"conditions":null,"created":"2026-03-27T04:20:45.000Z","lastUpdated":"2026-03-27T04:20:45.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwrz5lqjrLuUr411d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwrz5lqjrLuUr411d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwrz5lqjrLuUr411d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq5luT0DQJj1d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwrz5lqjrLuUr411d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstwrz6vt2TXAehFC1d7","status":"ACTIVE","name":"Microsoft Office 365 SWA 1","priority":1,"system":false,"conditions":null,"created":"2026-03-27T04:20:44.000Z","lastUpdated":"2026-03-27T04:20:44.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwrz6vt2TXAehFC1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwrz6vt2TXAehFC1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwrz6vt2TXAehFC1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq5laYNDXaT1d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwrz6vt2TXAehFC1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstwrzcwergc94mnC1d7","status":"ACTIVE","name":"Microsoft Office 365 SWA 2","priority":1,"system":false,"conditions":null,"created":"2026-03-27T04:20:45.000Z","lastUpdated":"2026-03-27T04:20:45.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwrzcwergc94mnC1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwrzcwergc94mnC1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwrzcwergc94mnC1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq5mhsN0DPR1d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstwrzcwergc94mnC1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstws0opsxO0fTQYH1d7","status":"ACTIVE","name":"Microsoft Office 365 4","priority":1,"system":false,"conditions":null,"created":"2026-03-27T05:03:24.000Z","lastUpdated":"2026-03-27T05:03:24.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws0opsxO0fTQYH1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws0opsxO0fTQYH1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws0opsxO0fTQYH1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq5nbYE1Fjo1d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws0opsxO0fTQYH1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstws1vj3kFBFxhRi1d7","status":"ACTIVE","name":"Microsoft Office 365 SWA 1","priority":1,"system":false,"conditions":null,"created":"2026-03-27T05:36:49.000Z","lastUpdated":"2026-03-27T05:36:49.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws1vj3kFBFxhRi1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws1vj3kFBFxhRi1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws1vj3kFBFxhRi1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq5pqtTmyit1d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws1vj3kFBFxhRi1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstws1x9huUdMmLJD1d7","status":"ACTIVE","name":"Microsoft Office 365 SWA 2","priority":1,"system":false,"conditions":null,"created":"2026-03-27T05:36:49.000Z","lastUpdated":"2026-03-27T05:36:49.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws1x9huUdMmLJD1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws1x9huUdMmLJD1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws1x9huUdMmLJD1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq5qgdrOPpz1d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws1x9huUdMmLJD1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstws1xnxrPfwB1Xe1d7","status":"ACTIVE","name":"Microsoft Office 365 SWA 3","priority":1,"system":false,"conditions":null,"created":"2026-03-27T05:36:49.000Z","lastUpdated":"2026-03-27T05:36:49.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws1xnxrPfwB1Xe1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws1xnxrPfwB1Xe1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws1xnxrPfwB1Xe1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq5ouf0WgaM1d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws1xnxrPfwB1Xe1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstws1xxqigmdzjGV1d7","status":"ACTIVE","name":"Microsoft Office 365 SWA 3","priority":1,"system":false,"conditions":null,"created":"2026-03-27T05:34:47.000Z","lastUpdated":"2026-03-27T05:34:47.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws1xxqigmdzjGV1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws1xxqigmdzjGV1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws1xxqigmdzjGV1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq5o2lygGg91d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws1xxqigmdzjGV1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstws2198pZGbqV971d7","status":"ACTIVE","name":"Microsoft Office 365 SWA 2","priority":1,"system":false,"conditions":null,"created":"2026-03-27T05:36:50.000Z","lastUpdated":"2026-03-27T05:36:50.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws2198pZGbqV971d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws2198pZGbqV971d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws2198pZGbqV971d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq5r7sOIViQ1d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws2198pZGbqV971d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstws233msDy5RqpY1d7","status":"ACTIVE","name":"Microsoft Office 365 SWA 1","priority":1,"system":false,"conditions":null,"created":"2026-03-27T05:38:44.000Z","lastUpdated":"2026-03-27T05:38:44.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws233msDy5RqpY1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws233msDy5RqpY1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws233msDy5RqpY1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq5rrEwuqIQ1d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws233msDy5RqpY1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstws233w4KQGIK3b1d7","status":"ACTIVE","name":"Microsoft Office 365 SWA 2","priority":1,"system":false,"conditions":null,"created":"2026-03-27T05:40:11.000Z","lastUpdated":"2026-03-27T05:40:11.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws233w4KQGIK3b1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws233w4KQGIK3b1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws233w4KQGIK3b1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq5s6gRLvlz1d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws233w4KQGIK3b1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstws293b93k1EZvy1d7","status":"ACTIVE","name":"Microsoft Office 365 SWA 2","priority":1,"system":false,"conditions":null,"created":"2026-03-27T05:44:12.000Z","lastUpdated":"2026-03-27T05:44:12.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws293b93k1EZvy1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws293b93k1EZvy1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws293b93k1EZvy1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq8vwJsfpVw1d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws293b93k1EZvy1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstws29hlbu5fM0MH1d7","status":"ACTIVE","name":"Microsoft Office 365 SWA 3","priority":1,"system":false,"conditions":null,"created":"2026-03-27T05:42:50.000Z","lastUpdated":"2026-03-27T05:42:50.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws29hlbu5fM0MH1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws29hlbu5fM0MH1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws29hlbu5fM0MH1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq5sf5kGi4w1d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws29hlbu5fM0MH1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstws2bcri5eKRaxk1d7","status":"ACTIVE","name":"Microsoft Office 365 SWA 2","priority":1,"system":false,"conditions":null,"created":"2026-03-27T05:45:02.000Z","lastUpdated":"2026-03-27T05:45:02.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws2bcri5eKRaxk1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws2bcri5eKRaxk1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws2bcri5eKRaxk1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq8w5CnqRIU1d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws2bcri5eKRaxk1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstws2ltu2rfNGT7y1d7","status":"ACTIVE","name":"Microsoft Office 365 SWA 1","priority":1,"system":false,"conditions":null,"created":"2026-03-27T06:02:10.000Z","lastUpdated":"2026-03-27T06:02:10.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws2ltu2rfNGT7y1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws2ltu2rfNGT7y1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws2ltu2rfNGT7y1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq8wcXHlOA81d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws2ltu2rfNGT7y1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstws2lz9invtdDXB1d7","status":"ACTIVE","name":"Microsoft Office 365 SWA 2","priority":1,"system":false,"conditions":null,"created":"2026-03-27T06:02:11.000Z","lastUpdated":"2026-03-27T06:02:11.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws2lz9invtdDXB1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws2lz9invtdDXB1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws2lz9invtdDXB1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq8xgafqM6R1d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws2lz9invtdDXB1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstws2n07dKn2ZVLE1d7","status":"ACTIVE","name":"Microsoft Office 365 SWA 2","priority":1,"system":false,"conditions":null,"created":"2026-03-27T06:02:11.000Z","lastUpdated":"2026-03-27T06:02:11.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws2n07dKn2ZVLE1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws2n07dKn2ZVLE1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws2n07dKn2ZVLE1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq8wzy0o5m51d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws2n07dKn2ZVLE1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstws2n1s3LAVWXfz1d7","status":"ACTIVE","name":"Microsoft Office 365 SWA 2","priority":1,"system":false,"conditions":null,"created":"2026-03-27T06:02:11.000Z","lastUpdated":"2026-03-27T06:02:11.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws2n1s3LAVWXfz1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws2n1s3LAVWXfz1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws2n1s3LAVWXfz1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq8y1q1N6I61d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws2n1s3LAVWXfz1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstws2pj0izU87b9z1d7","status":"ACTIVE","name":"Microsoft Office 365 SWA 3","priority":1,"system":false,"conditions":null,"created":"2026-03-27T06:02:11.000Z","lastUpdated":"2026-03-27T06:02:11.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws2pj0izU87b9z1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws2pj0izU87b9z1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws2pj0izU87b9z1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq8wom47FP71d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws2pj0izU87b9z1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstws3yvugTBOwOiI1d7","status":"ACTIVE","name":"Microsoft Office 365 SWA 1","priority":1,"system":false,"conditions":null,"created":"2026-03-27T06:48:10.000Z","lastUpdated":"2026-03-27T06:48:10.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws3yvugTBOwOiI1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws3yvugTBOwOiI1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws3yvugTBOwOiI1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq8ypjB3CJt1d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws3yvugTBOwOiI1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstws43uoadWNrzBs1d7","status":"ACTIVE","name":"Microsoft Office 365 SWA 2","priority":1,"system":false,"conditions":null,"created":"2026-03-27T06:48:11.000Z","lastUpdated":"2026-03-27T06:48:11.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws43uoadWNrzBs1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws43uoadWNrzBs1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws43uoadWNrzBs1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq8zfxIeIo01d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws43uoadWNrzBs1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstws4bpsbAoTNF1G1d7","status":"ACTIVE","name":"Microsoft Office 365 SWA 1","priority":1,"system":false,"conditions":null,"created":"2026-03-27T06:54:59.000Z","lastUpdated":"2026-03-27T06:54:59.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws4bpsbAoTNF1G1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws4bpsbAoTNF1G1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws4bpsbAoTNF1G1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq916hDSHi01d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws4bpsbAoTNF1G1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstws4clesnZxyEAb1d7","status":"ACTIVE","name":"Microsoft Office 365 SWA 2","priority":1,"system":false,"conditions":null,"created":"2026-03-27T06:54:58.000Z","lastUpdated":"2026-03-27T06:54:58.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws4clesnZxyEAb1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws4clesnZxyEAb1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws4clesnZxyEAb1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq90cis4ZI41d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws4clesnZxyEAb1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstws4pq67WRR38DY1d7","status":"ACTIVE","name":"Microsoft Office 365 SWA 99","priority":1,"system":false,"conditions":null,"created":"2026-03-27T07:00:40.000Z","lastUpdated":"2026-03-27T07:00:40.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws4pq67WRR38DY1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws4pq67WRR38DY1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws4pq67WRR38DY1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq924RZxaD91d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws4pq67WRR38DY1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstws55jnoBuNFdTb1d7","status":"ACTIVE","name":"Microsoft Office 365 SWA 1","priority":1,"system":false,"conditions":null,"created":"2026-03-27T07:10:07.000Z","lastUpdated":"2026-03-27T07:10:07.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws55jnoBuNFdTb1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws55jnoBuNFdTb1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws55jnoBuNFdTb1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq92wrtzSm51d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws55jnoBuNFdTb1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstws5jsnsMzvEJyY1d7","status":"ACTIVE","name":"testAcc_3575239772","priority":1,"system":false,"conditions":null,"created":"2026-03-27T07:29:33.000Z","lastUpdated":"2026-03-27T07:29:33.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws5jsnsMzvEJyY1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws5jsnsMzvEJyY1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws5jsnsMzvEJyY1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq94bS1ChLQ1d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws5jsnsMzvEJyY1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstws5pm77V4GGkyU1d7","status":"ACTIVE","name":"testAcc_3575239772","priority":1,"system":false,"conditions":null,"created":"2026-03-27T07:28:48.000Z","lastUpdated":"2026-03-27T07:28:48.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws5pm77V4GGkyU1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws5pm77V4GGkyU1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws5pm77V4GGkyU1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq93itTJgNl1d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws5pm77V4GGkyU1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstws5pwrw7Gjwvms1d7","status":"ACTIVE","name":"testAcc_3575239772","priority":1,"system":false,"conditions":null,"created":"2026-03-27T07:35:09.000Z","lastUpdated":"2026-03-27T07:35:09.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws5pwrw7Gjwvms1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws5pwrw7Gjwvms1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws5pwrw7Gjwvms1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq94ysA7aR31d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws5pwrw7Gjwvms1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstws5sngnm6HW8zV1d7","status":"ACTIVE","name":"testAcc_3575239772","priority":1,"system":false,"conditions":null,"created":"2026-03-27T07:35:35.000Z","lastUpdated":"2026-03-27T07:35:35.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws5sngnm6HW8zV1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws5sngnm6HW8zV1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws5sngnm6HW8zV1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq95egkGDfE1d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstws5sngnm6HW8zV1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstyq0xus3FKJHbk11d7","status":"ACTIVE","name":"newpolicybydhiwakar","priority":1,"system":false,"conditions":null,"created":"2026-05-14T08:43:02.000Z","lastUpdated":"2026-05-14T08:43:02.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstyq0xus3FKJHbk11d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstyq0xus3FKJHbk11d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstyq0xus3FKJHbk11d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq95w8fJ53t1d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstyq0xus3FKJHbk11d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"},{"id":"rstzr3ncbhqC52tdY1d7","status":"ACTIVE","name":"dhiwakar-june8th-001","priority":1,"system":false,"conditions":null,"created":"2026-06-08T10:24:07.000Z","lastUpdated":"2026-06-08T10:24:07.000Z","_links":{"mappings":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstzr3ncbhqC52tdY1d7/mappings","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstzr3ncbhqC52tdY1d7","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstzr3ncbhqC52tdY1d7/rules","hints":{"allow":["GET","POST"]}},"userIdentificationPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst13slq96b3RP2fQ1d8","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstzr3ncbhqC52tdY1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}},"_embedded":{"resourceType":"APP"},"type":"ACCESS_POLICY"}]'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Fri, 14 Mar 2025 00:18:27 GMT
+                - Wed, 02 Dec 2026 17:35:41 GMT
             Link:
                 - <https://oie-00.dne-okta.com/api/v1/policies?type=ACCESS_POLICY>; rel="self"
             Referrer-Policy:
                 - strict-origin-when-cross-origin
-            Report-To:
-                - '{"group":"csp","max_age":31536000,"endpoints":[{"url":"https://oktacsp.report-uri.com/a/t/g"}],"include_subdomains":true}'
         status: 200 OK
         code: 200
-        duration: 244.797083ms
-    - id: 5
-      request:
-        proto: HTTP/1.1
-        proto_major: 1
-        proto_minor: 1
-        content_length: 0
-        transfer_encoding: []
-        trailer: {}
-        host: oie-00.dne-okta.com
-        remote_addr: ""
-        request_uri: ""
-        body: ""
-        form: {}
-        headers:
-            Accept:
-                - application/json
-            Authorization:
-                - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/api/v1/apps/0oakwrpctaNFMkBWG1d7/policies/rst5qwjvlvS3G1WOU1d7
-        method: PUT
-      response:
-        proto: HTTP/2.0
-        proto_major: 2
-        proto_minor: 0
-        transfer_encoding: []
-        trailer: {}
-        content_length: 0
-        uncompressed: false
-        body: ""
-        headers:
-            Accept-Ch:
-                - Sec-CH-UA-Platform-Version
-            Date:
-                - Fri, 14 Mar 2025 00:18:28 GMT
-            Referrer-Policy:
-                - strict-origin-when-cross-origin
-        status: 204 No Content
-        code: 204
-        duration: 318.433208ms
+        duration: 1.691457333s
     - id: 6
       request:
         proto: HTTP/1.1
         proto_major: 1
         proto_minor: 1
         content_length: 0
-        transfer_encoding: []
-        trailer: {}
         host: oie-00.dne-okta.com
-        remote_addr: ""
-        request_uri: ""
-        body: ""
-        form: {}
         headers:
             Accept:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/api/v1/apps/0oakwrpctaNFMkBWG1d7
-        method: GET
+        url: https://oie-00.dne-okta.com/api/v1/apps/0oa16r2tcqhDroxWd1d8/policies/rstnkw1sgxfqkDUtx1d7
+        method: PUT
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        transfer_encoding: []
-        trailer: {}
-        content_length: -1
-        uncompressed: true
-        body: '{"id":"0oakwrpctaNFMkBWG1d7","orn":"orn:oktapreview:idp:00o5qwjvg8hg7YpT81d7:apps:oie-00_testacc2513984478_10:0oakwrpctaNFMkBWG1d7","name":"oie-00_testacc2513984478_10","label":"testAcc_2513984478","status":"ACTIVE","lastUpdated":"2025-03-14T00:18:27.000Z","created":"2025-03-14T00:18:26.000Z","accessibility":{"selfService":false,"errorRedirectUrl":null,"loginRedirectUrl":null},"visibility":{"autoLaunch":false,"autoSubmitToolbar":false,"hide":{"iOS":false,"web":false},"appLinks":{"oie-00_testacc2513984478_10_link":true}},"features":[],"signOnMode":"SAML_2_0","credentials":{"userNameTemplate":{"template":"${source.login}","type":"BUILT_IN"},"signing":{"kid":"c6WPs5C6DcfnKRkQsPAybVU_Or5ioy_QxZzK8PYRIso"}},"settings":{"app":{},"notifications":{"vpn":{"network":{"connection":"DISABLED"},"message":null,"helpUrl":null}},"manualProvisioning":false,"implicitAssignment":false,"notes":{"admin":null,"enduser":null},"signOn":{"defaultRelayState":"","ssoAcsUrl":"http://google.com","idpIssuer":"http://www.okta.com/${org.externalKey}","audience":"http://audience.com","recipient":"http://here.com","destination":"http://its-about-the-journey.com","subjectNameIdTemplate":"${user.userName}","subjectNameIdFormat":"urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress","responseSigned":true,"assertionSigned":false,"signatureAlgorithm":"RSA_SHA256","digestAlgorithm":"SHA256","honorForceAuthn":false,"authnContextClassRef":"urn:oasis:names:tc:SAML:2.0:ac:classes:PasswordProtectedTransport","spIssuer":null,"requestCompressed":false,"attributeStatements":[{"type":"GROUP","name":"groups","namespace":"urn:oasis:names:tc:SAML:2.0:attrname-format:unspecified","filterType":"REGEX","filterValue":".*"}],"inlineHooks":[{"id":"calkwraux3XHVlzFl1d7","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/calkwraux3XHVlzFl1d7","hints":{"allow":["GET","PUT","DELETE"]}}}}],"assertionEncryption":{"enabled":false},"allowMultipleAcsEndpoints":false,"acsEndpoints":[],"samlSignedRequestEnabled":false,"slo":{"enabled":false}}},"_links":{"help":{"href":"https://oie-00-admin.dne-okta.com/app/oie-00_testacc2513984478_10/0oakwrpctaNFMkBWG1d7/setup/help/SAML_2_0/instructions","type":"text/html"},"metadata":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oakwrpctaNFMkBWG1d7/sso/saml/metadata","type":"application/xml"},"uploadLogo":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oakwrpctaNFMkBWG1d7/logo","hints":{"allow":["POST"]}},"appLinks":[{"name":"oie-00_testacc2513984478_10_link","href":"https://oie-00.dne-okta.com/home/oie-00_testacc2513984478_10/0oakwrpctaNFMkBWG1d7/alnkwrv0eqfAWwUTg1d7","type":"text/html"}],"profileEnrollment":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst5qwjvlxUHivL8a1d7"},"policies":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oakwrpctaNFMkBWG1d7/policies","hints":{"allow":["PUT"]}},"groups":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oakwrpctaNFMkBWG1d7/groups"},"logo":[{"name":"medium","href":"https://op3static.oktacdn.com/assets/img/logos/default.6770228fb0dab49a1695ef440a5279bb.png","type":"image/png"}],"accessPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst5qwjvlvS3G1WOU1d7"},"users":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oakwrpctaNFMkBWG1d7/users"},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oakwrpctaNFMkBWG1d7/lifecycle/deactivate"}}}'
+        content_length: 0
+        body: ""
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
-            Content-Type:
-                - application/json
             Date:
-                - Fri, 14 Mar 2025 00:18:28 GMT
+                - Wed, 02 Dec 2026 17:35:42 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
-        status: 200 OK
-        code: 200
-        duration: 234.71175ms
+        status: 204 No Content
+        code: 204
+        duration: 1.467974458s
     - id: 7
       request:
         proto: HTTP/1.1
         proto_major: 1
         proto_minor: 1
         content_length: 0
-        transfer_encoding: []
-        trailer: {}
         host: oie-00.dne-okta.com
-        remote_addr: ""
-        request_uri: ""
-        body: ""
-        form: {}
         headers:
             Accept:
-                - application/xml
+                - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/api/v1/apps/0oakwrpctaNFMkBWG1d7/sso/saml/metadata?kid=c6WPs5C6DcfnKRkQsPAybVU_Or5ioy_QxZzK8PYRIso
+        url: https://oie-00.dne-okta.com/api/v1/apps/0oa16r2tcqhDroxWd1d8
         method: GET
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        transfer_encoding: []
-        trailer: {}
-        content_length: 2333
-        uncompressed: false
-        body: |-
-            <?xml version="1.0" encoding="UTF-8"?><md:EntityDescriptor entityID="http://www.okta.com/exkkwrpct9RYhwT771d7" xmlns:md="urn:oasis:names:tc:SAML:2.0:metadata"><md:IDPSSODescriptor WantAuthnRequestsSigned="false" protocolSupportEnumeration="urn:oasis:names:tc:SAML:2.0:protocol"><md:KeyDescriptor use="signing"><ds:KeyInfo xmlns:ds="http://www.w3.org/2000/09/xmldsig#"><ds:X509Data><ds:X509Certificate>MIIDujCCAqKgAwIBAgIGAZWSBD8nMA0GCSqGSIb3DQEBCwUAMIGdMQswCQYDVQQGEwJVUzETMBEG
-            A1UECAwKQ2FsaWZvcm5pYTEWMBQGA1UEBwwNU2FuIEZyYW5jaXNjbzENMAsGA1UECgwET2t0YTEU
-            MBIGA1UECwwLU1NPUHJvdmlkZXIxHjAcBgNVBAMMFW1tLW9pZS0yMDIyLTEwLTA3LW1heDEcMBoG
-            CSqGSIb3DQEJARYNaW5mb0Bva3RhLmNvbTAeFw0yNTAzMTQwMDE3MjZaFw0zNTAzMTQwMDE4MjZa
-            MIGdMQswCQYDVQQGEwJVUzETMBEGA1UECAwKQ2FsaWZvcm5pYTEWMBQGA1UEBwwNU2FuIEZyYW5j
-            aXNjbzENMAsGA1UECgwET2t0YTEUMBIGA1UECwwLU1NPUHJvdmlkZXIxHjAcBgNVBAMMFW1tLW9p
-            ZS0yMDIyLTEwLTA3LW1heDEcMBoGCSqGSIb3DQEJARYNaW5mb0Bva3RhLmNvbTCCASIwDQYJKoZI
-            hvcNAQEBBQADggEPADCCAQoCggEBANd4WmVtdEbJTPEzVlCO48ZmWgrlYRttPL/NVK7Ci8Lt32kq
-            wahlXYBi4q5r1S/1AzD33BY3HAGSQPc2Lgxjt4Hhhj+sUr1VQqes1t0Cut5VFGxc8+esVcn0lI45
-            6HcUUkmD1stIr9aFvzRPWtc2yGcizxxKrPo5v8H2E32VgvMu6QFhy1t6qtdEhUL3TptB54nCcB43
-            AFnuyHdiMnYtDnrwcv6u13wjKP3k9xkRjXLAQPCCJYIj+wC2xraEl9qE7ZOQL23q4F6DJLy++6up
-            L1/Z4/iRUTN4Uw+yGBdE0o2WYdSF4axdSxACW1kx3igUKJqJWNRmUIqS8XYFzg+nfP0CAwEAATAN
-            BgkqhkiG9w0BAQsFAAOCAQEAOTBX0D4ft51wftEEehGX0zpU2wRSSdM0fNBhiwn+nniwDqyLKQmV
-            FYUAWeXIUopZPP01gkEcI3JNbg1KUfQDrMdX4fFR3wjn1FQS+U/fuQ1tKLD3iuIxUyWKx9qiveOW
-            IzrmMysXKr4t4UGxoQeHc7h2fIjOw2HDvVhCIaI8DqYDNewTgLLVFqFndACibLcjUNu30GnI0QRb
-            uEIulXDKtd+H3fTHwrf/5m1RmfHqK4ojistEE1DmC5Pkbduft/qxfOGqHTdj0vVEOE0DR8W+NH1C
-            bZyR2gQxd2M8DSPhrtu9xDGfplt3UgNVZPPjKnfX4Y67/vyfdCOlCtPHvtBFJA==</ds:X509Certificate></ds:X509Data></ds:KeyInfo></md:KeyDescriptor><md:NameIDFormat>urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress</md:NameIDFormat><md:SingleSignOnService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST" Location="https://oie-00.dne-okta.com/app/oie-00_testacc2513984478_10/exkkwrpct9RYhwT771d7/sso/saml"/><md:SingleSignOnService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect" Location="https://oie-00.dne-okta.com/app/oie-00_testacc2513984478_10/exkkwrpct9RYhwT771d7/sso/saml"/></md:IDPSSODescriptor></md:EntityDescriptor>
+        content_length: -1
+        uncompressed: true
+        body: '{"id":"0oa16r2tcqhDroxWd1d8","orn":"orn:oktapreview:idp:00onkw1sbuAh3Q06I1d7:apps:oie-00_testacc2513984478_1:0oa16r2tcqhDroxWd1d8","name":"oie-00_testacc2513984478_1","label":"testAcc_2513984478","status":"ACTIVE","lastUpdated":"2026-12-02T17:35:37.000Z","created":"2026-12-02T17:35:36.000Z","accessibility":{"selfService":false,"errorRedirectUrl":null,"loginRedirectUrl":null},"visibility":{"autoLaunch":false,"autoSubmitToolbar":false,"hide":{"iOS":false,"web":false},"appLinks":{"oie-00_testacc2513984478_1_link":true}},"features":[],"signOnMode":"SAML_2_0","credentials":{"userNameTemplate":{"template":"${source.login}","type":"BUILT_IN"},"signing":{"kid":"NE5lN7NjUFAjJ42QJ1AZm1T3ig575RHiUh9fjPudCIw"}},"universalLogout":{"status":"DISABLED","supportType":"FULL","identityStack":"NOT_SHARED","protocol":"GLOBAL_TOKEN_REVOCATION"},"settings":{"app":{},"notifications":{"vpn":{"network":{"connection":"DISABLED"},"message":null,"helpUrl":null}},"manualProvisioning":false,"implicitAssignment":false,"emOptInStatus":"NONE","notes":{"admin":null,"enduser":null},"signOn":{"defaultRelayState":null,"ssoAcsUrl":"http://google.com","idpIssuer":"http://www.okta.com/${org.externalKey}","audience":"http://audience.com","recipient":"http://here.com","destination":"http://its-about-the-journey.com","subjectNameIdTemplate":"${user.userName}","subjectNameIdFormat":"urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress","responseSigned":true,"assertionSigned":false,"signatureAlgorithm":"RSA_SHA256","digestAlgorithm":"SHA256","honorForceAuthn":false,"authnContextClassRef":"urn:oasis:names:tc:SAML:2.0:ac:classes:PasswordProtectedTransport","spIssuer":null,"requestCompressed":false,"attributeStatements":[{"type":"GROUP","name":"groups","namespace":"urn:oasis:names:tc:SAML:2.0:attrname-format:unspecified","filterType":"REGEX","filterValue":".*"}],"inlineHooks":[{"id":"cal16r30zndgDRkqG1d8","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/cal16r30zndgDRkqG1d8","hints":{"allow":["GET","PUT","DELETE"]}}}}],"assertionEncryption":{"enabled":false},"allowMultipleAcsEndpoints":false,"acsEndpoints":[],"samlSignedRequestEnabled":false,"slo":{"enabled":false}}},"_links":{"help":{"href":"https://oie-00-admin.dne-okta.com/app/oie-00_testacc2513984478_1/0oa16r2tcqhDroxWd1d8/setup/help/SAML_2_0/instructions","type":"text/html"},"metadata":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa16r2tcqhDroxWd1d8/sso/saml/metadata","type":"application/xml"},"uploadLogo":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa16r2tcqhDroxWd1d8/logo","hints":{"allow":["POST"]}},"appLinks":[{"name":"oie-00_testacc2513984478_1_link","href":"https://oie-00.dne-okta.com/home/oie-00_testacc2513984478_1/0oa16r2tcqhDroxWd1d8/aln16r3hd5viOzxQ31d8","type":"text/html"}],"profileEnrollment":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstnkw1sgzCwhJaUs1d7"},"policies":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa16r2tcqhDroxWd1d8/policies","hints":{"allow":["PUT"]}},"groups":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa16r2tcqhDroxWd1d8/groups"},"logo":[{"name":"medium","href":"https://op3static2.oktacdn.com/assets/img/logos/default.6770228fb0dab49a1695ef440a5279bb.png","type":"image/png"}],"accessPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstnkw1sgxfqkDUtx1d7"},"users":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa16r2tcqhDroxWd1d8/users"},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa16r2tcqhDroxWd1d8/lifecycle/deactivate"}}}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
-            Content-Length:
-                - "2333"
             Content-Type:
-                - application/xml;charset=ISO-8859-1
+                - application/json
             Date:
-                - Fri, 14 Mar 2025 00:18:28 GMT
+                - Wed, 02 Dec 2026 17:35:43 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 409.764708ms
+        duration: 1.335760833s
     - id: 8
       request:
         proto: HTTP/1.1
         proto_major: 1
         proto_minor: 1
         content_length: 0
-        transfer_encoding: []
-        trailer: {}
         host: oie-00.dne-okta.com
-        remote_addr: ""
-        request_uri: ""
-        body: ""
-        form: {}
+        form:
+            kid:
+                - NE5lN7NjUFAjJ42QJ1AZm1T3ig575RHiUh9fjPudCIw
         headers:
             Accept:
-                - application/json
+                - application/xml
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/api/v1/apps/0oakwrpctaNFMkBWG1d7/credentials/keys
+        url: https://oie-00.dne-okta.com/api/v1/apps/0oa16r2tcqhDroxWd1d8/sso/saml/metadata?kid=NE5lN7NjUFAjJ42QJ1AZm1T3ig575RHiUh9fjPudCIw
         method: GET
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        transfer_encoding: []
-        trailer: {}
-        content_length: -1
-        uncompressed: true
-        body: '[{"kty":"RSA","created":"2025-03-14T00:18:26.000Z","lastUpdated":"2025-03-14T00:18:26.000Z","expiresAt":"2035-03-14T00:18:26.000Z","kid":"c6WPs5C6DcfnKRkQsPAybVU_Or5ioy_QxZzK8PYRIso","use":"sig","x5c":["MIIDujCCAqKgAwIBAgIGAZWSBD8nMA0GCSqGSIb3DQEBCwUAMIGdMQswCQYDVQQGEwJVUzETMBEGA1UECAwKQ2FsaWZvcm5pYTEWMBQGA1UEBwwNU2FuIEZyYW5jaXNjbzENMAsGA1UECgwET2t0YTEUMBIGA1UECwwLU1NPUHJvdmlkZXIxHjAcBgNVBAMMFW1tLW9pZS0yMDIyLTEwLTA3LW1heDEcMBoGCSqGSIb3DQEJARYNaW5mb0Bva3RhLmNvbTAeFw0yNTAzMTQwMDE3MjZaFw0zNTAzMTQwMDE4MjZaMIGdMQswCQYDVQQGEwJVUzETMBEGA1UECAwKQ2FsaWZvcm5pYTEWMBQGA1UEBwwNU2FuIEZyYW5jaXNjbzENMAsGA1UECgwET2t0YTEUMBIGA1UECwwLU1NPUHJvdmlkZXIxHjAcBgNVBAMMFW1tLW9pZS0yMDIyLTEwLTA3LW1heDEcMBoGCSqGSIb3DQEJARYNaW5mb0Bva3RhLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBANd4WmVtdEbJTPEzVlCO48ZmWgrlYRttPL/NVK7Ci8Lt32kqwahlXYBi4q5r1S/1AzD33BY3HAGSQPc2Lgxjt4Hhhj+sUr1VQqes1t0Cut5VFGxc8+esVcn0lI456HcUUkmD1stIr9aFvzRPWtc2yGcizxxKrPo5v8H2E32VgvMu6QFhy1t6qtdEhUL3TptB54nCcB43AFnuyHdiMnYtDnrwcv6u13wjKP3k9xkRjXLAQPCCJYIj+wC2xraEl9qE7ZOQL23q4F6DJLy++6upL1/Z4/iRUTN4Uw+yGBdE0o2WYdSF4axdSxACW1kx3igUKJqJWNRmUIqS8XYFzg+nfP0CAwEAATANBgkqhkiG9w0BAQsFAAOCAQEAOTBX0D4ft51wftEEehGX0zpU2wRSSdM0fNBhiwn+nniwDqyLKQmVFYUAWeXIUopZPP01gkEcI3JNbg1KUfQDrMdX4fFR3wjn1FQS+U/fuQ1tKLD3iuIxUyWKx9qiveOWIzrmMysXKr4t4UGxoQeHc7h2fIjOw2HDvVhCIaI8DqYDNewTgLLVFqFndACibLcjUNu30GnI0QRbuEIulXDKtd+H3fTHwrf/5m1RmfHqK4ojistEE1DmC5Pkbduft/qxfOGqHTdj0vVEOE0DR8W+NH1CbZyR2gQxd2M8DSPhrtu9xDGfplt3UgNVZPPjKnfX4Y67/vyfdCOlCtPHvtBFJA=="],"x5t#S256":"PwLI8PlOZvl7hr_wgyIL7t5V2YAaJLTQDHZT1L80oJw","e":"AQAB","n":"13haZW10RslM8TNWUI7jxmZaCuVhG208v81UrsKLwu3faSrBqGVdgGLirmvVL_UDMPfcFjccAZJA9zYuDGO3geGGP6xSvVVCp6zW3QK63lUUbFzz56xVyfSUjjnodxRSSYPWy0iv1oW_NE9a1zbIZyLPHEqs-jm_wfYTfZWC8y7pAWHLW3qq10SFQvdOm0HnicJwHjcAWe7Id2Iydi0OevBy_q7XfCMo_eT3GRGNcsBA8IIlgiP7ALbGtoSX2oTtk5AvbergXoMkvL77q6kvX9nj-JFRM3hTD7IYF0TSjZZh1IXhrF1LEAJbWTHeKBQomolY1GZQipLxdgXOD6d8_Q"}]'
+        content_length: 2363
+        body: |-
+            <?xml version="1.0" encoding="UTF-8"?><md:EntityDescriptor entityID="http://www.okta.com/exk16r2tcqgnu77dZ1d8" xmlns:md="urn:oasis:names:tc:SAML:2.0:metadata"><md:IDPSSODescriptor WantAuthnRequestsSigned="false" protocolSupportEnumeration="urn:oasis:names:tc:SAML:2.0:protocol"><md:KeyDescriptor use="signing"><ds:KeyInfo xmlns:ds="http://www.w3.org/2000/09/xmldsig#"><ds:X509Data><ds:X509Certificate>MIIDxDCCAqygAwIBAgIGAaI303yPMA0GCSqGSIb3DQEBCwUAMIGiMQswCQYDVQQGEwJVUzETMBEG
+            A1UECAwKQ2FsaWZvcm5pYTEWMBQGA1UEBwwNU2FuIEZyYW5jaXNjbzENMAsGA1UECgwET2t0YTEU
+            MBIGA1UECwwLU1NPUHJvdmlkZXIxIzAhBgNVBAMMGmRjcC10ZXN0aW5nLW9pZy0yMDI1LTA2LTI2
+            MRwwGgYJKoZIhvcNAQkBFg1pbmZvQG9rdGEuY29tMB4XDTI2MTIwMjE3MzQzNloXDTM2MTIwMjE3
+            MzUzNlowgaIxCzAJBgNVBAYTAlVTMRMwEQYDVQQIDApDYWxpZm9ybmlhMRYwFAYDVQQHDA1TYW4g
+            RnJhbmNpc2NvMQ0wCwYDVQQKDARPa3RhMRQwEgYDVQQLDAtTU09Qcm92aWRlcjEjMCEGA1UEAwwa
+            ZGNwLXRlc3Rpbmctb2lnLTIwMjUtMDYtMjYxHDAaBgkqhkiG9w0BCQEWDWluZm9Ab2t0YS5jb20w
+            ggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCUocYoEK/zpRAGu5k5yc53VoA3l8YECAxU
+            tYYO5Y1eXGc8L4RKBjBF0EQ7IYO1t0Bijf4MVnyakfwEhCrTNxQVM3QsZKkpWmn1NHsUntl8RB6J
+            mVhMVen9Pk1IOKYt3CiAv/0yo4I2FngfiarqnsECRlRABxAGC5C1tF0svMeKtH/doFbF56JO7mXL
+            aYRLg/eZevvwSWPz16rHfmU5p3Enp40bIvcQRxo4MR7nqjZjqwdb31Rf94adCBRUb2F04OHcX6W8
+            dD6PX6eaBF+4MLqLZiNa/iYSKiioGu0wZc5SKIPPNAU8xFoK94ullXvjKJPRGs8NucP8be5ZnORe
+            i+qBAgMBAAEwDQYJKoZIhvcNAQELBQADggEBABWVXfaUABxpanOE9Y/uXERS16pwEBb0LBjC6ooc
+            yTFwMVHX2l7hQ6HjNvC/NaN8Q7pIQU1yM35pCSXLPqIWNtVQpfPSaGli5pRO885fdqRDQavCssqX
+            vXKpyMKYPbdn5GLRIu+WlGx9akGLB2Xv7ckSbfLEwwkGvqrb+xBg5VrRdVafmCkf+3lqHHfJI4Uj
+            fbKSs7UCRX07GyYFvbwfZuwZJhmhoGha7htbncqcEPiZmRsvhA3B694MZ3j0nv2h39rj5UK6ybl4
+            ZctMDhwcRMlVFpGiHw0/6qwnTdmOA/1YaahFyj5Hz9t2C97PGJNHSiXzQRRv0sO5nAPylsz9LU8=</ds:X509Certificate></ds:X509Data></ds:KeyInfo></md:KeyDescriptor><md:NameIDFormat>urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress</md:NameIDFormat><md:SingleSignOnService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST" Location="https://oie-00.dne-okta.com/app/oie-00_testacc2513984478_1/exk16r2tcqgnu77dZ1d8/sso/saml"/><md:SingleSignOnService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect" Location="https://oie-00.dne-okta.com/app/oie-00_testacc2513984478_1/exk16r2tcqgnu77dZ1d8/sso/saml"/></md:IDPSSODescriptor></md:EntityDescriptor>
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "2363"
             Content-Type:
-                - application/json
+                - application/xml;charset=ISO-8859-1
             Date:
-                - Fri, 14 Mar 2025 00:18:28 GMT
+                - Wed, 02 Dec 2026 17:35:45 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 213.52575ms
+        duration: 1.475885084s
     - id: 9
       request:
         proto: HTTP/1.1
         proto_major: 1
         proto_minor: 1
         content_length: 0
-        transfer_encoding: []
-        trailer: {}
         host: oie-00.dne-okta.com
-        remote_addr: ""
-        request_uri: ""
-        body: ""
-        form: {}
         headers:
             Accept:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/api/v1/inlineHooks/calkwraux3XHVlzFl1d7
+        url: https://oie-00.dne-okta.com/api/v1/apps/0oa16r2tcqhDroxWd1d8/credentials/keys
         method: GET
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        transfer_encoding: []
-        trailer: {}
         content_length: -1
         uncompressed: true
-        body: '{"id":"calkwraux3XHVlzFl1d7","status":"ACTIVE","name":"testAcc_2513984478","type":"com.okta.saml.tokens.transform","version":"1.0.2","channel":{"type":"HTTP","version":"1.0.0","config":{"uri":"https://example.com/test1","headers":[],"method":"POST","authScheme":{"type":"HEADER","key":"Authorization"}}},"created":"2025-03-14T00:18:25.000Z","lastUpdated":"2025-03-14T00:18:25.000Z","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/calkwraux3XHVlzFl1d7"},"execute":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/calkwraux3XHVlzFl1d7/execute","hints":{"allow":["POST"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/calkwraux3XHVlzFl1d7/lifecycle/deactivate","hints":{"allow":["POST"]}}}}'
+        body: '[{"kty":"RSA","created":"2026-12-02T17:35:36.000Z","lastUpdated":"2026-12-02T17:35:36.000Z","expiresAt":"2036-12-02T17:35:36.000Z","kid":"NE5lN7NjUFAjJ42QJ1AZm1T3ig575RHiUh9fjPudCIw","use":"sig","x5c":["MIIDxDCCAqygAwIBAgIGAaI303yPMA0GCSqGSIb3DQEBCwUAMIGiMQswCQYDVQQGEwJVUzETMBEGA1UECAwKQ2FsaWZvcm5pYTEWMBQGA1UEBwwNU2FuIEZyYW5jaXNjbzENMAsGA1UECgwET2t0YTEUMBIGA1UECwwLU1NPUHJvdmlkZXIxIzAhBgNVBAMMGmRjcC10ZXN0aW5nLW9pZy0yMDI1LTA2LTI2MRwwGgYJKoZIhvcNAQkBFg1pbmZvQG9rdGEuY29tMB4XDTI2MTIwMjE3MzQzNloXDTM2MTIwMjE3MzUzNlowgaIxCzAJBgNVBAYTAlVTMRMwEQYDVQQIDApDYWxpZm9ybmlhMRYwFAYDVQQHDA1TYW4gRnJhbmNpc2NvMQ0wCwYDVQQKDARPa3RhMRQwEgYDVQQLDAtTU09Qcm92aWRlcjEjMCEGA1UEAwwaZGNwLXRlc3Rpbmctb2lnLTIwMjUtMDYtMjYxHDAaBgkqhkiG9w0BCQEWDWluZm9Ab2t0YS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCUocYoEK/zpRAGu5k5yc53VoA3l8YECAxUtYYO5Y1eXGc8L4RKBjBF0EQ7IYO1t0Bijf4MVnyakfwEhCrTNxQVM3QsZKkpWmn1NHsUntl8RB6JmVhMVen9Pk1IOKYt3CiAv/0yo4I2FngfiarqnsECRlRABxAGC5C1tF0svMeKtH/doFbF56JO7mXLaYRLg/eZevvwSWPz16rHfmU5p3Enp40bIvcQRxo4MR7nqjZjqwdb31Rf94adCBRUb2F04OHcX6W8dD6PX6eaBF+4MLqLZiNa/iYSKiioGu0wZc5SKIPPNAU8xFoK94ullXvjKJPRGs8NucP8be5ZnORei+qBAgMBAAEwDQYJKoZIhvcNAQELBQADggEBABWVXfaUABxpanOE9Y/uXERS16pwEBb0LBjC6oocyTFwMVHX2l7hQ6HjNvC/NaN8Q7pIQU1yM35pCSXLPqIWNtVQpfPSaGli5pRO885fdqRDQavCssqXvXKpyMKYPbdn5GLRIu+WlGx9akGLB2Xv7ckSbfLEwwkGvqrb+xBg5VrRdVafmCkf+3lqHHfJI4UjfbKSs7UCRX07GyYFvbwfZuwZJhmhoGha7htbncqcEPiZmRsvhA3B694MZ3j0nv2h39rj5UK6ybl4ZctMDhwcRMlVFpGiHw0/6qwnTdmOA/1YaahFyj5Hz9t2C97PGJNHSiXzQRRv0sO5nAPylsz9LU8="],"x5t#S256":"W7Y7STqnyWBSf1k7GEdmPcve1K-KcWrJGtA1TG0hupM","e":"AQAB","n":"lKHGKBCv86UQBruZOcnOd1aAN5fGBAgMVLWGDuWNXlxnPC-ESgYwRdBEOyGDtbdAYo3-DFZ8mpH8BIQq0zcUFTN0LGSpKVpp9TR7FJ7ZfEQeiZlYTFXp_T5NSDimLdwogL_9MqOCNhZ4H4mq6p7BAkZUQAcQBguQtbRdLLzHirR_3aBWxeeiTu5ly2mES4P3mXr78Elj89eqx35lOadxJ6eNGyL3EEcaODEe56o2Y6sHW99UX_eGnQgUVG9hdODh3F-lvHQ-j1-nmgRfuDC6i2YjWv4mEiooqBrtMGXOUiiDzzQFPMRaCveLpZV74yiT0RrPDbnD_G3uWZzkXovqgQ"}]'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Fri, 14 Mar 2025 00:18:29 GMT
+                - Wed, 02 Dec 2026 17:35:46 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 235.254625ms
+        duration: 1.458339583s
     - id: 10
       request:
         proto: HTTP/1.1
         proto_major: 1
         proto_minor: 1
         content_length: 0
-        transfer_encoding: []
-        trailer: {}
         host: oie-00.dne-okta.com
-        remote_addr: ""
-        request_uri: ""
-        body: ""
-        form: {}
         headers:
             Accept:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/api/v1/apps/0oakwrpctaNFMkBWG1d7
+        url: https://oie-00.dne-okta.com/api/v1/inlineHooks/cal16r30zndgDRkqG1d8
         method: GET
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        transfer_encoding: []
-        trailer: {}
         content_length: -1
         uncompressed: true
-        body: '{"id":"0oakwrpctaNFMkBWG1d7","orn":"orn:oktapreview:idp:00o5qwjvg8hg7YpT81d7:apps:oie-00_testacc2513984478_10:0oakwrpctaNFMkBWG1d7","name":"oie-00_testacc2513984478_10","label":"testAcc_2513984478","status":"ACTIVE","lastUpdated":"2025-03-14T00:18:27.000Z","created":"2025-03-14T00:18:26.000Z","accessibility":{"selfService":false,"errorRedirectUrl":null,"loginRedirectUrl":null},"visibility":{"autoLaunch":false,"autoSubmitToolbar":false,"hide":{"iOS":false,"web":false},"appLinks":{"oie-00_testacc2513984478_10_link":true}},"features":[],"signOnMode":"SAML_2_0","credentials":{"userNameTemplate":{"template":"${source.login}","type":"BUILT_IN"},"signing":{"kid":"c6WPs5C6DcfnKRkQsPAybVU_Or5ioy_QxZzK8PYRIso"}},"settings":{"app":{},"notifications":{"vpn":{"network":{"connection":"DISABLED"},"message":null,"helpUrl":null}},"manualProvisioning":false,"implicitAssignment":false,"notes":{"admin":null,"enduser":null},"signOn":{"defaultRelayState":"","ssoAcsUrl":"http://google.com","idpIssuer":"http://www.okta.com/${org.externalKey}","audience":"http://audience.com","recipient":"http://here.com","destination":"http://its-about-the-journey.com","subjectNameIdTemplate":"${user.userName}","subjectNameIdFormat":"urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress","responseSigned":true,"assertionSigned":false,"signatureAlgorithm":"RSA_SHA256","digestAlgorithm":"SHA256","honorForceAuthn":false,"authnContextClassRef":"urn:oasis:names:tc:SAML:2.0:ac:classes:PasswordProtectedTransport","spIssuer":null,"requestCompressed":false,"attributeStatements":[{"type":"GROUP","name":"groups","namespace":"urn:oasis:names:tc:SAML:2.0:attrname-format:unspecified","filterType":"REGEX","filterValue":".*"}],"inlineHooks":[{"id":"calkwraux3XHVlzFl1d7","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/calkwraux3XHVlzFl1d7","hints":{"allow":["GET","PUT","DELETE"]}}}}],"assertionEncryption":{"enabled":false},"allowMultipleAcsEndpoints":false,"acsEndpoints":[],"samlSignedRequestEnabled":false,"slo":{"enabled":false}}},"_links":{"help":{"href":"https://oie-00-admin.dne-okta.com/app/oie-00_testacc2513984478_10/0oakwrpctaNFMkBWG1d7/setup/help/SAML_2_0/instructions","type":"text/html"},"metadata":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oakwrpctaNFMkBWG1d7/sso/saml/metadata","type":"application/xml"},"uploadLogo":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oakwrpctaNFMkBWG1d7/logo","hints":{"allow":["POST"]}},"appLinks":[{"name":"oie-00_testacc2513984478_10_link","href":"https://oie-00.dne-okta.com/home/oie-00_testacc2513984478_10/0oakwrpctaNFMkBWG1d7/alnkwrv0eqfAWwUTg1d7","type":"text/html"}],"profileEnrollment":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst5qwjvlxUHivL8a1d7"},"policies":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oakwrpctaNFMkBWG1d7/policies","hints":{"allow":["PUT"]}},"groups":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oakwrpctaNFMkBWG1d7/groups"},"logo":[{"name":"medium","href":"https://op3static.oktacdn.com/assets/img/logos/default.6770228fb0dab49a1695ef440a5279bb.png","type":"image/png"}],"accessPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rst5qwjvlvS3G1WOU1d7"},"users":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oakwrpctaNFMkBWG1d7/users"},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oakwrpctaNFMkBWG1d7/lifecycle/deactivate"}}}'
+        body: '{"id":"cal16r30zndgDRkqG1d8","status":"ACTIVE","name":"testAcc_2513984478","type":"com.okta.saml.tokens.transform","version":"1.0.2","channel":{"type":"HTTP","version":"1.0.0","config":{"uri":"https://example.com/test1","headers":[],"method":"POST","authScheme":{"type":"HEADER","key":"Authorization"}}},"created":"2026-12-02T17:35:31.000Z","lastUpdated":"2026-12-02T17:35:31.000Z","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/cal16r30zndgDRkqG1d8"},"execute":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/cal16r30zndgDRkqG1d8/execute","hints":{"allow":["POST"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/cal16r30zndgDRkqG1d8/lifecycle/deactivate","hints":{"allow":["POST"]}}}}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Fri, 14 Mar 2025 00:18:29 GMT
+                - Wed, 02 Dec 2026 17:35:49 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 263.702291ms
+        duration: 1.286784958s
     - id: 11
       request:
         proto: HTTP/1.1
         proto_major: 1
         proto_minor: 1
         content_length: 0
-        transfer_encoding: []
-        trailer: {}
         host: oie-00.dne-okta.com
-        remote_addr: ""
-        request_uri: ""
-        body: ""
-        form: {}
         headers:
             Accept:
-                - application/xml
+                - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/api/v1/apps/0oakwrpctaNFMkBWG1d7/sso/saml/metadata?kid=c6WPs5C6DcfnKRkQsPAybVU_Or5ioy_QxZzK8PYRIso
+        url: https://oie-00.dne-okta.com/api/v1/apps/0oa16r2tcqhDroxWd1d8
         method: GET
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        transfer_encoding: []
-        trailer: {}
-        content_length: 2333
-        uncompressed: false
-        body: |-
-            <?xml version="1.0" encoding="UTF-8"?><md:EntityDescriptor entityID="http://www.okta.com/exkkwrpct9RYhwT771d7" xmlns:md="urn:oasis:names:tc:SAML:2.0:metadata"><md:IDPSSODescriptor WantAuthnRequestsSigned="false" protocolSupportEnumeration="urn:oasis:names:tc:SAML:2.0:protocol"><md:KeyDescriptor use="signing"><ds:KeyInfo xmlns:ds="http://www.w3.org/2000/09/xmldsig#"><ds:X509Data><ds:X509Certificate>MIIDujCCAqKgAwIBAgIGAZWSBD8nMA0GCSqGSIb3DQEBCwUAMIGdMQswCQYDVQQGEwJVUzETMBEG
-            A1UECAwKQ2FsaWZvcm5pYTEWMBQGA1UEBwwNU2FuIEZyYW5jaXNjbzENMAsGA1UECgwET2t0YTEU
-            MBIGA1UECwwLU1NPUHJvdmlkZXIxHjAcBgNVBAMMFW1tLW9pZS0yMDIyLTEwLTA3LW1heDEcMBoG
-            CSqGSIb3DQEJARYNaW5mb0Bva3RhLmNvbTAeFw0yNTAzMTQwMDE3MjZaFw0zNTAzMTQwMDE4MjZa
-            MIGdMQswCQYDVQQGEwJVUzETMBEGA1UECAwKQ2FsaWZvcm5pYTEWMBQGA1UEBwwNU2FuIEZyYW5j
-            aXNjbzENMAsGA1UECgwET2t0YTEUMBIGA1UECwwLU1NPUHJvdmlkZXIxHjAcBgNVBAMMFW1tLW9p
-            ZS0yMDIyLTEwLTA3LW1heDEcMBoGCSqGSIb3DQEJARYNaW5mb0Bva3RhLmNvbTCCASIwDQYJKoZI
-            hvcNAQEBBQADggEPADCCAQoCggEBANd4WmVtdEbJTPEzVlCO48ZmWgrlYRttPL/NVK7Ci8Lt32kq
-            wahlXYBi4q5r1S/1AzD33BY3HAGSQPc2Lgxjt4Hhhj+sUr1VQqes1t0Cut5VFGxc8+esVcn0lI45
-            6HcUUkmD1stIr9aFvzRPWtc2yGcizxxKrPo5v8H2E32VgvMu6QFhy1t6qtdEhUL3TptB54nCcB43
-            AFnuyHdiMnYtDnrwcv6u13wjKP3k9xkRjXLAQPCCJYIj+wC2xraEl9qE7ZOQL23q4F6DJLy++6up
-            L1/Z4/iRUTN4Uw+yGBdE0o2WYdSF4axdSxACW1kx3igUKJqJWNRmUIqS8XYFzg+nfP0CAwEAATAN
-            BgkqhkiG9w0BAQsFAAOCAQEAOTBX0D4ft51wftEEehGX0zpU2wRSSdM0fNBhiwn+nniwDqyLKQmV
-            FYUAWeXIUopZPP01gkEcI3JNbg1KUfQDrMdX4fFR3wjn1FQS+U/fuQ1tKLD3iuIxUyWKx9qiveOW
-            IzrmMysXKr4t4UGxoQeHc7h2fIjOw2HDvVhCIaI8DqYDNewTgLLVFqFndACibLcjUNu30GnI0QRb
-            uEIulXDKtd+H3fTHwrf/5m1RmfHqK4ojistEE1DmC5Pkbduft/qxfOGqHTdj0vVEOE0DR8W+NH1C
-            bZyR2gQxd2M8DSPhrtu9xDGfplt3UgNVZPPjKnfX4Y67/vyfdCOlCtPHvtBFJA==</ds:X509Certificate></ds:X509Data></ds:KeyInfo></md:KeyDescriptor><md:NameIDFormat>urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress</md:NameIDFormat><md:SingleSignOnService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST" Location="https://oie-00.dne-okta.com/app/oie-00_testacc2513984478_10/exkkwrpct9RYhwT771d7/sso/saml"/><md:SingleSignOnService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect" Location="https://oie-00.dne-okta.com/app/oie-00_testacc2513984478_10/exkkwrpct9RYhwT771d7/sso/saml"/></md:IDPSSODescriptor></md:EntityDescriptor>
+        content_length: -1
+        uncompressed: true
+        body: '{"id":"0oa16r2tcqhDroxWd1d8","orn":"orn:oktapreview:idp:00onkw1sbuAh3Q06I1d7:apps:oie-00_testacc2513984478_1:0oa16r2tcqhDroxWd1d8","name":"oie-00_testacc2513984478_1","label":"testAcc_2513984478","status":"ACTIVE","lastUpdated":"2026-12-02T17:35:37.000Z","created":"2026-12-02T17:35:36.000Z","accessibility":{"selfService":false,"errorRedirectUrl":null,"loginRedirectUrl":null},"visibility":{"autoLaunch":false,"autoSubmitToolbar":false,"hide":{"iOS":false,"web":false},"appLinks":{"oie-00_testacc2513984478_1_link":true}},"features":[],"signOnMode":"SAML_2_0","credentials":{"userNameTemplate":{"template":"${source.login}","type":"BUILT_IN"},"signing":{"kid":"NE5lN7NjUFAjJ42QJ1AZm1T3ig575RHiUh9fjPudCIw"}},"universalLogout":{"status":"DISABLED","supportType":"FULL","identityStack":"NOT_SHARED","protocol":"GLOBAL_TOKEN_REVOCATION"},"settings":{"app":{},"notifications":{"vpn":{"network":{"connection":"DISABLED"},"message":null,"helpUrl":null}},"manualProvisioning":false,"implicitAssignment":false,"emOptInStatus":"NONE","notes":{"admin":null,"enduser":null},"signOn":{"defaultRelayState":null,"ssoAcsUrl":"http://google.com","idpIssuer":"http://www.okta.com/${org.externalKey}","audience":"http://audience.com","recipient":"http://here.com","destination":"http://its-about-the-journey.com","subjectNameIdTemplate":"${user.userName}","subjectNameIdFormat":"urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress","responseSigned":true,"assertionSigned":false,"signatureAlgorithm":"RSA_SHA256","digestAlgorithm":"SHA256","honorForceAuthn":false,"authnContextClassRef":"urn:oasis:names:tc:SAML:2.0:ac:classes:PasswordProtectedTransport","spIssuer":null,"requestCompressed":false,"attributeStatements":[{"type":"GROUP","name":"groups","namespace":"urn:oasis:names:tc:SAML:2.0:attrname-format:unspecified","filterType":"REGEX","filterValue":".*"}],"inlineHooks":[{"id":"cal16r30zndgDRkqG1d8","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/cal16r30zndgDRkqG1d8","hints":{"allow":["GET","PUT","DELETE"]}}}}],"assertionEncryption":{"enabled":false},"allowMultipleAcsEndpoints":false,"acsEndpoints":[],"samlSignedRequestEnabled":false,"slo":{"enabled":false}}},"_links":{"help":{"href":"https://oie-00-admin.dne-okta.com/app/oie-00_testacc2513984478_1/0oa16r2tcqhDroxWd1d8/setup/help/SAML_2_0/instructions","type":"text/html"},"metadata":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa16r2tcqhDroxWd1d8/sso/saml/metadata","type":"application/xml"},"uploadLogo":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa16r2tcqhDroxWd1d8/logo","hints":{"allow":["POST"]}},"appLinks":[{"name":"oie-00_testacc2513984478_1_link","href":"https://oie-00.dne-okta.com/home/oie-00_testacc2513984478_1/0oa16r2tcqhDroxWd1d8/aln16r3hd5viOzxQ31d8","type":"text/html"}],"profileEnrollment":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstnkw1sgzCwhJaUs1d7"},"policies":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa16r2tcqhDroxWd1d8/policies","hints":{"allow":["PUT"]}},"groups":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa16r2tcqhDroxWd1d8/groups"},"logo":[{"name":"medium","href":"https://op3static2.oktacdn.com/assets/img/logos/default.6770228fb0dab49a1695ef440a5279bb.png","type":"image/png"}],"accessPolicy":{"href":"https://oie-00.dne-okta.com/api/v1/policies/rstnkw1sgxfqkDUtx1d7"},"users":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa16r2tcqhDroxWd1d8/users"},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa16r2tcqhDroxWd1d8/lifecycle/deactivate"}}}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
-            Content-Length:
-                - "2333"
             Content-Type:
-                - application/xml;charset=ISO-8859-1
+                - application/json
             Date:
-                - Fri, 14 Mar 2025 00:18:30 GMT
+                - Wed, 02 Dec 2026 17:35:51 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 408.707417ms
+        duration: 1.378032s
     - id: 12
       request:
         proto: HTTP/1.1
         proto_major: 1
         proto_minor: 1
         content_length: 0
-        transfer_encoding: []
-        trailer: {}
         host: oie-00.dne-okta.com
-        remote_addr: ""
-        request_uri: ""
-        body: ""
-        form: {}
+        form:
+            kid:
+                - NE5lN7NjUFAjJ42QJ1AZm1T3ig575RHiUh9fjPudCIw
         headers:
             Accept:
-                - application/json
+                - application/xml
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/api/v1/apps/0oakwrpctaNFMkBWG1d7/credentials/keys
+        url: https://oie-00.dne-okta.com/api/v1/apps/0oa16r2tcqhDroxWd1d8/sso/saml/metadata?kid=NE5lN7NjUFAjJ42QJ1AZm1T3ig575RHiUh9fjPudCIw
         method: GET
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        transfer_encoding: []
-        trailer: {}
-        content_length: -1
-        uncompressed: true
-        body: '[{"kty":"RSA","created":"2025-03-14T00:18:26.000Z","lastUpdated":"2025-03-14T00:18:26.000Z","expiresAt":"2035-03-14T00:18:26.000Z","kid":"c6WPs5C6DcfnKRkQsPAybVU_Or5ioy_QxZzK8PYRIso","use":"sig","x5c":["MIIDujCCAqKgAwIBAgIGAZWSBD8nMA0GCSqGSIb3DQEBCwUAMIGdMQswCQYDVQQGEwJVUzETMBEGA1UECAwKQ2FsaWZvcm5pYTEWMBQGA1UEBwwNU2FuIEZyYW5jaXNjbzENMAsGA1UECgwET2t0YTEUMBIGA1UECwwLU1NPUHJvdmlkZXIxHjAcBgNVBAMMFW1tLW9pZS0yMDIyLTEwLTA3LW1heDEcMBoGCSqGSIb3DQEJARYNaW5mb0Bva3RhLmNvbTAeFw0yNTAzMTQwMDE3MjZaFw0zNTAzMTQwMDE4MjZaMIGdMQswCQYDVQQGEwJVUzETMBEGA1UECAwKQ2FsaWZvcm5pYTEWMBQGA1UEBwwNU2FuIEZyYW5jaXNjbzENMAsGA1UECgwET2t0YTEUMBIGA1UECwwLU1NPUHJvdmlkZXIxHjAcBgNVBAMMFW1tLW9pZS0yMDIyLTEwLTA3LW1heDEcMBoGCSqGSIb3DQEJARYNaW5mb0Bva3RhLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBANd4WmVtdEbJTPEzVlCO48ZmWgrlYRttPL/NVK7Ci8Lt32kqwahlXYBi4q5r1S/1AzD33BY3HAGSQPc2Lgxjt4Hhhj+sUr1VQqes1t0Cut5VFGxc8+esVcn0lI456HcUUkmD1stIr9aFvzRPWtc2yGcizxxKrPo5v8H2E32VgvMu6QFhy1t6qtdEhUL3TptB54nCcB43AFnuyHdiMnYtDnrwcv6u13wjKP3k9xkRjXLAQPCCJYIj+wC2xraEl9qE7ZOQL23q4F6DJLy++6upL1/Z4/iRUTN4Uw+yGBdE0o2WYdSF4axdSxACW1kx3igUKJqJWNRmUIqS8XYFzg+nfP0CAwEAATANBgkqhkiG9w0BAQsFAAOCAQEAOTBX0D4ft51wftEEehGX0zpU2wRSSdM0fNBhiwn+nniwDqyLKQmVFYUAWeXIUopZPP01gkEcI3JNbg1KUfQDrMdX4fFR3wjn1FQS+U/fuQ1tKLD3iuIxUyWKx9qiveOWIzrmMysXKr4t4UGxoQeHc7h2fIjOw2HDvVhCIaI8DqYDNewTgLLVFqFndACibLcjUNu30GnI0QRbuEIulXDKtd+H3fTHwrf/5m1RmfHqK4ojistEE1DmC5Pkbduft/qxfOGqHTdj0vVEOE0DR8W+NH1CbZyR2gQxd2M8DSPhrtu9xDGfplt3UgNVZPPjKnfX4Y67/vyfdCOlCtPHvtBFJA=="],"x5t#S256":"PwLI8PlOZvl7hr_wgyIL7t5V2YAaJLTQDHZT1L80oJw","e":"AQAB","n":"13haZW10RslM8TNWUI7jxmZaCuVhG208v81UrsKLwu3faSrBqGVdgGLirmvVL_UDMPfcFjccAZJA9zYuDGO3geGGP6xSvVVCp6zW3QK63lUUbFzz56xVyfSUjjnodxRSSYPWy0iv1oW_NE9a1zbIZyLPHEqs-jm_wfYTfZWC8y7pAWHLW3qq10SFQvdOm0HnicJwHjcAWe7Id2Iydi0OevBy_q7XfCMo_eT3GRGNcsBA8IIlgiP7ALbGtoSX2oTtk5AvbergXoMkvL77q6kvX9nj-JFRM3hTD7IYF0TSjZZh1IXhrF1LEAJbWTHeKBQomolY1GZQipLxdgXOD6d8_Q"}]'
+        content_length: 2363
+        body: |-
+            <?xml version="1.0" encoding="UTF-8"?><md:EntityDescriptor entityID="http://www.okta.com/exk16r2tcqgnu77dZ1d8" xmlns:md="urn:oasis:names:tc:SAML:2.0:metadata"><md:IDPSSODescriptor WantAuthnRequestsSigned="false" protocolSupportEnumeration="urn:oasis:names:tc:SAML:2.0:protocol"><md:KeyDescriptor use="signing"><ds:KeyInfo xmlns:ds="http://www.w3.org/2000/09/xmldsig#"><ds:X509Data><ds:X509Certificate>MIIDxDCCAqygAwIBAgIGAaI303yPMA0GCSqGSIb3DQEBCwUAMIGiMQswCQYDVQQGEwJVUzETMBEG
+            A1UECAwKQ2FsaWZvcm5pYTEWMBQGA1UEBwwNU2FuIEZyYW5jaXNjbzENMAsGA1UECgwET2t0YTEU
+            MBIGA1UECwwLU1NPUHJvdmlkZXIxIzAhBgNVBAMMGmRjcC10ZXN0aW5nLW9pZy0yMDI1LTA2LTI2
+            MRwwGgYJKoZIhvcNAQkBFg1pbmZvQG9rdGEuY29tMB4XDTI2MTIwMjE3MzQzNloXDTM2MTIwMjE3
+            MzUzNlowgaIxCzAJBgNVBAYTAlVTMRMwEQYDVQQIDApDYWxpZm9ybmlhMRYwFAYDVQQHDA1TYW4g
+            RnJhbmNpc2NvMQ0wCwYDVQQKDARPa3RhMRQwEgYDVQQLDAtTU09Qcm92aWRlcjEjMCEGA1UEAwwa
+            ZGNwLXRlc3Rpbmctb2lnLTIwMjUtMDYtMjYxHDAaBgkqhkiG9w0BCQEWDWluZm9Ab2t0YS5jb20w
+            ggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCUocYoEK/zpRAGu5k5yc53VoA3l8YECAxU
+            tYYO5Y1eXGc8L4RKBjBF0EQ7IYO1t0Bijf4MVnyakfwEhCrTNxQVM3QsZKkpWmn1NHsUntl8RB6J
+            mVhMVen9Pk1IOKYt3CiAv/0yo4I2FngfiarqnsECRlRABxAGC5C1tF0svMeKtH/doFbF56JO7mXL
+            aYRLg/eZevvwSWPz16rHfmU5p3Enp40bIvcQRxo4MR7nqjZjqwdb31Rf94adCBRUb2F04OHcX6W8
+            dD6PX6eaBF+4MLqLZiNa/iYSKiioGu0wZc5SKIPPNAU8xFoK94ullXvjKJPRGs8NucP8be5ZnORe
+            i+qBAgMBAAEwDQYJKoZIhvcNAQELBQADggEBABWVXfaUABxpanOE9Y/uXERS16pwEBb0LBjC6ooc
+            yTFwMVHX2l7hQ6HjNvC/NaN8Q7pIQU1yM35pCSXLPqIWNtVQpfPSaGli5pRO885fdqRDQavCssqX
+            vXKpyMKYPbdn5GLRIu+WlGx9akGLB2Xv7ckSbfLEwwkGvqrb+xBg5VrRdVafmCkf+3lqHHfJI4Uj
+            fbKSs7UCRX07GyYFvbwfZuwZJhmhoGha7htbncqcEPiZmRsvhA3B694MZ3j0nv2h39rj5UK6ybl4
+            ZctMDhwcRMlVFpGiHw0/6qwnTdmOA/1YaahFyj5Hz9t2C97PGJNHSiXzQRRv0sO5nAPylsz9LU8=</ds:X509Certificate></ds:X509Data></ds:KeyInfo></md:KeyDescriptor><md:NameIDFormat>urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress</md:NameIDFormat><md:SingleSignOnService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST" Location="https://oie-00.dne-okta.com/app/oie-00_testacc2513984478_1/exk16r2tcqgnu77dZ1d8/sso/saml"/><md:SingleSignOnService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect" Location="https://oie-00.dne-okta.com/app/oie-00_testacc2513984478_1/exk16r2tcqgnu77dZ1d8/sso/saml"/></md:IDPSSODescriptor></md:EntityDescriptor>
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "2363"
             Content-Type:
-                - application/json
+                - application/xml;charset=ISO-8859-1
             Date:
-                - Fri, 14 Mar 2025 00:18:30 GMT
+                - Wed, 02 Dec 2026 17:35:52 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 418.272375ms
+        duration: 1.4891725s
     - id: 13
       request:
         proto: HTTP/1.1
         proto_major: 1
         proto_minor: 1
         content_length: 0
-        transfer_encoding: []
-        trailer: {}
         host: oie-00.dne-okta.com
-        remote_addr: ""
-        request_uri: ""
-        body: ""
-        form: {}
         headers:
             Accept:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/api/v1/apps/0oakwrpctaNFMkBWG1d7/lifecycle/deactivate
+        url: https://oie-00.dne-okta.com/api/v1/apps/0oa16r2tcqhDroxWd1d8/credentials/keys
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"kty":"RSA","created":"2026-12-02T17:35:36.000Z","lastUpdated":"2026-12-02T17:35:36.000Z","expiresAt":"2036-12-02T17:35:36.000Z","kid":"NE5lN7NjUFAjJ42QJ1AZm1T3ig575RHiUh9fjPudCIw","use":"sig","x5c":["MIIDxDCCAqygAwIBAgIGAaI303yPMA0GCSqGSIb3DQEBCwUAMIGiMQswCQYDVQQGEwJVUzETMBEGA1UECAwKQ2FsaWZvcm5pYTEWMBQGA1UEBwwNU2FuIEZyYW5jaXNjbzENMAsGA1UECgwET2t0YTEUMBIGA1UECwwLU1NPUHJvdmlkZXIxIzAhBgNVBAMMGmRjcC10ZXN0aW5nLW9pZy0yMDI1LTA2LTI2MRwwGgYJKoZIhvcNAQkBFg1pbmZvQG9rdGEuY29tMB4XDTI2MTIwMjE3MzQzNloXDTM2MTIwMjE3MzUzNlowgaIxCzAJBgNVBAYTAlVTMRMwEQYDVQQIDApDYWxpZm9ybmlhMRYwFAYDVQQHDA1TYW4gRnJhbmNpc2NvMQ0wCwYDVQQKDARPa3RhMRQwEgYDVQQLDAtTU09Qcm92aWRlcjEjMCEGA1UEAwwaZGNwLXRlc3Rpbmctb2lnLTIwMjUtMDYtMjYxHDAaBgkqhkiG9w0BCQEWDWluZm9Ab2t0YS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCUocYoEK/zpRAGu5k5yc53VoA3l8YECAxUtYYO5Y1eXGc8L4RKBjBF0EQ7IYO1t0Bijf4MVnyakfwEhCrTNxQVM3QsZKkpWmn1NHsUntl8RB6JmVhMVen9Pk1IOKYt3CiAv/0yo4I2FngfiarqnsECRlRABxAGC5C1tF0svMeKtH/doFbF56JO7mXLaYRLg/eZevvwSWPz16rHfmU5p3Enp40bIvcQRxo4MR7nqjZjqwdb31Rf94adCBRUb2F04OHcX6W8dD6PX6eaBF+4MLqLZiNa/iYSKiioGu0wZc5SKIPPNAU8xFoK94ullXvjKJPRGs8NucP8be5ZnORei+qBAgMBAAEwDQYJKoZIhvcNAQELBQADggEBABWVXfaUABxpanOE9Y/uXERS16pwEBb0LBjC6oocyTFwMVHX2l7hQ6HjNvC/NaN8Q7pIQU1yM35pCSXLPqIWNtVQpfPSaGli5pRO885fdqRDQavCssqXvXKpyMKYPbdn5GLRIu+WlGx9akGLB2Xv7ckSbfLEwwkGvqrb+xBg5VrRdVafmCkf+3lqHHfJI4UjfbKSs7UCRX07GyYFvbwfZuwZJhmhoGha7htbncqcEPiZmRsvhA3B694MZ3j0nv2h39rj5UK6ybl4ZctMDhwcRMlVFpGiHw0/6qwnTdmOA/1YaahFyj5Hz9t2C97PGJNHSiXzQRRv0sO5nAPylsz9LU8="],"x5t#S256":"W7Y7STqnyWBSf1k7GEdmPcve1K-KcWrJGtA1TG0hupM","e":"AQAB","n":"lKHGKBCv86UQBruZOcnOd1aAN5fGBAgMVLWGDuWNXlxnPC-ESgYwRdBEOyGDtbdAYo3-DFZ8mpH8BIQq0zcUFTN0LGSpKVpp9TR7FJ7ZfEQeiZlYTFXp_T5NSDimLdwogL_9MqOCNhZ4H4mq6p7BAkZUQAcQBguQtbRdLLzHirR_3aBWxeeiTu5ly2mES4P3mXr78Elj89eqx35lOadxJ6eNGyL3EEcaODEe56o2Y6sHW99UX_eGnQgUVG9hdODh3F-lvHQ-j1-nmgRfuDC6i2YjWv4mEiooqBrtMGXOUiiDzzQFPMRaCveLpZV74yiT0RrPDbnD_G3uWZzkXovqgQ"}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Wed, 02 Dec 2026 17:35:54 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.479018209s
+    - id: 14
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/apps/0oa16r2tcqhDroxWd1d8/lifecycle/deactivate
         method: POST
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        transfer_encoding: []
-        trailer: {}
         content_length: -1
         uncompressed: true
         body: '{}'
@@ -615,128 +544,102 @@ interactions:
             Content-Type:
                 - application/json
             Date:
-                - Fri, 14 Mar 2025 00:18:31 GMT
+                - Wed, 02 Dec 2026 17:35:55 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 281.71675ms
-    - id: 14
-      request:
-        proto: HTTP/1.1
-        proto_major: 1
-        proto_minor: 1
-        content_length: 0
-        transfer_encoding: []
-        trailer: {}
-        host: oie-00.dne-okta.com
-        remote_addr: ""
-        request_uri: ""
-        body: ""
-        form: {}
-        headers:
-            Accept:
-                - application/json
-            Authorization:
-                - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/api/v1/apps/0oakwrpctaNFMkBWG1d7
-        method: DELETE
-      response:
-        proto: HTTP/2.0
-        proto_major: 2
-        proto_minor: 0
-        transfer_encoding: []
-        trailer: {}
-        content_length: 0
-        uncompressed: false
-        body: ""
-        headers:
-            Accept-Ch:
-                - Sec-CH-UA-Platform-Version
-            Date:
-                - Fri, 14 Mar 2025 00:18:31 GMT
-            Referrer-Policy:
-                - strict-origin-when-cross-origin
-        status: 204 No Content
-        code: 204
-        duration: 358.391625ms
+        duration: 1.386470417s
     - id: 15
       request:
         proto: HTTP/1.1
         proto_major: 1
         proto_minor: 1
         content_length: 0
-        transfer_encoding: []
-        trailer: {}
         host: oie-00.dne-okta.com
-        remote_addr: ""
-        request_uri: ""
-        body: ""
-        form: {}
         headers:
             Accept:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/api/v1/inlineHooks/calkwraux3XHVlzFl1d7/lifecycle/deactivate
-        method: POST
+        url: https://oie-00.dne-okta.com/api/v1/apps/0oa16r2tcqhDroxWd1d8
+        method: DELETE
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        transfer_encoding: []
-        trailer: {}
-        content_length: -1
-        uncompressed: true
-        body: '{"id":"calkwraux3XHVlzFl1d7","status":"INACTIVE","name":"testAcc_2513984478","type":"com.okta.saml.tokens.transform","version":"1.0.2","channel":{"type":"HTTP","version":"1.0.0","config":{"uri":"https://example.com/test1","headers":[],"method":"POST","authScheme":{"type":"HEADER","key":"Authorization"}}},"created":"2025-03-14T00:18:25.000Z","lastUpdated":"2025-03-14T00:18:31.000Z","_links":{"activate":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/calkwraux3XHVlzFl1d7/lifecycle/activate","hints":{"allow":["POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/calkwraux3XHVlzFl1d7"},"delete":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/calkwraux3XHVlzFl1d7","hints":{"allow":["DELETE"]}}}}'
+        content_length: 0
+        body: ""
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
-            Content-Type:
-                - application/json
             Date:
-                - Fri, 14 Mar 2025 00:18:31 GMT
+                - Wed, 02 Dec 2026 17:35:58 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
-        status: 200 OK
-        code: 200
-        duration: 206.164292ms
+        status: 204 No Content
+        code: 204
+        duration: 2.260476667s
     - id: 16
       request:
         proto: HTTP/1.1
         proto_major: 1
         proto_minor: 1
         content_length: 0
-        transfer_encoding: []
-        trailer: {}
         host: oie-00.dne-okta.com
-        remote_addr: ""
-        request_uri: ""
-        body: ""
-        form: {}
         headers:
             Accept:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/api/v1/inlineHooks/calkwraux3XHVlzFl1d7
+        url: https://oie-00.dne-okta.com/api/v1/inlineHooks/cal16r30zndgDRkqG1d8/lifecycle/deactivate
+        method: POST
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"id":"cal16r30zndgDRkqG1d8","status":"INACTIVE","name":"testAcc_2513984478","type":"com.okta.saml.tokens.transform","version":"1.0.2","channel":{"type":"HTTP","version":"1.0.0","config":{"uri":"https://example.com/test1","headers":[],"method":"POST","authScheme":{"type":"HEADER","key":"Authorization"}}},"created":"2026-12-02T17:35:31.000Z","lastUpdated":"2026-12-02T17:35:59.000Z","_links":{"activate":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/cal16r30zndgDRkqG1d8/lifecycle/activate","hints":{"allow":["POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/cal16r30zndgDRkqG1d8"},"delete":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/cal16r30zndgDRkqG1d8","hints":{"allow":["DELETE"]}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Wed, 02 Dec 2026 17:35:59 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.37510275s
+    - id: 17
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/inlineHooks/cal16r30zndgDRkqG1d8
         method: DELETE
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        transfer_encoding: []
-        trailer: {}
         content_length: 0
-        uncompressed: false
         body: ""
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Date:
-                - Fri, 14 Mar 2025 00:18:31 GMT
+                - Wed, 02 Dec 2026 17:36:00 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 204 No Content
         code: 204
-        duration: 220.924833ms
+        duration: 1.261748167s

@@ -176,6 +176,7 @@ func FWProviderResources() []func() resource.Resource {
 		newBehaviorVelocityResource,
 		newDevicePostureCheckResource,
 		newBehaviorNewAsnResource,
+		newInlineHookResource,
 	}
 	// Wrap all resources with SafeResource for panic recovery
 	return resources.WrapResources(rawResources)
@@ -244,6 +245,7 @@ func FWProviderDataSources() []func() datasource.DataSource {
 		newBehaviorVelocityDataSource,
 		newDevicePostureCheckDataSource,
 		newBehaviorNewAsnDataSource,
+		newInlineHookDataSource,
 	}
 }
 
@@ -304,7 +306,6 @@ func ProviderResources() map[string]*schema.Resource {
 		resources.OktaIDaaSIdpSaml:                       resourceIdpSaml(),
 		resources.OktaIDaaSIdpSamlKey:                    resourceIdpSigningKey(),
 		resources.OktaIDaaSIdpSocial:                     resourceIdpSocial(),
-		resources.OktaIDaaSInlineHook:                    resourceInlineHook(),
 		resources.OktaIDaaSLinkDefinition:                resourceLinkDefinition(),
 		resources.OktaIDaaSLinkValue:                     resourceLinkValue(),
 		resources.OktaIDaaSNetworkZone:                   resourceNetworkZone(),
@@ -322,17 +323,16 @@ func ProviderResources() map[string]*schema.Resource {
 		resources.OktaIDaaSPolicyRuleSignOn:              resourcePolicySignOnRule(),
 		resources.OktaIDaaSPolicySignOn:                  resourcePolicySignOn(),
 		resources.OktaIDaaSProfileMapping:                resourceProfileMapping(),
-		// resources.OktaIDaaSRateLimiting:                  resourceRateLimiting(),
-		resources.OktaIDaaSResourceSet:                resourceResourceSet(),
-		resources.OktaIDaaSSecurityNotificationEmails: resourceSecurityNotificationEmails(),
-		resources.OktaIDaaSTheme:                      resourceTheme(),
-		resources.OktaIDaaSUser:                       resourceUser(),
-		resources.OktaIDaaSUserAdminRoles:             resourceUserAdminRoles(),
-		resources.OktaIDaaSUserBaseSchemaProperty:     resourceUserBaseSchemaProperty(),
-		resources.OktaIDaaSUserFactorQuestion:         resourceUserFactorQuestion(),
-		resources.OktaIDaaSUserGroupMemberships:       resourceUserGroupMemberships(),
-		resources.OktaIDaaSUserSchemaProperty:         resourceUserCustomSchemaProperty(),
-		resources.OktaIDaaSUserType:                   resourceUserType(),
+		resources.OktaIDaaSResourceSet:                   resourceResourceSet(),
+		resources.OktaIDaaSSecurityNotificationEmails:    resourceSecurityNotificationEmails(),
+		resources.OktaIDaaSTheme:                         resourceTheme(),
+		resources.OktaIDaaSUser:                          resourceUser(),
+		resources.OktaIDaaSUserAdminRoles:                resourceUserAdminRoles(),
+		resources.OktaIDaaSUserBaseSchemaProperty:        resourceUserBaseSchemaProperty(),
+		resources.OktaIDaaSUserFactorQuestion:            resourceUserFactorQuestion(),
+		resources.OktaIDaaSUserGroupMemberships:          resourceUserGroupMemberships(),
+		resources.OktaIDaaSUserSchemaProperty:            resourceUserCustomSchemaProperty(),
+		resources.OktaIDaaSUserType:                      resourceUserType(),
 	})
 }
 
