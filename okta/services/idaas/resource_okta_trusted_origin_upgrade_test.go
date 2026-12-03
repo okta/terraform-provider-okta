@@ -16,28 +16,29 @@ package idaas
 
 import (
 	"context"
+	"fmt"
 	"testing"
 
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/tfsdk"
 	"github.com/hashicorp/terraform-plugin-framework/types"
+	"github.com/hashicorp/terraform-plugin-go/tfprotov6"
 	"github.com/hashicorp/terraform-plugin-go/tftypes"
 
 	"github.com/okta/terraform-provider-okta/okta/resources"
 )
 
-func upgradeV0(t *testing.T, r resource.Resource, fields map[string]tftypes.Value) (trustedOriginModel, *resource.UpgradeStateResponse) {
+func upgradeV0(t *testing.T, r resource.Resource, rawJSON string) (trustedOriginModel, *resource.UpgradeStateResponse) {
 	t.Helper()
 	ctx := context.Background()
 	upgrader, ok := r.(resource.ResourceWithUpgradeState).UpgradeState(ctx)[0]
-	if !ok || upgrader.PriorSchema == nil {
-		t.Fatal("expected version 0 upgrader with PriorSchema")
+	if !ok {
+		t.Fatal("expected version 0 upgrader")
 	}
 	var cur resource.SchemaResponse
 	r.Schema(ctx, resource.SchemaRequest{}, &cur)
 
-	raw := tftypes.NewValue(upgrader.PriorSchema.Type().TerraformType(ctx), fields)
-	req := resource.UpgradeStateRequest{State: &tfsdk.State{Raw: raw, Schema: *upgrader.PriorSchema}}
+	req := resource.UpgradeStateRequest{RawState: &tfprotov6.RawState{JSON: []byte(rawJSON)}}
 	resp := &resource.UpgradeStateResponse{State: tfsdk.State{
 		Schema: cur.Schema,
 		Raw:    tftypes.NewValue(cur.Schema.Type().TerraformType(ctx), nil),
@@ -51,14 +52,6 @@ func upgradeV0(t *testing.T, r resource.Resource, fields map[string]tftypes.Valu
 		}
 	}
 	return got, resp
-}
-
-func strList(vals ...string) tftypes.Value {
-	out := make([]tftypes.Value, 0, len(vals))
-	for _, v := range vals {
-		out = append(out, tftypes.NewValue(tftypes.String, v))
-	}
-	return tftypes.NewValue(tftypes.List{ElementType: tftypes.String}, out)
 }
 
 func TestTrustedOriginSchemaVersion(t *testing.T) {
@@ -82,28 +75,35 @@ func TestTrustedOriginUpgradeStateThroughSafeResource(t *testing.T) {
 }
 
 func TestTrustedOriginUpgradeStateV0(t *testing.T) {
-	str := func(v string) tftypes.Value { return tftypes.NewValue(tftypes.String, v) }
-	nullBool := tftypes.NewValue(tftypes.Bool, nil)
-	nullList := tftypes.NewValue(tftypes.List{ElementType: tftypes.String}, nil)
+	const base = `"id":"tos1","name":"n","origin":"https://example.com"`
+	nullStr := types.StringNull()
 
 	for name, tc := range map[string]struct {
-		active     tftypes.Value
-		scopes     tftypes.Value
+		json       string
 		wantStatus string
 		wantScopes []string
+		wantApps   map[int][]string
+		wantCreate types.String
 	}{
-		"active":           {tftypes.NewValue(tftypes.Bool, true), strList("CORS", "REDIRECT"), "ACTIVE", []string{"CORS", "REDIRECT"}},
-		"inactive":         {tftypes.NewValue(tftypes.Bool, false), strList("CORS"), "INACTIVE", []string{"CORS"}},
-		"null active":      {nullBool, strList("REDIRECT"), "ACTIVE", []string{"REDIRECT"}},
-		"empty scopes":     {tftypes.NewValue(tftypes.Bool, true), strList(), "ACTIVE", []string{}},
-		"null scopes":      {tftypes.NewValue(tftypes.Bool, true), nullList, "ACTIVE", []string{}},
-		"scope order kept": {tftypes.NewValue(tftypes.Bool, true), strList("REDIRECT", "CORS"), "ACTIVE", []string{"REDIRECT", "CORS"}},
+		// v6.x (SDKv2) shape
+		"v6 active":       {`{` + base + `,"active":true,"scopes":["CORS","REDIRECT"]}`, "ACTIVE", []string{"CORS", "REDIRECT"}, nil, nullStr},
+		"v6 inactive":     {`{` + base + `,"active":false,"scopes":["CORS"]}`, "INACTIVE", []string{"CORS"}, nil, nullStr},
+		"v6 null active":  {`{` + base + `,"active":null,"scopes":["REDIRECT"]}`, "ACTIVE", []string{"REDIRECT"}, nil, nullStr},
+		"v6 empty scopes": {`{` + base + `,"active":true,"scopes":[]}`, "ACTIVE", []string{}, nil, nullStr},
+		"v6 null scopes":  {`{` + base + `,"active":true,"scopes":null}`, "ACTIVE", []string{}, nil, nullStr},
+		"v6 order kept":   {`{` + base + `,"active":true,"scopes":["REDIRECT","CORS"]}`, "ACTIVE", []string{"REDIRECT", "CORS"}, nil, nullStr},
+
+		// v7.x/v8.x (framework) shape, also schema version 0
+		"v7 active": {`{` + base + `,"status":"ACTIVE","created":"2026-01-01T00:00:00Z","created_by":"u1","last_updated":"2026-01-02T00:00:00Z","last_updated_by":"u2",` +
+			`"scopes":[{"type":"CORS","allowed_okta_apps":null},{"type":"REDIRECT","allowed_okta_apps":null}]}`,
+			"ACTIVE", []string{"CORS", "REDIRECT"}, nil, types.StringValue("2026-01-01T00:00:00Z")},
+		"v7 inactive": {`{` + base + `,"status":"INACTIVE","created":"2026-01-01T00:00:00Z","scopes":[{"type":"CORS"}]}`,
+			"INACTIVE", []string{"CORS"}, nil, types.StringValue("2026-01-01T00:00:00Z")},
+		"v7 allowed apps kept": {`{` + base + `,"status":"ACTIVE","scopes":[{"type":"REDIRECT","allowed_okta_apps":["app1","app2"]}]}`,
+			"ACTIVE", []string{"REDIRECT"}, map[int][]string{0: {"app1", "app2"}}, nullStr},
 	} {
 		t.Run(name, func(t *testing.T) {
-			got, resp := upgradeV0(t, &trustedOriginResource{}, map[string]tftypes.Value{
-				"id": str("tos1"), "active": tc.active, "name": str("n"),
-				"origin": str("https://example.com"), "scopes": tc.scopes,
-			})
+			got, resp := upgradeV0(t, &trustedOriginResource{}, tc.json)
 			if resp.Diagnostics.HasError() {
 				t.Fatalf("diags: %v", resp.Diagnostics)
 			}
@@ -113,6 +113,9 @@ func TestTrustedOriginUpgradeStateV0(t *testing.T) {
 			if got.Status.ValueString() != tc.wantStatus {
 				t.Errorf("status = %q, want %q", got.Status.ValueString(), tc.wantStatus)
 			}
+			if !got.Created.Equal(tc.wantCreate) {
+				t.Errorf("created = %v, want %v", got.Created, tc.wantCreate)
+			}
 			if len(got.Scopes) != len(tc.wantScopes) {
 				t.Fatalf("scopes = %+v, want %v", got.Scopes, tc.wantScopes)
 			}
@@ -120,14 +123,29 @@ func TestTrustedOriginUpgradeStateV0(t *testing.T) {
 				if got.Scopes[i].Type.ValueString() != w {
 					t.Errorf("scopes[%d].type = %q, want %q", i, got.Scopes[i].Type.ValueString(), w)
 				}
-				if !got.Scopes[i].AllowedOktaApps.Equal(types.ListNull(types.StringType)) {
+				if apps, ok := tc.wantApps[i]; ok {
+					var have []string
+					got.Scopes[i].AllowedOktaApps.ElementsAs(context.Background(), &have, false)
+					if fmt.Sprint(have) != fmt.Sprint(apps) {
+						t.Errorf("scopes[%d].allowed_okta_apps = %v, want %v", i, have, apps)
+					}
+				} else if !got.Scopes[i].AllowedOktaApps.IsNull() {
 					t.Errorf("scopes[%d].allowed_okta_apps should be null", i)
 				}
 			}
-			for n, v := range map[string]types.String{"created": got.Created, "created_by": got.CreatedBy, "last_updated": got.LastUpdated, "last_updated_by": got.LastUpdatedBy} {
-				if !v.IsNull() {
-					t.Errorf("%s should be null after upgrade, got %v", n, v)
-				}
+		})
+	}
+}
+
+func TestTrustedOriginUpgradeStateV0_invalid(t *testing.T) {
+	for name, js := range map[string]string{
+		"not json":   `not-json`,
+		"bad scopes": `{"id":"tos1","scopes":[42]}`,
+	} {
+		t.Run(name, func(t *testing.T) {
+			_, resp := upgradeV0(t, &trustedOriginResource{}, js)
+			if !resp.Diagnostics.HasError() {
+				t.Fatal("expected an error diagnostic")
 			}
 		})
 	}

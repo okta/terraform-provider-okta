@@ -16,6 +16,8 @@ package idaas
 
 import (
 	"context"
+	"encoding/json"
+	"fmt"
 	"net/http"
 	"time"
 
@@ -155,70 +157,109 @@ func (r *trustedOriginResource) Schema(_ context.Context, _ resource.SchemaReque
 	}
 }
 
-// trustedOriginModelV0 is the state shape written by provider v6.x (SDKv2).
-type trustedOriginModelV0 struct {
-	ID     types.String `tfsdk:"id"`
-	Active types.Bool   `tfsdk:"active"`
-	Name   types.String `tfsdk:"name"`
-	Origin types.String `tfsdk:"origin"`
-	Scopes types.List   `tfsdk:"scopes"`
-}
-
-// UpgradeState migrates state written by provider v6.x (schema version 0) to the current schema.
+// UpgradeState migrates state written at schema version 0 to the current schema.
+//
+// Version 0 covers two different shapes because the v7.0.0 framework rewrite did not
+// set a schema version:
+//   - v6.x (SDKv2): active (bool), scopes (list of strings)
+//   - v7.x/v8.x (framework): status (string), scopes (list of {type, allowed_okta_apps}),
+//     plus computed created/created_by/last_updated/last_updated_by
+//
+// A PriorSchema can describe only one of them, so the upgrader reads the raw state JSON
+// and handles both.
 func (r *trustedOriginResource) UpgradeState(_ context.Context) map[int64]resource.StateUpgrader {
 	return map[int64]resource.StateUpgrader{
-		0: {
-			PriorSchema: &schema.Schema{
-				Attributes: map[string]schema.Attribute{
-					"id":     schema.StringAttribute{Computed: true},
-					"active": schema.BoolAttribute{Optional: true},
-					"name":   schema.StringAttribute{Required: true},
-					"origin": schema.StringAttribute{Required: true},
-					"scopes": schema.ListAttribute{ElementType: types.StringType, Required: true},
-				},
-			},
-			StateUpgrader: upgradeTrustedOriginStateV0,
-		},
+		0: {StateUpgrader: upgradeTrustedOriginStateV0},
 	}
 }
 
+// trustedOriginRawStateV0 is a tolerant decoding of either version 0 shape.
+type trustedOriginRawStateV0 struct {
+	ID            *string           `json:"id"`
+	Name          *string           `json:"name"`
+	Origin        *string           `json:"origin"`
+	Active        *bool             `json:"active"`
+	Status        *string           `json:"status"`
+	Created       *string           `json:"created"`
+	CreatedBy     *string           `json:"created_by"`
+	LastUpdated   *string           `json:"last_updated"`
+	LastUpdatedBy *string           `json:"last_updated_by"`
+	Scopes        []json.RawMessage `json:"scopes"`
+}
+
+type trustedOriginRawScopeV0 struct {
+	Type            *string  `json:"type"`
+	AllowedOktaApps []string `json:"allowed_okta_apps"`
+}
+
+func optString(s *string) types.String {
+	if s == nil {
+		return types.StringNull()
+	}
+	return types.StringValue(*s)
+}
+
 func upgradeTrustedOriginStateV0(ctx context.Context, req resource.UpgradeStateRequest, resp *resource.UpgradeStateResponse) {
-	var old trustedOriginModelV0
-	resp.Diagnostics.Append(req.State.Get(ctx, &old)...)
+	if req.RawState == nil || req.RawState.JSON == nil {
+		resp.Diagnostics.AddError("Unable to upgrade trusted_origin state", "prior state is missing or not JSON encoded")
+		return
+	}
+	var raw trustedOriginRawStateV0
+	if err := json.Unmarshal(req.RawState.JSON, &raw); err != nil {
+		resp.Diagnostics.AddError("Unable to upgrade trusted_origin state", err.Error())
+		return
+	}
+
+	// Prefer an existing status (v7.x/v8.x). Otherwise derive it from the v6.x active flag,
+	// which defaulted to true.
+	status := "ACTIVE"
+	switch {
+	case raw.Status != nil && *raw.Status != "":
+		status = *raw.Status
+	case raw.Active != nil && !*raw.Active:
+		status = "INACTIVE"
+	}
+
+	scopes := make([]TrustedOriginModelScopesModel, 0, len(raw.Scopes))
+	for i, item := range raw.Scopes {
+		scope := TrustedOriginModelScopesModel{
+			Type:            types.StringNull(),
+			AllowedOktaApps: types.ListNull(types.StringType),
+		}
+		var legacy string
+		if err := json.Unmarshal(item, &legacy); err == nil {
+			// v6.x: scope is a bare string such as "CORS".
+			scope.Type = types.StringValue(legacy)
+		} else {
+			// v7.x/v8.x: scope is an object.
+			var obj trustedOriginRawScopeV0
+			if err := json.Unmarshal(item, &obj); err != nil {
+				resp.Diagnostics.AddError("Unable to upgrade trusted_origin state",
+					fmt.Sprintf("scopes[%d] is neither a string nor an object: %s", i, err))
+				return
+			}
+			scope.Type = optString(obj.Type)
+			if len(obj.AllowedOktaApps) > 0 {
+				apps, diags := types.ListValueFrom(ctx, types.StringType, obj.AllowedOktaApps)
+				resp.Diagnostics.Append(diags...)
+				scope.AllowedOktaApps = apps
+			}
+		}
+		scopes = append(scopes, scope)
+	}
 	if resp.Diagnostics.HasError() {
 		return
 	}
 
-	// v6.x defaulted active to true; treat null/unknown as active.
-	status := "ACTIVE"
-	if !old.Active.IsNull() && !old.Active.IsUnknown() && !old.Active.ValueBool() {
-		status = "INACTIVE"
-	}
-
-	var scopeTypes []string
-	if !old.Scopes.IsNull() && !old.Scopes.IsUnknown() {
-		resp.Diagnostics.Append(old.Scopes.ElementsAs(ctx, &scopeTypes, false)...)
-		if resp.Diagnostics.HasError() {
-			return
-		}
-	}
-	scopes := make([]TrustedOriginModelScopesModel, 0, len(scopeTypes))
-	for _, t := range scopeTypes {
-		scopes = append(scopes, TrustedOriginModelScopesModel{
-			Type:            types.StringValue(t),
-			AllowedOktaApps: types.ListNull(types.StringType),
-		})
-	}
-
-	// Computed timestamp/user fields are unknown in v6.x state; Read repopulates them.
+	// Computed timestamp/user fields are absent in v6.x state (null here); Read repopulates them.
 	upgraded := trustedOriginModel{
-		ID:            old.ID,
-		Created:       types.StringNull(),
-		CreatedBy:     types.StringNull(),
-		LastUpdated:   types.StringNull(),
-		LastUpdatedBy: types.StringNull(),
-		Name:          old.Name,
-		Origin:        old.Origin,
+		ID:            optString(raw.ID),
+		Created:       optString(raw.Created),
+		CreatedBy:     optString(raw.CreatedBy),
+		LastUpdated:   optString(raw.LastUpdated),
+		LastUpdatedBy: optString(raw.LastUpdatedBy),
+		Name:          optString(raw.Name),
+		Origin:        optString(raw.Origin),
 		Scopes:        scopes,
 		Status:        types.StringValue(status),
 	}
