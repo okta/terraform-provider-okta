@@ -37,9 +37,10 @@ import (
 
 // Ensure interface compliance
 var (
-	_ resource.Resource                = &trustedOriginResource{}
-	_ resource.ResourceWithConfigure   = &trustedOriginResource{}
-	_ resource.ResourceWithImportState = &trustedOriginResource{}
+	_ resource.Resource                 = &trustedOriginResource{}
+	_ resource.ResourceWithConfigure    = &trustedOriginResource{}
+	_ resource.ResourceWithImportState  = &trustedOriginResource{}
+	_ resource.ResourceWithUpgradeState = &trustedOriginResource{}
 )
 
 // trustedOriginResource defines the resource implementation.
@@ -80,6 +81,8 @@ func (r *trustedOriginResource) Configure(_ context.Context, req resource.Config
 
 func (r *trustedOriginResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
+		// Version 1: v6.x (SDKv2) state is version 0; see UpgradeState.
+		Version:     1,
 		Description: "The Trusted Origins API provides operations to manage Trusted Origins and sources.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
@@ -150,6 +153,76 @@ func (r *trustedOriginResource) Schema(_ context.Context, _ resource.SchemaReque
 			},
 		},
 	}
+}
+
+// trustedOriginModelV0 is the state shape written by provider v6.x (SDKv2).
+type trustedOriginModelV0 struct {
+	ID     types.String `tfsdk:"id"`
+	Active types.Bool   `tfsdk:"active"`
+	Name   types.String `tfsdk:"name"`
+	Origin types.String `tfsdk:"origin"`
+	Scopes types.List   `tfsdk:"scopes"`
+}
+
+// UpgradeState migrates state written by provider v6.x (schema version 0) to the current schema.
+func (r *trustedOriginResource) UpgradeState(_ context.Context) map[int64]resource.StateUpgrader {
+	return map[int64]resource.StateUpgrader{
+		0: {
+			PriorSchema: &schema.Schema{
+				Attributes: map[string]schema.Attribute{
+					"id":     schema.StringAttribute{Computed: true},
+					"active": schema.BoolAttribute{Optional: true},
+					"name":   schema.StringAttribute{Required: true},
+					"origin": schema.StringAttribute{Required: true},
+					"scopes": schema.ListAttribute{ElementType: types.StringType, Required: true},
+				},
+			},
+			StateUpgrader: upgradeTrustedOriginStateV0,
+		},
+	}
+}
+
+func upgradeTrustedOriginStateV0(ctx context.Context, req resource.UpgradeStateRequest, resp *resource.UpgradeStateResponse) {
+	var old trustedOriginModelV0
+	resp.Diagnostics.Append(req.State.Get(ctx, &old)...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+
+	// v6.x defaulted active to true; treat null/unknown as active.
+	status := "ACTIVE"
+	if !old.Active.IsNull() && !old.Active.IsUnknown() && !old.Active.ValueBool() {
+		status = "INACTIVE"
+	}
+
+	var scopeTypes []string
+	if !old.Scopes.IsNull() && !old.Scopes.IsUnknown() {
+		resp.Diagnostics.Append(old.Scopes.ElementsAs(ctx, &scopeTypes, false)...)
+		if resp.Diagnostics.HasError() {
+			return
+		}
+	}
+	scopes := make([]TrustedOriginModelScopesModel, 0, len(scopeTypes))
+	for _, t := range scopeTypes {
+		scopes = append(scopes, TrustedOriginModelScopesModel{
+			Type:            types.StringValue(t),
+			AllowedOktaApps: types.ListNull(types.StringType),
+		})
+	}
+
+	// Computed timestamp/user fields are unknown in v6.x state; Read repopulates them.
+	upgraded := trustedOriginModel{
+		ID:            old.ID,
+		Created:       types.StringNull(),
+		CreatedBy:     types.StringNull(),
+		LastUpdated:   types.StringNull(),
+		LastUpdatedBy: types.StringNull(),
+		Name:          old.Name,
+		Origin:        old.Origin,
+		Scopes:        scopes,
+		Status:        types.StringValue(status),
+	}
+	resp.Diagnostics.Append(resp.State.Set(ctx, &upgraded)...)
 }
 
 func (r *trustedOriginResource) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {
