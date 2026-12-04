@@ -8,6 +8,12 @@ description: |-
 
 Gets Okta Network Zone.
 
+~> **DEPRECATION WARNING: The `okta_network_zone` data source is deprecated and will be removed in a future release. Users of this data source should consider migrating to the following data sources:**
+
+- [`okta_zone_dynamic`](../data-sources/zone_dynamic.md)
+- [`okta_zone_dynamic_v2`](../data-sources/zone_dynamic_v2.md)
+- [`okta_zone_ip`](../data-sources/zone_ip.md)
+
 ## Example Usage
 
 ```terraform
