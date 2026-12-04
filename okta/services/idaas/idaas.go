@@ -176,6 +176,9 @@ func FWProviderResources() []func() resource.Resource {
 		newBehaviorVelocityResource,
 		newDevicePostureCheckResource,
 		newBehaviorNewAsnResource,
+		newZoneIpResource,
+		newZoneDynamicResource,
+		newZoneDynamicV2Resource,
 	}
 	// Wrap all resources with SafeResource for panic recovery
 	return resources.WrapResources(rawResources)
@@ -244,6 +247,9 @@ func FWProviderDataSources() []func() datasource.DataSource {
 		newBehaviorVelocityDataSource,
 		newDevicePostureCheckDataSource,
 		newBehaviorNewAsnDataSource,
+		newZoneIpDataSource,
+		newZoneDynamicDataSource,
+		newZoneDynamicV2DataSource,
 	}
 }
 

@@ -1,0 +1,301 @@
+---
+version: 2
+interactions:
+    - id: 0
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 147
+        host: oie-00.dne-okta.com
+        body: |
+            {"asns":["2232"],"locations":[{"country":"AF","region":"AF-BGL"}],"name":"testAcc_1812121582","status":"ACTIVE","type":"DYNAMIC","usage":"POLICY"}
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+            Content-Type:
+                - application/json
+        url: https://oie-00.dne-okta.com/api/v1/zones
+        method: POST
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"type":"DYNAMIC","id":"nzo16tgc8jcNqcKmt1d8","name":"testAcc_1812121582","status":"ACTIVE","usage":"POLICY","created":"2026-12-04T03:50:27.000Z","lastUpdated":"2026-12-04T03:50:27.000Z","system":false,"locations":[{"country":"AF","region":"AF-BGL"}],"proxyType":null,"asns":["2232"],"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/zones/nzo16tgc8jcNqcKmt1d8","hints":{"allow":["GET","PUT","DELETE"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/zones/nzo16tgc8jcNqcKmt1d8/lifecycle/deactivate","hints":{"allow":["POST"]}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Fri, 04 Dec 2026 03:50:27 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.214685833s
+    - id: 1
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/zones/nzo16tgc8jcNqcKmt1d8/lifecycle/activate
+        method: POST
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"type":"DYNAMIC","id":"nzo16tgc8jcNqcKmt1d8","name":"testAcc_1812121582","status":"ACTIVE","usage":"POLICY","created":"2026-12-04T03:50:27.000Z","lastUpdated":"2026-12-04T03:50:28.000Z","system":false,"locations":[{"country":"AF","region":"AF-BGL"}],"proxyType":null,"asns":["2232"],"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/zones/nzo16tgc8jcNqcKmt1d8","hints":{"allow":["GET","PUT","DELETE"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/zones/nzo16tgc8jcNqcKmt1d8/lifecycle/deactivate","hints":{"allow":["POST"]}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Fri, 04 Dec 2026 03:50:28 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.170753667s
+    - id: 2
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/zones/nzo16tgc8jcNqcKmt1d8
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"type":"DYNAMIC","id":"nzo16tgc8jcNqcKmt1d8","name":"testAcc_1812121582","status":"ACTIVE","usage":"POLICY","created":"2026-12-04T03:50:27.000Z","lastUpdated":"2026-12-04T03:50:28.000Z","system":false,"locations":[{"country":"AF","region":"AF-BGL"}],"proxyType":null,"asns":["2232"],"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/zones/nzo16tgc8jcNqcKmt1d8","hints":{"allow":["GET","PUT","DELETE"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/zones/nzo16tgc8jcNqcKmt1d8/lifecycle/deactivate","hints":{"allow":["POST"]}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Fri, 04 Dec 2026 03:50:29 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.149081s
+    - id: 3
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/zones/nzo16tgc8jcNqcKmt1d8
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"type":"DYNAMIC","id":"nzo16tgc8jcNqcKmt1d8","name":"testAcc_1812121582","status":"ACTIVE","usage":"POLICY","created":"2026-12-04T03:50:27.000Z","lastUpdated":"2026-12-04T03:50:28.000Z","system":false,"locations":[{"country":"AF","region":"AF-BGL"}],"proxyType":null,"asns":["2232"],"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/zones/nzo16tgc8jcNqcKmt1d8","hints":{"allow":["GET","PUT","DELETE"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/zones/nzo16tgc8jcNqcKmt1d8/lifecycle/deactivate","hints":{"allow":["POST"]}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Fri, 04 Dec 2026 03:50:30 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.150221083s
+    - id: 4
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/zones/nzo16tgc8jcNqcKmt1d8
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"type":"DYNAMIC","id":"nzo16tgc8jcNqcKmt1d8","name":"testAcc_1812121582","status":"ACTIVE","usage":"POLICY","created":"2026-12-04T03:50:27.000Z","lastUpdated":"2026-12-04T03:50:28.000Z","system":false,"locations":[{"country":"AF","region":"AF-BGL"}],"proxyType":null,"asns":["2232"],"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/zones/nzo16tgc8jcNqcKmt1d8","hints":{"allow":["GET","PUT","DELETE"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/zones/nzo16tgc8jcNqcKmt1d8/lifecycle/deactivate","hints":{"allow":["POST"]}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Fri, 04 Dec 2026 03:50:32 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.177774042s
+    - id: 5
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/zones/nzo16tgc8jcNqcKmt1d8
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"type":"DYNAMIC","id":"nzo16tgc8jcNqcKmt1d8","name":"testAcc_1812121582","status":"ACTIVE","usage":"POLICY","created":"2026-12-04T03:50:27.000Z","lastUpdated":"2026-12-04T03:50:28.000Z","system":false,"locations":[{"country":"AF","region":"AF-BGL"}],"proxyType":null,"asns":["2232"],"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/zones/nzo16tgc8jcNqcKmt1d8","hints":{"allow":["GET","PUT","DELETE"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/zones/nzo16tgc8jcNqcKmt1d8/lifecycle/deactivate","hints":{"allow":["POST"]}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Fri, 04 Dec 2026 03:50:33 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.1543125s
+    - id: 6
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/zones/nzo16tgc8jcNqcKmt1d8
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"type":"DYNAMIC","id":"nzo16tgc8jcNqcKmt1d8","name":"testAcc_1812121582","status":"ACTIVE","usage":"POLICY","created":"2026-12-04T03:50:27.000Z","lastUpdated":"2026-12-04T03:50:28.000Z","system":false,"locations":[{"country":"AF","region":"AF-BGL"}],"proxyType":null,"asns":["2232"],"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/zones/nzo16tgc8jcNqcKmt1d8","hints":{"allow":["GET","PUT","DELETE"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/zones/nzo16tgc8jcNqcKmt1d8/lifecycle/deactivate","hints":{"allow":["POST"]}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Fri, 04 Dec 2026 03:50:34 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.165987375s
+    - id: 7
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/zones/nzo16tgc8jcNqcKmt1d8/lifecycle/deactivate
+        method: POST
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"type":"DYNAMIC","id":"nzo16tgc8jcNqcKmt1d8","name":"testAcc_1812121582","status":"INACTIVE","usage":"POLICY","created":"2026-12-04T03:50:27.000Z","lastUpdated":"2026-12-04T03:50:36.000Z","system":false,"locations":[{"country":"AF","region":"AF-BGL"}],"proxyType":null,"asns":["2232"],"_links":{"activate":{"href":"https://oie-00.dne-okta.com/api/v1/zones/nzo16tgc8jcNqcKmt1d8/lifecycle/activate","hints":{"allow":["POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/zones/nzo16tgc8jcNqcKmt1d8","hints":{"allow":["GET","PUT","DELETE"]}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Fri, 04 Dec 2026 03:50:36 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.235714083s
+    - id: 8
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/zones/nzo16tgc8jcNqcKmt1d8
+        method: DELETE
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 0
+        body: ""
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Date:
+                - Fri, 04 Dec 2026 03:50:37 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 204 No Content
+        code: 204
+        duration: 1.210513708s
