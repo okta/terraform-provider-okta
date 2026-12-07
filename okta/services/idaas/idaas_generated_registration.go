@@ -9,11 +9,15 @@ import (
 // FWProviderGeneratedDataSources returns all generated data sources for the idaas service.
 func FWProviderGeneratedDataSources() []func() datasource.DataSource {
 	return []func() datasource.DataSource{
+		NewAppsInterclientAllowedAppDataSource,
+		NewAppsInterclientTargetAppDataSource,
 		NewTrustedOriginDataSource,
 	}
 }
 
 // FWProviderGeneratedResources returns all generated resources for the idaas service.
 func FWProviderGeneratedResources() []func() resource.Resource {
-	return []func() resource.Resource{}
+	return []func() resource.Resource{
+		NewAppInterclientTrustResource,
+	}
 }
