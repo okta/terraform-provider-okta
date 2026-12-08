@@ -37,7 +37,7 @@ func testAccCheckInlineHookDestroy(s *terraform.State) error {
 		if rs.Type != "okta_inline_hook" {
 			continue
 		}
-		_, httpResp, err := iDaaSAPIClientForTestUtil.OktaSDKClientV8().InlineHookAPI.GetInlineHook(
+		_, httpResp, err := iDaaSAPIClientForTestUtil.OktaSDKClientV9().InlineHookAPI.GetInlineHook(
 			context.Background(),
 			rs.Primary.ID,
 		).Execute()
@@ -52,7 +52,33 @@ func testAccCheckInlineHookDestroy(s *terraform.State) error {
 	return nil
 }
 
-func TestAccInlineHook_basic(t *testing.T) {
+// testAccCheckInlineHookHookKeysDestroy verifies every okta_hook_key created by the inline hook
+// tests was deleted upstream. Kept local to this file so the test doesn't depend on the hook key
+// resource's test file.
+func testAccCheckInlineHookHookKeysDestroy(s *terraform.State) error {
+	if os.Getenv("OKTA_VCR_TF_ACC") == "play" {
+		return nil
+	}
+	for _, rs := range s.RootModule().Resources {
+		if rs.Type != "okta_hook_key" {
+			continue
+		}
+		_, httpResp, err := iDaaSAPIClientForTestUtil.OktaSDKClientV9().HookKeyAPI.GetHookKey(
+			context.Background(),
+			rs.Primary.ID,
+		).Execute()
+		if httpResp != nil && httpResp.StatusCode == http.StatusNotFound {
+			continue
+		}
+		if err != nil {
+			return fmt.Errorf("error checking destroy of okta_hook_key %s: %w", rs.Primary.ID, err)
+		}
+		return fmt.Errorf("okta_hook_key %s still exists after destroy", rs.Primary.ID)
+	}
+	return nil
+}
+
+func TestAccResourceOktaInlineHook_crud(t *testing.T) {
 	mgr := newFixtureManager("resources", "okta_inline_hook", t.Name())
 	config := mgr.GetFixtures("basic.tf", t)
 	updatedConfig := mgr.GetFixtures("updated.tf", t)
@@ -114,6 +140,73 @@ func TestAccInlineHook_basic(t *testing.T) {
 				ImportStateVerifyIgnore: []string{
 					"channel.config.auth_scheme.value",
 				},
+			},
+		},
+	})
+}
+
+// TestAccResourceOktaInlineHook_oauthPrivateKeyJWT covers an OAUTH channel that authenticates
+// with private_key_jwt, signing with a key from okta_hook_key via channel.config.hook_key_id.
+// The update step rotates hook_key_id to a second key.
+func TestAccResourceOktaInlineHook_oauthPrivateKeyJWT(t *testing.T) {
+	mgr := newFixtureManager("resources", "okta_inline_hook", t.Name())
+	config := mgr.GetFixtures("oauth_private_key_jwt.tf", t)
+	updatedConfig := mgr.GetFixtures("oauth_private_key_jwt_updated.tf", t)
+	resourceName := fmt.Sprintf("%s.test", "okta_inline_hook")
+	name := acctest.BuildResourceName(mgr.Seed)
+	acctest.OktaResourceTest(t, resource.TestCase{
+		PreCheck:                 acctest.AccPreCheck(t),
+		ErrorCheck:               testAccErrorChecks(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactoriesForTestAcc(t),
+		CheckDestroy: resource.ComposeTestCheckFunc(
+			testAccCheckInlineHookDestroy,
+			testAccCheckInlineHookHookKeysDestroy,
+		),
+		Steps: []resource.TestStep{
+			{
+				Config: config,
+				Check: resource.ComposeTestCheckFunc(
+					resource.TestCheckResourceAttrSet(resourceName, "id"),
+					resource.TestCheckResourceAttr(resourceName, "name", name),
+					resource.TestCheckResourceAttr(resourceName, "type", "com.okta.oauth2.tokens.transform"),
+					resource.TestCheckResourceAttr(resourceName, "status", "ACTIVE"),
+					resource.TestCheckResourceAttr(resourceName, "channel.type", "OAUTH"),
+					resource.TestCheckResourceAttr(resourceName, "channel.version", "1.0.0"),
+					resource.TestCheckResourceAttr(resourceName, "channel.config.uri", fmt.Sprintf("https://example.com/%s", name)),
+					resource.TestCheckResourceAttr(resourceName, "channel.config.method", "POST"),
+					resource.TestCheckResourceAttr(resourceName, "channel.config.auth_type", "private_key_jwt"),
+					resource.TestCheckResourceAttr(resourceName, "channel.config.client_id", name),
+					resource.TestCheckResourceAttr(resourceName, "channel.config.token_url", "https://example.com/oauth2/token"),
+					resource.TestCheckResourceAttr(resourceName, "channel.config.scope", "okta.inlinehooks.read"),
+					resource.TestCheckResourceAttrSet(resourceName, "channel.config.hook_key_id"),
+					resource.TestCheckResourceAttrPair(resourceName, "channel.config.hook_key_id", "okta_hook_key.test", "id"),
+				),
+			},
+			{
+				// R5: re-plan after apply must be empty (idempotency / no perpetual diff).
+				Config:   config,
+				PlanOnly: true,
+			},
+			{
+				Config: updatedConfig,
+				Check: resource.ComposeTestCheckFunc(
+					resource.TestCheckResourceAttrSet(resourceName, "id"),
+					resource.TestCheckResourceAttr(resourceName, "name", name+"_updated"),
+					resource.TestCheckResourceAttr(resourceName, "status", "ACTIVE"),
+					resource.TestCheckResourceAttr(resourceName, "channel.type", "OAUTH"),
+					resource.TestCheckResourceAttr(resourceName, "channel.config.auth_type", "private_key_jwt"),
+					resource.TestCheckResourceAttr(resourceName, "channel.config.scope", "okta.inlinehooks.manage"),
+					resource.TestCheckResourceAttrPair(resourceName, "channel.config.hook_key_id", "okta_hook_key.rotated", "id"),
+				),
+			},
+			{
+				Config:   updatedConfig,
+				PlanOnly: true,
+			},
+			{
+				ResourceName:      resourceName,
+				ImportState:       true,
+				ImportStateVerify: true,
 			},
 		},
 	})

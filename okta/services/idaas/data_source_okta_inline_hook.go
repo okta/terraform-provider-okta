@@ -152,7 +152,7 @@ func (d *inlineHookDataSource) Schema(_ context.Context, _ datasource.SchemaRequ
 								Computed:    true,
 							},
 							"hook_key_id": schema.StringAttribute{
-								Description: "An ID value of the hook key pair generated from the [Hook Keys API](https://developer.",
+								Description: "An ID value of the hook key pair generated from the Hook Keys API.",
 								Computed:    true,
 							},
 							"method": schema.StringAttribute{

@@ -31,12 +31,12 @@ interactions:
             Content-Type:
                 - application/json
             Date:
-                - Tue, 08 Dec 2026 07:20:50 GMT
+                - Wed, 09 Dec 2026 05:01:54 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.181406666s
+        duration: 1.21350825s
     - id: 1
       request:
         proto: HTTP/1.1
@@ -67,12 +67,12 @@ interactions:
             Content-Type:
                 - application/json
             Date:
-                - Tue, 08 Dec 2026 07:20:51 GMT
+                - Wed, 09 Dec 2026 05:01:55 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.16650825s
+        duration: 1.13623925s
     - id: 2
       request:
         proto: HTTP/1.1
@@ -97,19 +97,19 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"id":"cal16yoo55qlcp2aa1d8","status":"ACTIVE","name":"testAcc_3847364127","type":"com.okta.oauth2.tokens.transform","version":"1.0.1","channel":{"type":"HTTP","version":"1.0.0","config":{"uri":"https://example.com/test","headers":[],"method":"POST","authScheme":{"type":"HEADER","key":"Authorization"}}},"created":"2026-12-08T07:20:53.000Z","lastUpdated":"2026-12-08T07:20:53.000Z","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/cal16yoo55qlcp2aa1d8"},"execute":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/cal16yoo55qlcp2aa1d8/execute","hints":{"allow":["POST"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/cal16yoo55qlcp2aa1d8/lifecycle/deactivate","hints":{"allow":["POST"]}}}}'
+        body: '{"id":"cal17065elhdd5NBw1d8","status":"ACTIVE","name":"testAcc_3847364127","type":"com.okta.oauth2.tokens.transform","version":"1.0.1","channel":{"type":"HTTP","version":"1.0.0","config":{"uri":"https://example.com/test","headers":[],"method":"POST","authScheme":{"type":"HEADER","key":"Authorization"}}},"created":"2026-12-09T05:01:57.000Z","lastUpdated":"2026-12-09T05:01:57.000Z","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/cal17065elhdd5NBw1d8"},"execute":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/cal17065elhdd5NBw1d8/execute","hints":{"allow":["POST"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/cal17065elhdd5NBw1d8/lifecycle/deactivate","hints":{"allow":["POST"]}}}}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Tue, 08 Dec 2026 07:20:53 GMT
+                - Wed, 09 Dec 2026 05:01:57 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.339155958s
+        duration: 2.088581667s
     - id: 3
       request:
         proto: HTTP/1.1
@@ -133,19 +133,19 @@ interactions:
         proto_major: 2
         proto_minor: 0
         content_length: -1
-        body: '{"id":"aus16yodgm6p2z6DP1d8","name":"testAcc_3847364127","description":"test","audiences":["whatever.rise.zone"],"issuer":"https://oie-00.dne-okta.com/oauth2/aus16yodgm6p2z6DP1d8","issuerMode":"ORG_URL","status":"ACTIVE","created":"2026-12-08T07:20:53.000Z","lastUpdated":"2026-12-08T07:20:53.000Z","credentials":{"signing":{"kid":"CjYP3I77o8pwi3n1ru8ahLunEOzSYZOFq2Jf6ycFjxI","rotationMode":"AUTO","lastRotated":"2026-12-08T07:20:53.000Z","nextRotation":"2027-03-08T07:20:53.000Z"}},"default":false,"_links":{"rotateKey":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/credentials/lifecycle/keyRotate","hints":{"allow":["POST"]}},"metadata":[{"name":"oauth-authorization-server","href":"https://oie-00.dne-okta.com/.well-known/oauth-authorization-server/oauth2/aus16yodgm6p2z6DP1d8","hints":{"allow":["GET"]}},{"name":"openid-configuration","href":"https://oie-00.dne-okta.com/oauth2/aus16yodgm6p2z6DP1d8/.well-known/openid-configuration","hints":{"allow":["GET"]}}],"resourceServerCredentialsKeys":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/resourceservercredentials/keys","hints":{"allow":["GET"]}},"keys":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/credentials/keys","hints":{"allow":["GET"]}},"claims":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/claims","hints":{"allow":["GET","POST"]}},"policies":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8","hints":{"allow":["GET","DELETE","PUT"]}},"scopes":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/scopes","hints":{"allow":["GET","POST"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/lifecycle/deactivate","hints":{"allow":["POST"]}}}}'
+        body: '{"id":"aus17060obfUJzB4k1d8","name":"testAcc_3847364127","description":"test","audiences":["whatever.rise.zone"],"issuer":"https://oie-00.dne-okta.com/oauth2/aus17060obfUJzB4k1d8","issuerMode":"ORG_URL","status":"ACTIVE","created":"2026-12-09T05:01:57.000Z","lastUpdated":"2026-12-09T05:01:57.000Z","credentials":{"signing":{"kid":"gn7uCzSo57WqvBeZSFRS27jX6Wc3qIvZd642u2gbFEo","rotationMode":"AUTO","lastRotated":"2026-12-09T05:01:57.000Z","nextRotation":"2027-03-09T05:01:57.000Z"}},"default":false,"_links":{"rotateKey":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/credentials/lifecycle/keyRotate","hints":{"allow":["POST"]}},"metadata":[{"name":"oauth-authorization-server","href":"https://oie-00.dne-okta.com/.well-known/oauth-authorization-server/oauth2/aus17060obfUJzB4k1d8","hints":{"allow":["GET"]}},{"name":"openid-configuration","href":"https://oie-00.dne-okta.com/oauth2/aus17060obfUJzB4k1d8/.well-known/openid-configuration","hints":{"allow":["GET"]}}],"resourceServerCredentialsKeys":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/resourceservercredentials/keys","hints":{"allow":["GET"]}},"keys":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/credentials/keys","hints":{"allow":["GET"]}},"claims":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/claims","hints":{"allow":["GET","POST"]}},"policies":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8","hints":{"allow":["GET","DELETE","PUT"]}},"scopes":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/scopes","hints":{"allow":["GET","POST"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/lifecycle/deactivate","hints":{"allow":["POST"]}}}}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Tue, 08 Dec 2026 07:20:53 GMT
+                - Wed, 09 Dec 2026 05:01:57 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 201 Created
         code: 201
-        duration: 1.983200416s
+        duration: 2.393899208s
     - id: 4
       request:
         proto: HTTP/1.1
@@ -158,7 +158,7 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/api/v1/inlineHooks/cal16yoo55qlcp2aa1d8/lifecycle/activate
+        url: https://oie-00.dne-okta.com/api/v1/inlineHooks/cal17065elhdd5NBw1d8/lifecycle/activate
         method: POST
       response:
         proto: HTTP/2.0
@@ -166,19 +166,19 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"id":"cal16yoo55qlcp2aa1d8","status":"ACTIVE","name":"testAcc_3847364127","type":"com.okta.oauth2.tokens.transform","version":"1.0.1","channel":{"type":"HTTP","version":"1.0.0","config":{"uri":"https://example.com/test","headers":[],"method":"POST","authScheme":{"type":"HEADER","key":"Authorization"}}},"created":"2026-12-08T07:20:53.000Z","lastUpdated":"2026-12-08T07:20:53.000Z","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/cal16yoo55qlcp2aa1d8"},"execute":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/cal16yoo55qlcp2aa1d8/execute","hints":{"allow":["POST"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/cal16yoo55qlcp2aa1d8/lifecycle/deactivate","hints":{"allow":["POST"]}}}}'
+        body: '{"id":"cal17065elhdd5NBw1d8","status":"ACTIVE","name":"testAcc_3847364127","type":"com.okta.oauth2.tokens.transform","version":"1.0.1","channel":{"type":"HTTP","version":"1.0.0","config":{"uri":"https://example.com/test","headers":[],"method":"POST","authScheme":{"type":"HEADER","key":"Authorization"}}},"created":"2026-12-09T05:01:57.000Z","lastUpdated":"2026-12-09T05:01:57.000Z","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/cal17065elhdd5NBw1d8"},"execute":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/cal17065elhdd5NBw1d8/execute","hints":{"allow":["POST"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/cal17065elhdd5NBw1d8/lifecycle/deactivate","hints":{"allow":["POST"]}}}}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Tue, 08 Dec 2026 07:20:54 GMT
+                - Wed, 09 Dec 2026 05:01:58 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.382229917s
+        duration: 1.284982167s
     - id: 5
       request:
         proto: HTTP/1.1
@@ -191,7 +191,7 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8
+        url: https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8
         method: GET
       response:
         proto: HTTP/2.0
@@ -199,19 +199,19 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"id":"aus16yodgm6p2z6DP1d8","name":"testAcc_3847364127","description":"test","audiences":["whatever.rise.zone"],"issuer":"https://oie-00.dne-okta.com/oauth2/aus16yodgm6p2z6DP1d8","issuerMode":"ORG_URL","status":"ACTIVE","created":"2026-12-08T07:20:53.000Z","lastUpdated":"2026-12-08T07:20:53.000Z","credentials":{"signing":{"kid":"CjYP3I77o8pwi3n1ru8ahLunEOzSYZOFq2Jf6ycFjxI","rotationMode":"AUTO","lastRotated":"2026-12-08T07:20:53.000Z","nextRotation":"2027-03-08T07:20:53.000Z"}},"default":false,"_links":{"rotateKey":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/credentials/lifecycle/keyRotate","hints":{"allow":["POST"]}},"metadata":[{"name":"oauth-authorization-server","href":"https://oie-00.dne-okta.com/.well-known/oauth-authorization-server/oauth2/aus16yodgm6p2z6DP1d8","hints":{"allow":["GET"]}},{"name":"openid-configuration","href":"https://oie-00.dne-okta.com/oauth2/aus16yodgm6p2z6DP1d8/.well-known/openid-configuration","hints":{"allow":["GET"]}}],"resourceServerCredentialsKeys":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/resourceservercredentials/keys","hints":{"allow":["GET"]}},"keys":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/credentials/keys","hints":{"allow":["GET"]}},"claims":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/claims","hints":{"allow":["GET","POST"]}},"policies":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8","hints":{"allow":["GET","DELETE","PUT"]}},"scopes":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/scopes","hints":{"allow":["GET","POST"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/lifecycle/deactivate","hints":{"allow":["POST"]}}}}'
+        body: '{"id":"aus17060obfUJzB4k1d8","name":"testAcc_3847364127","description":"test","audiences":["whatever.rise.zone"],"issuer":"https://oie-00.dne-okta.com/oauth2/aus17060obfUJzB4k1d8","issuerMode":"ORG_URL","status":"ACTIVE","created":"2026-12-09T05:01:57.000Z","lastUpdated":"2026-12-09T05:01:57.000Z","credentials":{"signing":{"kid":"gn7uCzSo57WqvBeZSFRS27jX6Wc3qIvZd642u2gbFEo","rotationMode":"AUTO","lastRotated":"2026-12-09T05:01:57.000Z","nextRotation":"2027-03-09T05:01:57.000Z"}},"default":false,"_links":{"rotateKey":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/credentials/lifecycle/keyRotate","hints":{"allow":["POST"]}},"metadata":[{"name":"oauth-authorization-server","href":"https://oie-00.dne-okta.com/.well-known/oauth-authorization-server/oauth2/aus17060obfUJzB4k1d8","hints":{"allow":["GET"]}},{"name":"openid-configuration","href":"https://oie-00.dne-okta.com/oauth2/aus17060obfUJzB4k1d8/.well-known/openid-configuration","hints":{"allow":["GET"]}}],"resourceServerCredentialsKeys":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/resourceservercredentials/keys","hints":{"allow":["GET"]}},"keys":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/credentials/keys","hints":{"allow":["GET"]}},"claims":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/claims","hints":{"allow":["GET","POST"]}},"policies":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8","hints":{"allow":["GET","DELETE","PUT"]}},"scopes":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/scopes","hints":{"allow":["GET","POST"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/lifecycle/deactivate","hints":{"allow":["POST"]}}}}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Tue, 08 Dec 2026 07:20:55 GMT
+                - Wed, 09 Dec 2026 05:01:59 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.327411792s
+        duration: 1.278488625s
     - id: 6
       request:
         proto: HTTP/1.1
@@ -224,7 +224,7 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/api/v1/inlineHooks/cal16yoo55qlcp2aa1d8
+        url: https://oie-00.dne-okta.com/api/v1/inlineHooks/cal17065elhdd5NBw1d8
         method: GET
       response:
         proto: HTTP/2.0
@@ -232,19 +232,19 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"id":"cal16yoo55qlcp2aa1d8","status":"ACTIVE","name":"testAcc_3847364127","type":"com.okta.oauth2.tokens.transform","version":"1.0.1","channel":{"type":"HTTP","version":"1.0.0","config":{"uri":"https://example.com/test","headers":[],"method":"POST","authScheme":{"type":"HEADER","key":"Authorization"}}},"created":"2026-12-08T07:20:53.000Z","lastUpdated":"2026-12-08T07:20:53.000Z","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/cal16yoo55qlcp2aa1d8"},"execute":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/cal16yoo55qlcp2aa1d8/execute","hints":{"allow":["POST"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/cal16yoo55qlcp2aa1d8/lifecycle/deactivate","hints":{"allow":["POST"]}}}}'
+        body: '{"id":"cal17065elhdd5NBw1d8","status":"ACTIVE","name":"testAcc_3847364127","type":"com.okta.oauth2.tokens.transform","version":"1.0.1","channel":{"type":"HTTP","version":"1.0.0","config":{"uri":"https://example.com/test","headers":[],"method":"POST","authScheme":{"type":"HEADER","key":"Authorization"}}},"created":"2026-12-09T05:01:57.000Z","lastUpdated":"2026-12-09T05:01:57.000Z","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/cal17065elhdd5NBw1d8"},"execute":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/cal17065elhdd5NBw1d8/execute","hints":{"allow":["POST"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/cal17065elhdd5NBw1d8/lifecycle/deactivate","hints":{"allow":["POST"]}}}}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Tue, 08 Dec 2026 07:20:55 GMT
+                - Wed, 09 Dec 2026 05:02:00 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.324636291s
+        duration: 1.281908916s
     - id: 7
       request:
         proto: HTTP/1.1
@@ -261,26 +261,26 @@ interactions:
                 - SSWS REDACTED
             Content-Type:
                 - application/json
-        url: https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies
+        url: https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies
         method: POST
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
         content_length: -1
-        body: '{"id":"00p16yoapusDjtmly1d8","status":"ACTIVE","name":"test","description":"test","priority":1,"system":false,"conditions":{"clients":{"include":["ALL_CLIENTS"],"cimd":[]}},"created":"2026-12-08T07:20:56.000Z","lastUpdated":"2026-12-08T07:20:56.000Z","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies/00p16yoapusDjtmly1d8","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies/00p16yoapusDjtmly1d8/rules","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies/00p16yoapusDjtmly1d8/lifecycle/deactivate","hints":{"allow":["POST"]}}},"type":"OAUTH_AUTHORIZATION_POLICY"}'
+        body: '{"id":"00p1706b6qoYBSFpt1d8","status":"ACTIVE","name":"test","description":"test","priority":1,"system":false,"conditions":{"clients":{"include":["ALL_CLIENTS"],"cimd":[]}},"created":"2026-12-09T05:02:00.000Z","lastUpdated":"2026-12-09T05:02:00.000Z","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies/00p1706b6qoYBSFpt1d8","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies/00p1706b6qoYBSFpt1d8/rules","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies/00p1706b6qoYBSFpt1d8/lifecycle/deactivate","hints":{"allow":["POST"]}}},"type":"OAUTH_AUTHORIZATION_POLICY"}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Tue, 08 Dec 2026 07:20:56 GMT
+                - Wed, 09 Dec 2026 05:02:00 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 201 Created
         code: 201
-        duration: 1.589649875s
+        duration: 1.340759208s
     - id: 8
       request:
         proto: HTTP/1.1
@@ -293,7 +293,7 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies/00p16yoapusDjtmly1d8
+        url: https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies/00p1706b6qoYBSFpt1d8
         method: GET
       response:
         proto: HTTP/2.0
@@ -301,19 +301,19 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"id":"00p16yoapusDjtmly1d8","status":"ACTIVE","name":"test","description":"test","priority":1,"system":false,"conditions":{"clients":{"include":["ALL_CLIENTS"],"cimd":[]}},"created":"2026-12-08T07:20:56.000Z","lastUpdated":"2026-12-08T07:20:56.000Z","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies/00p16yoapusDjtmly1d8","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies/00p16yoapusDjtmly1d8/rules","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies/00p16yoapusDjtmly1d8/lifecycle/deactivate","hints":{"allow":["POST"]}}},"type":"OAUTH_AUTHORIZATION_POLICY"}'
+        body: '{"id":"00p1706b6qoYBSFpt1d8","status":"ACTIVE","name":"test","description":"test","priority":1,"system":false,"conditions":{"clients":{"include":["ALL_CLIENTS"],"cimd":[]}},"created":"2026-12-09T05:02:00.000Z","lastUpdated":"2026-12-09T05:02:00.000Z","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies/00p1706b6qoYBSFpt1d8","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies/00p1706b6qoYBSFpt1d8/rules","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies/00p1706b6qoYBSFpt1d8/lifecycle/deactivate","hints":{"allow":["POST"]}}},"type":"OAUTH_AUTHORIZATION_POLICY"}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Tue, 08 Dec 2026 07:20:58 GMT
+                - Wed, 09 Dec 2026 05:02:01 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.316689125s
+        duration: 1.3208145s
     - id: 9
       request:
         proto: HTTP/1.1
@@ -322,7 +322,7 @@ interactions:
         content_length: 380
         host: oie-00.dne-okta.com
         body: |
-            {"actions":{"token":{"accessTokenLifetimeMinutes":60,"inlineHook":{"id":"cal16yoo55qlcp2aa1d8"},"refreshTokenLifetimeMinutes":0,"refreshTokenWindowMinutes":10080}},"conditions":{"grantTypes":{"include":["implicit"]},"people":{"groups":{"include":["00gnkw1sdqL30MdGk1d7"]},"users":{"exclude":[]}},"scopes":{}},"name":"test","priority":1,"status":"ACTIVE","type":"RESOURCE_ACCESS"}
+            {"actions":{"token":{"accessTokenLifetimeMinutes":60,"inlineHook":{"id":"cal17065elhdd5NBw1d8"},"refreshTokenLifetimeMinutes":0,"refreshTokenWindowMinutes":10080}},"conditions":{"grantTypes":{"include":["implicit"]},"people":{"groups":{"include":["00gnkw1sdqL30MdGk1d7"]},"users":{"exclude":[]}},"scopes":{}},"name":"test","priority":1,"status":"ACTIVE","type":"RESOURCE_ACCESS"}
         headers:
             Accept:
                 - application/json
@@ -330,26 +330,26 @@ interactions:
                 - SSWS REDACTED
             Content-Type:
                 - application/json
-        url: https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies/00p16yoapusDjtmly1d8/rules
+        url: https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies/00p1706b6qoYBSFpt1d8/rules
         method: POST
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
         content_length: -1
-        body: '{"id":"0pr16yopzhbBbgTN21d8","status":"ACTIVE","name":"test","priority":1,"created":"2026-12-08T07:20:59.000Z","lastUpdated":"2026-12-08T07:20:59.000Z","system":false,"conditions":{"people":{"users":{"exclude":[]},"groups":{"include":["00gnkw1sdqL30MdGk1d7"]}},"grantTypes":{"include":["implicit"]},"scopes":{"include":[]}},"actions":{"token":{"accessTokenLifetimeMinutes":60,"refreshTokenLifetimeMinutes":0,"refreshTokenWindowMinutes":10080,"inlineHook":{"id":"cal16yoo55qlcp2aa1d8"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies/00p16yoapusDjtmly1d8/rules/0pr16yopzhbBbgTN21d8","hints":{"allow":["GET","PUT","DELETE"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies/00p16yoapusDjtmly1d8/rules/0pr16yopzhbBbgTN21d8/lifecycle/deactivate","hints":{"allow":["POST"]}}},"type":"RESOURCE_ACCESS"}'
+        body: '{"id":"0pr17061ri15i42Dy1d8","status":"ACTIVE","name":"test","priority":1,"created":"2026-12-09T05:02:03.000Z","lastUpdated":"2026-12-09T05:02:03.000Z","system":false,"conditions":{"people":{"users":{"exclude":[]},"groups":{"include":["00gnkw1sdqL30MdGk1d7"]}},"grantTypes":{"include":["implicit"]},"scopes":{"include":[]}},"actions":{"token":{"accessTokenLifetimeMinutes":60,"refreshTokenLifetimeMinutes":0,"refreshTokenWindowMinutes":10080,"inlineHook":{"id":"cal17065elhdd5NBw1d8"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies/00p1706b6qoYBSFpt1d8/rules/0pr17061ri15i42Dy1d8","hints":{"allow":["GET","PUT","DELETE"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies/00p1706b6qoYBSFpt1d8/rules/0pr17061ri15i42Dy1d8/lifecycle/deactivate","hints":{"allow":["POST"]}}},"type":"RESOURCE_ACCESS"}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Tue, 08 Dec 2026 07:20:59 GMT
+                - Wed, 09 Dec 2026 05:02:03 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 201 Created
         code: 201
-        duration: 1.4683795s
+        duration: 1.417531125s
     - id: 10
       request:
         proto: HTTP/1.1
@@ -362,7 +362,7 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies/00p16yoapusDjtmly1d8/rules/0pr16yopzhbBbgTN21d8
+        url: https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies/00p1706b6qoYBSFpt1d8/rules/0pr17061ri15i42Dy1d8
         method: GET
       response:
         proto: HTTP/2.0
@@ -370,19 +370,19 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"id":"0pr16yopzhbBbgTN21d8","status":"ACTIVE","name":"test","priority":1,"created":"2026-12-08T07:20:59.000Z","lastUpdated":"2026-12-08T07:20:59.000Z","system":false,"conditions":{"people":{"users":{"exclude":[]},"groups":{"include":["00gnkw1sdqL30MdGk1d7"]}},"grantTypes":{"include":["implicit"]},"scopes":{"include":[]}},"actions":{"token":{"accessTokenLifetimeMinutes":60,"refreshTokenLifetimeMinutes":0,"refreshTokenWindowMinutes":10080,"inlineHook":{"id":"cal16yoo55qlcp2aa1d8"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies/00p16yoapusDjtmly1d8/rules/0pr16yopzhbBbgTN21d8","hints":{"allow":["GET","PUT","DELETE"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies/00p16yoapusDjtmly1d8/rules/0pr16yopzhbBbgTN21d8/lifecycle/deactivate","hints":{"allow":["POST"]}}},"type":"RESOURCE_ACCESS"}'
+        body: '{"id":"0pr17061ri15i42Dy1d8","status":"ACTIVE","name":"test","priority":1,"created":"2026-12-09T05:02:03.000Z","lastUpdated":"2026-12-09T05:02:03.000Z","system":false,"conditions":{"people":{"users":{"exclude":[]},"groups":{"include":["00gnkw1sdqL30MdGk1d7"]}},"grantTypes":{"include":["implicit"]},"scopes":{"include":[]}},"actions":{"token":{"accessTokenLifetimeMinutes":60,"refreshTokenLifetimeMinutes":0,"refreshTokenWindowMinutes":10080,"inlineHook":{"id":"cal17065elhdd5NBw1d8"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies/00p1706b6qoYBSFpt1d8/rules/0pr17061ri15i42Dy1d8","hints":{"allow":["GET","PUT","DELETE"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies/00p1706b6qoYBSFpt1d8/rules/0pr17061ri15i42Dy1d8/lifecycle/deactivate","hints":{"allow":["POST"]}}},"type":"RESOURCE_ACCESS"}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Tue, 08 Dec 2026 07:21:00 GMT
+                - Wed, 09 Dec 2026 05:02:04 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.348484541s
+        duration: 1.285861208s
     - id: 11
       request:
         proto: HTTP/1.1
@@ -413,13 +413,46 @@ interactions:
             Content-Type:
                 - application/json
             Date:
-                - Tue, 08 Dec 2026 07:21:02 GMT
+                - Wed, 09 Dec 2026 05:02:05 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.154577833s
+        duration: 1.114727667s
     - id: 12
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"id":"aus17060obfUJzB4k1d8","name":"testAcc_3847364127","description":"test","audiences":["whatever.rise.zone"],"issuer":"https://oie-00.dne-okta.com/oauth2/aus17060obfUJzB4k1d8","issuerMode":"ORG_URL","status":"ACTIVE","created":"2026-12-09T05:01:57.000Z","lastUpdated":"2026-12-09T05:01:57.000Z","credentials":{"signing":{"kid":"gn7uCzSo57WqvBeZSFRS27jX6Wc3qIvZd642u2gbFEo","rotationMode":"AUTO","lastRotated":"2026-12-09T05:01:57.000Z","nextRotation":"2027-03-09T05:01:57.000Z"}},"default":false,"_links":{"rotateKey":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/credentials/lifecycle/keyRotate","hints":{"allow":["POST"]}},"metadata":[{"name":"oauth-authorization-server","href":"https://oie-00.dne-okta.com/.well-known/oauth-authorization-server/oauth2/aus17060obfUJzB4k1d8","hints":{"allow":["GET"]}},{"name":"openid-configuration","href":"https://oie-00.dne-okta.com/oauth2/aus17060obfUJzB4k1d8/.well-known/openid-configuration","hints":{"allow":["GET"]}}],"resourceServerCredentialsKeys":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/resourceservercredentials/keys","hints":{"allow":["GET"]}},"keys":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/credentials/keys","hints":{"allow":["GET"]}},"claims":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/claims","hints":{"allow":["GET","POST"]}},"policies":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8","hints":{"allow":["GET","DELETE","PUT"]}},"scopes":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/scopes","hints":{"allow":["GET","POST"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/lifecycle/deactivate","hints":{"allow":["POST"]}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Wed, 09 Dec 2026 05:02:07 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.11013925s
+    - id: 13
       request:
         proto: HTTP/1.1
         proto_major: 1
@@ -449,45 +482,12 @@ interactions:
             Content-Type:
                 - application/json
             Date:
-                - Tue, 08 Dec 2026 07:21:03 GMT
+                - Wed, 09 Dec 2026 05:02:07 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.149102291s
-    - id: 13
-      request:
-        proto: HTTP/1.1
-        proto_major: 1
-        proto_minor: 1
-        content_length: 0
-        host: oie-00.dne-okta.com
-        headers:
-            Accept:
-                - application/json
-            Authorization:
-                - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8
-        method: GET
-      response:
-        proto: HTTP/2.0
-        proto_major: 2
-        proto_minor: 0
-        content_length: -1
-        uncompressed: true
-        body: '{"id":"aus16yodgm6p2z6DP1d8","name":"testAcc_3847364127","description":"test","audiences":["whatever.rise.zone"],"issuer":"https://oie-00.dne-okta.com/oauth2/aus16yodgm6p2z6DP1d8","issuerMode":"ORG_URL","status":"ACTIVE","created":"2026-12-08T07:20:53.000Z","lastUpdated":"2026-12-08T07:20:53.000Z","credentials":{"signing":{"kid":"CjYP3I77o8pwi3n1ru8ahLunEOzSYZOFq2Jf6ycFjxI","rotationMode":"AUTO","lastRotated":"2026-12-08T07:20:53.000Z","nextRotation":"2027-03-08T07:20:53.000Z"}},"default":false,"_links":{"rotateKey":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/credentials/lifecycle/keyRotate","hints":{"allow":["POST"]}},"metadata":[{"name":"oauth-authorization-server","href":"https://oie-00.dne-okta.com/.well-known/oauth-authorization-server/oauth2/aus16yodgm6p2z6DP1d8","hints":{"allow":["GET"]}},{"name":"openid-configuration","href":"https://oie-00.dne-okta.com/oauth2/aus16yodgm6p2z6DP1d8/.well-known/openid-configuration","hints":{"allow":["GET"]}}],"resourceServerCredentialsKeys":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/resourceservercredentials/keys","hints":{"allow":["GET"]}},"keys":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/credentials/keys","hints":{"allow":["GET"]}},"claims":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/claims","hints":{"allow":["GET","POST"]}},"policies":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8","hints":{"allow":["GET","DELETE","PUT"]}},"scopes":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/scopes","hints":{"allow":["GET","POST"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/lifecycle/deactivate","hints":{"allow":["POST"]}}}}'
-        headers:
-            Accept-Ch:
-                - Sec-CH-UA-Platform-Version
-            Content-Type:
-                - application/json
-            Date:
-                - Tue, 08 Dec 2026 07:21:03 GMT
-            Referrer-Policy:
-                - strict-origin-when-cross-origin
-        status: 200 OK
-        code: 200
-        duration: 1.164226417s
+        duration: 1.113654s
     - id: 14
       request:
         proto: HTTP/1.1
@@ -500,7 +500,7 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/api/v1/inlineHooks/cal16yoo55qlcp2aa1d8
+        url: https://oie-00.dne-okta.com/api/v1/inlineHooks/cal17065elhdd5NBw1d8
         method: GET
       response:
         proto: HTTP/2.0
@@ -508,19 +508,19 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"id":"cal16yoo55qlcp2aa1d8","status":"ACTIVE","name":"testAcc_3847364127","type":"com.okta.oauth2.tokens.transform","version":"1.0.1","channel":{"type":"HTTP","version":"1.0.0","config":{"uri":"https://example.com/test","headers":[],"method":"POST","authScheme":{"type":"HEADER","key":"Authorization"}}},"created":"2026-12-08T07:20:53.000Z","lastUpdated":"2026-12-08T07:20:53.000Z","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/cal16yoo55qlcp2aa1d8"},"execute":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/cal16yoo55qlcp2aa1d8/execute","hints":{"allow":["POST"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/cal16yoo55qlcp2aa1d8/lifecycle/deactivate","hints":{"allow":["POST"]}}}}'
+        body: '{"id":"cal17065elhdd5NBw1d8","status":"ACTIVE","name":"testAcc_3847364127","type":"com.okta.oauth2.tokens.transform","version":"1.0.1","channel":{"type":"HTTP","version":"1.0.0","config":{"uri":"https://example.com/test","headers":[],"method":"POST","authScheme":{"type":"HEADER","key":"Authorization"}}},"created":"2026-12-09T05:01:57.000Z","lastUpdated":"2026-12-09T05:01:57.000Z","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/cal17065elhdd5NBw1d8"},"execute":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/cal17065elhdd5NBw1d8/execute","hints":{"allow":["POST"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/cal17065elhdd5NBw1d8/lifecycle/deactivate","hints":{"allow":["POST"]}}}}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Tue, 08 Dec 2026 07:21:03 GMT
+                - Wed, 09 Dec 2026 05:02:07 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.358137916s
+        duration: 1.3275885s
     - id: 15
       request:
         proto: HTTP/1.1
@@ -533,7 +533,7 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies/00p16yoapusDjtmly1d8
+        url: https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies/00p1706b6qoYBSFpt1d8
         method: GET
       response:
         proto: HTTP/2.0
@@ -541,19 +541,19 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"id":"00p16yoapusDjtmly1d8","status":"ACTIVE","name":"test","description":"test","priority":1,"system":false,"conditions":{"clients":{"include":["ALL_CLIENTS"],"cimd":[]}},"created":"2026-12-08T07:20:56.000Z","lastUpdated":"2026-12-08T07:20:56.000Z","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies/00p16yoapusDjtmly1d8","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies/00p16yoapusDjtmly1d8/rules","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies/00p16yoapusDjtmly1d8/lifecycle/deactivate","hints":{"allow":["POST"]}}},"type":"OAUTH_AUTHORIZATION_POLICY"}'
+        body: '{"id":"00p1706b6qoYBSFpt1d8","status":"ACTIVE","name":"test","description":"test","priority":1,"system":false,"conditions":{"clients":{"include":["ALL_CLIENTS"],"cimd":[]}},"created":"2026-12-09T05:02:00.000Z","lastUpdated":"2026-12-09T05:02:00.000Z","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies/00p1706b6qoYBSFpt1d8","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies/00p1706b6qoYBSFpt1d8/rules","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies/00p1706b6qoYBSFpt1d8/lifecycle/deactivate","hints":{"allow":["POST"]}}},"type":"OAUTH_AUTHORIZATION_POLICY"}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Tue, 08 Dec 2026 07:21:04 GMT
+                - Wed, 09 Dec 2026 05:02:08 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.330385084s
+        duration: 1.295996125s
     - id: 16
       request:
         proto: HTTP/1.1
@@ -566,7 +566,7 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies/00p16yoapusDjtmly1d8/rules/0pr16yopzhbBbgTN21d8
+        url: https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies/00p1706b6qoYBSFpt1d8/rules/0pr17061ri15i42Dy1d8
         method: GET
       response:
         proto: HTTP/2.0
@@ -574,19 +574,19 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"id":"0pr16yopzhbBbgTN21d8","status":"ACTIVE","name":"test","priority":1,"created":"2026-12-08T07:20:59.000Z","lastUpdated":"2026-12-08T07:20:59.000Z","system":false,"conditions":{"people":{"users":{"exclude":[]},"groups":{"include":["00gnkw1sdqL30MdGk1d7"]}},"grantTypes":{"include":["implicit"]},"scopes":{"include":[]}},"actions":{"token":{"accessTokenLifetimeMinutes":60,"refreshTokenLifetimeMinutes":0,"refreshTokenWindowMinutes":10080,"inlineHook":{"id":"cal16yoo55qlcp2aa1d8"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies/00p16yoapusDjtmly1d8/rules/0pr16yopzhbBbgTN21d8","hints":{"allow":["GET","PUT","DELETE"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies/00p16yoapusDjtmly1d8/rules/0pr16yopzhbBbgTN21d8/lifecycle/deactivate","hints":{"allow":["POST"]}}},"type":"RESOURCE_ACCESS"}'
+        body: '{"id":"0pr17061ri15i42Dy1d8","status":"ACTIVE","name":"test","priority":1,"created":"2026-12-09T05:02:03.000Z","lastUpdated":"2026-12-09T05:02:03.000Z","system":false,"conditions":{"people":{"users":{"exclude":[]},"groups":{"include":["00gnkw1sdqL30MdGk1d7"]}},"grantTypes":{"include":["implicit"]},"scopes":{"include":[]}},"actions":{"token":{"accessTokenLifetimeMinutes":60,"refreshTokenLifetimeMinutes":0,"refreshTokenWindowMinutes":10080,"inlineHook":{"id":"cal17065elhdd5NBw1d8"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies/00p1706b6qoYBSFpt1d8/rules/0pr17061ri15i42Dy1d8","hints":{"allow":["GET","PUT","DELETE"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies/00p1706b6qoYBSFpt1d8/rules/0pr17061ri15i42Dy1d8/lifecycle/deactivate","hints":{"allow":["POST"]}}},"type":"RESOURCE_ACCESS"}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Tue, 08 Dec 2026 07:21:06 GMT
+                - Wed, 09 Dec 2026 05:02:09 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.324678083s
+        duration: 1.12642425s
     - id: 17
       request:
         proto: HTTP/1.1
@@ -617,46 +617,13 @@ interactions:
             Content-Type:
                 - application/json
             Date:
-                - Tue, 08 Dec 2026 07:21:07 GMT
+                - Wed, 09 Dec 2026 05:02:10 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.152643208s
+        duration: 1.097525708s
     - id: 18
-      request:
-        proto: HTTP/1.1
-        proto_major: 1
-        proto_minor: 1
-        content_length: 0
-        host: oie-00.dne-okta.com
-        headers:
-            Accept:
-                - application/json
-            Authorization:
-                - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8
-        method: GET
-      response:
-        proto: HTTP/2.0
-        proto_major: 2
-        proto_minor: 0
-        content_length: -1
-        uncompressed: true
-        body: '{"id":"aus16yodgm6p2z6DP1d8","name":"testAcc_3847364127","description":"test","audiences":["whatever.rise.zone"],"issuer":"https://oie-00.dne-okta.com/oauth2/aus16yodgm6p2z6DP1d8","issuerMode":"ORG_URL","status":"ACTIVE","created":"2026-12-08T07:20:53.000Z","lastUpdated":"2026-12-08T07:20:53.000Z","credentials":{"signing":{"kid":"CjYP3I77o8pwi3n1ru8ahLunEOzSYZOFq2Jf6ycFjxI","rotationMode":"AUTO","lastRotated":"2026-12-08T07:20:53.000Z","nextRotation":"2027-03-08T07:20:53.000Z"}},"default":false,"_links":{"rotateKey":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/credentials/lifecycle/keyRotate","hints":{"allow":["POST"]}},"metadata":[{"name":"oauth-authorization-server","href":"https://oie-00.dne-okta.com/.well-known/oauth-authorization-server/oauth2/aus16yodgm6p2z6DP1d8","hints":{"allow":["GET"]}},{"name":"openid-configuration","href":"https://oie-00.dne-okta.com/oauth2/aus16yodgm6p2z6DP1d8/.well-known/openid-configuration","hints":{"allow":["GET"]}}],"resourceServerCredentialsKeys":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/resourceservercredentials/keys","hints":{"allow":["GET"]}},"keys":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/credentials/keys","hints":{"allow":["GET"]}},"claims":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/claims","hints":{"allow":["GET","POST"]}},"policies":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8","hints":{"allow":["GET","DELETE","PUT"]}},"scopes":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/scopes","hints":{"allow":["GET","POST"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/lifecycle/deactivate","hints":{"allow":["POST"]}}}}'
-        headers:
-            Accept-Ch:
-                - Sec-CH-UA-Platform-Version
-            Content-Type:
-                - application/json
-            Date:
-                - Tue, 08 Dec 2026 07:21:08 GMT
-            Referrer-Policy:
-                - strict-origin-when-cross-origin
-        status: 200 OK
-        code: 200
-        duration: 1.1561855s
-    - id: 19
       request:
         proto: HTTP/1.1
         proto_major: 1
@@ -686,12 +653,45 @@ interactions:
             Content-Type:
                 - application/json
             Date:
-                - Tue, 08 Dec 2026 07:21:08 GMT
+                - Wed, 09 Dec 2026 05:02:11 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.169159916s
+        duration: 1.120528542s
+    - id: 19
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"id":"aus17060obfUJzB4k1d8","name":"testAcc_3847364127","description":"test","audiences":["whatever.rise.zone"],"issuer":"https://oie-00.dne-okta.com/oauth2/aus17060obfUJzB4k1d8","issuerMode":"ORG_URL","status":"ACTIVE","created":"2026-12-09T05:01:57.000Z","lastUpdated":"2026-12-09T05:01:57.000Z","credentials":{"signing":{"kid":"gn7uCzSo57WqvBeZSFRS27jX6Wc3qIvZd642u2gbFEo","rotationMode":"AUTO","lastRotated":"2026-12-09T05:01:57.000Z","nextRotation":"2027-03-09T05:01:57.000Z"}},"default":false,"_links":{"rotateKey":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/credentials/lifecycle/keyRotate","hints":{"allow":["POST"]}},"metadata":[{"name":"oauth-authorization-server","href":"https://oie-00.dne-okta.com/.well-known/oauth-authorization-server/oauth2/aus17060obfUJzB4k1d8","hints":{"allow":["GET"]}},{"name":"openid-configuration","href":"https://oie-00.dne-okta.com/oauth2/aus17060obfUJzB4k1d8/.well-known/openid-configuration","hints":{"allow":["GET"]}}],"resourceServerCredentialsKeys":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/resourceservercredentials/keys","hints":{"allow":["GET"]}},"keys":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/credentials/keys","hints":{"allow":["GET"]}},"claims":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/claims","hints":{"allow":["GET","POST"]}},"policies":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8","hints":{"allow":["GET","DELETE","PUT"]}},"scopes":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/scopes","hints":{"allow":["GET","POST"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/lifecycle/deactivate","hints":{"allow":["POST"]}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Wed, 09 Dec 2026 05:02:12 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 2.044078416s
     - id: 20
       request:
         proto: HTTP/1.1
@@ -704,7 +704,7 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/api/v1/inlineHooks/cal16yoo55qlcp2aa1d8
+        url: https://oie-00.dne-okta.com/api/v1/inlineHooks/cal17065elhdd5NBw1d8
         method: GET
       response:
         proto: HTTP/2.0
@@ -712,19 +712,19 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"id":"cal16yoo55qlcp2aa1d8","status":"ACTIVE","name":"testAcc_3847364127","type":"com.okta.oauth2.tokens.transform","version":"1.0.1","channel":{"type":"HTTP","version":"1.0.0","config":{"uri":"https://example.com/test","headers":[],"method":"POST","authScheme":{"type":"HEADER","key":"Authorization"}}},"created":"2026-12-08T07:20:53.000Z","lastUpdated":"2026-12-08T07:20:53.000Z","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/cal16yoo55qlcp2aa1d8"},"execute":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/cal16yoo55qlcp2aa1d8/execute","hints":{"allow":["POST"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/cal16yoo55qlcp2aa1d8/lifecycle/deactivate","hints":{"allow":["POST"]}}}}'
+        body: '{"id":"cal17065elhdd5NBw1d8","status":"ACTIVE","name":"testAcc_3847364127","type":"com.okta.oauth2.tokens.transform","version":"1.0.1","channel":{"type":"HTTP","version":"1.0.0","config":{"uri":"https://example.com/test","headers":[],"method":"POST","authScheme":{"type":"HEADER","key":"Authorization"}}},"created":"2026-12-09T05:01:57.000Z","lastUpdated":"2026-12-09T05:01:57.000Z","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/cal17065elhdd5NBw1d8"},"execute":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/cal17065elhdd5NBw1d8/execute","hints":{"allow":["POST"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/cal17065elhdd5NBw1d8/lifecycle/deactivate","hints":{"allow":["POST"]}}}}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Tue, 08 Dec 2026 07:21:08 GMT
+                - Wed, 09 Dec 2026 05:02:12 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.310241416s
+        duration: 2.0869935s
     - id: 21
       request:
         proto: HTTP/1.1
@@ -737,7 +737,7 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies/00p16yoapusDjtmly1d8
+        url: https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies/00p1706b6qoYBSFpt1d8
         method: GET
       response:
         proto: HTTP/2.0
@@ -745,19 +745,19 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"id":"00p16yoapusDjtmly1d8","status":"ACTIVE","name":"test","description":"test","priority":1,"system":false,"conditions":{"clients":{"include":["ALL_CLIENTS"],"cimd":[]}},"created":"2026-12-08T07:20:56.000Z","lastUpdated":"2026-12-08T07:20:56.000Z","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies/00p16yoapusDjtmly1d8","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies/00p16yoapusDjtmly1d8/rules","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies/00p16yoapusDjtmly1d8/lifecycle/deactivate","hints":{"allow":["POST"]}}},"type":"OAUTH_AUTHORIZATION_POLICY"}'
+        body: '{"id":"00p1706b6qoYBSFpt1d8","status":"ACTIVE","name":"test","description":"test","priority":1,"system":false,"conditions":{"clients":{"include":["ALL_CLIENTS"],"cimd":[]}},"created":"2026-12-09T05:02:00.000Z","lastUpdated":"2026-12-09T05:02:00.000Z","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies/00p1706b6qoYBSFpt1d8","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies/00p1706b6qoYBSFpt1d8/rules","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies/00p1706b6qoYBSFpt1d8/lifecycle/deactivate","hints":{"allow":["POST"]}}},"type":"OAUTH_AUTHORIZATION_POLICY"}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Tue, 08 Dec 2026 07:21:09 GMT
+                - Wed, 09 Dec 2026 05:02:13 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.3354065s
+        duration: 1.107419667s
     - id: 22
       request:
         proto: HTTP/1.1
@@ -770,7 +770,7 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies/00p16yoapusDjtmly1d8/rules/0pr16yopzhbBbgTN21d8
+        url: https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies/00p1706b6qoYBSFpt1d8/rules/0pr17061ri15i42Dy1d8
         method: GET
       response:
         proto: HTTP/2.0
@@ -778,19 +778,19 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"id":"0pr16yopzhbBbgTN21d8","status":"ACTIVE","name":"test","priority":1,"created":"2026-12-08T07:20:59.000Z","lastUpdated":"2026-12-08T07:20:59.000Z","system":false,"conditions":{"people":{"users":{"exclude":[]},"groups":{"include":["00gnkw1sdqL30MdGk1d7"]}},"grantTypes":{"include":["implicit"]},"scopes":{"include":[]}},"actions":{"token":{"accessTokenLifetimeMinutes":60,"refreshTokenLifetimeMinutes":0,"refreshTokenWindowMinutes":10080,"inlineHook":{"id":"cal16yoo55qlcp2aa1d8"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies/00p16yoapusDjtmly1d8/rules/0pr16yopzhbBbgTN21d8","hints":{"allow":["GET","PUT","DELETE"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies/00p16yoapusDjtmly1d8/rules/0pr16yopzhbBbgTN21d8/lifecycle/deactivate","hints":{"allow":["POST"]}}},"type":"RESOURCE_ACCESS"}'
+        body: '{"id":"0pr17061ri15i42Dy1d8","status":"ACTIVE","name":"test","priority":1,"created":"2026-12-09T05:02:03.000Z","lastUpdated":"2026-12-09T05:02:03.000Z","system":false,"conditions":{"people":{"users":{"exclude":[]},"groups":{"include":["00gnkw1sdqL30MdGk1d7"]}},"grantTypes":{"include":["implicit"]},"scopes":{"include":[]}},"actions":{"token":{"accessTokenLifetimeMinutes":60,"refreshTokenLifetimeMinutes":0,"refreshTokenWindowMinutes":10080,"inlineHook":{"id":"cal17065elhdd5NBw1d8"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies/00p1706b6qoYBSFpt1d8/rules/0pr17061ri15i42Dy1d8","hints":{"allow":["GET","PUT","DELETE"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies/00p1706b6qoYBSFpt1d8/rules/0pr17061ri15i42Dy1d8/lifecycle/deactivate","hints":{"allow":["POST"]}}},"type":"RESOURCE_ACCESS"}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Tue, 08 Dec 2026 07:21:11 GMT
+                - Wed, 09 Dec 2026 05:02:15 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.347858625s
+        duration: 1.275301958s
     - id: 23
       request:
         proto: HTTP/1.1
@@ -821,46 +821,13 @@ interactions:
             Content-Type:
                 - application/json
             Date:
-                - Tue, 08 Dec 2026 07:21:12 GMT
+                - Wed, 09 Dec 2026 05:02:16 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.551859833s
+        duration: 1.127679916s
     - id: 24
-      request:
-        proto: HTTP/1.1
-        proto_major: 1
-        proto_minor: 1
-        content_length: 0
-        host: oie-00.dne-okta.com
-        headers:
-            Accept:
-                - application/json
-            Authorization:
-                - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/api/v1/inlineHooks/cal16yoo55qlcp2aa1d8/lifecycle/deactivate
-        method: POST
-      response:
-        proto: HTTP/2.0
-        proto_major: 2
-        proto_minor: 0
-        content_length: -1
-        uncompressed: true
-        body: '{"id":"cal16yoo55qlcp2aa1d8","status":"INACTIVE","name":"testAcc_3847364127","type":"com.okta.oauth2.tokens.transform","version":"1.0.1","channel":{"type":"HTTP","version":"1.0.0","config":{"uri":"https://example.com/test","headers":[],"method":"POST","authScheme":{"type":"HEADER","key":"Authorization"}}},"created":"2026-12-08T07:20:53.000Z","lastUpdated":"2026-12-08T07:21:14.000Z","_links":{"activate":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/cal16yoo55qlcp2aa1d8/lifecycle/activate","hints":{"allow":["POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/cal16yoo55qlcp2aa1d8"},"delete":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/cal16yoo55qlcp2aa1d8","hints":{"allow":["DELETE"]}}}}'
-        headers:
-            Accept-Ch:
-                - Sec-CH-UA-Platform-Version
-            Content-Type:
-                - application/json
-            Date:
-                - Tue, 08 Dec 2026 07:21:14 GMT
-            Referrer-Policy:
-                - strict-origin-when-cross-origin
-        status: 200 OK
-        code: 200
-        duration: 1.165481083s
-    - id: 25
       request:
         proto: HTTP/1.1
         proto_major: 1
@@ -876,7 +843,7 @@ interactions:
                 - SSWS REDACTED
             Content-Type:
                 - application/json
-        url: https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies/00p16yoapusDjtmly1d8
+        url: https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies/00p1706b6qoYBSFpt1d8
         method: PUT
       response:
         proto: HTTP/2.0
@@ -884,19 +851,52 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"id":"00p16yoapusDjtmly1d8","status":"ACTIVE","name":"test_updated","description":"test updated","priority":1,"system":false,"conditions":{"clients":{"include":["ALL_CLIENTS"],"cimd":[]}},"created":"2026-12-08T07:20:56.000Z","lastUpdated":"2026-12-08T07:21:14.000Z","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies/00p16yoapusDjtmly1d8","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies/00p16yoapusDjtmly1d8/rules","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies/00p16yoapusDjtmly1d8/lifecycle/deactivate","hints":{"allow":["POST"]}}},"type":"OAUTH_AUTHORIZATION_POLICY"}'
+        body: '{"id":"00p1706b6qoYBSFpt1d8","status":"ACTIVE","name":"test_updated","description":"test updated","priority":1,"system":false,"conditions":{"clients":{"include":["ALL_CLIENTS"],"cimd":[]}},"created":"2026-12-09T05:02:00.000Z","lastUpdated":"2026-12-09T05:02:17.000Z","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies/00p1706b6qoYBSFpt1d8","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies/00p1706b6qoYBSFpt1d8/rules","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies/00p1706b6qoYBSFpt1d8/lifecycle/deactivate","hints":{"allow":["POST"]}}},"type":"OAUTH_AUTHORIZATION_POLICY"}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Tue, 08 Dec 2026 07:21:14 GMT
+                - Wed, 09 Dec 2026 05:02:17 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.225139792s
+        duration: 1.204303583s
+    - id: 25
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/inlineHooks/cal17065elhdd5NBw1d8/lifecycle/deactivate
+        method: POST
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"id":"cal17065elhdd5NBw1d8","status":"INACTIVE","name":"testAcc_3847364127","type":"com.okta.oauth2.tokens.transform","version":"1.0.1","channel":{"type":"HTTP","version":"1.0.0","config":{"uri":"https://example.com/test","headers":[],"method":"POST","authScheme":{"type":"HEADER","key":"Authorization"}}},"created":"2026-12-09T05:01:57.000Z","lastUpdated":"2026-12-09T05:02:17.000Z","_links":{"activate":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/cal17065elhdd5NBw1d8/lifecycle/activate","hints":{"allow":["POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/cal17065elhdd5NBw1d8"},"delete":{"href":"https://oie-00.dne-okta.com/api/v1/inlineHooks/cal17065elhdd5NBw1d8","hints":{"allow":["DELETE"]}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Wed, 09 Dec 2026 05:02:17 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.285388917s
     - id: 26
       request:
         proto: HTTP/1.1
@@ -909,7 +909,7 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/api/v1/inlineHooks/cal16yoo55qlcp2aa1d8
+        url: https://oie-00.dne-okta.com/api/v1/inlineHooks/cal17065elhdd5NBw1d8
         method: DELETE
       response:
         proto: HTTP/2.0
@@ -921,12 +921,12 @@ interactions:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Date:
-                - Tue, 08 Dec 2026 07:21:15 GMT
+                - Wed, 09 Dec 2026 05:02:19 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 204 No Content
         code: 204
-        duration: 1.16527375s
+        duration: 1.12290475s
     - id: 27
       request:
         proto: HTTP/1.1
@@ -939,7 +939,7 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies/00p16yoapusDjtmly1d8
+        url: https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies/00p1706b6qoYBSFpt1d8
         method: GET
       response:
         proto: HTTP/2.0
@@ -947,19 +947,19 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"id":"00p16yoapusDjtmly1d8","status":"ACTIVE","name":"test_updated","description":"test updated","priority":1,"system":false,"conditions":{"clients":{"include":["ALL_CLIENTS"],"cimd":[]}},"created":"2026-12-08T07:20:56.000Z","lastUpdated":"2026-12-08T07:21:14.000Z","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies/00p16yoapusDjtmly1d8","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies/00p16yoapusDjtmly1d8/rules","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies/00p16yoapusDjtmly1d8/lifecycle/deactivate","hints":{"allow":["POST"]}}},"type":"OAUTH_AUTHORIZATION_POLICY"}'
+        body: '{"id":"00p1706b6qoYBSFpt1d8","status":"ACTIVE","name":"test_updated","description":"test updated","priority":1,"system":false,"conditions":{"clients":{"include":["ALL_CLIENTS"],"cimd":[]}},"created":"2026-12-09T05:02:00.000Z","lastUpdated":"2026-12-09T05:02:17.000Z","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies/00p1706b6qoYBSFpt1d8","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies/00p1706b6qoYBSFpt1d8/rules","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies/00p1706b6qoYBSFpt1d8/lifecycle/deactivate","hints":{"allow":["POST"]}}},"type":"OAUTH_AUTHORIZATION_POLICY"}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Tue, 08 Dec 2026 07:21:15 GMT
+                - Wed, 09 Dec 2026 05:02:19 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.324086209s
+        duration: 1.279669083s
     - id: 28
       request:
         proto: HTTP/1.1
@@ -976,7 +976,7 @@ interactions:
                 - SSWS REDACTED
             Content-Type:
                 - application/json
-        url: https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies/00p16yoapusDjtmly1d8/rules/0pr16yopzhbBbgTN21d8
+        url: https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies/00p1706b6qoYBSFpt1d8/rules/0pr17061ri15i42Dy1d8
         method: PUT
       response:
         proto: HTTP/2.0
@@ -984,19 +984,19 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"id":"0pr16yopzhbBbgTN21d8","status":"ACTIVE","name":"test_updated","priority":1,"created":"2026-12-08T07:20:59.000Z","lastUpdated":"2026-12-08T07:21:17.000Z","system":false,"conditions":{"people":{"users":{"exclude":[]},"groups":{"include":["00gnkw1sdqL30MdGk1d7"]}},"grantTypes":{"include":["password"]},"scopes":{"include":[]}},"actions":{"token":{"accessTokenLifetimeMinutes":60,"refreshTokenLifetimeMinutes":0,"refreshTokenWindowMinutes":10080}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies/00p16yoapusDjtmly1d8/rules/0pr16yopzhbBbgTN21d8","hints":{"allow":["GET","PUT","DELETE"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies/00p16yoapusDjtmly1d8/rules/0pr16yopzhbBbgTN21d8/lifecycle/deactivate","hints":{"allow":["POST"]}}},"type":"RESOURCE_ACCESS"}'
+        body: '{"id":"0pr17061ri15i42Dy1d8","status":"ACTIVE","name":"test_updated","priority":1,"created":"2026-12-09T05:02:03.000Z","lastUpdated":"2026-12-09T05:02:20.000Z","system":false,"conditions":{"people":{"users":{"exclude":[]},"groups":{"include":["00gnkw1sdqL30MdGk1d7"]}},"grantTypes":{"include":["password"]},"scopes":{"include":[]}},"actions":{"token":{"accessTokenLifetimeMinutes":60,"refreshTokenLifetimeMinutes":0,"refreshTokenWindowMinutes":10080}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies/00p1706b6qoYBSFpt1d8/rules/0pr17061ri15i42Dy1d8","hints":{"allow":["GET","PUT","DELETE"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies/00p1706b6qoYBSFpt1d8/rules/0pr17061ri15i42Dy1d8/lifecycle/deactivate","hints":{"allow":["POST"]}}},"type":"RESOURCE_ACCESS"}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Tue, 08 Dec 2026 07:21:17 GMT
+                - Wed, 09 Dec 2026 05:02:20 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.8820125s
+        duration: 1.513522708s
     - id: 29
       request:
         proto: HTTP/1.1
@@ -1009,7 +1009,7 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies/00p16yoapusDjtmly1d8/rules/0pr16yopzhbBbgTN21d8
+        url: https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies/00p1706b6qoYBSFpt1d8/rules/0pr17061ri15i42Dy1d8
         method: GET
       response:
         proto: HTTP/2.0
@@ -1017,19 +1017,19 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"id":"0pr16yopzhbBbgTN21d8","status":"ACTIVE","name":"test_updated","priority":1,"created":"2026-12-08T07:20:59.000Z","lastUpdated":"2026-12-08T07:21:17.000Z","system":false,"conditions":{"people":{"users":{"exclude":[]},"groups":{"include":["00gnkw1sdqL30MdGk1d7"]}},"grantTypes":{"include":["password"]},"scopes":{"include":[]}},"actions":{"token":{"accessTokenLifetimeMinutes":60,"refreshTokenLifetimeMinutes":0,"refreshTokenWindowMinutes":10080}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies/00p16yoapusDjtmly1d8/rules/0pr16yopzhbBbgTN21d8","hints":{"allow":["GET","PUT","DELETE"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies/00p16yoapusDjtmly1d8/rules/0pr16yopzhbBbgTN21d8/lifecycle/deactivate","hints":{"allow":["POST"]}}},"type":"RESOURCE_ACCESS"}'
+        body: '{"id":"0pr17061ri15i42Dy1d8","status":"ACTIVE","name":"test_updated","priority":1,"created":"2026-12-09T05:02:03.000Z","lastUpdated":"2026-12-09T05:02:20.000Z","system":false,"conditions":{"people":{"users":{"exclude":[]},"groups":{"include":["00gnkw1sdqL30MdGk1d7"]}},"grantTypes":{"include":["password"]},"scopes":{"include":[]}},"actions":{"token":{"accessTokenLifetimeMinutes":60,"refreshTokenLifetimeMinutes":0,"refreshTokenWindowMinutes":10080}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies/00p1706b6qoYBSFpt1d8/rules/0pr17061ri15i42Dy1d8","hints":{"allow":["GET","PUT","DELETE"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies/00p1706b6qoYBSFpt1d8/rules/0pr17061ri15i42Dy1d8/lifecycle/deactivate","hints":{"allow":["POST"]}}},"type":"RESOURCE_ACCESS"}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Tue, 08 Dec 2026 07:21:18 GMT
+                - Wed, 09 Dec 2026 05:02:21 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.181367667s
+        duration: 1.285134459s
     - id: 30
       request:
         proto: HTTP/1.1
@@ -1060,12 +1060,12 @@ interactions:
             Content-Type:
                 - application/json
             Date:
-                - Tue, 08 Dec 2026 07:21:19 GMT
+                - Wed, 09 Dec 2026 05:02:23 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.151812167s
+        duration: 1.1026415s
     - id: 31
       request:
         proto: HTTP/1.1
@@ -1096,12 +1096,12 @@ interactions:
             Content-Type:
                 - application/json
             Date:
-                - Tue, 08 Dec 2026 07:21:21 GMT
+                - Wed, 09 Dec 2026 05:02:24 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.154496875s
+        duration: 1.105213792s
     - id: 32
       request:
         proto: HTTP/1.1
@@ -1114,7 +1114,7 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8
+        url: https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8
         method: GET
       response:
         proto: HTTP/2.0
@@ -1122,19 +1122,19 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"id":"aus16yodgm6p2z6DP1d8","name":"testAcc_3847364127","description":"test","audiences":["whatever.rise.zone"],"issuer":"https://oie-00.dne-okta.com/oauth2/aus16yodgm6p2z6DP1d8","issuerMode":"ORG_URL","status":"ACTIVE","created":"2026-12-08T07:20:53.000Z","lastUpdated":"2026-12-08T07:20:53.000Z","credentials":{"signing":{"kid":"CjYP3I77o8pwi3n1ru8ahLunEOzSYZOFq2Jf6ycFjxI","rotationMode":"AUTO","lastRotated":"2026-12-08T07:20:53.000Z","nextRotation":"2027-03-08T07:20:53.000Z"}},"default":false,"_links":{"rotateKey":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/credentials/lifecycle/keyRotate","hints":{"allow":["POST"]}},"metadata":[{"name":"oauth-authorization-server","href":"https://oie-00.dne-okta.com/.well-known/oauth-authorization-server/oauth2/aus16yodgm6p2z6DP1d8","hints":{"allow":["GET"]}},{"name":"openid-configuration","href":"https://oie-00.dne-okta.com/oauth2/aus16yodgm6p2z6DP1d8/.well-known/openid-configuration","hints":{"allow":["GET"]}}],"resourceServerCredentialsKeys":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/resourceservercredentials/keys","hints":{"allow":["GET"]}},"keys":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/credentials/keys","hints":{"allow":["GET"]}},"claims":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/claims","hints":{"allow":["GET","POST"]}},"policies":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8","hints":{"allow":["GET","DELETE","PUT"]}},"scopes":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/scopes","hints":{"allow":["GET","POST"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/lifecycle/deactivate","hints":{"allow":["POST"]}}}}'
+        body: '{"id":"aus17060obfUJzB4k1d8","name":"testAcc_3847364127","description":"test","audiences":["whatever.rise.zone"],"issuer":"https://oie-00.dne-okta.com/oauth2/aus17060obfUJzB4k1d8","issuerMode":"ORG_URL","status":"ACTIVE","created":"2026-12-09T05:01:57.000Z","lastUpdated":"2026-12-09T05:01:57.000Z","credentials":{"signing":{"kid":"gn7uCzSo57WqvBeZSFRS27jX6Wc3qIvZd642u2gbFEo","rotationMode":"AUTO","lastRotated":"2026-12-09T05:01:57.000Z","nextRotation":"2027-03-09T05:01:57.000Z"}},"default":false,"_links":{"rotateKey":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/credentials/lifecycle/keyRotate","hints":{"allow":["POST"]}},"metadata":[{"name":"oauth-authorization-server","href":"https://oie-00.dne-okta.com/.well-known/oauth-authorization-server/oauth2/aus17060obfUJzB4k1d8","hints":{"allow":["GET"]}},{"name":"openid-configuration","href":"https://oie-00.dne-okta.com/oauth2/aus17060obfUJzB4k1d8/.well-known/openid-configuration","hints":{"allow":["GET"]}}],"resourceServerCredentialsKeys":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/resourceservercredentials/keys","hints":{"allow":["GET"]}},"keys":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/credentials/keys","hints":{"allow":["GET"]}},"claims":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/claims","hints":{"allow":["GET","POST"]}},"policies":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies","hints":{"allow":["GET","POST"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8","hints":{"allow":["GET","DELETE","PUT"]}},"scopes":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/scopes","hints":{"allow":["GET","POST"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/lifecycle/deactivate","hints":{"allow":["POST"]}}}}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Tue, 08 Dec 2026 07:21:21 GMT
+                - Wed, 09 Dec 2026 05:02:25 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.316036334s
+        duration: 2.054955291s
     - id: 33
       request:
         proto: HTTP/1.1
@@ -1147,7 +1147,7 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies/00p16yoapusDjtmly1d8
+        url: https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies/00p1706b6qoYBSFpt1d8
         method: GET
       response:
         proto: HTTP/2.0
@@ -1155,19 +1155,19 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"id":"00p16yoapusDjtmly1d8","status":"ACTIVE","name":"test_updated","description":"test updated","priority":1,"system":false,"conditions":{"clients":{"include":["ALL_CLIENTS"],"cimd":[]}},"created":"2026-12-08T07:20:56.000Z","lastUpdated":"2026-12-08T07:21:14.000Z","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies/00p16yoapusDjtmly1d8","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies/00p16yoapusDjtmly1d8/rules","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies/00p16yoapusDjtmly1d8/lifecycle/deactivate","hints":{"allow":["POST"]}}},"type":"OAUTH_AUTHORIZATION_POLICY"}'
+        body: '{"id":"00p1706b6qoYBSFpt1d8","status":"ACTIVE","name":"test_updated","description":"test updated","priority":1,"system":false,"conditions":{"clients":{"include":["ALL_CLIENTS"],"cimd":[]}},"created":"2026-12-09T05:02:00.000Z","lastUpdated":"2026-12-09T05:02:17.000Z","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies/00p1706b6qoYBSFpt1d8","hints":{"allow":["GET","PUT","DELETE"]}},"rules":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies/00p1706b6qoYBSFpt1d8/rules","hints":{"allow":["GET"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies/00p1706b6qoYBSFpt1d8/lifecycle/deactivate","hints":{"allow":["POST"]}}},"type":"OAUTH_AUTHORIZATION_POLICY"}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Tue, 08 Dec 2026 07:21:22 GMT
+                - Wed, 09 Dec 2026 05:02:26 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.466546292s
+        duration: 1.11051425s
     - id: 34
       request:
         proto: HTTP/1.1
@@ -1180,7 +1180,7 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies/00p16yoapusDjtmly1d8/rules/0pr16yopzhbBbgTN21d8
+        url: https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies/00p1706b6qoYBSFpt1d8/rules/0pr17061ri15i42Dy1d8
         method: GET
       response:
         proto: HTTP/2.0
@@ -1188,19 +1188,19 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"id":"0pr16yopzhbBbgTN21d8","status":"ACTIVE","name":"test_updated","priority":1,"created":"2026-12-08T07:20:59.000Z","lastUpdated":"2026-12-08T07:21:17.000Z","system":false,"conditions":{"people":{"users":{"exclude":[]},"groups":{"include":["00gnkw1sdqL30MdGk1d7"]}},"grantTypes":{"include":["password"]},"scopes":{"include":[]}},"actions":{"token":{"accessTokenLifetimeMinutes":60,"refreshTokenLifetimeMinutes":0,"refreshTokenWindowMinutes":10080}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies/00p16yoapusDjtmly1d8/rules/0pr16yopzhbBbgTN21d8","hints":{"allow":["GET","PUT","DELETE"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies/00p16yoapusDjtmly1d8/rules/0pr16yopzhbBbgTN21d8/lifecycle/deactivate","hints":{"allow":["POST"]}}},"type":"RESOURCE_ACCESS"}'
+        body: '{"id":"0pr17061ri15i42Dy1d8","status":"ACTIVE","name":"test_updated","priority":1,"created":"2026-12-09T05:02:03.000Z","lastUpdated":"2026-12-09T05:02:20.000Z","system":false,"conditions":{"people":{"users":{"exclude":[]},"groups":{"include":["00gnkw1sdqL30MdGk1d7"]}},"grantTypes":{"include":["password"]},"scopes":{"include":[]}},"actions":{"token":{"accessTokenLifetimeMinutes":60,"refreshTokenLifetimeMinutes":0,"refreshTokenWindowMinutes":10080}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies/00p1706b6qoYBSFpt1d8/rules/0pr17061ri15i42Dy1d8","hints":{"allow":["GET","PUT","DELETE"]}},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies/00p1706b6qoYBSFpt1d8/rules/0pr17061ri15i42Dy1d8/lifecycle/deactivate","hints":{"allow":["POST"]}}},"type":"RESOURCE_ACCESS"}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Tue, 08 Dec 2026 07:21:24 GMT
+                - Wed, 09 Dec 2026 05:02:27 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.400102042s
+        duration: 1.295899583s
     - id: 35
       request:
         proto: HTTP/1.1
@@ -1231,12 +1231,12 @@ interactions:
             Content-Type:
                 - application/json
             Date:
-                - Tue, 08 Dec 2026 07:21:25 GMT
+                - Wed, 09 Dec 2026 05:02:29 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.482063458s
+        duration: 1.170657333s
     - id: 36
       request:
         proto: HTTP/1.1
@@ -1249,7 +1249,7 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies/00p16yoapusDjtmly1d8/rules/0pr16yopzhbBbgTN21d8
+        url: https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies/00p1706b6qoYBSFpt1d8/rules/0pr17061ri15i42Dy1d8
         method: DELETE
       response:
         proto: HTTP/2.0
@@ -1261,12 +1261,12 @@ interactions:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Date:
-                - Tue, 08 Dec 2026 07:21:27 GMT
+                - Wed, 09 Dec 2026 05:02:30 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 204 No Content
         code: 204
-        duration: 1.271179708s
+        duration: 1.181252125s
     - id: 37
       request:
         proto: HTTP/1.1
@@ -1279,7 +1279,7 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/policies/00p16yoapusDjtmly1d8
+        url: https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/policies/00p1706b6qoYBSFpt1d8
         method: DELETE
       response:
         proto: HTTP/2.0
@@ -1291,12 +1291,12 @@ interactions:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Date:
-                - Tue, 08 Dec 2026 07:21:28 GMT
+                - Wed, 09 Dec 2026 05:02:31 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 204 No Content
         code: 204
-        duration: 1.238353125s
+        duration: 1.164716542s
     - id: 38
       request:
         proto: HTTP/1.1
@@ -1309,7 +1309,7 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8/lifecycle/deactivate
+        url: https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8/lifecycle/deactivate
         method: POST
       response:
         proto: HTTP/2.0
@@ -1321,12 +1321,12 @@ interactions:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Date:
-                - Tue, 08 Dec 2026 07:21:30 GMT
+                - Wed, 09 Dec 2026 05:02:32 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 204 No Content
         code: 204
-        duration: 1.607230625s
+        duration: 1.126758292s
     - id: 39
       request:
         proto: HTTP/1.1
@@ -1339,7 +1339,7 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/api/v1/authorizationServers/aus16yodgm6p2z6DP1d8
+        url: https://oie-00.dne-okta.com/api/v1/authorizationServers/aus17060obfUJzB4k1d8
         method: DELETE
       response:
         proto: HTTP/2.0
@@ -1351,9 +1351,9 @@ interactions:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Date:
-                - Tue, 08 Dec 2026 07:21:31 GMT
+                - Wed, 09 Dec 2026 05:02:34 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 204 No Content
         code: 204
-        duration: 1.642137041s
+        duration: 1.566930667s

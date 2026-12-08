@@ -132,6 +132,7 @@ func (r *inlineHookResource) Schema(_ context.Context, _ resource.SchemaRequest,
 				Computed:    true,
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
+					stringplanmodifier.RequiresReplace(),
 				},
 			},
 			"version": schema.StringAttribute{
@@ -174,7 +175,7 @@ func (r *inlineHookResource) Schema(_ context.Context, _ resource.SchemaRequest,
 								Sensitive:   true,
 							},
 							"hook_key_id": schema.StringAttribute{
-								Description: "An ID value of the hook key pair generated from the [Hook Keys API](https://developer.",
+								Description: "An ID value of the hook key pair generated from the Hook Keys API.",
 								Optional:    true,
 							},
 							"method": schema.StringAttribute{
@@ -209,6 +210,7 @@ func (r *inlineHookResource) Schema(_ context.Context, _ resource.SchemaRequest,
 									"value": schema.StringAttribute{
 										Description: "The header value.",
 										Optional:    true,
+										Sensitive:   true,
 									},
 								},
 							},
