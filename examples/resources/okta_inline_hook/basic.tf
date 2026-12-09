@@ -1,36 +1,26 @@
 resource "okta_inline_hook" "test" {
   name    = "testAcc_replace_with_uuid"
-  version = "1.0.1"
+  version = "1.0.0"
   type    = "com.okta.oauth2.tokens.transform"
 
-  channel = {
+  channel {
     type    = "HTTP"
     version = "1.0.0"
-    uri     = "https://example.com/test"
-    method  = "POST"
-  }
 
-  auth = {
-    key   = "Authorization"
-    type  = "HEADER"
-    value = "123"
-  }
-}
+    config {
+      uri    = "https://example.com/testAcc_replace_with_uuid"
+      method = "POST"
 
-resource "okta_inline_hook" "twilio" {
-  name    = "twillio"
-  version = "1.0.0"
-  type    = "com.okta.telephony.provider"
+      auth_scheme {
+        key   = "Authorization"
+        type  = "HEADER"
+        value = "secret"
+      }
 
-  channel = {
-    version = "1.0.0"
-    uri     = "https://example.com/test"
-    method  = "POST"
-  }
-
-  auth = {
-    key   = "Authorization"
-    type  = "HEADER"
-    value = "secret"
+      headers {
+        key   = "x-test-header"
+        value = "test"
+      }
+    }
   }
 }

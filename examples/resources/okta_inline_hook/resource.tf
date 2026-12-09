@@ -3,15 +3,18 @@ resource "okta_inline_hook" "example" {
   version = "1.0.0"
   type    = "com.okta.oauth2.tokens.transform"
 
-  channel = {
+  channel {
     version = "1.0.0"
-    uri     = "https://example.com/test"
-    method  = "POST"
-  }
 
-  auth = {
-    key   = "Authorization"
-    type  = "HEADER"
-    value = "secret"
+    config {
+      uri    = "https://example.com/test"
+      method = "POST"
+
+      auth_scheme {
+        key   = "Authorization"
+        type  = "HEADER"
+        value = "secret"
+      }
+    }
   }
 }
