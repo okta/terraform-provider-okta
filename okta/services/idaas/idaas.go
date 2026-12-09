@@ -254,6 +254,7 @@ func FWProviderDataSources() []func() datasource.DataSource {
 		newZoneIpDataSource,
 		newZoneDynamicDataSource,
 		newZoneDynamicV2DataSource,
+		NewTrustedOriginDataSource,
 	}
 }
 

@@ -119,7 +119,7 @@ func (r *zoneIpResource) Schema(_ context.Context, _ resource.SchemaRequest, res
 				Optional:    true,
 			},
 			"use_as_exempt_list": schema.BoolAttribute{
-				Description: "You can **only** use this parameter when making a request to the Replace the network zone endpoint (`/api/v1/zones/{zoneId}`).",
+				Description: "You can **only** use this parameter when making a request to the Replace the network zone endpoint.",
 				Optional:    true,
 			},
 		},
