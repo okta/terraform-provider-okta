@@ -6,6 +6,8 @@ import (
 	"net/http"
 	"sort"
 
+	"github.com/hashicorp/terraform-plugin-framework-validators/setvalidator"
+	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
@@ -13,10 +15,26 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/booldefault"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	v9okta "github.com/okta/okta-sdk-golang/v9/okta"
 	"github.com/okta/terraform-provider-okta/okta/config"
 	"github.com/okta/terraform-provider-okta/okta/utils"
+)
+
+// Ensure interface compliance
+var (
+	_ resource.Resource                = &pushGroupsResource{}
+	_ resource.ResourceWithConfigure   = &pushGroupsResource{}
+	_ resource.ResourceWithImportState = &pushGroupsResource{}
+)
+
+const (
+	groupPushMappingActive   = "ACTIVE"
+	groupPushMappingInactive = "INACTIVE"
+	groupPushMappingError    = "ERROR"
+	// groupPushMappingsPageSize is the largest page the List Group Push Mappings API returns.
+	groupPushMappingsPageSize = 1000
 )
 
 type pushGroupsResourceModel struct {
@@ -42,7 +60,7 @@ func (r *pushGroupsResource) Schema(_ context.Context, _ resource.SchemaRequest,
 	resp.Schema = schema.Schema{
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
-				Description: "The ID of the Okta Application.",
+				Description: "The ID of this resource, the same as `app_id`.",
 				Computed:    true,
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
@@ -54,11 +72,17 @@ func (r *pushGroupsResource) Schema(_ context.Context, _ resource.SchemaRequest,
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),
 				},
+				Validators: []validator.String{
+					stringvalidator.LengthAtLeast(1),
+				},
 			},
 			"source_group_ids": schema.SetAttribute{
 				Required:    true,
 				ElementType: types.StringType,
 				Description: "The IDs of the Okta groups to push to the application. Each group is pushed under its own name. A group that already has a push group mapping for the application is managed with its existing mapping.",
+				Validators: []validator.Set{
+					setvalidator.ValueStringsAre(stringvalidator.LengthAtLeast(1)),
+				},
 			},
 			"delete_target_group_on_destroy": schema.BoolAttribute{
 				Optional:    true,
@@ -91,18 +115,16 @@ func (r *pushGroupsResource) Create(ctx context.Context, req resource.CreateRequ
 
 	mappings, _, err := r.listMappings(ctx, appId)
 	if err != nil {
-		resp.Diagnostics.AddError(fmt.Sprintf("failed to list push group mappings of application %s", appId), err.Error())
+		addListMappingsError(&resp.Diagnostics, appId, err)
 		return
 	}
 
 	// No state is saved when a push fails: the next apply creates the resource again and keeps the mappings
-	// pushed so far, because Create uses the existing mapping of a group.
+	// pushed so far, because Create uses the existing mapping of a group. Saving a partial state would taint the
+	// resource instead, and its replacement would delete every mapping and target group.
 	for _, sourceGroupId := range sourceGroupIds {
-		if _, ok := mappings[sourceGroupId]; ok {
-			continue
-		}
-		if err := r.createMapping(ctx, appId, sourceGroupId); err != nil {
-			resp.Diagnostics.AddError(fmt.Sprintf("failed to push group %s to application %s", sourceGroupId, appId), err.Error())
+		if err := r.pushGroup(ctx, appId, sourceGroupId, mappings); err != nil {
+			addPushGroupError(&resp.Diagnostics, appId, sourceGroupId, err)
 		}
 	}
 	if resp.Diagnostics.HasError() {
@@ -127,29 +149,38 @@ func (r *pushGroupsResource) Read(ctx context.Context, req resource.ReadRequest,
 			resp.State.RemoveResource(ctx)
 			return
 		}
-		resp.Diagnostics.AddError(fmt.Sprintf("failed to list push group mappings of application %s", appId), err.Error())
+		addListMappingsError(&resp.Diagnostics, appId, err)
 		return
 	}
 
 	// After an import, source_group_ids is null and the resource takes over every mapping of the application.
-	// Otherwise it keeps the groups that still have a mapping, so that a group deleted in Okta, which also deletes
-	// its mapping, drops out of the state instead of failing the read.
-	var sourceGroupIds []string
+	// Otherwise it keeps the groups that are still pushed: a group deleted in Okta, which also deletes its mapping,
+	// drops out of the state instead of failing the read, and a deactivated mapping shows up in the plan.
+	candidates := []string{}
 	if state.SourceGroupIds.IsNull() {
 		for sourceGroupId := range mappings {
-			sourceGroupIds = append(sourceGroupIds, sourceGroupId)
+			candidates = append(candidates, sourceGroupId)
 		}
 	} else {
-		var stateIds []string
-		resp.Diagnostics.Append(state.SourceGroupIds.ElementsAs(ctx, &stateIds, false)...)
+		resp.Diagnostics.Append(state.SourceGroupIds.ElementsAs(ctx, &candidates, false)...)
 		if resp.Diagnostics.HasError() {
 			return
 		}
-		for _, sourceGroupId := range stateIds {
-			if _, ok := mappings[sourceGroupId]; ok {
-				sourceGroupIds = append(sourceGroupIds, sourceGroupId)
-			}
+	}
+
+	var sourceGroupIds []string
+	for _, sourceGroupId := range candidates {
+		mapping, ok := mappings[sourceGroupId]
+		if !ok || mapping.GetStatus() == groupPushMappingInactive {
+			continue
 		}
+		if mapping.GetStatus() == groupPushMappingError {
+			resp.Diagnostics.AddWarning(
+				"Group push failed",
+				fmt.Sprintf("Okta could not push group %s to application %s: %s", sourceGroupId, appId, mapping.GetErrorSummary()),
+			)
+		}
+		sourceGroupIds = append(sourceGroupIds, sourceGroupId)
 	}
 
 	resp.Diagnostics.Append(setPushGroupsSourceGroupIds(ctx, &state, sourceGroupIds)...)
@@ -178,7 +209,7 @@ func (r *pushGroupsResource) Update(ctx context.Context, req resource.UpdateRequ
 
 	mappings, _, err := r.listMappings(ctx, appId)
 	if err != nil {
-		resp.Diagnostics.AddError(fmt.Sprintf("failed to list push group mappings of application %s", appId), err.Error())
+		addListMappingsError(&resp.Diagnostics, appId, err)
 		return
 	}
 
@@ -196,18 +227,15 @@ func (r *pushGroupsResource) Update(ctx context.Context, req resource.UpdateRequ
 			continue
 		}
 		if err := r.deleteMapping(ctx, appId, mapping, plan.DeleteTargetGroupOnDestroy.ValueBool()); err != nil {
-			resp.Diagnostics.AddError(fmt.Sprintf("failed to stop pushing group %s to application %s", sourceGroupId, appId), err.Error())
+			addDeleteMappingError(&resp.Diagnostics, appId, sourceGroupId, err)
 			pushed[sourceGroupId] = true
 		}
 	}
 
-	// A group of the plan that has a mapping keeps it, also one that was pushed outside of Terraform.
 	for _, sourceGroupId := range planIds {
-		if _, ok := mappings[sourceGroupId]; !ok {
-			if err := r.createMapping(ctx, appId, sourceGroupId); err != nil {
-				resp.Diagnostics.AddError(fmt.Sprintf("failed to push group %s to application %s", sourceGroupId, appId), err.Error())
-				continue
-			}
+		if err := r.pushGroup(ctx, appId, sourceGroupId, mappings); err != nil {
+			addPushGroupError(&resp.Diagnostics, appId, sourceGroupId, err)
+			continue
 		}
 		pushed[sourceGroupId] = true
 	}
@@ -240,7 +268,7 @@ func (r *pushGroupsResource) Delete(ctx context.Context, req resource.DeleteRequ
 		if apiResp != nil && apiResp.Response != nil && apiResp.StatusCode == http.StatusNotFound {
 			return
 		}
-		resp.Diagnostics.AddError(fmt.Sprintf("failed to list push group mappings of application %s", appId), err.Error())
+		addListMappingsError(&resp.Diagnostics, appId, err)
 		return
 	}
 
@@ -250,7 +278,7 @@ func (r *pushGroupsResource) Delete(ctx context.Context, req resource.DeleteRequ
 			continue
 		}
 		if err := r.deleteMapping(ctx, appId, mapping, state.DeleteTargetGroupOnDestroy.ValueBool()); err != nil {
-			resp.Diagnostics.AddError(fmt.Sprintf("failed to stop pushing group %s to application %s", sourceGroupId, appId), err.Error())
+			addDeleteMappingError(&resp.Diagnostics, appId, sourceGroupId, err)
 		}
 	}
 }
@@ -267,34 +295,42 @@ func (r *pushGroupsResource) ImportState(ctx context.Context, req resource.Impor
 
 // listMappings returns the push group mappings of an application by source group ID.
 func (r *pushGroupsResource) listMappings(ctx context.Context, appId string) (map[string]v9okta.GroupPushMapping, *v9okta.APIResponse, error) {
-	page, apiResp, err := r.config.OktaIDaaSClient.OktaSDKClientV9().GroupPushMappingAPI.ListGroupPushMappings(ctx, appId).Execute()
-	if err != nil {
-		return nil, apiResp, err
-	}
+	client := r.config.OktaIDaaSClient.OktaSDKClientV9()
 	mappings := map[string]v9okta.GroupPushMapping{}
+	var after string
 	for {
-		for _, mapping := range page {
-			mappings[mapping.GetSourceGroupId()] = mapping
-		}
-		if !apiResp.HasNextPage() {
-			return mappings, apiResp, nil
-		}
-		page = nil
-		apiResp, err = apiResp.Next(&page)
+		page, apiResp, err := client.GroupPushMappingAPI.ListGroupPushMappings(ctx, appId).After(after).Limit(groupPushMappingsPageSize).Execute()
 		if err != nil {
 			return nil, apiResp, err
 		}
+		for _, mapping := range page {
+			mappings[mapping.GetSourceGroupId()] = mapping
+		}
+		if len(page) == 0 || !apiResp.HasNextPage() {
+			return mappings, apiResp, nil
+		}
+		after = page[len(page)-1].GetId()
 	}
 }
 
-// createMapping pushes a group to an application under the group's name.
-func (r *pushGroupsResource) createMapping(ctx context.Context, appId, sourceGroupId string) error {
+// pushGroup makes sure that a group is pushed to an application: it activates an inactive mapping of the group,
+// or creates a mapping that pushes the group under its own name.
+func (r *pushGroupsResource) pushGroup(ctx context.Context, appId, sourceGroupId string, mappings map[string]v9okta.GroupPushMapping) error {
 	client := r.config.OktaIDaaSClient.OktaSDKClientV9()
-	group, apiResp, err := client.GroupAPI.GetGroup(ctx, sourceGroupId).Execute()
-	if err != nil {
-		return utils.ResponseErr_V9(apiResp, err)
+	if mapping, ok := mappings[sourceGroupId]; ok {
+		if mapping.GetStatus() != groupPushMappingInactive {
+			return nil
+		}
+		_, _, err := client.GroupPushMappingAPI.UpdateGroupPushMapping(ctx, appId, mapping.GetId()).Body(v9okta.UpdateGroupPushMappingRequest{
+			Status: groupPushMappingActive,
+		}).Execute()
+		return err
 	}
 
+	group, _, err := client.GroupAPI.GetGroup(ctx, sourceGroupId).Execute()
+	if err != nil {
+		return err
+	}
 	var targetGroupName *string
 	if group.Profile != nil && group.Profile.OktaActiveDirectoryGroupProfile != nil {
 		targetGroupName = group.Profile.OktaActiveDirectoryGroupProfile.Name
@@ -305,28 +341,59 @@ func (r *pushGroupsResource) createMapping(ctx context.Context, appId, sourceGro
 		return fmt.Errorf("group %s has no name to use as the name of the target group", sourceGroupId)
 	}
 
-	_, apiResp, err = client.GroupPushMappingAPI.CreateGroupPushMapping(ctx, appId).Body(v9okta.CreateGroupPushMappingRequest{
+	_, _, err = client.GroupPushMappingAPI.CreateGroupPushMapping(ctx, appId).Body(v9okta.CreateGroupPushMappingRequest{
 		SourceGroupId:   sourceGroupId,
-		Status:          utils.StringPtr("ACTIVE"),
+		Status:          utils.StringPtr(groupPushMappingActive),
 		TargetGroupName: targetGroupName,
 	}).Execute()
-	return utils.ResponseErr_V9(apiResp, err)
+	return err
 }
 
-// deleteMapping deletes a push group mapping, which Okta allows only for an inactive one. A mapping that is
-// already gone counts as deleted.
+// deleteMapping deletes a push group mapping, which Okta allows only for an inactive one or one in error. A
+// mapping that is already gone counts as deleted.
 func (r *pushGroupsResource) deleteMapping(ctx context.Context, appId string, mapping v9okta.GroupPushMapping, deleteTargetGroup bool) error {
 	client := r.config.OktaIDaaSClient.OktaSDKClientV9()
-	if mapping.GetStatus() == "ACTIVE" {
+	if mapping.GetStatus() == groupPushMappingActive {
 		_, apiResp, err := client.GroupPushMappingAPI.UpdateGroupPushMapping(ctx, appId, mapping.GetId()).Body(v9okta.UpdateGroupPushMappingRequest{
-			Status: "INACTIVE",
+			Status: groupPushMappingInactive,
 		}).Execute()
-		if err := utils.SuppressErrorOn404_V9(apiResp, err); err != nil {
+		if err != nil {
+			if isNotFound(apiResp) {
+				return nil
+			}
 			return err
 		}
 	}
 	apiResp, err := client.GroupPushMappingAPI.DeleteGroupPushMapping(ctx, appId, mapping.GetId()).DeleteTargetGroup(deleteTargetGroup).Execute()
-	return utils.SuppressErrorOn404_V9(apiResp, err)
+	if err != nil && !isNotFound(apiResp) {
+		return err
+	}
+	return nil
+}
+
+func isNotFound(apiResp *v9okta.APIResponse) bool {
+	return apiResp != nil && apiResp.Response != nil && apiResp.StatusCode == http.StatusNotFound
+}
+
+func addListMappingsError(diags *diag.Diagnostics, appId string, err error) {
+	diags.AddError(
+		"Error reading push group mappings",
+		fmt.Sprintf("Could not list the push group mappings of application %s: %s", appId, utils.APIErrorDetail(err)),
+	)
+}
+
+func addPushGroupError(diags *diag.Diagnostics, appId, sourceGroupId string, err error) {
+	diags.AddError(
+		"Error pushing group",
+		fmt.Sprintf("Could not push group %s to application %s: %s", sourceGroupId, appId, utils.APIErrorDetail(err)),
+	)
+}
+
+func addDeleteMappingError(diags *diag.Diagnostics, appId, sourceGroupId string, err error) {
+	diags.AddError(
+		"Error deleting push group mapping",
+		fmt.Sprintf("Could not stop pushing group %s to application %s: %s", sourceGroupId, appId, utils.APIErrorDetail(err)),
+	)
 }
 
 func setPushGroupsSourceGroupIds(ctx context.Context, model *pushGroupsResourceModel, sourceGroupIds []string) diag.Diagnostics {

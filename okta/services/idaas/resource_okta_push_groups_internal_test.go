@@ -32,6 +32,8 @@ type fakeGroupPushAPI struct {
 	// deletes records the deleteTargetGroup query parameter of each deleted mapping, by source group ID.
 	deletes map[string]string
 	creates []string
+	// failDeletes makes the DELETE of a group's mapping fail with this status code, by source group ID.
+	failDeletes map[string]int
 }
 
 type fakeGroupPushMapping struct {
@@ -39,13 +41,14 @@ type fakeGroupPushMapping struct {
 	SourceGroupId   string `json:"sourceGroupId"`
 	Status          string `json:"status"`
 	TargetGroupId   string `json:"targetGroupId"`
+	ErrorSummary    string `json:"errorSummary,omitempty"`
 	targetGroupName string
 }
 
 const fakeGroupPushPageSize = 2
 
 func newFakeGroupPushAPI(appId string, groups map[string]string) *fakeGroupPushAPI {
-	return &fakeGroupPushAPI{appId: appId, groups: groups, deletes: map[string]string{}}
+	return &fakeGroupPushAPI{appId: appId, groups: groups, deletes: map[string]string{}, failDeletes: map[string]int{}}
 }
 
 func (f *fakeGroupPushAPI) addMapping(sourceGroupId, status string) {
@@ -90,14 +93,14 @@ func (f *fakeGroupPushAPI) pushedGroups() []string {
 	return ids
 }
 
-func writeJSON(w http.ResponseWriter, status int, v any) {
+func (f *fakeGroupPushAPI) writeJSON(w http.ResponseWriter, status int, v any) {
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(status)
 	_ = json.NewEncoder(w).Encode(v)
 }
 
-func writeOktaError(w http.ResponseWriter, status int, summary string) {
-	writeJSON(w, status, map[string]any{"errorCode": "E0000000", "errorSummary": summary, "errorCauses": []any{}})
+func (f *fakeGroupPushAPI) writeOktaError(w http.ResponseWriter, status int, summary string) {
+	f.writeJSON(w, status, map[string]any{"errorCode": "E0000000", "errorSummary": summary, "errorCauses": []any{}})
 }
 
 func (f *fakeGroupPushAPI) ServeHTTP(w http.ResponseWriter, r *http.Request) {
@@ -109,16 +112,16 @@ func (f *fakeGroupPushAPI) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	case len(parts) == 4 && parts[2] == "groups" && r.Method == http.MethodGet:
 		name, ok := f.groups[parts[3]]
 		if !ok {
-			writeOktaError(w, http.StatusNotFound, "Not found: Resource not found: "+parts[3]+" (UserGroup)")
+			f.writeOktaError(w, http.StatusNotFound, "Not found: Resource not found: "+parts[3]+" (UserGroup)")
 			return
 		}
-		writeJSON(w, http.StatusOK, map[string]any{
+		f.writeJSON(w, http.StatusOK, map[string]any{
 			"id": parts[3], "type": "OKTA_GROUP", "objectClass": []string{"okta:user_group"},
 			"profile": map[string]any{"name": name, "description": ""},
 		})
 	case len(parts) >= 6 && parts[2] == "apps" && parts[4] == "group-push" && parts[5] == "mappings":
 		if parts[3] != f.appId {
-			writeOktaError(w, http.StatusNotFound, "Not found: Resource not found: "+parts[3]+" (AppInstance)")
+			f.writeOktaError(w, http.StatusNotFound, "Not found: Resource not found: "+parts[3]+" (AppInstance)")
 			return
 		}
 		if len(parts) == 6 {
@@ -127,7 +130,7 @@ func (f *fakeGroupPushAPI) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			f.serveMapping(w, r, parts[6])
 		}
 	default:
-		writeOktaError(w, http.StatusNotFound, "unexpected request "+r.Method+" "+r.URL.Path)
+		f.writeOktaError(w, http.StatusNotFound, "unexpected request "+r.Method+" "+r.URL.Path)
 	}
 }
 
@@ -147,7 +150,7 @@ func (f *fakeGroupPushAPI) serveMappings(w http.ResponseWriter, r *http.Request)
 		if end < len(f.mappings) {
 			w.Header().Set("Link", fmt.Sprintf(`<http://%s%s?after=%s>; rel="next"`, r.Host, r.URL.Path, page[len(page)-1].Id))
 		}
-		writeJSON(w, http.StatusOK, page)
+		f.writeJSON(w, http.StatusOK, page)
 	case http.MethodPost:
 		var body struct {
 			SourceGroupId   string `json:"sourceGroupId"`
@@ -155,20 +158,20 @@ func (f *fakeGroupPushAPI) serveMappings(w http.ResponseWriter, r *http.Request)
 			TargetGroupName string `json:"targetGroupName"`
 		}
 		if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
-			writeOktaError(w, http.StatusBadRequest, err.Error())
+			f.writeOktaError(w, http.StatusBadRequest, err.Error())
 			return
 		}
 		if f.mappingFor(body.SourceGroupId) != nil {
-			writeOktaError(w, http.StatusBadRequest, "A mapping already exists for the source group")
+			f.writeOktaError(w, http.StatusBadRequest, "A mapping already exists for the source group")
 			return
 		}
 		f.addMapping(body.SourceGroupId, body.Status)
 		m := f.mappings[len(f.mappings)-1]
 		m.targetGroupName = body.TargetGroupName
 		f.creates = append(f.creates, body.SourceGroupId+"="+body.TargetGroupName)
-		writeJSON(w, http.StatusOK, m)
+		f.writeJSON(w, http.StatusOK, m)
 	default:
-		writeOktaError(w, http.StatusMethodNotAllowed, r.Method)
+		f.writeOktaError(w, http.StatusMethodNotAllowed, r.Method)
 	}
 }
 
@@ -180,7 +183,7 @@ func (f *fakeGroupPushAPI) serveMapping(w http.ResponseWriter, r *http.Request, 
 		}
 	}
 	if index < 0 {
-		writeOktaError(w, http.StatusNotFound, "Not found: Resource not found: "+mappingId)
+		f.writeOktaError(w, http.StatusNotFound, "Not found: Resource not found: "+mappingId)
 		return
 	}
 	m := f.mappings[index]
@@ -190,21 +193,29 @@ func (f *fakeGroupPushAPI) serveMapping(w http.ResponseWriter, r *http.Request, 
 			Status string `json:"status"`
 		}
 		if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
-			writeOktaError(w, http.StatusBadRequest, err.Error())
+			f.writeOktaError(w, http.StatusBadRequest, err.Error())
+			return
+		}
+		if m.Status == "ERROR" || (body.Status != "ACTIVE" && body.Status != "INACTIVE") {
+			f.writeOktaError(w, http.StatusBadRequest, "Api validation failed: status")
 			return
 		}
 		m.Status = body.Status
-		writeJSON(w, http.StatusOK, m)
+		f.writeJSON(w, http.StatusOK, m)
 	case http.MethodDelete:
-		if m.Status != "INACTIVE" {
-			writeOktaError(w, http.StatusBadRequest, "Only an inactive mapping can be deleted")
+		if code, ok := f.failDeletes[m.SourceGroupId]; ok {
+			f.writeOktaError(w, code, "Injected failure for "+m.SourceGroupId)
+			return
+		}
+		if m.Status == "ACTIVE" {
+			f.writeOktaError(w, http.StatusBadRequest, "Only an inactive mapping can be deleted")
 			return
 		}
 		f.deletes[m.SourceGroupId] = r.URL.Query().Get("deleteTargetGroup")
 		f.mappings = append(f.mappings[:index], f.mappings[index+1:]...)
 		w.WriteHeader(http.StatusNoContent)
 	default:
-		writeOktaError(w, http.StatusMethodNotAllowed, r.Method)
+		f.writeOktaError(w, http.StatusMethodNotAllowed, r.Method)
 	}
 }
 
@@ -339,7 +350,8 @@ func TestPushGroupsResource_updateKeepsStateTrueOnFailure(t *testing.T) {
 	// The group gone does not exist in Okta, so pushing it fails; g2 is still pushed and the state says so.
 	updated := h.update(h.state(h.model(types.StringValue("app1"), true, "g1")), h.model(types.StringValue("app1"), true, "g1", "g2", "gone"))
 	require.True(t, updated.Diagnostics.HasError())
-	require.Contains(t, updated.Diagnostics.Errors()[0].Summary(), "gone")
+	// The detail carries Okta's errorSummary, not only the HTTP status line.
+	require.Contains(t, updated.Diagnostics.Errors()[0].Detail(), "Resource not found: gone (UserGroup)")
 	require.Equal(t, []string{"g1", "g2"}, fake.pushedGroups())
 	require.Equal(t, []string{"g1", "g2"}, h.sourceGroupIds(updated.State))
 }
@@ -384,4 +396,121 @@ func TestPushGroupsResource_readRemovesResourceOfDeletedApp(t *testing.T) {
 	read := h.read(h.state(h.model(types.StringValue("app1"), true, "g1")))
 	require.False(t, read.Diagnostics.HasError(), "%v", read.Diagnostics)
 	require.True(t, read.State.Raw.IsNull())
+}
+
+func TestPushGroupsResource_createSavesNoStateOnFailure(t *testing.T) {
+	fake := newFakeGroupPushAPI("app1", map[string]string{"g1": "one"})
+	h := newPushGroupsHarness(t, fake)
+
+	// Saving a partial state would taint the resource, and its replacement would delete every mapping.
+	created := h.create(h.model(types.StringUnknown(), true, "g1", "gone"))
+	require.True(t, created.Diagnostics.HasError())
+	require.True(t, created.State.Raw.IsNull())
+	require.Equal(t, []string{"g1"}, fake.pushedGroups())
+
+	// The retry takes over the mapping pushed so far.
+	fake.groups["gone"] = "back"
+	retried := h.create(h.model(types.StringUnknown(), true, "g1", "gone"))
+	require.False(t, retried.Diagnostics.HasError(), "%v", retried.Diagnostics)
+	require.Equal(t, []string{"g1=one", "gone=back"}, fake.creates)
+}
+
+func TestPushGroupsResource_activatesInactiveMapping(t *testing.T) {
+	fake := newFakeGroupPushAPI("app1", map[string]string{"g1": "one", "g2": "two"})
+	fake.addMapping("g1", "INACTIVE")
+	fake.addMapping("g2", "ACTIVE")
+	h := newPushGroupsHarness(t, fake)
+
+	created := h.create(h.model(types.StringUnknown(), true, "g1"))
+	require.False(t, created.Diagnostics.HasError(), "%v", created.Diagnostics)
+	require.Empty(t, fake.creates)
+	require.Equal(t, "ACTIVE", fake.mappingFor("g1").Status)
+
+	// A mapping deactivated outside of Terraform drops out of the state, so the plan pushes the group again.
+	fake.mappingFor("g1").Status = "INACTIVE"
+	read := h.read(h.state(h.model(types.StringValue("app1"), true, "g1", "g2")))
+	require.False(t, read.Diagnostics.HasError(), "%v", read.Diagnostics)
+	require.Equal(t, []string{"g2"}, h.sourceGroupIds(read.State))
+
+	updated := h.update(read.State, h.model(types.StringValue("app1"), true, "g1", "g2"))
+	require.False(t, updated.Diagnostics.HasError(), "%v", updated.Diagnostics)
+	require.Equal(t, "ACTIVE", fake.mappingFor("g1").Status)
+	require.Equal(t, []string{"g1", "g2"}, h.sourceGroupIds(updated.State))
+}
+
+func TestPushGroupsResource_readWarnsAboutFailedPush(t *testing.T) {
+	fake := newFakeGroupPushAPI("app1", map[string]string{})
+	fake.addMapping("g1", "ERROR")
+	fake.mappingFor("g1").ErrorSummary = "A group with this name already exists"
+	h := newPushGroupsHarness(t, fake)
+
+	read := h.read(h.state(h.model(types.StringValue("app1"), true, "g1")))
+	require.False(t, read.Diagnostics.HasError(), "%v", read.Diagnostics)
+	require.Equal(t, []string{"g1"}, h.sourceGroupIds(read.State))
+	require.Len(t, read.Diagnostics.Warnings(), 1)
+	require.Contains(t, read.Diagnostics.Warnings()[0].Detail(), "A group with this name already exists")
+
+	// A mapping in error is deleted without deactivating it first, which Okta does not allow for it.
+	deleted := h.delete(read.State)
+	require.False(t, deleted.Diagnostics.HasError(), "%v", deleted.Diagnostics)
+	require.Empty(t, fake.pushedGroups())
+}
+
+func TestPushGroupsResource_updateKeepsGroupWhoseDeleteFailed(t *testing.T) {
+	fake := newFakeGroupPushAPI("app1", map[string]string{"g1": "one", "g2": "two"})
+	fake.addMapping("g1", "ACTIVE")
+	fake.addMapping("g2", "ACTIVE")
+	fake.failDeletes["g1"] = http.StatusInternalServerError
+	h := newPushGroupsHarness(t, fake)
+
+	updated := h.update(h.state(h.model(types.StringValue("app1"), true, "g1", "g2")), h.model(types.StringValue("app1"), true, "g2"))
+	require.True(t, updated.Diagnostics.HasError())
+	require.Contains(t, updated.Diagnostics.Errors()[0].Detail(), "Injected failure for g1")
+	require.Equal(t, []string{"g1", "g2"}, h.sourceGroupIds(updated.State))
+
+	// The mapping stays deactivated, so the next read drops it and the plan converges.
+	read := h.read(updated.State)
+	require.False(t, read.Diagnostics.HasError(), "%v", read.Diagnostics)
+	require.Equal(t, []string{"g2"}, h.sourceGroupIds(read.State))
+}
+
+func TestPushGroupsResource_deleteContinuesAfterFailure(t *testing.T) {
+	fake := newFakeGroupPushAPI("app1", map[string]string{})
+	for _, sourceGroupId := range []string{"g1", "g2", "g3"} {
+		fake.addMapping(sourceGroupId, "ACTIVE")
+	}
+	fake.failDeletes["g1"] = http.StatusInternalServerError
+	// A mapping that is gone by the time it is deleted counts as deleted.
+	fake.failDeletes["g2"] = http.StatusNotFound
+	h := newPushGroupsHarness(t, fake)
+
+	deleted := h.delete(h.state(h.model(types.StringValue("app1"), true, "g1", "g2", "g3")))
+	require.Len(t, deleted.Diagnostics.Errors(), 1)
+	require.Contains(t, deleted.Diagnostics.Errors()[0].Detail(), "g1")
+	require.Equal(t, []string{"g1", "g2"}, fake.pushedGroups())
+	require.Equal(t, map[string]string{"g3": "true"}, fake.deletes)
+}
+
+func TestPushGroupsResource_deleteOfDeletedApp(t *testing.T) {
+	fake := newFakeGroupPushAPI("other-app", map[string]string{})
+	h := newPushGroupsHarness(t, fake)
+
+	deleted := h.delete(h.state(h.model(types.StringValue("app1"), true, "g1")))
+	require.False(t, deleted.Diagnostics.HasError(), "%v", deleted.Diagnostics)
+}
+
+func TestPushGroupsResource_emptySetTakesOverNothing(t *testing.T) {
+	fake := newFakeGroupPushAPI("app1", map[string]string{})
+	fake.addMapping("g9", "ACTIVE")
+	h := newPushGroupsHarness(t, fake)
+
+	// An empty set must stay empty: a null one would make Read take over every mapping, like an import.
+	created := h.create(h.model(types.StringUnknown(), true))
+	require.False(t, created.Diagnostics.HasError(), "%v", created.Diagnostics)
+	read := h.read(created.State)
+	require.False(t, read.Diagnostics.HasError(), "%v", read.Diagnostics)
+	var m pushGroupsResourceModel
+	require.False(t, read.State.Get(h.ctx, &m).HasError())
+	require.False(t, m.SourceGroupIds.IsNull())
+	require.Empty(t, h.sourceGroupIds(read.State))
 }

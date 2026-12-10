@@ -8,6 +8,28 @@ description: |-
 
 {{ .Description | trimspace }}
 
+**Important**:
+
+- Push each group from one resource only. Several `okta_push_groups` for the same `app_id`, or next to `okta_push_group`, work as long as their groups don't overlap.
+- Importing by `app_id` takes over every push group mapping of the application, also those of other resources. Check the plan after an import: it deletes the mapping of every group that is not in `source_group_ids`.
+- A group that already has a mapping is taken over. While `delete_target_group_on_destroy` is true, removing the group or destroying the resource also deletes its target group in the application, even if Terraform did not create it.
+- A deactivated mapping is activated again. A mapping whose push failed stays in the state and shows Okta's error as a warning.
+- Okta deletes the mapping of a deleted group, which then drops out of the state.
+- Applications that need `app_config` for a push, such as Active Directory and Office 365, are not supported. Use `okta_push_group` for them.
+
+To push every Okta group, take the IDs from the `okta_groups` data source:
+
+```terraform
+data "okta_groups" "all" {
+  type = "OKTA_GROUP"
+}
+
+resource "okta_push_groups" "all" {
+  app_id           = okta_app_oauth.example.id
+  source_group_ids = data.okta_groups.all.groups[*].id
+}
+```
+
 {{ if .HasExample -}}
 
 ## Example Usage
