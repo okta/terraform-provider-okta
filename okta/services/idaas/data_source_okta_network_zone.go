@@ -95,6 +95,8 @@ func dataSourceNetworkZone() *schema.Resource {
 			},
 		},
 		Description: "Gets Okta Network Zone.",
+		DeprecationMessage: "`okta_network_zone` data source is deprecated and will be removed in a future release. " +
+			"Use `okta_zone_ip`, `okta_zone_dynamic` or `okta_zone_dynamic_v2` data sources instead.",
 	}
 }
 
