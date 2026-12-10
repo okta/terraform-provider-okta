@@ -26,7 +26,6 @@ import (
 	okta "github.com/okta/okta-sdk-golang/v7/okta"
 
 	"github.com/okta/terraform-provider-okta/okta/config"
-	"github.com/okta/terraform-provider-okta/okta/utils"
 )
 
 var (
@@ -229,7 +228,7 @@ func (d *policyDeviceAssuranceIosDataSource) Read(ctx context.Context, req datas
 			resp.Diagnostics.AddError("Not Found", "policy_device_assurance_ios with the given ID was not found.")
 			return
 		}
-		resp.Diagnostics.AddError("Error reading policy_device_assurance_ios", utils.APIErrorDetail(err))
+		resp.Diagnostics.AddError("Error reading policy_device_assurance_ios", err.Error())
 		return
 	}
 	variantObj, ok := result.GetActualInstance().(*okta.DeviceAssuranceIOSPlatform)
