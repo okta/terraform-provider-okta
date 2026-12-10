@@ -25,8 +25,8 @@ func FWProviderResources() []func() resource.Resource {
 		newLabelResource,
 		newResourceOwnerResource,
 		newCollectionResource,
-		newCollectionsAssignmentResource,
-		newCollectionsResourceResource,
+		newCollectionAssignmentResource,
+		newCollectionResourceResource,
 	}
 	// Wrap all resources with SafeResource for panic recovery
 	return resources.WrapResources(rawResources)
@@ -52,9 +52,8 @@ func FWProviderDataSources() []func() datasource.DataSource {
 		newResourceOwnerDataSource,
 		newResourceOwnersCatalogResourceDataSource,
 		newCollectionDataSource,
-		newCollectionsDataSource,
-		newCollectionsAssignmentDataSource,
-		newCollectionsResourceDataSource,
+		newCollectionAssignmentsDataSource,
+		newCollectionResourceDataSource,
 	}
 }
 
