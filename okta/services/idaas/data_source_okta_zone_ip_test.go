@@ -32,6 +32,11 @@ func TestAccDataSourceOktaZoneIp_read(t *testing.T) {
 					resource.TestCheckResourceAttr(dataSourceName, "system", "false"),
 					resource.TestCheckResourceAttr(dataSourceName, "usage", "POLICY"),
 					resource.TestCheckResourceAttr(dataSourceName, "use_as_exempt_list", "false"),
+					// gateways/proxies are lists of JSON-encoded NetworkZoneAddress objects.
+					resource.TestCheckResourceAttr(dataSourceName, "gateways.#", "1"),
+					resource.TestCheckResourceAttr(dataSourceName, "gateways.0", `{"type":"CIDR","value":"1.2.3.4/24"}`),
+					resource.TestCheckResourceAttr(dataSourceName, "proxies.#", "1"),
+					resource.TestCheckResourceAttr(dataSourceName, "proxies.0", `{"type":"RANGE","value":"2.3.4.5-2.3.4.15"}`),
 				),
 			},
 		},

@@ -17,6 +17,7 @@ package idaas
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"net/http"
 	"time"
@@ -144,11 +145,29 @@ func (d *zoneDynamicDataSource) Read(ctx context.Context, req datasource.ReadReq
 	if variantObj, ok := result.GetActualInstance().(*okta.DynamicNetworkZone); ok {
 		_ = variantObj // every read off the variant may be skipped; prevent "declared and not used"
 		state.ID = types.StringValue(string(variantObj.GetId()))
+		{
+			mappedAsns, mappedAsnsDiags := types.ListValueFrom(ctx, types.StringType, variantObj.GetAsns())
+			resp.Diagnostics.Append(mappedAsnsDiags...)
+			state.Asns = mappedAsns
+		}
 		if t := variantObj.GetCreated(); !t.IsZero() {
 			state.Created = types.StringValue(t.Format(time.RFC3339))
 		}
 		if t := variantObj.GetLastUpdated(); !t.IsZero() {
 			state.LastUpdated = types.StringValue(t.Format(time.RFC3339))
+		}
+		{
+			// The getter returns []<Struct>; JSON-encode each element, matching the
+			// non-variant branch below.
+			var locationsVals []string
+			for _, elem := range variantObj.GetLocations() {
+				if b, err := json.Marshal(elem); err == nil {
+					locationsVals = append(locationsVals, string(b))
+				}
+			}
+			mappedLocations, mappedLocationsDiags := types.ListValueFrom(ctx, types.StringType, locationsVals)
+			resp.Diagnostics.Append(mappedLocationsDiags...)
+			state.Locations = mappedLocations
 		}
 		state.Name = types.StringValue(string(variantObj.GetName()))
 		state.ProxyType = types.StringValue(string(variantObj.GetProxyType()))

@@ -52,7 +52,7 @@ func testAccCheckZoneDynamicDestroy(s *terraform.State) error {
 	return nil
 }
 
-func TestAccZoneDynamic_basic(t *testing.T) {
+func TestAccResourceOktaZoneDynamic_crud(t *testing.T) {
 	mgr := newFixtureManager("resources", "okta_zone_dynamic", t.Name())
 	config := mgr.GetFixtures("basic.tf", t)
 	updatedConfig := mgr.GetFixtures("updated.tf", t)

@@ -52,7 +52,7 @@ func testAccCheckZoneIpDestroy(s *terraform.State) error {
 	return nil
 }
 
-func TestAccZoneIp_basic(t *testing.T) {
+func TestAccResourceOktaZoneIp_crud(t *testing.T) {
 	mgr := newFixtureManager("resources", "okta_zone_ip", t.Name())
 	config := mgr.GetFixtures("basic.tf", t)
 	updatedConfig := mgr.GetFixtures("updated.tf", t)

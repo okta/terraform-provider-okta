@@ -119,7 +119,7 @@ func (r *zoneIpResource) Schema(_ context.Context, _ resource.SchemaRequest, res
 				Optional:    true,
 			},
 			"use_as_exempt_list": schema.BoolAttribute{
-				Description: "You can **only** use this parameter when making a request to the Replace the network zone endpoint.",
+				Description: "You can **only** use this parameter when making a request to the Replace the network zone endpoint (`/api/v1/zones/{zoneId}`).",
 				Optional:    true,
 			},
 		},
@@ -549,6 +549,16 @@ func (r *zoneIpResource) Update(ctx context.Context, req resource.UpdateRequest,
 		}
 	}
 
+	// Unset Optional-only attributes must stay null: Terraform rejects any other value after apply.
+	if plan.Status.IsNull() {
+		state.Status = plan.Status
+	}
+	if plan.Usage.IsNull() {
+		state.Usage = plan.Usage
+	}
+	if plan.UseAsExemptList.IsNull() {
+		state.UseAsExemptList = plan.UseAsExemptList
+	}
 	{
 		lifecycleID := state.ID.ValueString()
 		_ = lifecycleID

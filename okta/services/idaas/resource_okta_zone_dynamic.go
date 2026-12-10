@@ -481,6 +481,19 @@ func (r *zoneDynamicResource) Update(ctx context.Context, req resource.UpdateReq
 		}
 	}
 
+	// Unset Optional-only attributes must stay null: Terraform rejects any other value after apply.
+	if plan.Asns.IsNull() {
+		state.Asns = plan.Asns
+	}
+	if plan.ProxyType.IsNull() {
+		state.ProxyType = plan.ProxyType
+	}
+	if plan.Status.IsNull() {
+		state.Status = plan.Status
+	}
+	if plan.Usage.IsNull() {
+		state.Usage = plan.Usage
+	}
 	{
 		lifecycleID := state.ID.ValueString()
 		_ = lifecycleID

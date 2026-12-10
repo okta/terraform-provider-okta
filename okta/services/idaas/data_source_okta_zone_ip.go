@@ -17,6 +17,7 @@ package idaas
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"net/http"
 	"time"
@@ -147,10 +148,36 @@ func (d *zoneIpDataSource) Read(ctx context.Context, req datasource.ReadRequest,
 		if t := variantObj.GetCreated(); !t.IsZero() {
 			state.Created = types.StringValue(t.Format(time.RFC3339))
 		}
+		{
+			// The getter returns []<Struct>; JSON-encode each element, matching the
+			// non-variant branch below.
+			var gatewaysVals []string
+			for _, elem := range variantObj.GetGateways() {
+				if b, err := json.Marshal(elem); err == nil {
+					gatewaysVals = append(gatewaysVals, string(b))
+				}
+			}
+			mappedGateways, mappedGatewaysDiags := types.ListValueFrom(ctx, types.StringType, gatewaysVals)
+			resp.Diagnostics.Append(mappedGatewaysDiags...)
+			state.Gateways = mappedGateways
+		}
 		if t := variantObj.GetLastUpdated(); !t.IsZero() {
 			state.LastUpdated = types.StringValue(t.Format(time.RFC3339))
 		}
 		state.Name = types.StringValue(string(variantObj.GetName()))
+		{
+			// The getter returns []<Struct>; JSON-encode each element, matching the
+			// non-variant branch below.
+			var proxiesVals []string
+			for _, elem := range variantObj.GetProxies() {
+				if b, err := json.Marshal(elem); err == nil {
+					proxiesVals = append(proxiesVals, string(b))
+				}
+			}
+			mappedProxies, mappedProxiesDiags := types.ListValueFrom(ctx, types.StringType, proxiesVals)
+			resp.Diagnostics.Append(mappedProxiesDiags...)
+			state.Proxies = mappedProxies
+		}
 		state.Status = types.StringValue(string(variantObj.GetStatus()))
 		state.System = types.BoolValue(variantObj.GetSystem())
 		state.Usage = types.StringValue(string(variantObj.GetUsage()))

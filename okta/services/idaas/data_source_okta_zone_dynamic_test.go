@@ -31,6 +31,11 @@ func TestAccDataSourceOktaZoneDynamic_read(t *testing.T) {
 					resource.TestCheckResourceAttr(dataSourceName, "status", "ACTIVE"),
 					resource.TestCheckResourceAttr(dataSourceName, "system", "false"),
 					resource.TestCheckResourceAttr(dataSourceName, "usage", "POLICY"),
+					resource.TestCheckResourceAttr(dataSourceName, "asns.#", "1"),
+					resource.TestCheckResourceAttr(dataSourceName, "asns.0", "2232"),
+					// locations is a list of JSON-encoded NetworkZoneLocation objects.
+					resource.TestCheckResourceAttr(dataSourceName, "locations.#", "1"),
+					resource.TestCheckResourceAttr(dataSourceName, "locations.0", `{"country":"AF","region":"AF-BGL"}`),
 				),
 			},
 		},

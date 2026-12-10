@@ -36,6 +36,8 @@ func TestAccDataSourceOktaZoneDynamicV2_read(t *testing.T) {
 					resource.TestCheckResourceAttr(dataSourceName, "ip_service_categories.include.#", "1"),
 					resource.TestCheckResourceAttr(dataSourceName, "ip_service_categories.include.0", "ALL_ANONYMIZERS"),
 					resource.TestCheckResourceAttr(dataSourceName, "locations.include.#", "1"),
+					// locations.include is a list of JSON-encoded NetworkZoneLocation objects.
+					resource.TestCheckResourceAttr(dataSourceName, "locations.include.0", `{"country":"AF","region":"AF-BGL"}`),
 				),
 			},
 		},
