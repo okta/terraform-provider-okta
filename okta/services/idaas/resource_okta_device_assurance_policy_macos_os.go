@@ -177,9 +177,6 @@ func (r *policyDeviceAssuranceMacosResource) Schema(_ context.Context, _ resourc
 			"last_updated_by": schema.StringAttribute{
 				Description: "LastUpdatedBy",
 				Computed:    true,
-				PlanModifiers: []planmodifier.String{
-					stringplanmodifier.UseStateForUnknown(),
-				},
 			},
 			"name": schema.StringAttribute{
 				Description: "Display name of the device assurance policy",
@@ -414,6 +411,9 @@ func (r *policyDeviceAssuranceMacosResource) Read(ctx context.Context, req resou
 		if state.GracePeriod == nil || !state.GracePeriod.Expiry.IsNull() {
 			if expiryRaw, ok := gracePeriodRaw0.GetExpiryOk(); ok && expiryRaw.String != nil {
 				gracePeriodModel0.Expiry = types.StringValue(*expiryRaw.String)
+				if state.GracePeriod != nil {
+					gracePeriodModel0.Expiry = utils.PreferPriorDuration(state.GracePeriod.Expiry, *expiryRaw.String)
+				}
 			} else {
 				gracePeriodModel0.Expiry = types.StringNull()
 			}
@@ -738,7 +738,7 @@ func (r *policyDeviceAssuranceMacosResource) Create(ctx context.Context, req res
 		}
 		if !plan.GracePeriod.Expiry.IsNull() {
 			if expiryRaw, ok := gracePeriodRaw0.GetExpiryOk(); ok && expiryRaw.String != nil {
-				gracePeriodModel0.Expiry = types.StringValue(*expiryRaw.String)
+				gracePeriodModel0.Expiry = utils.PreferPriorDuration(plan.GracePeriod.Expiry, *expiryRaw.String)
 			} else {
 				gracePeriodModel0.Expiry = types.StringNull()
 			}
@@ -1100,7 +1100,7 @@ func (r *policyDeviceAssuranceMacosResource) Update(ctx context.Context, req res
 		}
 		if !plan.GracePeriod.Expiry.IsNull() {
 			if expiryRaw, ok := gracePeriodRaw0.GetExpiryOk(); ok && expiryRaw.String != nil {
-				gracePeriodModel0.Expiry = types.StringValue(*expiryRaw.String)
+				gracePeriodModel0.Expiry = utils.PreferPriorDuration(plan.GracePeriod.Expiry, *expiryRaw.String)
 			} else {
 				gracePeriodModel0.Expiry = types.StringNull()
 			}
