@@ -162,7 +162,7 @@ func (r *brandSignOutPageResource) Create(ctx context.Context, req resource.Crea
 		return
 	}
 
-	// Map response fields back to plan (scalar types only; WriteOnly and SkipRead fields skipped)
+	// Map response fields back to plan (scalar types and scalar lists/sets; WriteOnly and SkipRead fields skipped)
 	plan.Type = types.StringValue(string(result.GetType()))
 	plan.Url = types.StringValue(string(result.GetUrl()))
 
@@ -199,10 +199,20 @@ func (r *brandSignOutPageResource) Update(ctx context.Context, req resource.Upda
 		resp.Diagnostics.AddError("Error updating brand_sign_out_page", err.Error())
 		return
 	}
-	// Map API response fields to state (scalar types only; WriteOnly and SkipRead fields skipped).
-	// Fields absent from this response (GetXOk returns ok=false) are left as-is,
-	// since some update endpoints return a narrower object than the GET response
-	// and overwriting with a zero value here would produce an inconsistent-result error.
+	// Start from the plan: an attribute the update response does not report (or that is not mapped
+	// below) keeps its planned value. Starting from prior state instead wrote the old value back,
+	// which Terraform rejects as "Provider produced inconsistent result after apply". An attribute
+	// the plan left unknown keeps prior state until the response fills it in.
+	if !plan.Type.IsUnknown() {
+		state.Type = plan.Type
+	}
+	if !plan.Url.IsUnknown() {
+		state.Url = plan.Url
+	}
+	// Map API response fields to state (scalar types and scalar lists/sets; WriteOnly and SkipRead fields skipped).
+	// Fields absent from this response (GetXOk returns ok=false) keep the planned value seeded
+	// above: some update endpoints return a narrower object than the GET response, and
+	// overwriting with a zero value here would produce an inconsistent-result error.
 	if typeVal, ok := result.GetTypeOk(); ok && typeVal != nil {
 		state.Type = types.StringValue(string(*typeVal))
 	}
