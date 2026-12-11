@@ -181,6 +181,7 @@ func FWProviderResources() []func() resource.Resource {
 		NewUserLockoutSettingsResource,
 		NewCertificateAuthorityMappingResource,
 		newBehaviorNewAsnResource,
+		NewBotProtectionResource,
 		NewAppInterclientTrustResource,
 		NewBrandSignOutPageResource,
 	}
@@ -264,6 +265,7 @@ func FWProviderDataSources() []func() datasource.DataSource {
 		newAuthorizationServersPoliciesRulesDataSource,
 		newPushProvidersDataSource,
 		newBehaviorNewAsnDataSource,
+		NewBotProtectionConfigurationDataSource,
 		NewAppsInterclientTargetAppDataSource,
 		NewAppsInterclientAllowedAppDataSource,
 		NewBrandsPagesSignOutCustomizedDataSource,
