@@ -27,6 +27,8 @@ func resourceNetworkZone() *schema.Resource {
 			StateContext: schema.ImportStatePassthroughContext,
 		},
 		Description: "Creates an Okta Network Zone. This resource allows you to create and configure an Okta Network Zone.",
+		DeprecationMessage: "`okta_network_zone` is deprecated and will be removed in a future release. " +
+			"Use `okta_zone_ip`, `okta_zone_dynamic` or `okta_zone_dynamic_v2` instead.",
 		Schema: map[string]*schema.Schema{
 			"dynamic_locations": {
 				Type:        schema.TypeSet,

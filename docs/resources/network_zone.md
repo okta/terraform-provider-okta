@@ -8,6 +8,12 @@ description: |-
 
 Creates an Okta Network Zone. This resource allows you to create and configure an Okta Network Zone.
 
+~> **DEPRECATION WARNING: The `okta_network_zone` resource is deprecated and will be removed in a future release. Users of this resource should consider migrating to the following resources:**
+
+- [`okta_zone_dynamic`](../resources/zone_dynamic.md)
+- [`okta_zone_dynamic_v2`](../resources/zone_dynamic_v2.md)
+- [`okta_zone_ip`](../resources/zone_ip.md)
+
 ## Example Usage
 
 ```terraform
