@@ -181,6 +181,7 @@ func FWProviderResources() []func() resource.Resource {
 		newZoneIpResource,
 		newZoneDynamicResource,
 		newZoneDynamicV2Resource,
+		NewBotProtectionResource,
 		NewAppInterclientTrustResource,
 		NewBrandSignOutPageResource,
 	}
@@ -257,6 +258,7 @@ func FWProviderDataSources() []func() datasource.DataSource {
 		newZoneDynamicDataSource,
 		newZoneDynamicV2DataSource,
 		NewTrustedOriginDataSource,
+		NewBotProtectionConfigurationDataSource,
 		NewAppsInterclientTargetAppDataSource,
 		NewAppsInterclientAllowedAppDataSource,
 		NewBrandsPagesSignOutCustomizedDataSource,
