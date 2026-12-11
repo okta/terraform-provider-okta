@@ -319,7 +319,7 @@ func (r *authenticatorAaguidResource) Create(ctx context.Context, req resource.C
 
 	// Set ID from API response
 	plan.ID = types.StringValue(string(result.GetAaguid()))
-	// Map response fields back to plan (scalar types only; WriteOnly and SkipRead fields skipped)
+	// Map response fields back to plan (scalar types and scalar lists/sets; WriteOnly and SkipRead fields skipped)
 	plan.Aaguid = types.StringValue(string(result.GetAaguid()))
 	plan.Name = types.StringValue(string(result.GetName()))
 
@@ -449,6 +449,16 @@ func (r *authenticatorAaguidResource) Update(ctx context.Context, req resource.U
 		resp.Diagnostics.AddError("Error updating authenticator_aaguid", err.Error())
 		return
 	}
+	// Start from the plan: an attribute the update response does not report (or that is not mapped
+	// below) keeps its planned value. Starting from prior state instead wrote the old value back,
+	// which Terraform rejects as "Provider produced inconsistent result after apply". An attribute
+	// the plan left unknown keeps prior state until the response fills it in.
+	if !plan.Aaguid.IsUnknown() {
+		state.Aaguid = plan.Aaguid
+	}
+	if !plan.Name.IsUnknown() {
+		state.Name = plan.Name
+	}
 	if len(plan.AttestationRootCertificates) == 0 {
 		state.AttestationRootCertificates = nil
 	}
@@ -456,10 +466,10 @@ func (r *authenticatorAaguidResource) Update(ctx context.Context, req resource.U
 		state.AuthenticatorCharacteristics = nil
 	}
 
-	// Map API response fields to state (scalar types only; WriteOnly and SkipRead fields skipped).
-	// Fields absent from this response (GetXOk returns ok=false) are left as-is,
-	// since some update endpoints return a narrower object than the GET response
-	// and overwriting with a zero value here would produce an inconsistent-result error.
+	// Map API response fields to state (scalar types and scalar lists/sets; WriteOnly and SkipRead fields skipped).
+	// Fields absent from this response (GetXOk returns ok=false) keep the planned value seeded
+	// above: some update endpoints return a narrower object than the GET response, and
+	// overwriting with a zero value here would produce an inconsistent-result error.
 	state.ID = types.StringValue(string(result.GetAaguid()))
 	if aaguidVal, ok := result.GetAaguidOk(); ok && aaguidVal != nil {
 		state.Aaguid = types.StringValue(string(*aaguidVal))
