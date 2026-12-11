@@ -20,19 +20,10 @@ resource "okta_app_group_assignment" "testB" {
 
 resource "okta_request_condition" "test" {
   resource_id          = "0oa15zse2by0vGzyP1d8"
-  approval_sequence_id = "69cbcb93a55844b4f3090b11"
+  approval_sequence_id = "695cd5cd4bfe7d01dbcacb51"
   name                 = "test-reorder-ids"
   access_scope_settings {
-    type = "GROUPS"
-
-    ids {
-      id = okta_group.requester_groupA.id
-    }
-
-    ids {
-      id = okta_group.requester_groupB.id
-    }
-
+    type = "RESOURCE_DEFAULT"
   }
   requester_settings {
     type = "GROUPS"

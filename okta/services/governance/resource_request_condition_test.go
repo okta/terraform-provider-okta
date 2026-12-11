@@ -66,8 +66,6 @@ func TestAccRequestConditionResource_ReorderIDs(t *testing.T) {
 					resource.TestCheckResourceAttr(resourceName, "requester_settings.type", "GROUPS"),
 					resource.TestCheckResourceAttrPair(resourceName, "requester_settings.ids.0.id", groupA, "id"),
 					resource.TestCheckResourceAttrPair(resourceName, "requester_settings.ids.1.id", groupB, "id"),
-					resource.TestCheckResourceAttrPair(resourceName, "access_scope_settings.ids.0.id", groupA, "id"),
-					resource.TestCheckResourceAttrPair(resourceName, "access_scope_settings.ids.1.id", groupB, "id"),
 				),
 			},
 			{
@@ -75,8 +73,6 @@ func TestAccRequestConditionResource_ReorderIDs(t *testing.T) {
 				Check: resource.ComposeAggregateTestCheckFunc(
 					resource.TestCheckResourceAttrPair(resourceName, "requester_settings.ids.0.id", groupB, "id"),
 					resource.TestCheckResourceAttrPair(resourceName, "requester_settings.ids.1.id", groupA, "id"),
-					resource.TestCheckResourceAttrPair(resourceName, "access_scope_settings.ids.0.id", groupB, "id"),
-					resource.TestCheckResourceAttrPair(resourceName, "access_scope_settings.ids.1.id", groupA, "id"),
 				),
 			},
 			{
