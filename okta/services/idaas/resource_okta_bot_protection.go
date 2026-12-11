@@ -185,7 +185,7 @@ func (r *botProtectionResource) Create(ctx context.Context, req resource.CreateR
 		return
 	}
 
-	// Map response fields back to plan (scalar types only; WriteOnly and SkipRead fields skipped)
+	// Map response fields back to plan (scalar types and scalar lists/sets; WriteOnly and SkipRead fields skipped)
 	if v := string(result.GetEnforcementType()); v != "" {
 		plan.EnforcementType = types.StringValue(v)
 	} else {
@@ -193,6 +193,13 @@ func (r *botProtectionResource) Create(ctx context.Context, req resource.CreateR
 	}
 	plan.Level = types.StringValue(string(result.GetLevel()))
 	plan.Mode = types.StringValue(string(result.GetMode()))
+	if s := result.GetSupportedFlows(); s != nil {
+		listVal, listDiags := types.SetValueFrom(ctx, types.StringType, s)
+		resp.Diagnostics.Append(listDiags...)
+		plan.SupportedFlows = listVal
+	} else if plan.SupportedFlows.IsUnknown() {
+		plan.SupportedFlows = types.SetNull(types.StringType)
+	}
 
 	resp.Diagnostics.Append(resp.State.Set(ctx, &plan)...)
 }
@@ -235,10 +242,26 @@ func (r *botProtectionResource) Update(ctx context.Context, req resource.UpdateR
 		resp.Diagnostics.AddError("Error updating bot_protection", err.Error())
 		return
 	}
-	// Map API response fields to state (scalar types only; WriteOnly and SkipRead fields skipped).
-	// Fields absent from this response (GetXOk returns ok=false) are left as-is,
-	// since some update endpoints return a narrower object than the GET response
-	// and overwriting with a zero value here would produce an inconsistent-result error.
+	// Start from the plan: an attribute the update response does not report (or that is not mapped
+	// below) keeps its planned value. Starting from prior state instead wrote the old value back,
+	// which Terraform rejects as "Provider produced inconsistent result after apply". An attribute
+	// the plan left unknown keeps prior state until the response fills it in.
+	if !plan.EnforcementType.IsUnknown() {
+		state.EnforcementType = plan.EnforcementType
+	}
+	if !plan.Level.IsUnknown() {
+		state.Level = plan.Level
+	}
+	if !plan.Mode.IsUnknown() {
+		state.Mode = plan.Mode
+	}
+	if !plan.SupportedFlows.IsUnknown() {
+		state.SupportedFlows = plan.SupportedFlows
+	}
+	// Map API response fields to state (scalar types and scalar lists/sets; WriteOnly and SkipRead fields skipped).
+	// Fields absent from this response (GetXOk returns ok=false) keep the planned value seeded
+	// above: some update endpoints return a narrower object than the GET response, and
+	// overwriting with a zero value here would produce an inconsistent-result error.
 	if enforcementTypeVal, ok := result.GetEnforcementTypeOk(); ok && enforcementTypeVal != nil {
 		state.EnforcementType = types.StringValue(string(*enforcementTypeVal))
 	}
@@ -247,6 +270,11 @@ func (r *botProtectionResource) Update(ctx context.Context, req resource.UpdateR
 	}
 	if modeVal, ok := result.GetModeOk(); ok && modeVal != nil {
 		state.Mode = types.StringValue(string(*modeVal))
+	}
+	if s := result.GetSupportedFlows(); s != nil {
+		listVal, listDiags := types.SetValueFrom(ctx, types.StringType, s)
+		resp.Diagnostics.Append(listDiags...)
+		state.SupportedFlows = listVal
 	}
 
 	resp.Diagnostics.Append(resp.State.Set(ctx, &state)...)
