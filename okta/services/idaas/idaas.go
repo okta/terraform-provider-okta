@@ -178,6 +178,10 @@ func FWProviderResources() []func() resource.Resource {
 		newBehaviorNewAsnResource,
 		newEventHookResource,
 		newInlineHookResource,
+		newZoneIpResource,
+		newZoneDynamicResource,
+		newZoneDynamicV2Resource,
+		NewAuthenticatorAaguidResource,
 	}
 	// Wrap all resources with SafeResource for panic recovery
 	return resources.WrapResources(rawResources)
@@ -248,6 +252,11 @@ func FWProviderDataSources() []func() datasource.DataSource {
 		newBehaviorNewAsnDataSource,
 		newEventHookDataSource,
 		newInlineHookDataSource,
+		newZoneIpDataSource,
+		newZoneDynamicDataSource,
+		newZoneDynamicV2DataSource,
+		NewTrustedOriginDataSource,
+		NewAuthenticatorsAaguidDataSource,
 	}
 }
 
