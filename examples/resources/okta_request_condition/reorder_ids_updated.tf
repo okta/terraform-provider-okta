@@ -23,15 +23,7 @@ resource "okta_request_condition" "test" {
   approval_sequence_id = "69cbcb93a55844b4f3090b11"
   name                 = "test-reorder-ids"
   access_scope_settings {
-    type = "GROUPS"
-
-    ids {
-      id = okta_group.requester_groupB.id
-    }
-
-    ids {
-      id = okta_group.requester_groupA.id
-    }
+    type = "RESOURCE_DEFAULT"
   }
   requester_settings {
     type = "GROUPS"

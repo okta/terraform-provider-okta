@@ -28,14 +28,14 @@ interactions:
             Content-Type:
                 - application/json
             Date:
-                - Sun, 15 Nov 2026 00:32:06 GMT
+                - Thu, 10 Dec 2026 07:35:34 GMT
             Link:
                 - <https://oie-00-admin.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions>; rel="self"
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.271916958s
+        duration: 1.218390958s
     - id: 1
       request:
         proto: HTTP/1.1
@@ -59,7 +59,7 @@ interactions:
         proto_major: 2
         proto_minor: 0
         content_length: 556
-        body: '{"requesterSettings":{"type":"EVERYONE"},"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-a","id":"rco1mpbfjeNG8g7ZS1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-11-15T00:32:07Z","lastUpdated":"2026-11-15T00:32:07Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"self":{"href":"https://oie-00-admin.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpbfjeNG8g7ZS1d7","hints":{}}},"status":"INACTIVE","priority":0}'
+        body: '{"requesterSettings":{"type":"EVERYONE"},"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-a","id":"rco1o1auuyjfg0Z9r1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-12-10T07:35:36Z","lastUpdated":"2026-12-10T07:35:36Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"self":{"href":"https://oie-00-admin.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1auuyjfg0Z9r1d7","hints":{}}},"status":"INACTIVE","priority":0}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
@@ -68,14 +68,14 @@ interactions:
             Content-Type:
                 - application/json
             Date:
-                - Sun, 15 Nov 2026 00:32:07 GMT
+                - Thu, 10 Dec 2026 07:35:36 GMT
             Location:
-                - https://dcp-tf-testing-2026-01-06-admin.oktapreview.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpbfjeNG8g7ZS1d7
+                - https://dcp-tf-testing-2026-01-06-admin.oktapreview.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1auuyjfg0Z9r1d7
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 201 Created
         code: 201
-        duration: 1.420316166s
+        duration: 1.35102975s
     - id: 2
       request:
         proto: HTTP/1.1
@@ -88,7 +88,7 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpbfjeNG8g7ZS1d7/activate
+        url: https://oie-00.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1auuyjfg0Z9r1d7/activate
         method: POST
       response:
         proto: HTTP/2.0
@@ -96,19 +96,19 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"requesterSettings":{"type":"EVERYONE"},"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-a","id":"rco1mpbfjeNG8g7ZS1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-11-15T00:32:07Z","lastUpdated":"2026-11-15T00:32:08Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"self":{"href":"https://oie-00-admin.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpbfjeNG8g7ZS1d7","hints":{}}},"status":"ACTIVE","priority":0}'
+        body: '{"requesterSettings":{"type":"EVERYONE"},"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-a","id":"rco1o1auuyjfg0Z9r1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-12-10T07:35:36Z","lastUpdated":"2026-12-10T07:35:37Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"self":{"href":"https://oie-00-admin.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1auuyjfg0Z9r1d7","hints":{}}},"status":"ACTIVE","priority":0}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Sun, 15 Nov 2026 00:32:08 GMT
+                - Thu, 10 Dec 2026 07:35:37 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.430244459s
+        duration: 1.3179605s
     - id: 3
       request:
         proto: HTTP/1.1
@@ -132,7 +132,7 @@ interactions:
         proto_major: 2
         proto_minor: 0
         content_length: 556
-        body: '{"requesterSettings":{"type":"EVERYONE"},"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-b","id":"rco1mpck32IUw7yUq1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-11-15T00:32:10Z","lastUpdated":"2026-11-15T00:32:10Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"self":{"href":"https://oie-00-admin.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpck32IUw7yUq1d7","hints":{}}},"status":"INACTIVE","priority":1}'
+        body: '{"requesterSettings":{"type":"EVERYONE"},"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-b","id":"rco1o1auv1zVybDNn1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-12-10T07:35:38Z","lastUpdated":"2026-12-10T07:35:38Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"self":{"href":"https://oie-00-admin.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1auv1zVybDNn1d7","hints":{}}},"status":"INACTIVE","priority":1}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
@@ -141,14 +141,14 @@ interactions:
             Content-Type:
                 - application/json
             Date:
-                - Sun, 15 Nov 2026 00:32:10 GMT
+                - Thu, 10 Dec 2026 07:35:38 GMT
             Location:
-                - https://dcp-tf-testing-2026-01-06-admin.oktapreview.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpck32IUw7yUq1d7
+                - https://dcp-tf-testing-2026-01-06-admin.oktapreview.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1auv1zVybDNn1d7
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 201 Created
         code: 201
-        duration: 1.577108166s
+        duration: 1.306548666s
     - id: 4
       request:
         proto: HTTP/1.1
@@ -172,7 +172,7 @@ interactions:
         proto_major: 2
         proto_minor: 0
         content_length: 556
-        body: '{"requesterSettings":{"type":"EVERYONE"},"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-c","id":"rco1mpbfjl8amwzuM1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-11-15T00:32:11Z","lastUpdated":"2026-11-15T00:32:11Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"self":{"href":"https://oie-00-admin.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpbfjl8amwzuM1d7","hints":{}}},"status":"INACTIVE","priority":2}'
+        body: '{"requesterSettings":{"type":"EVERYONE"},"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-c","id":"rco1o1auv45jfG4nV1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-12-10T07:35:40Z","lastUpdated":"2026-12-10T07:35:40Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"self":{"href":"https://oie-00-admin.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1auv45jfG4nV1d7","hints":{}}},"status":"INACTIVE","priority":2}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
@@ -181,14 +181,14 @@ interactions:
             Content-Type:
                 - application/json
             Date:
-                - Sun, 15 Nov 2026 00:32:11 GMT
+                - Thu, 10 Dec 2026 07:35:40 GMT
             Location:
-                - https://dcp-tf-testing-2026-01-06-admin.oktapreview.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpbfjl8amwzuM1d7
+                - https://dcp-tf-testing-2026-01-06-admin.oktapreview.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1auv45jfG4nV1d7
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 201 Created
         code: 201
-        duration: 1.399539667s
+        duration: 1.239121292s
     - id: 5
       request:
         proto: HTTP/1.1
@@ -201,7 +201,7 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpbfjl8amwzuM1d7/activate
+        url: https://oie-00.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1auv45jfG4nV1d7/activate
         method: POST
       response:
         proto: HTTP/2.0
@@ -209,19 +209,19 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"requesterSettings":{"type":"EVERYONE"},"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-c","id":"rco1mpbfjl8amwzuM1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-11-15T00:32:11Z","lastUpdated":"2026-11-15T00:32:13Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"self":{"href":"https://oie-00-admin.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpbfjl8amwzuM1d7","hints":{}}},"status":"ACTIVE","priority":2}'
+        body: '{"requesterSettings":{"type":"EVERYONE"},"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-c","id":"rco1o1auv45jfG4nV1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-12-10T07:35:40Z","lastUpdated":"2026-12-10T07:35:41Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"self":{"href":"https://oie-00-admin.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1auv45jfG4nV1d7","hints":{}}},"status":"ACTIVE","priority":2}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Sun, 15 Nov 2026 00:32:13 GMT
+                - Thu, 10 Dec 2026 07:35:41 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.349684791s
+        duration: 1.286122542s
     - id: 6
       request:
         proto: HTTP/1.1
@@ -234,7 +234,7 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpbfjl8amwzuM1d7
+        url: https://oie-00.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1auv45jfG4nV1d7
         method: GET
       response:
         proto: HTTP/2.0
@@ -242,19 +242,19 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"requesterSettings":{"type":"EVERYONE"},"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-c","id":"rco1mpbfjl8amwzuM1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-11-15T00:32:11Z","lastUpdated":"2026-11-15T00:32:13Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"self":{"href":"https://oie-00-admin.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpbfjl8amwzuM1d7","hints":{}}},"status":"ACTIVE","priority":2}'
+        body: '{"requesterSettings":{"type":"EVERYONE"},"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-c","id":"rco1o1auv45jfG4nV1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-12-10T07:35:40Z","lastUpdated":"2026-12-10T07:35:41Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"self":{"href":"https://oie-00-admin.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1auv45jfG4nV1d7","hints":{}}},"status":"ACTIVE","priority":2}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Sun, 15 Nov 2026 00:32:16 GMT
+                - Thu, 10 Dec 2026 07:35:44 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.236040458s
+        duration: 1.106312084s
     - id: 7
       request:
         proto: HTTP/1.1
@@ -267,7 +267,7 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpbfjeNG8g7ZS1d7
+        url: https://oie-00.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1auuyjfg0Z9r1d7
         method: GET
       response:
         proto: HTTP/2.0
@@ -275,19 +275,19 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"requesterSettings":{"type":"EVERYONE"},"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-a","id":"rco1mpbfjeNG8g7ZS1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-11-15T00:32:07Z","lastUpdated":"2026-11-15T00:32:08Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"self":{"href":"https://oie-00-admin.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpbfjeNG8g7ZS1d7","hints":{}}},"status":"ACTIVE","priority":0}'
+        body: '{"requesterSettings":{"type":"EVERYONE"},"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-a","id":"rco1o1auuyjfg0Z9r1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-12-10T07:35:36Z","lastUpdated":"2026-12-10T07:35:37Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"self":{"href":"https://oie-00-admin.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1auuyjfg0Z9r1d7","hints":{}}},"status":"ACTIVE","priority":0}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Sun, 15 Nov 2026 00:32:17 GMT
+                - Thu, 10 Dec 2026 07:35:45 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.21054025s
+        duration: 1.136753625s
     - id: 8
       request:
         proto: HTTP/1.1
@@ -300,7 +300,7 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpck32IUw7yUq1d7
+        url: https://oie-00.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1auv1zVybDNn1d7
         method: GET
       response:
         proto: HTTP/2.0
@@ -308,19 +308,19 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"requesterSettings":{"type":"EVERYONE"},"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-b","id":"rco1mpck32IUw7yUq1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-11-15T00:32:10Z","lastUpdated":"2026-11-15T00:32:10Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"self":{"href":"https://oie-00-admin.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpck32IUw7yUq1d7","hints":{}}},"status":"INACTIVE","priority":1}'
+        body: '{"requesterSettings":{"type":"EVERYONE"},"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-b","id":"rco1o1auv1zVybDNn1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-12-10T07:35:38Z","lastUpdated":"2026-12-10T07:35:38Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"self":{"href":"https://oie-00-admin.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1auv1zVybDNn1d7","hints":{}}},"status":"INACTIVE","priority":1}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Sun, 15 Nov 2026 00:32:19 GMT
+                - Thu, 10 Dec 2026 07:35:46 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.205858708s
+        duration: 1.228652417s
     - id: 9
       request:
         proto: HTTP/1.1
@@ -333,7 +333,7 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpbfjl8amwzuM1d7
+        url: https://oie-00.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1auv45jfG4nV1d7
         method: GET
       response:
         proto: HTTP/2.0
@@ -341,19 +341,19 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"requesterSettings":{"type":"EVERYONE"},"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-c","id":"rco1mpbfjl8amwzuM1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-11-15T00:32:11Z","lastUpdated":"2026-11-15T00:32:13Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"self":{"href":"https://oie-00-admin.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpbfjl8amwzuM1d7","hints":{}}},"status":"ACTIVE","priority":2}'
+        body: '{"requesterSettings":{"type":"EVERYONE"},"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-c","id":"rco1o1auv45jfG4nV1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-12-10T07:35:40Z","lastUpdated":"2026-12-10T07:35:41Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"self":{"href":"https://oie-00-admin.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1auv45jfG4nV1d7","hints":{}}},"status":"ACTIVE","priority":2}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Sun, 15 Nov 2026 00:32:20 GMT
+                - Thu, 10 Dec 2026 07:35:48 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.255258875s
+        duration: 1.125042375s
     - id: 10
       request:
         proto: HTTP/1.1
@@ -366,7 +366,7 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpbfjeNG8g7ZS1d7
+        url: https://oie-00.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1auuyjfg0Z9r1d7
         method: GET
       response:
         proto: HTTP/2.0
@@ -374,19 +374,19 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"requesterSettings":{"type":"EVERYONE"},"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-a","id":"rco1mpbfjeNG8g7ZS1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-11-15T00:32:07Z","lastUpdated":"2026-11-15T00:32:08Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"self":{"href":"https://oie-00-admin.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpbfjeNG8g7ZS1d7","hints":{}}},"status":"ACTIVE","priority":0}'
+        body: '{"requesterSettings":{"type":"EVERYONE"},"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-a","id":"rco1o1auuyjfg0Z9r1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-12-10T07:35:36Z","lastUpdated":"2026-12-10T07:35:37Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"self":{"href":"https://oie-00-admin.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1auuyjfg0Z9r1d7","hints":{}}},"status":"ACTIVE","priority":0}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Sun, 15 Nov 2026 00:32:21 GMT
+                - Thu, 10 Dec 2026 07:35:49 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.217181708s
+        duration: 1.119246959s
     - id: 11
       request:
         proto: HTTP/1.1
@@ -399,7 +399,7 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpck32IUw7yUq1d7
+        url: https://oie-00.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1auv1zVybDNn1d7
         method: GET
       response:
         proto: HTTP/2.0
@@ -407,19 +407,19 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"requesterSettings":{"type":"EVERYONE"},"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-b","id":"rco1mpck32IUw7yUq1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-11-15T00:32:10Z","lastUpdated":"2026-11-15T00:32:10Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"self":{"href":"https://oie-00-admin.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpck32IUw7yUq1d7","hints":{}}},"status":"INACTIVE","priority":1}'
+        body: '{"requesterSettings":{"type":"EVERYONE"},"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-b","id":"rco1o1auv1zVybDNn1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-12-10T07:35:38Z","lastUpdated":"2026-12-10T07:35:38Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"self":{"href":"https://oie-00-admin.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1auv1zVybDNn1d7","hints":{}}},"status":"INACTIVE","priority":1}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Sun, 15 Nov 2026 00:32:23 GMT
+                - Thu, 10 Dec 2026 07:35:50 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.195180416s
+        duration: 1.137831167s
     - id: 12
       request:
         proto: HTTP/1.1
@@ -432,7 +432,7 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpck32IUw7yUq1d7
+        url: https://oie-00.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1auv1zVybDNn1d7
         method: DELETE
       response:
         proto: HTTP/2.0
@@ -444,21 +444,21 @@ interactions:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Date:
-                - Sun, 15 Nov 2026 00:32:24 GMT
+                - Thu, 10 Dec 2026 07:35:51 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 204 No Content
         code: 204
-        duration: 1.382862209s
+        duration: 1.277009583s
     - id: 13
       request:
         proto: HTTP/1.1
         proto_major: 1
         proto_minor: 1
-        content_length: 180
+        content_length: 210
         host: oie-00.dne-okta.com
         body: |
-            {"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-c","priority":0,"requesterSettings":{"type":"EVERYONE"}}
+            {"accessDurationSettings":null,"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-c","priority":0,"requesterSettings":{"type":"EVERYONE"}}
         headers:
             Accept:
                 - application/json
@@ -466,7 +466,7 @@ interactions:
                 - SSWS REDACTED
             Content-Type:
                 - application/json
-        url: https://oie-00.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpbfjl8amwzuM1d7
+        url: https://oie-00.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1auv45jfG4nV1d7
         method: PATCH
       response:
         proto: HTTP/2.0
@@ -474,28 +474,28 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"requesterSettings":{"type":"EVERYONE"},"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-c","id":"rco1mpbfjl8amwzuM1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-11-15T00:32:11Z","lastUpdated":"2026-11-15T00:32:25Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"self":{"href":"https://oie-00-admin.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpbfjl8amwzuM1d7","hints":{}}},"status":"ACTIVE","priority":0}'
+        body: '{"requesterSettings":{"type":"EVERYONE"},"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-c","id":"rco1o1auv45jfG4nV1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-12-10T07:35:40Z","lastUpdated":"2026-12-10T07:35:53Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"self":{"href":"https://oie-00-admin.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1auv45jfG4nV1d7","hints":{}}},"status":"ACTIVE","priority":0}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Sun, 15 Nov 2026 00:32:25 GMT
+                - Thu, 10 Dec 2026 07:35:53 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.276022292s
+        duration: 1.244968375s
     - id: 14
       request:
         proto: HTTP/1.1
         proto_major: 1
         proto_minor: 1
-        content_length: 180
+        content_length: 210
         host: oie-00.dne-okta.com
         body: |
-            {"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-a","priority":1,"requesterSettings":{"type":"EVERYONE"}}
+            {"accessDurationSettings":null,"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-a","priority":1,"requesterSettings":{"type":"EVERYONE"}}
         headers:
             Accept:
                 - application/json
@@ -503,7 +503,7 @@ interactions:
                 - SSWS REDACTED
             Content-Type:
                 - application/json
-        url: https://oie-00.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpbfjeNG8g7ZS1d7
+        url: https://oie-00.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1auuyjfg0Z9r1d7
         method: PATCH
       response:
         proto: HTTP/2.0
@@ -511,19 +511,19 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"requesterSettings":{"type":"EVERYONE"},"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-a","id":"rco1mpbfjeNG8g7ZS1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-11-15T00:32:07Z","lastUpdated":"2026-11-15T00:32:27Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"self":{"href":"https://oie-00-admin.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpbfjeNG8g7ZS1d7","hints":{}}},"status":"ACTIVE","priority":1}'
+        body: '{"requesterSettings":{"type":"EVERYONE"},"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-a","id":"rco1o1auuyjfg0Z9r1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-12-10T07:35:36Z","lastUpdated":"2026-12-10T07:35:54Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"self":{"href":"https://oie-00-admin.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1auuyjfg0Z9r1d7","hints":{}}},"status":"ACTIVE","priority":1}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Sun, 15 Nov 2026 00:32:27 GMT
+                - Thu, 10 Dec 2026 07:35:54 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.238798667s
+        duration: 1.242443458s
     - id: 15
       request:
         proto: HTTP/1.1
@@ -536,7 +536,7 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpbfjeNG8g7ZS1d7/deactivate
+        url: https://oie-00.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1auuyjfg0Z9r1d7/deactivate
         method: POST
       response:
         proto: HTTP/2.0
@@ -544,19 +544,19 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"requesterSettings":{"type":"EVERYONE"},"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-a","id":"rco1mpbfjeNG8g7ZS1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-11-15T00:32:07Z","lastUpdated":"2026-11-15T00:32:28Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"self":{"href":"https://oie-00-admin.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpbfjeNG8g7ZS1d7","hints":{}}},"status":"INACTIVE","priority":1}'
+        body: '{"requesterSettings":{"type":"EVERYONE"},"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-a","id":"rco1o1auuyjfg0Z9r1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-12-10T07:35:36Z","lastUpdated":"2026-12-10T07:35:55Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"self":{"href":"https://oie-00-admin.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1auuyjfg0Z9r1d7","hints":{}}},"status":"INACTIVE","priority":1}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Sun, 15 Nov 2026 00:32:28 GMT
+                - Thu, 10 Dec 2026 07:35:55 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.410093083s
+        duration: 1.223776167s
     - id: 16
       request:
         proto: HTTP/1.1
@@ -580,7 +580,7 @@ interactions:
         proto_major: 2
         proto_minor: 0
         content_length: 556
-        body: '{"requesterSettings":{"type":"EVERYONE"},"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-d","id":"rco1mpck373AvpmMO1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-11-15T00:32:29Z","lastUpdated":"2026-11-15T00:32:29Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"self":{"href":"https://oie-00-admin.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpck373AvpmMO1d7","hints":{}}},"status":"INACTIVE","priority":2}'
+        body: '{"requesterSettings":{"type":"EVERYONE"},"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-d","id":"rco1o1articBiKjrh1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-12-10T07:35:56Z","lastUpdated":"2026-12-10T07:35:56Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"self":{"href":"https://oie-00-admin.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1articBiKjrh1d7","hints":{}}},"status":"INACTIVE","priority":2}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
@@ -589,14 +589,14 @@ interactions:
             Content-Type:
                 - application/json
             Date:
-                - Sun, 15 Nov 2026 00:32:29 GMT
+                - Thu, 10 Dec 2026 07:35:56 GMT
             Location:
-                - https://dcp-tf-testing-2026-01-06-admin.oktapreview.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpck373AvpmMO1d7
+                - https://dcp-tf-testing-2026-01-06-admin.oktapreview.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1articBiKjrh1d7
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 201 Created
         code: 201
-        duration: 1.403409625s
+        duration: 1.404738125s
     - id: 17
       request:
         proto: HTTP/1.1
@@ -609,7 +609,7 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpck373AvpmMO1d7/activate
+        url: https://oie-00.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1articBiKjrh1d7/activate
         method: POST
       response:
         proto: HTTP/2.0
@@ -617,19 +617,19 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"requesterSettings":{"type":"EVERYONE"},"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-d","id":"rco1mpck373AvpmMO1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-11-15T00:32:29Z","lastUpdated":"2026-11-15T00:32:31Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"self":{"href":"https://oie-00-admin.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpck373AvpmMO1d7","hints":{}}},"status":"ACTIVE","priority":2}'
+        body: '{"requesterSettings":{"type":"EVERYONE"},"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-d","id":"rco1o1articBiKjrh1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-12-10T07:35:56Z","lastUpdated":"2026-12-10T07:35:58Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"self":{"href":"https://oie-00-admin.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1articBiKjrh1d7","hints":{}}},"status":"ACTIVE","priority":2}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Sun, 15 Nov 2026 00:32:31 GMT
+                - Thu, 10 Dec 2026 07:35:58 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.352703s
+        duration: 1.322041083s
     - id: 18
       request:
         proto: HTTP/1.1
@@ -642,7 +642,7 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpbfjl8amwzuM1d7
+        url: https://oie-00.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1auv45jfG4nV1d7
         method: GET
       response:
         proto: HTTP/2.0
@@ -650,19 +650,19 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"requesterSettings":{"type":"EVERYONE"},"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-c","id":"rco1mpbfjl8amwzuM1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-11-15T00:32:11Z","lastUpdated":"2026-11-15T00:32:25Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"self":{"href":"https://oie-00-admin.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpbfjl8amwzuM1d7","hints":{}}},"status":"ACTIVE","priority":0}'
+        body: '{"requesterSettings":{"type":"EVERYONE"},"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-c","id":"rco1o1auv45jfG4nV1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-12-10T07:35:40Z","lastUpdated":"2026-12-10T07:35:53Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"self":{"href":"https://oie-00-admin.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1auv45jfG4nV1d7","hints":{}}},"status":"ACTIVE","priority":0}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Sun, 15 Nov 2026 00:32:33 GMT
+                - Thu, 10 Dec 2026 07:36:00 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.187441875s
+        duration: 1.102868792s
     - id: 19
       request:
         proto: HTTP/1.1
@@ -675,7 +675,7 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpbfjeNG8g7ZS1d7
+        url: https://oie-00.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1auuyjfg0Z9r1d7
         method: GET
       response:
         proto: HTTP/2.0
@@ -683,19 +683,19 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"requesterSettings":{"type":"EVERYONE"},"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-a","id":"rco1mpbfjeNG8g7ZS1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-11-15T00:32:07Z","lastUpdated":"2026-11-15T00:32:28Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"self":{"href":"https://oie-00-admin.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpbfjeNG8g7ZS1d7","hints":{}}},"status":"INACTIVE","priority":1}'
+        body: '{"requesterSettings":{"type":"EVERYONE"},"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-a","id":"rco1o1auuyjfg0Z9r1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-12-10T07:35:36Z","lastUpdated":"2026-12-10T07:35:55Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"self":{"href":"https://oie-00-admin.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1auuyjfg0Z9r1d7","hints":{}}},"status":"INACTIVE","priority":1}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Sun, 15 Nov 2026 00:32:35 GMT
+                - Thu, 10 Dec 2026 07:36:02 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.188449708s
+        duration: 1.139560459s
     - id: 20
       request:
         proto: HTTP/1.1
@@ -708,7 +708,7 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpck373AvpmMO1d7
+        url: https://oie-00.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1articBiKjrh1d7
         method: GET
       response:
         proto: HTTP/2.0
@@ -716,19 +716,19 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"requesterSettings":{"type":"EVERYONE"},"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-d","id":"rco1mpck373AvpmMO1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-11-15T00:32:29Z","lastUpdated":"2026-11-15T00:32:31Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"self":{"href":"https://oie-00-admin.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpck373AvpmMO1d7","hints":{}}},"status":"ACTIVE","priority":2}'
+        body: '{"requesterSettings":{"type":"EVERYONE"},"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-d","id":"rco1o1articBiKjrh1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-12-10T07:35:56Z","lastUpdated":"2026-12-10T07:35:58Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"self":{"href":"https://oie-00-admin.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1articBiKjrh1d7","hints":{}}},"status":"ACTIVE","priority":2}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Sun, 15 Nov 2026 00:32:36 GMT
+                - Thu, 10 Dec 2026 07:36:03 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.194678125s
+        duration: 1.140022s
     - id: 21
       request:
         proto: HTTP/1.1
@@ -741,7 +741,7 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpbfjl8amwzuM1d7
+        url: https://oie-00.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1auv45jfG4nV1d7
         method: GET
       response:
         proto: HTTP/2.0
@@ -749,19 +749,19 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"requesterSettings":{"type":"EVERYONE"},"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-c","id":"rco1mpbfjl8amwzuM1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-11-15T00:32:11Z","lastUpdated":"2026-11-15T00:32:25Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"self":{"href":"https://oie-00-admin.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpbfjl8amwzuM1d7","hints":{}}},"status":"ACTIVE","priority":0}'
+        body: '{"requesterSettings":{"type":"EVERYONE"},"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-c","id":"rco1o1auv45jfG4nV1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-12-10T07:35:40Z","lastUpdated":"2026-12-10T07:35:53Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"self":{"href":"https://oie-00-admin.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1auv45jfG4nV1d7","hints":{}}},"status":"ACTIVE","priority":0}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Sun, 15 Nov 2026 00:32:37 GMT
+                - Thu, 10 Dec 2026 07:36:04 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.18231225s
+        duration: 1.125458792s
     - id: 22
       request:
         proto: HTTP/1.1
@@ -774,7 +774,7 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpbfjeNG8g7ZS1d7
+        url: https://oie-00.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1auuyjfg0Z9r1d7
         method: GET
       response:
         proto: HTTP/2.0
@@ -782,19 +782,19 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"requesterSettings":{"type":"EVERYONE"},"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-a","id":"rco1mpbfjeNG8g7ZS1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-11-15T00:32:07Z","lastUpdated":"2026-11-15T00:32:28Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"self":{"href":"https://oie-00-admin.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpbfjeNG8g7ZS1d7","hints":{}}},"status":"INACTIVE","priority":1}'
+        body: '{"requesterSettings":{"type":"EVERYONE"},"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-a","id":"rco1o1auuyjfg0Z9r1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-12-10T07:35:36Z","lastUpdated":"2026-12-10T07:35:55Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"self":{"href":"https://oie-00-admin.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1auuyjfg0Z9r1d7","hints":{}}},"status":"INACTIVE","priority":1}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Sun, 15 Nov 2026 00:32:38 GMT
+                - Thu, 10 Dec 2026 07:36:05 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.203837375s
+        duration: 1.130792s
     - id: 23
       request:
         proto: HTTP/1.1
@@ -807,7 +807,7 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpck373AvpmMO1d7
+        url: https://oie-00.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1articBiKjrh1d7
         method: GET
       response:
         proto: HTTP/2.0
@@ -815,19 +815,19 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"requesterSettings":{"type":"EVERYONE"},"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-d","id":"rco1mpck373AvpmMO1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-11-15T00:32:29Z","lastUpdated":"2026-11-15T00:32:31Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"self":{"href":"https://oie-00-admin.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpck373AvpmMO1d7","hints":{}}},"status":"ACTIVE","priority":2}'
+        body: '{"requesterSettings":{"type":"EVERYONE"},"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-d","id":"rco1o1articBiKjrh1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-12-10T07:35:56Z","lastUpdated":"2026-12-10T07:35:58Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"self":{"href":"https://oie-00-admin.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1articBiKjrh1d7","hints":{}}},"status":"ACTIVE","priority":2}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Sun, 15 Nov 2026 00:32:40 GMT
+                - Thu, 10 Dec 2026 07:36:06 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.224224209s
+        duration: 1.18950825s
     - id: 24
       request:
         proto: HTTP/1.1
@@ -840,7 +840,7 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpbfjl8amwzuM1d7
+        url: https://oie-00.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1auv45jfG4nV1d7
         method: GET
       response:
         proto: HTTP/2.0
@@ -848,19 +848,19 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"requesterSettings":{"type":"EVERYONE"},"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-c","id":"rco1mpbfjl8amwzuM1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-11-15T00:32:11Z","lastUpdated":"2026-11-15T00:32:25Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"self":{"href":"https://oie-00-admin.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpbfjl8amwzuM1d7","hints":{}}},"status":"ACTIVE","priority":0}'
+        body: '{"requesterSettings":{"type":"EVERYONE"},"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-c","id":"rco1o1auv45jfG4nV1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-12-10T07:35:40Z","lastUpdated":"2026-12-10T07:35:53Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"self":{"href":"https://oie-00-admin.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1auv45jfG4nV1d7","hints":{}}},"status":"ACTIVE","priority":0}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Sun, 15 Nov 2026 00:32:41 GMT
+                - Thu, 10 Dec 2026 07:36:08 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.203173958s
+        duration: 1.116091709s
     - id: 25
       request:
         proto: HTTP/1.1
@@ -873,7 +873,7 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpbfjeNG8g7ZS1d7
+        url: https://oie-00.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1auuyjfg0Z9r1d7
         method: GET
       response:
         proto: HTTP/2.0
@@ -881,19 +881,19 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"requesterSettings":{"type":"EVERYONE"},"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-a","id":"rco1mpbfjeNG8g7ZS1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-11-15T00:32:07Z","lastUpdated":"2026-11-15T00:32:28Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"self":{"href":"https://oie-00-admin.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpbfjeNG8g7ZS1d7","hints":{}}},"status":"INACTIVE","priority":1}'
+        body: '{"requesterSettings":{"type":"EVERYONE"},"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-a","id":"rco1o1auuyjfg0Z9r1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-12-10T07:35:36Z","lastUpdated":"2026-12-10T07:35:55Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"self":{"href":"https://oie-00-admin.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1auuyjfg0Z9r1d7","hints":{}}},"status":"INACTIVE","priority":1}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Sun, 15 Nov 2026 00:32:42 GMT
+                - Thu, 10 Dec 2026 07:36:09 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.198631167s
+        duration: 1.153237083s
     - id: 26
       request:
         proto: HTTP/1.1
@@ -906,7 +906,7 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpck373AvpmMO1d7
+        url: https://oie-00.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1articBiKjrh1d7
         method: GET
       response:
         proto: HTTP/2.0
@@ -914,19 +914,19 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"requesterSettings":{"type":"EVERYONE"},"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-d","id":"rco1mpck373AvpmMO1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-11-15T00:32:29Z","lastUpdated":"2026-11-15T00:32:31Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"self":{"href":"https://oie-00-admin.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpck373AvpmMO1d7","hints":{}}},"status":"ACTIVE","priority":2}'
+        body: '{"requesterSettings":{"type":"EVERYONE"},"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-d","id":"rco1o1articBiKjrh1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-12-10T07:35:56Z","lastUpdated":"2026-12-10T07:35:58Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"self":{"href":"https://oie-00-admin.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1articBiKjrh1d7","hints":{}}},"status":"ACTIVE","priority":2}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Sun, 15 Nov 2026 00:32:43 GMT
+                - Thu, 10 Dec 2026 07:36:10 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.203485084s
+        duration: 1.120823958s
     - id: 27
       request:
         proto: HTTP/1.1
@@ -939,7 +939,7 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpbfjl8amwzuM1d7/deactivate
+        url: https://oie-00.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1auv45jfG4nV1d7/deactivate
         method: POST
       response:
         proto: HTTP/2.0
@@ -947,19 +947,19 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"requesterSettings":{"type":"EVERYONE"},"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-c","id":"rco1mpbfjl8amwzuM1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-11-15T00:32:11Z","lastUpdated":"2026-11-15T00:32:45Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"self":{"href":"https://oie-00-admin.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpbfjl8amwzuM1d7","hints":{}}},"status":"INACTIVE","priority":0}'
+        body: '{"requesterSettings":{"type":"EVERYONE"},"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-c","id":"rco1o1auv45jfG4nV1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-12-10T07:35:40Z","lastUpdated":"2026-12-10T07:36:11Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"self":{"href":"https://oie-00-admin.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1auv45jfG4nV1d7","hints":{}}},"status":"INACTIVE","priority":0}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Sun, 15 Nov 2026 00:32:45 GMT
+                - Thu, 10 Dec 2026 07:36:11 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.329493416s
+        duration: 1.224122166s
     - id: 28
       request:
         proto: HTTP/1.1
@@ -972,7 +972,7 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpbfjl8amwzuM1d7
+        url: https://oie-00.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1auv45jfG4nV1d7
         method: DELETE
       response:
         proto: HTTP/2.0
@@ -984,12 +984,12 @@ interactions:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Date:
-                - Sun, 15 Nov 2026 00:32:46 GMT
+                - Thu, 10 Dec 2026 07:36:13 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 204 No Content
         code: 204
-        duration: 1.302304958s
+        duration: 1.211500125s
     - id: 29
       request:
         proto: HTTP/1.1
@@ -1002,7 +1002,7 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpbfjeNG8g7ZS1d7
+        url: https://oie-00.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1auuyjfg0Z9r1d7
         method: DELETE
       response:
         proto: HTTP/2.0
@@ -1014,12 +1014,12 @@ interactions:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Date:
-                - Sun, 15 Nov 2026 00:32:48 GMT
+                - Thu, 10 Dec 2026 07:36:14 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 204 No Content
         code: 204
-        duration: 1.306359542s
+        duration: 1.235427125s
     - id: 30
       request:
         proto: HTTP/1.1
@@ -1032,7 +1032,7 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpck373AvpmMO1d7/deactivate
+        url: https://oie-00.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1articBiKjrh1d7/deactivate
         method: POST
       response:
         proto: HTTP/2.0
@@ -1040,19 +1040,19 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"requesterSettings":{"type":"EVERYONE"},"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-d","id":"rco1mpck373AvpmMO1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-11-15T00:32:29Z","lastUpdated":"2026-11-15T00:32:49Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"self":{"href":"https://oie-00-admin.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpck373AvpmMO1d7","hints":{}}},"status":"INACTIVE","priority":0}'
+        body: '{"requesterSettings":{"type":"EVERYONE"},"accessScopeSettings":{"type":"RESOURCE_DEFAULT"},"approvalSequenceId":"69cbcb93a55844b4f3090b11","name":"test-conditions-d","id":"rco1o1articBiKjrh1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-12-10T07:35:56Z","lastUpdated":"2026-12-10T07:36:15Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"self":{"href":"https://oie-00-admin.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1articBiKjrh1d7","hints":{}}},"status":"INACTIVE","priority":0}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Sun, 15 Nov 2026 00:32:49 GMT
+                - Thu, 10 Dec 2026 07:36:15 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.29238975s
+        duration: 1.232637625s
     - id: 31
       request:
         proto: HTTP/1.1
@@ -1065,7 +1065,7 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1mpck373AvpmMO1d7
+        url: https://oie-00.dne-okta.com/governance/api/v2/resources/0oa10z0gowhJuJBAo1d8/request-conditions/rco1o1articBiKjrh1d7
         method: DELETE
       response:
         proto: HTTP/2.0
@@ -1077,9 +1077,9 @@ interactions:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Date:
-                - Sun, 15 Nov 2026 00:32:50 GMT
+                - Thu, 10 Dec 2026 07:36:16 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 204 No Content
         code: 204
-        duration: 1.284933125s
+        duration: 1.268659917s
