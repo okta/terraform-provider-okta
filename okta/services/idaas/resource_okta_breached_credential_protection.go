@@ -131,7 +131,7 @@ func (r *breachedCredentialProtectionResource) Create(ctx context.Context, req r
 		return
 	}
 
-	// Map response fields back to plan (scalar types only; WriteOnly and SkipRead fields skipped)
+	// Map response fields back to plan (scalar types and scalar lists/sets; WriteOnly and SkipRead fields skipped)
 	plan.DetectionMethod = types.StringValue(string(result.GetDetectionMethod()))
 
 	resp.Diagnostics.Append(resp.State.Set(ctx, &plan)...)
@@ -162,10 +162,17 @@ func (r *breachedCredentialProtectionResource) Update(ctx context.Context, req r
 		resp.Diagnostics.AddError("Error updating breached_credential_protection", err.Error())
 		return
 	}
-	// Map API response fields to state (scalar types only; WriteOnly and SkipRead fields skipped).
-	// Fields absent from this response (GetXOk returns ok=false) are left as-is,
-	// since some update endpoints return a narrower object than the GET response
-	// and overwriting with a zero value here would produce an inconsistent-result error.
+	// Start from the plan: an attribute the update response does not report (or that is not mapped
+	// below) keeps its planned value. Starting from prior state instead wrote the old value back,
+	// which Terraform rejects as "Provider produced inconsistent result after apply". An attribute
+	// the plan left unknown keeps prior state until the response fills it in.
+	if !plan.DetectionMethod.IsUnknown() {
+		state.DetectionMethod = plan.DetectionMethod
+	}
+	// Map API response fields to state (scalar types and scalar lists/sets; WriteOnly and SkipRead fields skipped).
+	// Fields absent from this response (GetXOk returns ok=false) keep the planned value seeded
+	// above: some update endpoints return a narrower object than the GET response, and
+	// overwriting with a zero value here would produce an inconsistent-result error.
 	if detectionMethodVal, ok := result.GetDetectionMethodOk(); ok && detectionMethodVal != nil {
 		state.DetectionMethod = types.StringValue(string(*detectionMethodVal))
 	}
