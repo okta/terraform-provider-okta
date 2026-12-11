@@ -251,6 +251,7 @@ func FWProviderDataSources() []func() datasource.DataSource {
 		newBehaviorAnomalousLocationDataSource,
 		newBehaviorVelocityDataSource,
 		newDevicePostureCheckDataSource,
+		NewDevicePostureChecksDefaultDataSource,
 		newBehaviorNewAsnDataSource,
 		newEventHookDataSource,
 		newInlineHookDataSource,
