@@ -113,7 +113,7 @@ func resourceFactorTOTPDelete(ctx context.Context, d *schema.ResourceData, meta 
 
 	resp, err := getAPISupplementFromMetadata(meta).DeleteHotpFactorProfile(ctx, d.Id())
 	if err != nil {
-		if resp.StatusCode == http.StatusNotImplemented {
+		if resp != nil && resp.StatusCode == http.StatusNotImplemented {
 			logger(meta).Warn("Okta API declares deletion of totp factors as not implemented")
 			return nil
 		}
