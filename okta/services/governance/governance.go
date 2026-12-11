@@ -54,6 +54,7 @@ func FWProviderDataSources() []func() datasource.DataSource {
 		newCollectionDataSource,
 		newCollectionsAssignmentDataSource,
 		newCollectionsResourceDataSource,
+		newCollectionsDataSource,
 	}
 }
 

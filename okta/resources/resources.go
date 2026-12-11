@@ -202,6 +202,7 @@ const (
 	OktaGovernanceCollection                          = "okta_collection"
 	OktaGovernanceCollectionsAssignment               = "okta_collections_assignment"
 	OktaGovernanceCollectionsResource                 = "okta_collections_resource"
+	OktaGovernanceCollections                         = "okta_collections"
 	OktaGovernanceEntitlement                         = "okta_entitlement"
 	OktaGovernanceEntitlementBundle                   = "okta_entitlement_bundle"
 	OktaGovernanceReview                              = "okta_review"
