@@ -69,6 +69,7 @@ func TestAccDeviceAssuranceWindows_dynamicVersionRequirement(t *testing.T) {
 		PreCheck:                 acctest.AccPreCheck(t),
 		ErrorCheck:               testAccErrorChecks(t),
 		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactoriesForTestAcc(t),
+		CheckDestroy:             nil, // TODO: destroy check not auto-generated (variant resource)
 		Steps: []resource.TestStep{
 			{
 				Config: config,
