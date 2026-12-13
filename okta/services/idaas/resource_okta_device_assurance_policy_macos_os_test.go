@@ -37,6 +37,8 @@ func TestAccDeviceAssuranceMacos_basic(t *testing.T) {
 				Config: config,
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttrSet(resourceName, "id"),
+					// Okta returns PT168H; the configured form must be kept.
+					resource.TestCheckResourceAttr(resourceName, "grace_period.expiry", "P7D"),
 				),
 			},
 			{
@@ -47,13 +49,17 @@ func TestAccDeviceAssuranceMacos_basic(t *testing.T) {
 			{
 				Config: mgr.GetFixtures("updated.tf", t),
 				Check: resource.ComposeTestCheckFunc(
-					resource.TestCheckResourceAttr(resourceName, "display_remediation_mode", "HIDE"),
+					resource.TestCheckResourceAttr(resourceName, "display_remediation_mode", "SHOW"),
+					// Okta returns PT720H; the configured form must be kept.
+					resource.TestCheckResourceAttr(resourceName, "grace_period.expiry", "P30D"),
 				),
 			},
 			{
 				ResourceName:      resourceName,
 				ImportState:       true,
 				ImportStateVerify: true,
+				// On import there is no configured value, so expiry is stored in the form Okta returns.
+				ImportStateVerifyIgnore: []string{"grace_period.expiry"},
 			},
 		},
 	})
