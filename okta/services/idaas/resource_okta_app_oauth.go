@@ -466,13 +466,13 @@ other arguments that changed will be applied.`,
 			"preconfigured_app": {
 				Type:        schema.TypeString,
 				Optional:    true,
-				Description: "Tells Okta to use an existing application in their application catalog, as opposed to a custom application.",
+				Description: "Tells Okta to use an existing application in their application catalog, as opposed to a custom application. Some catalog applications, such as `macos_platform_sso`, do not allow their authentication policy to be assigned; for those, set `skip_authentication_policy` to `true`. Note: `groups_claim` is not supported when using `preconfigured_app`.",
 			},
 			"skip_authentication_policy": {
 				Type:          schema.TypeBool,
 				Optional:      true,
 				Default:       false,
-				Description:   "When set to true, the provider will not assign or read the authentication policy for this application. This can be useful when the caller lacks the permissions to read or manage policies, or to reduce API calls against the `/api/v1/apps` rate limit.",
+				Description:   "When set to true, the provider will not assign or read the authentication policy for this application. This can be useful when the caller lacks the permissions to read or manage policies, or to reduce API calls against the `/api/v1/apps` rate limit. It is required for catalog (`preconfigured_app`) applications that do not allow policy re-assignment, such as `macos_platform_sso`; without it, creation fails with `Policy re-assignment for \"Platform Single Sign-On for macOS\" application is not allowed` and the resource is left tainted. Cannot be combined with `authentication_policy`. Default is `false`.",
 				ConflictsWith: []string{"authentication_policy"},
 			},
 			"network": {

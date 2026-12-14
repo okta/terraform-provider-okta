@@ -121,12 +121,13 @@ resource "okta_app_oauth" "example" {
 - `pkce_required` (Boolean) Require Proof Key for Code Exchange (PKCE) for additional verification key rotation mode. See: https://developer.okta.com/docs/reference/api/apps/#oauth-credential-object
 - `policy_uri` (String) URI to web page providing client policy document.
 - `post_logout_redirect_uris` (Set of String) List of URIs for redirection after logout. Note: see okta_app_oauth_post_logout_redirect_uri for appending to this list in a decentralized way.
-- `preconfigured_app` (String) Tells Okta to use an existing application in their application catalog, as opposed to a custom application. Note: `groups_claim` is not supported when using `preconfigured_app`.
+- `preconfigured_app` (String) Tells Okta to use an existing application in their application catalog, as opposed to a custom application. Some catalog applications, such as `macos_platform_sso`, do not allow their authentication policy to be assigned; for those, set `skip_authentication_policy` to `true`. Note: `groups_claim` is not supported when using `preconfigured_app`.
 - `profile` (String) Custom JSON that represents an OAuth application's profile
 - `redirect_uris` (List of String) List of URIs for use in the redirect-based flow. This is required for all application types except service. Note: see okta_app_oauth_redirect_uri for appending to this list in a decentralized way.
 - `refresh_token_leeway` (Number) *Early Access Property* Grace period for token rotation, required with grant types refresh_token
 - `refresh_token_rotation` (String) *Early Access Property* Refresh token rotation behavior, required with grant types refresh_token
 - `response_types` (Set of String) List of OAuth 2.0 response type strings. Valid values are any combination of: `code`, `token`, and `id_token`.
+- `skip_authentication_policy` (Boolean) When set to true, the provider will not assign or read the authentication policy for this application. This can be useful when the caller lacks the permissions to read or manage policies, or to reduce API calls against the `/api/v1/apps` rate limit. It is required for catalog (`preconfigured_app`) applications that do not allow policy re-assignment, such as `macos_platform_sso`; without it, creation fails with `Policy re-assignment for "Platform Single Sign-On for macOS" application is not allowed` and the resource is left tainted. Cannot be combined with `authentication_policy`. Default is `false`.
 - `status` (String) Status of application. By default, it is `ACTIVE`
 - `timeouts` (Block, Optional) (see [below for nested schema](#nestedblock--timeouts))
 - `token_endpoint_auth_method` (String) Requested authentication method for the token endpoint, valid values include:  'client_secret_basic', 'client_secret_post', 'client_secret_jwt', 'private_key_jwt', 'none', etc.
