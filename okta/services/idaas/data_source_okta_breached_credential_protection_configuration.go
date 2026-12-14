@@ -65,7 +65,6 @@ func (d *breachedCredentialProtectionConfigurationDataSource) Schema(_ context.C
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
 				MarkdownDescription: "Unique identifier of the breached_credential_protection_configuration.",
-				Optional:            true,
 				Computed:            true,
 			},
 		},
