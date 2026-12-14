@@ -79,7 +79,7 @@ func (d *campaignDataSource) Schema(ctx context.Context, req datasource.SchemaRe
 			},
 			"status": schema.StringAttribute{
 				Computed:    true,
-				Description: "The status of the campaign.",
+				Description: "The status of the campaign. One of `SCHEDULED`, `LAUNCHING`, `ACTIVE`, `COMPLETED`, `DELETED`, `ERROR`, `STAGING_ELIGIBLE`, `STAGING_IN_PROGRESS`, `STAGING_READY`, `STAGING_FAILED` or `STAGING_OUTDATED`. The `STAGING_*` values apply to campaigns using Campaign Staging.",
 			},
 			"campaign_type": schema.StringAttribute{
 				Computed:    true,
