@@ -716,6 +716,15 @@ func (r *policyDeviceAssuranceWindowsResource) Create(ctx context.Context, req r
 			nestedItem := okta.NewOSVersionConstraintWithDefaults()
 			if item.DynamicVersionRequirement != nil {
 				innerDynamicVersionRequirement := okta.NewOSVersionConstraintDynamicVersionRequirementWithDefaults()
+				if !item.DynamicVersionRequirement.Type.IsNull() && !item.DynamicVersionRequirement.Type.IsUnknown() {
+					innerDynamicVersionRequirement.SetType(item.DynamicVersionRequirement.Type.ValueString())
+				}
+				if !item.DynamicVersionRequirement.DistanceFromLatestMajor.IsNull() && !item.DynamicVersionRequirement.DistanceFromLatestMajor.IsUnknown() {
+					innerDynamicVersionRequirement.SetDistanceFromLatestMajor(int32(item.DynamicVersionRequirement.DistanceFromLatestMajor.ValueInt64()))
+				}
+				if !item.DynamicVersionRequirement.LatestSecurityPatch.IsNull() && !item.DynamicVersionRequirement.LatestSecurityPatch.IsUnknown() {
+					innerDynamicVersionRequirement.SetLatestSecurityPatch(item.DynamicVersionRequirement.LatestSecurityPatch.ValueBool())
+				}
 				nestedItem.SetDynamicVersionRequirement(*innerDynamicVersionRequirement)
 			}
 			if !item.MajorVersionConstraint.IsNull() && !item.MajorVersionConstraint.IsUnknown() {
@@ -1125,6 +1134,15 @@ func (r *policyDeviceAssuranceWindowsResource) Update(ctx context.Context, req r
 			nestedItem := okta.NewOSVersionConstraintWithDefaults()
 			if item.DynamicVersionRequirement != nil {
 				innerDynamicVersionRequirement := okta.NewOSVersionConstraintDynamicVersionRequirementWithDefaults()
+				if !item.DynamicVersionRequirement.Type.IsNull() && !item.DynamicVersionRequirement.Type.IsUnknown() {
+					innerDynamicVersionRequirement.SetType(item.DynamicVersionRequirement.Type.ValueString())
+				}
+				if !item.DynamicVersionRequirement.DistanceFromLatestMajor.IsNull() && !item.DynamicVersionRequirement.DistanceFromLatestMajor.IsUnknown() {
+					innerDynamicVersionRequirement.SetDistanceFromLatestMajor(int32(item.DynamicVersionRequirement.DistanceFromLatestMajor.ValueInt64()))
+				}
+				if !item.DynamicVersionRequirement.LatestSecurityPatch.IsNull() && !item.DynamicVersionRequirement.LatestSecurityPatch.IsUnknown() {
+					innerDynamicVersionRequirement.SetLatestSecurityPatch(item.DynamicVersionRequirement.LatestSecurityPatch.ValueBool())
+				}
 				nestedItem.SetDynamicVersionRequirement(*innerDynamicVersionRequirement)
 			}
 			if !item.MajorVersionConstraint.IsNull() && !item.MajorVersionConstraint.IsUnknown() {
