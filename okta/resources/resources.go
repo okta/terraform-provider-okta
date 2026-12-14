@@ -159,6 +159,7 @@ const (
 	OktaIDaaSSessionViolationPolicyRule               = "okta_session_violation_policy_rule"
 	OktaGovernanceCampaign                            = "okta_campaign"
 	OktaGovernanceCollection                          = "okta_collection"
+	OktaGovernanceCollections                         = "okta_collections"
 	OktaGovernanceCollectionAssignment                = "okta_collection_assignment"
 	OktaGovernanceCollectionAssignments               = "okta_collection_assignments"
 	OktaGovernanceCollectionResource                  = "okta_collection_resource"

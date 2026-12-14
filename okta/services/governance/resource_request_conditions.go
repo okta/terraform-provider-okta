@@ -548,7 +548,13 @@ func (r *requestConditionsResource) updateCondition(ctx context.Context, resourc
 	data := c.toResourceModel(resourceId)
 	data.Priority = types.Int32Value(rank)
 
-	apiCondition, _, err := client.UpdateResourceRequestConditionV2(ctx, resourceId, id).RequestConditionPatchable(createRequestConditionPatch(data)).Execute()
+	patch := createRequestConditionPatch(data)
+	// Send an explicit null when the block was removed from config: omitting the field leaves the
+	// previous duration in place on Okta (see issue #3052).
+	if data.AccessDurationSettings == nil {
+		patch.SetAccessDurationSettingsNil()
+	}
+	apiCondition, _, err := client.UpdateResourceRequestConditionV2(ctx, resourceId, id).RequestConditionPatchable(patch).Execute()
 	if err != nil {
 		diags.AddError("Error updating Request condition",
 			fmt.Sprintf("Could not update request condition %q: %s", c.Name.ValueString(), err.Error()))
