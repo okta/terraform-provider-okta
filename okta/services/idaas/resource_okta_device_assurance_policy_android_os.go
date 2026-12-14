@@ -170,9 +170,6 @@ func (r *policyDeviceAssuranceAndroidResource) Schema(_ context.Context, _ resou
 			"last_updated_by": schema.StringAttribute{
 				Description: "LastUpdatedBy",
 				Computed:    true,
-				PlanModifiers: []planmodifier.String{
-					stringplanmodifier.UseStateForUnknown(),
-				},
 			},
 			"name": schema.StringAttribute{
 				Description: "Display name of the device assurance policy",
@@ -371,7 +368,11 @@ func (r *policyDeviceAssuranceAndroidResource) Read(ctx context.Context, req res
 		}
 		if state.GracePeriod == nil || !state.GracePeriod.Expiry.IsNull() {
 			if expiryRaw, ok := gracePeriodRaw0.GetExpiryOk(); ok && expiryRaw.String != nil {
-				gracePeriodModel0.Expiry = types.StringValue(*expiryRaw.String)
+				priorExpiry := ""
+				if state.GracePeriod != nil {
+					priorExpiry = state.GracePeriod.Expiry.ValueString()
+				}
+				gracePeriodModel0.Expiry = types.StringValue(utils.PreferPriorExpiry(priorExpiry, *expiryRaw.String))
 			} else {
 				gracePeriodModel0.Expiry = types.StringNull()
 			}
@@ -464,8 +465,16 @@ func (r *policyDeviceAssuranceAndroidResource) Read(ctx context.Context, req res
 		}
 		if devicePostureIdPRaw1, ok := thirdPartySignalProvidersRaw0.GetDevicePostureIdPOk(); ok && devicePostureIdPRaw1 != nil {
 			devicePostureIdPModel1 := &PolicyDeviceAssuranceAndroidModelThirdPartySignalProvidersModelDevicePostureIdPModel{}
-			devicePostureIdPModel1.Compliant = types.BoolValue(devicePostureIdPRaw1.GetCompliant())
-			devicePostureIdPModel1.Managed = types.BoolValue(devicePostureIdPRaw1.GetManaged())
+			if v, ok := devicePostureIdPRaw1.GetCompliantOk(); ok && v != nil {
+				devicePostureIdPModel1.Compliant = types.BoolValue(*v)
+			} else {
+				devicePostureIdPModel1.Compliant = types.BoolNull()
+			}
+			if v, ok := devicePostureIdPRaw1.GetManagedOk(); ok && v != nil {
+				devicePostureIdPModel1.Managed = types.BoolValue(*v)
+			} else {
+				devicePostureIdPModel1.Managed = types.BoolNull()
+			}
 			thirdPartySignalProvidersModel0.DevicePostureIdP = devicePostureIdPModel1
 		}
 		state.ThirdPartySignalProviders = thirdPartySignalProvidersModel0
@@ -636,7 +645,7 @@ func (r *policyDeviceAssuranceAndroidResource) Create(ctx context.Context, req r
 		}
 		if !plan.GracePeriod.Expiry.IsNull() {
 			if expiryRaw, ok := gracePeriodRaw0.GetExpiryOk(); ok && expiryRaw.String != nil {
-				gracePeriodModel0.Expiry = types.StringValue(*expiryRaw.String)
+				gracePeriodModel0.Expiry = types.StringValue(utils.PreferPriorExpiry(plan.GracePeriod.Expiry.ValueString(), *expiryRaw.String))
 			} else {
 				gracePeriodModel0.Expiry = types.StringNull()
 			}
@@ -729,8 +738,16 @@ func (r *policyDeviceAssuranceAndroidResource) Create(ctx context.Context, req r
 		}
 		if devicePostureIdPRaw1, ok := thirdPartySignalProvidersRaw0.GetDevicePostureIdPOk(); ok && devicePostureIdPRaw1 != nil {
 			devicePostureIdPModel1 := &PolicyDeviceAssuranceAndroidModelThirdPartySignalProvidersModelDevicePostureIdPModel{}
-			devicePostureIdPModel1.Compliant = types.BoolValue(devicePostureIdPRaw1.GetCompliant())
-			devicePostureIdPModel1.Managed = types.BoolValue(devicePostureIdPRaw1.GetManaged())
+			if v, ok := devicePostureIdPRaw1.GetCompliantOk(); ok && v != nil {
+				devicePostureIdPModel1.Compliant = types.BoolValue(*v)
+			} else {
+				devicePostureIdPModel1.Compliant = types.BoolNull()
+			}
+			if v, ok := devicePostureIdPRaw1.GetManagedOk(); ok && v != nil {
+				devicePostureIdPModel1.Managed = types.BoolValue(*v)
+			} else {
+				devicePostureIdPModel1.Managed = types.BoolNull()
+			}
 			thirdPartySignalProvidersModel0.DevicePostureIdP = devicePostureIdPModel1
 		}
 		plan.ThirdPartySignalProviders = thirdPartySignalProvidersModel0
@@ -940,7 +957,7 @@ func (r *policyDeviceAssuranceAndroidResource) Update(ctx context.Context, req r
 		}
 		if !plan.GracePeriod.Expiry.IsNull() {
 			if expiryRaw, ok := gracePeriodRaw0.GetExpiryOk(); ok && expiryRaw.String != nil {
-				gracePeriodModel0.Expiry = types.StringValue(*expiryRaw.String)
+				gracePeriodModel0.Expiry = types.StringValue(utils.PreferPriorExpiry(plan.GracePeriod.Expiry.ValueString(), *expiryRaw.String))
 			} else {
 				gracePeriodModel0.Expiry = types.StringNull()
 			}
@@ -1033,8 +1050,16 @@ func (r *policyDeviceAssuranceAndroidResource) Update(ctx context.Context, req r
 		}
 		if devicePostureIdPRaw1, ok := thirdPartySignalProvidersRaw0.GetDevicePostureIdPOk(); ok && devicePostureIdPRaw1 != nil {
 			devicePostureIdPModel1 := &PolicyDeviceAssuranceAndroidModelThirdPartySignalProvidersModelDevicePostureIdPModel{}
-			devicePostureIdPModel1.Compliant = types.BoolValue(devicePostureIdPRaw1.GetCompliant())
-			devicePostureIdPModel1.Managed = types.BoolValue(devicePostureIdPRaw1.GetManaged())
+			if v, ok := devicePostureIdPRaw1.GetCompliantOk(); ok && v != nil {
+				devicePostureIdPModel1.Compliant = types.BoolValue(*v)
+			} else {
+				devicePostureIdPModel1.Compliant = types.BoolNull()
+			}
+			if v, ok := devicePostureIdPRaw1.GetManagedOk(); ok && v != nil {
+				devicePostureIdPModel1.Managed = types.BoolValue(*v)
+			} else {
+				devicePostureIdPModel1.Managed = types.BoolNull()
+			}
 			thirdPartySignalProvidersModel0.DevicePostureIdP = devicePostureIdPModel1
 		}
 		state.ThirdPartySignalProviders = thirdPartySignalProvidersModel0
