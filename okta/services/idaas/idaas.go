@@ -181,6 +181,9 @@ func FWProviderResources() []func() resource.Resource {
 		newZoneIpResource,
 		newZoneDynamicResource,
 		newZoneDynamicV2Resource,
+		NewBotProtectionResource,
+		NewAppInterclientTrustResource,
+		NewBrandSignOutPageResource,
 		NewBreachedCredentialProtectionResource,
 	}
 	// Wrap all resources with SafeResource for panic recovery
@@ -256,6 +259,10 @@ func FWProviderDataSources() []func() datasource.DataSource {
 		newZoneDynamicDataSource,
 		newZoneDynamicV2DataSource,
 		NewTrustedOriginDataSource,
+		NewBotProtectionConfigurationDataSource,
+		NewAppsInterclientTargetAppDataSource,
+		NewAppsInterclientAllowedAppDataSource,
+		NewBrandsPagesSignOutCustomizedDataSource,
 		NewBreachedCredentialProtectionConfigurationDataSource,
 	}
 }
