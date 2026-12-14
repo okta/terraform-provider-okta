@@ -13,7 +13,7 @@ resource "okta_authenticator_aaguid" "test" {
   }
 }
 
-data "okta_authenticators_aaguid" "test" {
+data "okta_authenticator_aaguid" "test" {
   authenticator_id = okta_authenticator_aaguid.test.authenticator_id
   id               = okta_authenticator_aaguid.test.aaguid
 }

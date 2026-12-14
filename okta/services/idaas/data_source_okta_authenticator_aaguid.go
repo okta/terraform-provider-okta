@@ -27,50 +27,50 @@ import (
 )
 
 var (
-	_ datasource.DataSource              = &authenticatorsAaguidDataSource{}
-	_ datasource.DataSourceWithConfigure = &authenticatorsAaguidDataSource{}
+	_ datasource.DataSource              = &authenticatorAaguidDataSource{}
+	_ datasource.DataSourceWithConfigure = &authenticatorAaguidDataSource{}
 )
 
-// AuthenticatorsAaguidDataSource defines the data source implementation.
-type authenticatorsAaguidDataSource struct {
+// AuthenticatorAaguidDataSource defines the data source implementation.
+type authenticatorAaguidDataSource struct {
 	Config *config.Config
 }
 
-// AuthenticatorsAaguidDataSourceModel describes the data source data model.
-type authenticatorsAaguidDataSourceModel struct {
-	ID                           types.String                                                          `tfsdk:"id"`
-	AuthenticatorId              types.String                                                          `tfsdk:"authenticator_id"`
-	Aaguid                       types.String                                                          `tfsdk:"aaguid"`
-	AttestationRootCertificates  types.List                                                            `tfsdk:"attestation_root_certificates"`
-	AuthenticatorCharacteristics *AuthenticatorsAaguidDataSourceModelAuthenticatorCharacteristicsModel `tfsdk:"authenticator_characteristics"`
-	Name                         types.String                                                          `tfsdk:"name"`
+// AuthenticatorAaguidDataSourceModel describes the data source data model.
+type authenticatorAaguidDataSourceModel struct {
+	ID                           types.String                                                         `tfsdk:"id"`
+	AuthenticatorId              types.String                                                         `tfsdk:"authenticator_id"`
+	Aaguid                       types.String                                                         `tfsdk:"aaguid"`
+	AttestationRootCertificates  types.List                                                           `tfsdk:"attestation_root_certificates"`
+	AuthenticatorCharacteristics *AuthenticatorAaguidDataSourceModelAuthenticatorCharacteristicsModel `tfsdk:"authenticator_characteristics"`
+	Name                         types.String                                                         `tfsdk:"name"`
 }
 
-// AuthenticatorsAaguidDataSourceModelAuthenticatorCharacteristicsModel is the nested model for authenticator_characteristics.
-type AuthenticatorsAaguidDataSourceModelAuthenticatorCharacteristicsModel struct {
+// AuthenticatorAaguidDataSourceModelAuthenticatorCharacteristicsModel is the nested model for authenticator_characteristics.
+type AuthenticatorAaguidDataSourceModelAuthenticatorCharacteristicsModel struct {
 	FipsCompliant     types.Bool `tfsdk:"fips_compliant"`
 	HardwareProtected types.Bool `tfsdk:"hardware_protected"`
 	PlatformAttached  types.Bool `tfsdk:"platform_attached"`
 }
 
-func NewAuthenticatorsAaguidDataSource() datasource.DataSource {
-	return &authenticatorsAaguidDataSource{}
+func NewAuthenticatorAaguidDataSource() datasource.DataSource {
+	return &authenticatorAaguidDataSource{}
 }
 
-func (d *authenticatorsAaguidDataSource) Metadata(_ context.Context, req datasource.MetadataRequest, resp *datasource.MetadataResponse) {
-	resp.TypeName = req.ProviderTypeName + "_authenticators_aaguid"
+func (d *authenticatorAaguidDataSource) Metadata(_ context.Context, req datasource.MetadataRequest, resp *datasource.MetadataResponse) {
+	resp.TypeName = req.ProviderTypeName + "_authenticator_aaguid"
 }
 
-func (d *authenticatorsAaguidDataSource) Configure(_ context.Context, req datasource.ConfigureRequest, resp *datasource.ConfigureResponse) {
+func (d *authenticatorAaguidDataSource) Configure(_ context.Context, req datasource.ConfigureRequest, resp *datasource.ConfigureResponse) {
 	d.Config = dataSourceConfiguration(req, resp)
 }
 
-func (d *authenticatorsAaguidDataSource) Schema(_ context.Context, _ datasource.SchemaRequest, resp *datasource.SchemaResponse) {
+func (d *authenticatorAaguidDataSource) Schema(_ context.Context, _ datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
 		MarkdownDescription: "Retrieves a custom AAGUID",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
-				MarkdownDescription: "Unique identifier of the authenticators_aaguid.",
+				MarkdownDescription: "Unique identifier of the authenticator_aaguid.",
 				Required:            true,
 			},
 			"authenticator_id": schema.StringAttribute{
@@ -113,8 +113,8 @@ func (d *authenticatorsAaguidDataSource) Schema(_ context.Context, _ datasource.
 	}
 }
 
-func (d *authenticatorsAaguidDataSource) Read(ctx context.Context, req datasource.ReadRequest, resp *datasource.ReadResponse) {
-	var state authenticatorsAaguidDataSourceModel
+func (d *authenticatorAaguidDataSource) Read(ctx context.Context, req datasource.ReadRequest, resp *datasource.ReadResponse) {
+	var state authenticatorAaguidDataSourceModel
 
 	resp.Diagnostics.Append(req.Config.Get(ctx, &state)...)
 	if resp.Diagnostics.HasError() {
@@ -127,10 +127,10 @@ func (d *authenticatorsAaguidDataSource) Read(ctx context.Context, req datasourc
 	result, httpResp, err := client.AuthenticatorAPI.GetCustomAAGUID(ctx, authenticatorId, id).Execute()
 	if err != nil {
 		if IsNotFound(httpResp) {
-			resp.Diagnostics.AddError("Not Found", "authenticators_aaguid with the given ID was not found.")
+			resp.Diagnostics.AddError("Not Found", "authenticator_aaguid with the given ID was not found.")
 			return
 		}
-		resp.Diagnostics.AddError("Error reading authenticators_aaguid", err.Error())
+		resp.Diagnostics.AddError("Error reading authenticator_aaguid", err.Error())
 		return
 	}
 	state.ID = types.StringValue(string(result.GetAaguid()))
@@ -150,12 +150,12 @@ func (d *authenticatorsAaguidDataSource) Read(ctx context.Context, req datasourc
 	}
 	state.Name = types.StringValue(string(result.GetName()))
 	if authenticatorCharacteristicsRaw0, ok := result.GetAuthenticatorCharacteristicsOk(); ok && authenticatorCharacteristicsRaw0 != nil {
-		authenticatorCharacteristicsModel0 := &AuthenticatorsAaguidDataSourceModelAuthenticatorCharacteristicsModel{}
+		authenticatorCharacteristicsModel0 := &AuthenticatorAaguidDataSourceModelAuthenticatorCharacteristicsModel{}
 		// authenticatorCharacteristicsModel0 is the new block, built from the API response. authenticatorCharacteristicsPrior0 is the prior
 		// plan/state block, read-only: a non-null field there means the user manages it, so
 		// the API value is taken; otherwise the prior value is kept. When the block is absent
 		// it stays an empty, all-null model so it is never nil (OKTA-1129669).
-		authenticatorCharacteristicsPrior0 := &AuthenticatorsAaguidDataSourceModelAuthenticatorCharacteristicsModel{}
+		authenticatorCharacteristicsPrior0 := &AuthenticatorAaguidDataSourceModelAuthenticatorCharacteristicsModel{}
 		if state.AuthenticatorCharacteristics != nil {
 			authenticatorCharacteristicsPrior0 = state.AuthenticatorCharacteristics
 			*authenticatorCharacteristicsModel0 = *authenticatorCharacteristicsPrior0 // keep fields the reader below does not map

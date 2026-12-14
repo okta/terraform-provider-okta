@@ -6,10 +6,10 @@ interactions:
         proto: HTTP/1.1
         proto_major: 1
         proto_minor: 1
-        content_length: 158
+        content_length: 749
         host: oie-00.dne-okta.com
         body: |
-            {"aaguid":"ac0c0000-0000-4000-8000-003244827903","authenticatorCharacteristics":{"fipsCompliant":false,"hardwareProtected":true},"name":"testAcc_3244827903"}
+            {"aaguid":"ac0c0000-0000-4000-8000-003244827903","attestationRootCertificates":[{"x5c":"MIIBlTCCATugAwIBAgIUfEVYW/9Fb9WdTEUkJw1G9ZJfw6kwCgYIKoZIzj0EAwIwIDEeMBwGA1UEAwwVdGYtYWFndWlkLXRlc3Qtcm9vdC0xMB4XDTI2MTIxNDA0MDczMloXDTI3MTIxNDA0MDczMlowIDEeMBwGA1UEAwwVdGYtYWFndWlkLXRlc3Qtcm9vdC0xMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE+aIeW7bFoixiTUcakjo2QscSOd6aj8lm3D8kzfgnWpIsQ7uv9y5M0B6ej1P2Acx2JGkObHkARVMtLnBskcCLcaNTMFEwHQYDVR0OBBYEFLgOapwz5aSWeHfGJLCLZuVa4oh7MB8GA1UdIwQYMBaAFLgOapwz5aSWeHfGJLCLZuVa4oh7MA8GA1UdEwEB/wQFMAMBAf8wCgYIKoZIzj0EAwIDSAAwRQIhAL1xA6T7ItR9vnxb0FYjkkbIbZIq4bXhgOfssNCEdVT7AiBM0xqam8Ci7T2s2amH24yFcHiIH4EiooIuoBRtBWqgrA=="}],"authenticatorCharacteristics":{"fipsCompliant":false,"hardwareProtected":true},"name":"testAcc_3244827903"}
         headers:
             Accept:
                 - application/json
@@ -24,19 +24,19 @@ interactions:
         proto_major: 2
         proto_minor: 0
         content_length: -1
-        body: '{"aaguid":"ac0c0000-0000-4000-8000-003244827903","name":"testAcc_3244827903","authenticatorCharacteristics":{"hardwareProtected":true}}'
+        body: '{"aaguid":"ac0c0000-0000-4000-8000-003244827903","name":"testAcc_3244827903","authenticatorCharacteristics":{"hardwareProtected":true},"attestationRootCertificates":[{"x5c":"MIIBlTCCATugAwIBAgIUfEVYW/9Fb9WdTEUkJw1G9ZJfw6kwCgYIKoZIzj0EAwIwIDEeMBwGA1UEAwwVdGYtYWFndWlkLXRlc3Qtcm9vdC0xMB4XDTI2MTIxNDA0MDczMloXDTI3MTIxNDA0MDczMlowIDEeMBwGA1UEAwwVdGYtYWFndWlkLXRlc3Qtcm9vdC0xMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE+aIeW7bFoixiTUcakjo2QscSOd6aj8lm3D8kzfgnWpIsQ7uv9y5M0B6ej1P2Acx2JGkObHkARVMtLnBskcCLcaNTMFEwHQYDVR0OBBYEFLgOapwz5aSWeHfGJLCLZuVa4oh7MB8GA1UdIwQYMBaAFLgOapwz5aSWeHfGJLCLZuVa4oh7MA8GA1UdEwEB/wQFMAMBAf8wCgYIKoZIzj0EAwIDSAAwRQIhAL1xA6T7ItR9vnxb0FYjkkbIbZIq4bXhgOfssNCEdVT7AiBM0xqam8Ci7T2s2amH24yFcHiIH4EiooIuoBRtBWqgrA=="}]}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Fri, 04 Dec 2026 10:02:22 GMT
+                - Mon, 14 Dec 2026 04:20:40 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 201 Created
         code: 201
-        duration: 1.174950084s
+        duration: 1.2158265s
     - id: 1
       request:
         proto: HTTP/1.1
@@ -57,19 +57,19 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"aaguid":"ac0c0000-0000-4000-8000-003244827903","name":"testAcc_3244827903","authenticatorCharacteristics":{"hardwareProtected":true},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/authenticators/autnkwfhsqrzkCZYL1d7/aaguids/ac0c0000-0000-4000-8000-003244827903","hints":{"allow":["GET","PUT","DELETE"]}}}}'
+        body: '{"aaguid":"ac0c0000-0000-4000-8000-003244827903","name":"testAcc_3244827903","authenticatorCharacteristics":{"hardwareProtected":true},"attestationRootCertificates":[{"x5c":"MIIBlTCCATugAwIBAgIUfEVYW/9Fb9WdTEUkJw1G9ZJfw6kwCgYIKoZIzj0EAwIwIDEeMBwGA1UEAwwVdGYtYWFndWlkLXRlc3Qtcm9vdC0xMB4XDTI2MTIxNDA0MDczMloXDTI3MTIxNDA0MDczMlowIDEeMBwGA1UEAwwVdGYtYWFndWlkLXRlc3Qtcm9vdC0xMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE+aIeW7bFoixiTUcakjo2QscSOd6aj8lm3D8kzfgnWpIsQ7uv9y5M0B6ej1P2Acx2JGkObHkARVMtLnBskcCLcaNTMFEwHQYDVR0OBBYEFLgOapwz5aSWeHfGJLCLZuVa4oh7MB8GA1UdIwQYMBaAFLgOapwz5aSWeHfGJLCLZuVa4oh7MA8GA1UdEwEB/wQFMAMBAf8wCgYIKoZIzj0EAwIDSAAwRQIhAL1xA6T7ItR9vnxb0FYjkkbIbZIq4bXhgOfssNCEdVT7AiBM0xqam8Ci7T2s2amH24yFcHiIH4EiooIuoBRtBWqgrA==","x5t":"FbmiY+pKQnnyWiPdOcqLXIHnKDm/c7c4uyBSHLmKdSw=","iss":"CN=tf-aaguid-test-root-1","exp":"2027-12-14T04:07:32.000Z"}],"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/authenticators/autnkwfhsqrzkCZYL1d7/aaguids/ac0c0000-0000-4000-8000-003244827903","hints":{"allow":["GET","PUT","DELETE"]}}}}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Fri, 04 Dec 2026 10:02:23 GMT
+                - Mon, 14 Dec 2026 04:20:41 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.136959042s
+        duration: 1.124773167s
     - id: 2
       request:
         proto: HTTP/1.1
@@ -90,19 +90,19 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"aaguid":"ac0c0000-0000-4000-8000-003244827903","name":"testAcc_3244827903","authenticatorCharacteristics":{"hardwareProtected":true},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/authenticators/autnkwfhsqrzkCZYL1d7/aaguids/ac0c0000-0000-4000-8000-003244827903","hints":{"allow":["GET","PUT","DELETE"]}}}}'
+        body: '{"aaguid":"ac0c0000-0000-4000-8000-003244827903","name":"testAcc_3244827903","authenticatorCharacteristics":{"hardwareProtected":true},"attestationRootCertificates":[{"x5c":"MIIBlTCCATugAwIBAgIUfEVYW/9Fb9WdTEUkJw1G9ZJfw6kwCgYIKoZIzj0EAwIwIDEeMBwGA1UEAwwVdGYtYWFndWlkLXRlc3Qtcm9vdC0xMB4XDTI2MTIxNDA0MDczMloXDTI3MTIxNDA0MDczMlowIDEeMBwGA1UEAwwVdGYtYWFndWlkLXRlc3Qtcm9vdC0xMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE+aIeW7bFoixiTUcakjo2QscSOd6aj8lm3D8kzfgnWpIsQ7uv9y5M0B6ej1P2Acx2JGkObHkARVMtLnBskcCLcaNTMFEwHQYDVR0OBBYEFLgOapwz5aSWeHfGJLCLZuVa4oh7MB8GA1UdIwQYMBaAFLgOapwz5aSWeHfGJLCLZuVa4oh7MA8GA1UdEwEB/wQFMAMBAf8wCgYIKoZIzj0EAwIDSAAwRQIhAL1xA6T7ItR9vnxb0FYjkkbIbZIq4bXhgOfssNCEdVT7AiBM0xqam8Ci7T2s2amH24yFcHiIH4EiooIuoBRtBWqgrA==","x5t":"FbmiY+pKQnnyWiPdOcqLXIHnKDm/c7c4uyBSHLmKdSw=","iss":"CN=tf-aaguid-test-root-1","exp":"2027-12-14T04:07:32.000Z"}],"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/authenticators/autnkwfhsqrzkCZYL1d7/aaguids/ac0c0000-0000-4000-8000-003244827903","hints":{"allow":["GET","PUT","DELETE"]}}}}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Fri, 04 Dec 2026 10:02:25 GMT
+                - Mon, 14 Dec 2026 04:20:43 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.12469475s
+        duration: 1.129046208s
     - id: 3
       request:
         proto: HTTP/1.1
@@ -123,19 +123,19 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"aaguid":"ac0c0000-0000-4000-8000-003244827903","name":"testAcc_3244827903","authenticatorCharacteristics":{"hardwareProtected":true},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/authenticators/autnkwfhsqrzkCZYL1d7/aaguids/ac0c0000-0000-4000-8000-003244827903","hints":{"allow":["GET","PUT","DELETE"]}}}}'
+        body: '{"aaguid":"ac0c0000-0000-4000-8000-003244827903","name":"testAcc_3244827903","authenticatorCharacteristics":{"hardwareProtected":true},"attestationRootCertificates":[{"x5c":"MIIBlTCCATugAwIBAgIUfEVYW/9Fb9WdTEUkJw1G9ZJfw6kwCgYIKoZIzj0EAwIwIDEeMBwGA1UEAwwVdGYtYWFndWlkLXRlc3Qtcm9vdC0xMB4XDTI2MTIxNDA0MDczMloXDTI3MTIxNDA0MDczMlowIDEeMBwGA1UEAwwVdGYtYWFndWlkLXRlc3Qtcm9vdC0xMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE+aIeW7bFoixiTUcakjo2QscSOd6aj8lm3D8kzfgnWpIsQ7uv9y5M0B6ej1P2Acx2JGkObHkARVMtLnBskcCLcaNTMFEwHQYDVR0OBBYEFLgOapwz5aSWeHfGJLCLZuVa4oh7MB8GA1UdIwQYMBaAFLgOapwz5aSWeHfGJLCLZuVa4oh7MA8GA1UdEwEB/wQFMAMBAf8wCgYIKoZIzj0EAwIDSAAwRQIhAL1xA6T7ItR9vnxb0FYjkkbIbZIq4bXhgOfssNCEdVT7AiBM0xqam8Ci7T2s2amH24yFcHiIH4EiooIuoBRtBWqgrA==","x5t":"FbmiY+pKQnnyWiPdOcqLXIHnKDm/c7c4uyBSHLmKdSw=","iss":"CN=tf-aaguid-test-root-1","exp":"2027-12-14T04:07:32.000Z"}],"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/authenticators/autnkwfhsqrzkCZYL1d7/aaguids/ac0c0000-0000-4000-8000-003244827903","hints":{"allow":["GET","PUT","DELETE"]}}}}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Fri, 04 Dec 2026 10:02:26 GMT
+                - Mon, 14 Dec 2026 04:20:44 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.123538083s
+        duration: 1.135714333s
     - id: 4
       request:
         proto: HTTP/1.1
@@ -156,28 +156,28 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"aaguid":"ac0c0000-0000-4000-8000-003244827903","name":"testAcc_3244827903","authenticatorCharacteristics":{"hardwareProtected":true},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/authenticators/autnkwfhsqrzkCZYL1d7/aaguids/ac0c0000-0000-4000-8000-003244827903","hints":{"allow":["GET","PUT","DELETE"]}}}}'
+        body: '{"aaguid":"ac0c0000-0000-4000-8000-003244827903","name":"testAcc_3244827903","authenticatorCharacteristics":{"hardwareProtected":true},"attestationRootCertificates":[{"x5c":"MIIBlTCCATugAwIBAgIUfEVYW/9Fb9WdTEUkJw1G9ZJfw6kwCgYIKoZIzj0EAwIwIDEeMBwGA1UEAwwVdGYtYWFndWlkLXRlc3Qtcm9vdC0xMB4XDTI2MTIxNDA0MDczMloXDTI3MTIxNDA0MDczMlowIDEeMBwGA1UEAwwVdGYtYWFndWlkLXRlc3Qtcm9vdC0xMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE+aIeW7bFoixiTUcakjo2QscSOd6aj8lm3D8kzfgnWpIsQ7uv9y5M0B6ej1P2Acx2JGkObHkARVMtLnBskcCLcaNTMFEwHQYDVR0OBBYEFLgOapwz5aSWeHfGJLCLZuVa4oh7MB8GA1UdIwQYMBaAFLgOapwz5aSWeHfGJLCLZuVa4oh7MA8GA1UdEwEB/wQFMAMBAf8wCgYIKoZIzj0EAwIDSAAwRQIhAL1xA6T7ItR9vnxb0FYjkkbIbZIq4bXhgOfssNCEdVT7AiBM0xqam8Ci7T2s2amH24yFcHiIH4EiooIuoBRtBWqgrA==","x5t":"FbmiY+pKQnnyWiPdOcqLXIHnKDm/c7c4uyBSHLmKdSw=","iss":"CN=tf-aaguid-test-root-1","exp":"2027-12-14T04:07:32.000Z"}],"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/authenticators/autnkwfhsqrzkCZYL1d7/aaguids/ac0c0000-0000-4000-8000-003244827903","hints":{"allow":["GET","PUT","DELETE"]}}}}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Fri, 04 Dec 2026 10:02:28 GMT
+                - Mon, 14 Dec 2026 04:20:45 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.135429209s
+        duration: 1.151229667s
     - id: 5
       request:
         proto: HTTP/1.1
         proto_major: 1
         proto_minor: 1
-        content_length: 165
+        content_length: 756
         host: oie-00.dne-okta.com
         body: |
-            {"aaguid":"ac0c0000-0000-4000-8000-003244827903","authenticatorCharacteristics":{"fipsCompliant":true,"hardwareProtected":true},"name":"testAcc_3244827903 Updated"}
+            {"aaguid":"ac0c0000-0000-4000-8000-003244827903","attestationRootCertificates":[{"x5c":"MIIBlTCCATugAwIBAgIUOLwHeCEpIlRd7bQyTekpsKAir80wCgYIKoZIzj0EAwIwIDEeMBwGA1UEAwwVdGYtYWFndWlkLXRlc3Qtcm9vdC0yMB4XDTI2MTIxNDA0MDczMloXDTI3MTIxNDA0MDczMlowIDEeMBwGA1UEAwwVdGYtYWFndWlkLXRlc3Qtcm9vdC0yMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEyUE2I/4kTISjC2+gO+RANmznhnMhdduu39J7fZdv4kHqd1WiDP/nbiGG2HtLboZjFjOm+6fggve0t7xARTz63KNTMFEwHQYDVR0OBBYEFB2irsYMssLLryE3UtZI0CQoMRiJMB8GA1UdIwQYMBaAFB2irsYMssLLryE3UtZI0CQoMRiJMA8GA1UdEwEB/wQFMAMBAf8wCgYIKoZIzj0EAwIDSAAwRQIgHxNo+0EqEgxIu10YKU7Fdx5z74B4RU/gMsd5zphd7hUCIQDOuC6boZzs8RDyfFwCiPx22iNJhHS19Zn1XWgNpjSXuw=="}],"authenticatorCharacteristics":{"fipsCompliant":true,"hardwareProtected":true},"name":"testAcc_3244827903 Updated"}
         headers:
             Accept:
                 - application/json
@@ -193,19 +193,19 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"aaguid":"ac0c0000-0000-4000-8000-003244827903","name":"testAcc_3244827903 Updated","authenticatorCharacteristics":{"hardwareProtected":true,"fipsCompliant":true}}'
+        body: '{"aaguid":"ac0c0000-0000-4000-8000-003244827903","name":"testAcc_3244827903 Updated","authenticatorCharacteristics":{"hardwareProtected":true,"fipsCompliant":true},"attestationRootCertificates":[{"x5c":"MIIBlTCCATugAwIBAgIUOLwHeCEpIlRd7bQyTekpsKAir80wCgYIKoZIzj0EAwIwIDEeMBwGA1UEAwwVdGYtYWFndWlkLXRlc3Qtcm9vdC0yMB4XDTI2MTIxNDA0MDczMloXDTI3MTIxNDA0MDczMlowIDEeMBwGA1UEAwwVdGYtYWFndWlkLXRlc3Qtcm9vdC0yMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEyUE2I/4kTISjC2+gO+RANmznhnMhdduu39J7fZdv4kHqd1WiDP/nbiGG2HtLboZjFjOm+6fggve0t7xARTz63KNTMFEwHQYDVR0OBBYEFB2irsYMssLLryE3UtZI0CQoMRiJMB8GA1UdIwQYMBaAFB2irsYMssLLryE3UtZI0CQoMRiJMA8GA1UdEwEB/wQFMAMBAf8wCgYIKoZIzj0EAwIDSAAwRQIgHxNo+0EqEgxIu10YKU7Fdx5z74B4RU/gMsd5zphd7hUCIQDOuC6boZzs8RDyfFwCiPx22iNJhHS19Zn1XWgNpjSXuw=="}]}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Fri, 04 Dec 2026 10:02:29 GMT
+                - Mon, 14 Dec 2026 04:20:47 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.3178585s
+        duration: 1.151172333s
     - id: 6
       request:
         proto: HTTP/1.1
@@ -226,19 +226,19 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"aaguid":"ac0c0000-0000-4000-8000-003244827903","name":"testAcc_3244827903 Updated","authenticatorCharacteristics":{"hardwareProtected":true,"fipsCompliant":true},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/authenticators/autnkwfhsqrzkCZYL1d7/aaguids/ac0c0000-0000-4000-8000-003244827903","hints":{"allow":["GET","PUT","DELETE"]}}}}'
+        body: '{"aaguid":"ac0c0000-0000-4000-8000-003244827903","name":"testAcc_3244827903 Updated","authenticatorCharacteristics":{"hardwareProtected":true,"fipsCompliant":true},"attestationRootCertificates":[{"x5c":"MIIBlTCCATugAwIBAgIUOLwHeCEpIlRd7bQyTekpsKAir80wCgYIKoZIzj0EAwIwIDEeMBwGA1UEAwwVdGYtYWFndWlkLXRlc3Qtcm9vdC0yMB4XDTI2MTIxNDA0MDczMloXDTI3MTIxNDA0MDczMlowIDEeMBwGA1UEAwwVdGYtYWFndWlkLXRlc3Qtcm9vdC0yMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEyUE2I/4kTISjC2+gO+RANmznhnMhdduu39J7fZdv4kHqd1WiDP/nbiGG2HtLboZjFjOm+6fggve0t7xARTz63KNTMFEwHQYDVR0OBBYEFB2irsYMssLLryE3UtZI0CQoMRiJMB8GA1UdIwQYMBaAFB2irsYMssLLryE3UtZI0CQoMRiJMA8GA1UdEwEB/wQFMAMBAf8wCgYIKoZIzj0EAwIDSAAwRQIgHxNo+0EqEgxIu10YKU7Fdx5z74B4RU/gMsd5zphd7hUCIQDOuC6boZzs8RDyfFwCiPx22iNJhHS19Zn1XWgNpjSXuw==","x5t":"LHN7HYkEUBNDoPR5cJZdXGXbqgzuoLCrbdNmQj3byUc=","iss":"CN=tf-aaguid-test-root-2","exp":"2027-12-14T04:07:32.000Z"}],"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/authenticators/autnkwfhsqrzkCZYL1d7/aaguids/ac0c0000-0000-4000-8000-003244827903","hints":{"allow":["GET","PUT","DELETE"]}}}}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Fri, 04 Dec 2026 10:02:31 GMT
+                - Mon, 14 Dec 2026 04:20:49 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.104586042s
+        duration: 1.139131s
     - id: 7
       request:
         proto: HTTP/1.1
@@ -259,20 +259,53 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"aaguid":"ac0c0000-0000-4000-8000-003244827903","name":"testAcc_3244827903 Updated","authenticatorCharacteristics":{"hardwareProtected":true,"fipsCompliant":true},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/authenticators/autnkwfhsqrzkCZYL1d7/aaguids/ac0c0000-0000-4000-8000-003244827903","hints":{"allow":["GET","PUT","DELETE"]}}}}'
+        body: '{"aaguid":"ac0c0000-0000-4000-8000-003244827903","name":"testAcc_3244827903 Updated","authenticatorCharacteristics":{"hardwareProtected":true,"fipsCompliant":true},"attestationRootCertificates":[{"x5c":"MIIBlTCCATugAwIBAgIUOLwHeCEpIlRd7bQyTekpsKAir80wCgYIKoZIzj0EAwIwIDEeMBwGA1UEAwwVdGYtYWFndWlkLXRlc3Qtcm9vdC0yMB4XDTI2MTIxNDA0MDczMloXDTI3MTIxNDA0MDczMlowIDEeMBwGA1UEAwwVdGYtYWFndWlkLXRlc3Qtcm9vdC0yMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEyUE2I/4kTISjC2+gO+RANmznhnMhdduu39J7fZdv4kHqd1WiDP/nbiGG2HtLboZjFjOm+6fggve0t7xARTz63KNTMFEwHQYDVR0OBBYEFB2irsYMssLLryE3UtZI0CQoMRiJMB8GA1UdIwQYMBaAFB2irsYMssLLryE3UtZI0CQoMRiJMA8GA1UdEwEB/wQFMAMBAf8wCgYIKoZIzj0EAwIDSAAwRQIgHxNo+0EqEgxIu10YKU7Fdx5z74B4RU/gMsd5zphd7hUCIQDOuC6boZzs8RDyfFwCiPx22iNJhHS19Zn1XWgNpjSXuw==","x5t":"LHN7HYkEUBNDoPR5cJZdXGXbqgzuoLCrbdNmQj3byUc=","iss":"CN=tf-aaguid-test-root-2","exp":"2027-12-14T04:07:32.000Z"}],"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/authenticators/autnkwfhsqrzkCZYL1d7/aaguids/ac0c0000-0000-4000-8000-003244827903","hints":{"allow":["GET","PUT","DELETE"]}}}}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Fri, 04 Dec 2026 10:02:33 GMT
+                - Mon, 14 Dec 2026 04:20:50 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.267896958s
+        duration: 1.122886459s
     - id: 8
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/authenticators/autnkwfhsqrzkCZYL1d7/aaguids/ac0c0000-0000-4000-8000-003244827903
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"aaguid":"ac0c0000-0000-4000-8000-003244827903","name":"testAcc_3244827903 Updated","authenticatorCharacteristics":{"hardwareProtected":true,"fipsCompliant":true},"attestationRootCertificates":[{"x5c":"MIIBlTCCATugAwIBAgIUOLwHeCEpIlRd7bQyTekpsKAir80wCgYIKoZIzj0EAwIwIDEeMBwGA1UEAwwVdGYtYWFndWlkLXRlc3Qtcm9vdC0yMB4XDTI2MTIxNDA0MDczMloXDTI3MTIxNDA0MDczMlowIDEeMBwGA1UEAwwVdGYtYWFndWlkLXRlc3Qtcm9vdC0yMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEyUE2I/4kTISjC2+gO+RANmznhnMhdduu39J7fZdv4kHqd1WiDP/nbiGG2HtLboZjFjOm+6fggve0t7xARTz63KNTMFEwHQYDVR0OBBYEFB2irsYMssLLryE3UtZI0CQoMRiJMB8GA1UdIwQYMBaAFB2irsYMssLLryE3UtZI0CQoMRiJMA8GA1UdEwEB/wQFMAMBAf8wCgYIKoZIzj0EAwIDSAAwRQIgHxNo+0EqEgxIu10YKU7Fdx5z74B4RU/gMsd5zphd7hUCIQDOuC6boZzs8RDyfFwCiPx22iNJhHS19Zn1XWgNpjSXuw==","x5t":"LHN7HYkEUBNDoPR5cJZdXGXbqgzuoLCrbdNmQj3byUc=","iss":"CN=tf-aaguid-test-root-2","exp":"2027-12-14T04:07:32.000Z"}],"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/authenticators/autnkwfhsqrzkCZYL1d7/aaguids/ac0c0000-0000-4000-8000-003244827903","hints":{"allow":["GET","PUT","DELETE"]}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Mon, 14 Dec 2026 04:20:52 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.130786541s
+    - id: 9
       request:
         proto: HTTP/1.1
         proto_major: 1
@@ -296,9 +329,174 @@ interactions:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Date:
-                - Fri, 04 Dec 2026 10:02:34 GMT
+                - Mon, 14 Dec 2026 04:20:53 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 204 No Content
         code: 204
-        duration: 1.1267075s
+        duration: 1.138598041s
+    - id: 10
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 165
+        host: oie-00.dne-okta.com
+        body: |
+            {"aaguid":"ac0c0000-0000-4000-8000-003244827903","authenticatorCharacteristics":{"fipsCompliant":true,"hardwareProtected":true},"name":"testAcc_3244827903 Updated"}
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+            Content-Type:
+                - application/json
+        url: https://oie-00.dne-okta.com/api/v1/authenticators/autnkwfhsqrzkCZYL1d7/aaguids
+        method: POST
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        body: '{"aaguid":"ac0c0000-0000-4000-8000-003244827903","name":"testAcc_3244827903 Updated","authenticatorCharacteristics":{"hardwareProtected":true,"fipsCompliant":true}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Mon, 14 Dec 2026 04:20:54 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 201 Created
+        code: 201
+        duration: 1.177407041s
+    - id: 11
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/authenticators/autnkwfhsqrzkCZYL1d7/aaguids/ac0c0000-0000-4000-8000-003244827903
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"aaguid":"ac0c0000-0000-4000-8000-003244827903","name":"testAcc_3244827903 Updated","authenticatorCharacteristics":{"hardwareProtected":true,"fipsCompliant":true},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/authenticators/autnkwfhsqrzkCZYL1d7/aaguids/ac0c0000-0000-4000-8000-003244827903","hints":{"allow":["GET","PUT","DELETE"]}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Mon, 14 Dec 2026 04:20:56 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.136548875s
+    - id: 12
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/authenticators/autnkwfhsqrzkCZYL1d7/aaguids/ac0c0000-0000-4000-8000-003244827903
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"aaguid":"ac0c0000-0000-4000-8000-003244827903","name":"testAcc_3244827903 Updated","authenticatorCharacteristics":{"hardwareProtected":true,"fipsCompliant":true},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/authenticators/autnkwfhsqrzkCZYL1d7/aaguids/ac0c0000-0000-4000-8000-003244827903","hints":{"allow":["GET","PUT","DELETE"]}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Mon, 14 Dec 2026 04:20:57 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.122459833s
+    - id: 13
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/authenticators/autnkwfhsqrzkCZYL1d7/aaguids/ac0c0000-0000-4000-8000-003244827903
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"aaguid":"ac0c0000-0000-4000-8000-003244827903","name":"testAcc_3244827903 Updated","authenticatorCharacteristics":{"hardwareProtected":true,"fipsCompliant":true},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/authenticators/autnkwfhsqrzkCZYL1d7/aaguids/ac0c0000-0000-4000-8000-003244827903","hints":{"allow":["GET","PUT","DELETE"]}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Mon, 14 Dec 2026 04:20:59 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.124763125s
+    - id: 14
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/authenticators/autnkwfhsqrzkCZYL1d7/aaguids/ac0c0000-0000-4000-8000-003244827903
+        method: DELETE
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 0
+        body: ""
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Date:
+                - Mon, 14 Dec 2026 04:21:00 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 204 No Content
+        code: 204
+        duration: 1.121434708s

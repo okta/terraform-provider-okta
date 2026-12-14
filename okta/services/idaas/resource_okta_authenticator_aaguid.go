@@ -22,6 +22,7 @@ import (
 	frameworkPath "github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/listplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -116,6 +117,11 @@ func (r *authenticatorAaguidResource) Schema(_ context.Context, _ resource.Schem
 		Blocks: map[string]schema.Block{
 			"attestation_root_certificates": schema.ListNestedBlock{
 				Description: "Contains the certificate and information about it",
+				PlanModifiers: []planmodifier.List{
+					listplanmodifier.RequiresReplaceIf(func(_ context.Context, req planmodifier.ListRequest, resp *listplanmodifier.RequiresReplaceIfFuncResponse) {
+						resp.RequiresReplace = len(req.StateValue.Elements()) > 0 && len(req.PlanValue.Elements()) == 0
+					}, "Removing every attestation_root_certificates block recreates the resource: the API keeps existing items when sent an empty list.", "Removing every `attestation_root_certificates` block recreates the resource: the API keeps existing items when sent an empty list."),
+				},
 				NestedObject: schema.NestedBlockObject{
 					Attributes: map[string]schema.Attribute{
 						"x5c": schema.StringAttribute{
@@ -203,6 +209,8 @@ func (r *authenticatorAaguidResource) Read(ctx context.Context, req resource.Rea
 			attestationRootCertificatesList0 = append(attestationRootCertificatesList0, *attestationRootCertificatesItem0)
 		}
 		state.AttestationRootCertificates = attestationRootCertificatesList0
+	} else {
+		state.AttestationRootCertificates = nil
 	}
 	if state.AuthenticatorCharacteristics != nil || len(importing) > 0 {
 		if authenticatorCharacteristicsRaw0, ok := result.GetAuthenticatorCharacteristicsOk(); ok && authenticatorCharacteristicsRaw0 != nil {
@@ -254,7 +262,11 @@ func (r *authenticatorAaguidResource) Read(ctx context.Context, req resource.Rea
 		}
 	}
 
-	state.ID = types.StringValue(string(result.GetAaguid()))
+	// Only take the ID when the response carries one: an empty ID would point the next Read at
+	// the collection endpoint and orphan the real object. Otherwise keep the ID already in state.
+	if readID, ok := result.GetAaguidOk(); ok && readID != nil && string(*readID) != "" {
+		state.ID = types.StringValue(string(*readID))
+	}
 	if importing != nil {
 		resp.Diagnostics.Append(resp.Private.SetKey(ctx, "importing", nil)...)
 	}
@@ -318,26 +330,16 @@ func (r *authenticatorAaguidResource) Create(ctx context.Context, req resource.C
 	}
 
 	// Set ID from API response
-	plan.ID = types.StringValue(string(result.GetAaguid()))
+	createdID, createdIDOk := result.GetAaguidOk()
+	if !createdIDOk || createdID == nil || string(*createdID) == "" {
+		resp.Diagnostics.AddError("Error creating authenticator_aaguid", "the create response did not include aaguid, so the new object cannot be tracked")
+		return
+	}
+	plan.ID = types.StringValue(string(*createdID))
 	// Map response fields back to plan (scalar types and scalar lists/sets; WriteOnly and SkipRead fields skipped)
 	plan.Aaguid = types.StringValue(string(result.GetAaguid()))
 	plan.Name = types.StringValue(string(result.GetName()))
 
-	if len(plan.AttestationRootCertificates) > 0 {
-		if apiList := result.GetAttestationRootCertificates(); len(apiList) > 0 {
-			attestationRootCertificatesList0 := make([]AuthenticatorAaguidModelAttestationRootCertificatesModel, 0, len(apiList))
-			for _, apiItem := range apiList {
-				attestationRootCertificatesItem0 := &AuthenticatorAaguidModelAttestationRootCertificatesModel{}
-				if v, ok := apiItem.GetX5cOk(); ok && v != nil {
-					attestationRootCertificatesItem0.X5c = types.StringValue(string(*v))
-				} else {
-					attestationRootCertificatesItem0.X5c = types.StringNull()
-				}
-				attestationRootCertificatesList0 = append(attestationRootCertificatesList0, *attestationRootCertificatesItem0)
-			}
-			plan.AttestationRootCertificates = attestationRootCertificatesList0
-		}
-	}
 	if plan.AuthenticatorCharacteristics != nil {
 		if authenticatorCharacteristicsRaw0, ok := result.GetAuthenticatorCharacteristicsOk(); ok && authenticatorCharacteristicsRaw0 != nil {
 			authenticatorCharacteristicsModel0 := &AuthenticatorAaguidModelAuthenticatorCharacteristicsModel{}
@@ -420,6 +422,10 @@ func (r *authenticatorAaguidResource) Update(ctx context.Context, req resource.U
 			attestationRootCertificatesSlice = append(attestationRootCertificatesSlice, *nestedItem)
 		}
 		updateBody.SetAttestationRootCertificates(attestationRootCertificatesSlice)
+	} else if len(state.AttestationRootCertificates) > 0 {
+		// Removed from config: send an explicit empty list. Leaving the key out lets the API keep
+		// the existing items, which Read then reports back on every plan.
+		updateBody.SetAttestationRootCertificates([]okta.AttestationRootCertificatesRequestInner{})
 	}
 	if plan.AuthenticatorCharacteristics != nil {
 		nestedAuthenticatorCharacteristics := okta.NewAAGUIDAuthenticatorCharacteristicsWithDefaults()
@@ -470,7 +476,10 @@ func (r *authenticatorAaguidResource) Update(ctx context.Context, req resource.U
 	// Fields absent from this response (GetXOk returns ok=false) keep the planned value seeded
 	// above: some update endpoints return a narrower object than the GET response, and
 	// overwriting with a zero value here would produce an inconsistent-result error.
-	state.ID = types.StringValue(string(result.GetAaguid()))
+	// Keep the ID from state unless the response carries a non-empty one (see Read).
+	if updatedID, ok := result.GetAaguidOk(); ok && updatedID != nil && string(*updatedID) != "" {
+		state.ID = types.StringValue(string(*updatedID))
+	}
 	if aaguidVal, ok := result.GetAaguidOk(); ok && aaguidVal != nil {
 		state.Aaguid = types.StringValue(string(*aaguidVal))
 	}
@@ -478,21 +487,6 @@ func (r *authenticatorAaguidResource) Update(ctx context.Context, req resource.U
 		state.Name = types.StringValue(string(*nameVal))
 	}
 	state.AttestationRootCertificates = plan.AttestationRootCertificates
-	if len(plan.AttestationRootCertificates) > 0 {
-		if apiList := result.GetAttestationRootCertificates(); len(apiList) > 0 {
-			attestationRootCertificatesList0 := make([]AuthenticatorAaguidModelAttestationRootCertificatesModel, 0, len(apiList))
-			for _, apiItem := range apiList {
-				attestationRootCertificatesItem0 := &AuthenticatorAaguidModelAttestationRootCertificatesModel{}
-				if v, ok := apiItem.GetX5cOk(); ok && v != nil {
-					attestationRootCertificatesItem0.X5c = types.StringValue(string(*v))
-				} else {
-					attestationRootCertificatesItem0.X5c = types.StringNull()
-				}
-				attestationRootCertificatesList0 = append(attestationRootCertificatesList0, *attestationRootCertificatesItem0)
-			}
-			state.AttestationRootCertificates = attestationRootCertificatesList0
-		}
-	}
 	state.AuthenticatorCharacteristics = plan.AuthenticatorCharacteristics
 	if plan.AuthenticatorCharacteristics != nil {
 		if authenticatorCharacteristicsRaw0, ok := result.GetAuthenticatorCharacteristicsOk(); ok && authenticatorCharacteristicsRaw0 != nil {

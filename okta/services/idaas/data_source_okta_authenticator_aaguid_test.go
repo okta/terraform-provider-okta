@@ -8,10 +8,10 @@ import (
 	"github.com/okta/terraform-provider-okta/okta/acctest"
 )
 
-func TestAccDataSourceOktaAuthenticatorsAaguid_read(t *testing.T) {
-	mgr := newFixtureManager("data-sources", "okta_authenticators_aaguid", t.Name())
+func TestAccDataSourceOktaAuthenticatorAaguid_read(t *testing.T) {
+	mgr := newFixtureManager("data-sources", "okta_authenticator_aaguid", t.Name())
 	config := mgr.GetFixtures("datasource.tf", t)
-	resourceName := "data.okta_authenticators_aaguid.test"
+	resourceName := "data.okta_authenticator_aaguid.test"
 
 	acctest.OktaResourceTest(t, resource.TestCase{
 		PreCheck:                 acctest.AccPreCheck(t),
