@@ -32,7 +32,7 @@ Read-Only:
 - `created_by` (String)
 - `last_updated` (String)
 - `last_updated_by` (String)
-- `status` (String)
+- `status` (String) The status of the campaign. One of `SCHEDULED`, `LAUNCHING`, `ACTIVE`, `COMPLETED`, `DELETED`, `ERROR`, `STAGING_ELIGIBLE`, `STAGING_IN_PROGRESS`, `STAGING_READY`, `STAGING_FAILED` or `STAGING_OUTDATED`. The `STAGING_*` values apply to campaigns using Campaign Staging.
 - `campaign_type` (String)
 - `description` (String)
 - `recurring_campaign_id`(String)

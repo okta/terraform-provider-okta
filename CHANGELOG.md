@@ -1,5 +1,11 @@
 # Changelog
 
+## 8.1.0 (Dec 15, 2026)
+
+### BUG FIXES
+
+* **`okta_campaign` (resource and data source)**: Reading a campaign in a Campaign Staging state (`STAGING_ELIGIBLE`, `STAGING_IN_PROGRESS`, `STAGING_READY`, `STAGING_FAILED` or `STAGING_OUTDATED`) no longer fails. Previously the Governance SDK rejected these statuses, which broke every plan and apply in orgs with Campaign Staging enabled. Bumps `okta-governance-sdk-golang` to v2.0.2. [#3073](https://github.com/okta/terraform-provider-okta/pull/3073) by [manmohan-shaw-okta](https://github.com/manmohan-shaw-okta)
+
 ## 8.0.0 (Nov 23, 2026)
 
 ### BREAKING CHANGES
