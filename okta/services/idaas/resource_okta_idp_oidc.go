@@ -24,12 +24,20 @@ func resourceIdpOidc() *schema.Resource {
 		Description: "Creates an OIDC Identity Provider. This resource allows you to create and configure an OIDC Identity Provider.",
 		ValidateRawResourceConfigFuncs: []schema.ValidateRawResourceConfigFunc{
 			func(ctx context.Context, req schema.ValidateResourceConfigFuncRequest, resp *schema.ValidateResourceConfigFuncResponse) {
+				// participate_slo and slo_url can be unknown during validation (for
+				// example when set from a variable, module input or another
+				// resource's attribute), so skip the check until both are known;
+				// buildIdPOidc enforces it again at apply.
 				participateSLO := req.RawConfig.GetAttr("participate_slo")
-				if !participateSLO.IsNull() && participateSLO.True() {
-					sloURL := req.RawConfig.GetAttr("slo_url")
-					if sloURL.IsNull() || sloURL.AsString() == "" {
-						resp.Diagnostics = append(resp.Diagnostics, diag.Errorf("\"slo_url\" must be specified when \"participate_slo\" is set to true")...)
-					}
+				if !participateSLO.IsKnown() || participateSLO.IsNull() || participateSLO.False() {
+					return
+				}
+				sloURL := req.RawConfig.GetAttr("slo_url")
+				if !sloURL.IsKnown() {
+					return
+				}
+				if sloURL.IsNull() || sloURL.AsString() == "" {
+					resp.Diagnostics = append(resp.Diagnostics, diag.Errorf("\"slo_url\" must be specified when \"participate_slo\" is set to true")...)
 				}
 			},
 			validation.PreferWriteOnlyAttribute(cty.GetAttrPath("client_secret"), cty.GetAttrPath("client_secret_wo")),
@@ -177,7 +185,7 @@ func resourceIdpOidc() *schema.Resource {
 			"slo_url": {
 				Type:        schema.TypeString,
 				Optional:    true,
-				Description: "OIDC IdP logout endpoint.",
+				Description: "OIDC IdP logout endpoint. Must be specified when `participate_slo` is set to true.",
 			},
 		}),
 	}
@@ -376,7 +384,12 @@ func buildIdPOidc(d *schema.ResourceData) (sdk.IdentityProvider, error) {
 		idp.Protocol.Settings = &sdk.ProtocolSettings{
 			ParticipateSLO: d.Get("participate_slo").(bool),
 		}
-		if d.GetRawConfig().GetAttr("participate_slo").True() {
+		if d.Get("participate_slo").(bool) {
+			// The config validator skips this check while participate_slo or
+			// slo_url is unknown, so enforce it again once values are known.
+			if d.Get("slo_url").(string) == "" {
+				return sdk.IdentityProvider{}, errors.New("\"slo_url\" must be specified when \"participate_slo\" is set to true")
+			}
 			if idp.Protocol.Endpoints == nil {
 				idp.Protocol.Endpoints = &sdk.ProtocolEndpoints{}
 			}
