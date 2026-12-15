@@ -71,10 +71,10 @@ deactivated if it's not in use by any other policy.`,
 			"settings": {
 				Type:             schema.TypeString,
 				Optional:         true,
-				Description:      "Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `security_key`",
+				Description:      "Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `security_key`. Every key is sent to Okta as written; keys that Okta returns but that aren't set here are ignored when detecting changes. Okta replaces the whole settings object on update, so keys left out are reset to their defaults.",
 				ValidateDiagFunc: stringIsJSON,
 				StateFunc:        utils.NormalizeDataJSON,
-				DiffSuppressFunc: utils.NoChangeInObjectWithSortedSlicesFromUnmarshaledJSON,
+				DiffSuppressFunc: utils.NoChangeInObjectSubsetFromUnmarshaledJSON,
 			},
 			"provider_json": {
 				Type:             schema.TypeString,

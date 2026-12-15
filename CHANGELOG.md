@@ -12,6 +12,10 @@
 
 * Added new data source `okta_collections` for listing Okta Identity Governance resource collections. It reads every page, accepts an optional `filter` expression (by `name`, `id`, `resourceOrn` or `principalOrn`), and can include each collection's resource and assignment counts with `include_counts` [#3037](https://github.com/okta/terraform-provider-okta/issues/3037) by [aditya-okta](https://github.com/aditya-okta)
 
+### BUG FIXES
+
+* **`okta_authenticator`** (resource and data source): `settings` keys the provider didn't model were silently dropped, so they were never sent to Okta and never read back into state. Because the authenticator update replaces the whole settings object, Okta then reset them to their defaults: for example the email authenticator's `tokenSettings` (`characterSet`, `codeLength`, available with configurable email OTP) always reverted to 6 digits and `NUMERIC`, including when only `tokenLifetimeInMinutes` changed. All keys are now sent and read back. Keys that Okta returns but that aren't set in `settings` (such as `oauthClientId` on `custom_app`) no longer produce a diff.
+
 ## 8.0.0 (Nov 23, 2026)
 
 ### BREAKING CHANGES

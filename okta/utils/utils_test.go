@@ -647,3 +647,35 @@ func TestNoChangeInObjectWithSortedSlicesFromUnmarshaledJSON(t *testing.T) {
 		})
 	}
 }
+
+func TestNoChangeInObjectSubsetFromUnmarshaledJSON(t *testing.T) {
+	testCases := []struct {
+		name     string
+		oldJSON  string // state (full API object)
+		newJSON  string // config
+		expected bool
+	}{
+		{"blank config", `{"a":1}`, ``, true},
+		{"identical", `{"a":1,"b":"x"}`, `{"b":"x","a":1}`, true},
+		{"extra key in state ignored", `{"allowedFor":"any","tokenSettings":{"characterSet":"NUMERIC","codeLength":6}}`, `{"allowedFor":"any"}`, true},
+		{"extra nested key in state ignored", `{"channelBinding":{"required":"ALWAYS","style":"NUMBER_CHALLENGE"}}`, `{"channelBinding":{"style":"NUMBER_CHALLENGE"}}`, true},
+		{"changed value", `{"allowedFor":"any","tokenLifetimeInMinutes":10}`, `{"allowedFor":"any","tokenLifetimeInMinutes":12}`, false},
+		{"changed nested value", `{"tokenSettings":{"characterSet":"NUMERIC","codeLength":6}}`, `{"tokenSettings":{"characterSet":"ALPHANUMERIC","codeLength":6}}`, false},
+		{"key missing in state", `{"allowedFor":"any"}`, `{"allowedFor":"any","tokenSettings":{"characterSet":"ALPHANUMERIC"}}`, false},
+		{"type mismatch", `{"a":{"b":1}}`, `{"a":"b"}`, false},
+		{"arrays reordered", `{"m":["BIOMETRICS","PIN"]}`, `{"m":["PIN","BIOMETRICS"]}`, true},
+		{"array element added", `{"m":["BIOMETRICS"]}`, `{"m":["BIOMETRICS","PIN"]}`, false},
+		{"array element removed", `{"m":["BIOMETRICS","PIN"]}`, `{"m":["PIN"]}`, false},
+		{"array of objects subset", `{"l":[{"id":1,"x":true},{"id":2,"x":false}]}`, `{"l":[{"id":2},{"id":1}]}`, true},
+		{"array duplicates", `{"l":[1,2]}`, `{"l":[1,1]}`, false},
+		{"numbers int vs float", `{"n":7}`, `{"n":7.0}`, true},
+		{"null in config vs value", `{"a":1}`, `{"a":null}`, false},
+		{"invalid json", `{`, `{}`, false},
+	}
+
+	for _, tc := range testCases {
+		t.Run(tc.name, func(t *testing.T) {
+			require.Equal(t, tc.expected, NoChangeInObjectSubsetFromUnmarshaledJSON("", tc.oldJSON, tc.newJSON, nil))
+		})
+	}
+}

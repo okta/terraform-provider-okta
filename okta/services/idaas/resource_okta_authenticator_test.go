@@ -231,6 +231,65 @@ func TestAccResourceOktaAuthenticator_OktaVerifyCRUD(t *testing.T) {
 	})
 }
 
+// TestAccResourceOktaAuthenticator_EmailTokenSettings verifies that settings
+// keys not modelled by the provider (here the email OTP tokenSettings, which
+// requires the CONFIGURABLE_EMAIL_OTP feature) are sent to the API, and that
+// updating one setting (tokenLifetimeInMinutes) doesn't clear another.
+func TestAccResourceOktaAuthenticator_EmailTokenSettings(t *testing.T) {
+	resourceName := fmt.Sprintf("%s.email", resources.OktaIDaaSAuthenticator)
+	dataSourceName := fmt.Sprintf("data.%s.email", resources.OktaIDaaSAuthenticator)
+	mgr := newFixtureManager("resources", resources.OktaIDaaSAuthenticator, t.Name())
+	config := mgr.GetFixtures("email.tf", t)
+	updatedConfig := mgr.GetFixtures("email_updated.tf", t)
+	lookupConfig := fmt.Sprintf(`data "%s" "email" {
+  key = "okta_email"
+}`, resources.OktaIDaaSAuthenticator)
+
+	acctest.OktaResourceTest(t, resource.TestCase{
+		PreCheck:                 acctest.AccPreCheck(t),
+		ErrorCheck:               testAccErrorChecks(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactoriesForTestAcc(t),
+		CheckDestroy:             nil,
+		Steps: []resource.TestStep{
+			// okta_email always exists, so import it rather than relying on
+			// the resource's soft create.
+			{
+				Config: lookupConfig,
+			},
+			{
+				ImportState:  true,
+				ResourceName: resourceName,
+				ImportStateIdFunc: func(s *terraform.State) (string, error) {
+					rs, ok := s.RootModule().Resources[dataSourceName]
+					if !ok {
+						return "", fmt.Errorf("not found: %s", dataSourceName)
+					}
+					return rs.Primary.ID, nil
+				},
+				ImportStatePersist: true,
+				Config:             config,
+				PlanOnly:           true,
+			},
+			{
+				Config: config,
+				Check: resource.ComposeTestCheckFunc(
+					resource.TestCheckResourceAttr(resourceName, "status", idaas.StatusActive),
+					resource.TestCheckResourceAttr(resourceName, "type", "email"),
+					resource.TestCheckResourceAttr(resourceName, "key", "okta_email"),
+					testAttributeJSON(resourceName, "settings", `{"allowedFor":"any","tokenLifetimeInMinutes":15,"tokenSettings":{"characterSet":"ALPHANUMERIC","codeLength":8}}`),
+				),
+			},
+			{
+				Config: updatedConfig,
+				Check: resource.ComposeTestCheckFunc(
+					resource.TestCheckResourceAttr(resourceName, "status", idaas.StatusActive),
+					testAttributeJSON(resourceName, "settings", `{"allowedFor":"any","tokenLifetimeInMinutes":20,"tokenSettings":{"characterSet":"ALPHANUMERIC","codeLength":7}}`),
+				),
+			},
+		},
+	})
+}
+
 // TestAccResourceOktaAuthenticator_custom_app_crud
 // Tests custom_app type authenticator with create, read, update operations
 // custom_app authenticators do not support deletion (only deactivation)
@@ -260,7 +319,7 @@ func TestAccResourceOktaAuthenticator_custom_app_crud(t *testing.T) {
 					resource.TestCheckResourceAttr(resourceName1, "key", "custom_app"),
 					resource.TestCheckResourceAttr(resourceName1, "name", "VCRTestCustomAppAuth"),
 					resource.TestCheckResourceAttr(resourceName1, "legacy_ignore_name", "false"),
-					testAttributeJSON(resourceName1, "settings", `{"appInstanceId":"0oaspABCDEF12345678","userVerification":"REQUIRED"}`),
+					testAttributeJSON(resourceName1, "settings", `{"appInstanceId":"0oaspABCDEF12345678","oauthClientId":"0oaspABCDEF12345678","userVerification":"REQUIRED"}`),
 					testAttributeJSON(resourceName1, "provider_json", `{"configuration":{"fcm":{"id":"ppcrb12345678ABCDEF"}},"type":"PUSH"}`),
 				),
 			},
@@ -272,7 +331,7 @@ func TestAccResourceOktaAuthenticator_custom_app_crud(t *testing.T) {
 					resource.TestCheckResourceAttr(resourceName1, "key", "custom_app"),
 					resource.TestCheckResourceAttr(resourceName1, "name", "VCRTestCustomAppAuthRenamed"),
 					resource.TestCheckResourceAttr(resourceName1, "legacy_ignore_name", "false"),
-					testAttributeJSON(resourceName1, "settings", `{"appInstanceId":"0oaspGHIJKL12345678","userVerification":"PREFERRED"}`),
+					testAttributeJSON(resourceName1, "settings", `{"appInstanceId":"0oaspGHIJKL12345678","oauthClientId":"0oaspGHIJKL12345678","userVerification":"PREFERRED"}`),
 					testAttributeJSON(resourceName1, "provider_json", `{"configuration":{"fcm":{"id":"ppcrb12345678ABCDEF"}},"type":"PUSH"}`),
 				),
 			},

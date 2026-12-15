@@ -23,3 +23,18 @@ resource "okta_authenticator" "otp" {
   // required to be false for custom_otp
   legacy_ignore_name = false
 }
+
+# Alphanumeric email OTP codes require the configurable email OTP feature.
+resource "okta_authenticator" "email" {
+  name   = "Email"
+  key    = "okta_email"
+  status = "ACTIVE"
+  settings = jsonencode({
+    allowedFor             = "any"
+    tokenLifetimeInMinutes = 10
+    tokenSettings = {
+      characterSet = "ALPHANUMERIC"
+      codeLength   = 8
+    }
+  })
+}
