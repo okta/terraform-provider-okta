@@ -2,6 +2,7 @@ package resources
 
 const (
 	OktaIDaaSAPIToken                                 = "okta_api_token"
+	OktaIDaaSAPITokens                                = "okta_api_tokens"
 	OktaIDaaSAdminRoleCustom                          = "okta_admin_role_custom"
 	OktaIDaaSAdminRoleCustomAssignments               = "okta_admin_role_custom_assignments"
 	OktaIDaaSAdminRoleTargets                         = "okta_admin_role_targets"
@@ -55,6 +56,7 @@ const (
 	OktaIDaaSCaptcha                                  = "okta_captcha"
 	OktaIDaaSCaptchaOrgWide                           = "okta_org_captcha"
 	OktaIDaaSCaptchaOrgWideSettings                   = "okta_captcha_org_wide_settings"
+	OktaIDaaSCaptchas                                 = "okta_captchas"
 	OktaIDaaSDefaultPolicy                            = "okta_default_policy"
 	OktaIDaaSDomain                                   = "okta_domain"
 	OktaIDaaSDomainCertificate                        = "okta_domain_certificate"
