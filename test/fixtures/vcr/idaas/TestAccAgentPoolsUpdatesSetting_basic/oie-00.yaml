@@ -1,0 +1,1038 @@
+---
+version: 2
+interactions:
+    - id: 0
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/agentPools
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"disruptedAgents":0,"inactiveAgents":1,"operationalAgents":0,"id":"00onkw1sbuAh3Q06I1d7","name":"RADIUS Agents","type":"RADIUS","operationalStatus":"INACTIVE","agents":[{"latestGAedVersion":false,"id":"ragrcku61rlGP58de1d7","type":"RADIUS","operationalStatus":"INACTIVE","version":"2.25.0","lastConnection":1791613310000,"isLatestGAedVersion":false,"poolId":"00onkw1sbuAh3Q06I1d7","name":"DhiwakarLaptop","isHidden":false}],"_links":{}},{"disruptedAgents":1,"inactiveAgents":0,"operationalAgents":0,"id":"00onkw1sbuAh3Q06I1d7","name":"OPP Agents","type":"OPP","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"cagrcmxblnO7lVF6r1d7","type":"OPP","operationalStatus":"DISRUPTED","version":"3.0.5","lastConnection":1761658950000,"isLatestGAedVersion":false,"poolId":"00onkw1sbuAh3Q06I1d7","name":"EC2AMAZ-T7S7DPC","isHidden":false}],"_links":{}},{"disruptedAgents":2,"inactiveAgents":0,"operationalAgents":0,"id":"0oaspf3cfatE1nDO31d7","name":"aditya.com","type":"AD","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"a53slzqkptH2xEJ1r1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1786394400000,"isLatestGAedVersion":false,"poolId":"0oaspf3cfatE1nDO31d7","name":"EC2AMAZ-5CEDHJG","isHidden":false},{"latestGAedVersion":false,"id":"a53slzqkpxPPHOvQz1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1796387880000,"isLatestGAedVersion":false,"poolId":"0oaspf3cfatE1nDO31d7","name":"EC2AMAZ-RAFQUMJ","isHidden":false}],"_links":{"next":{"href":"/api/v1/agentPools?poolType=AD&after=eyJhbGciOiJIUzI1NiJ9.eyJwb29sTmFtZSI6ImFkaXR5YS5jb20iLCJkaXNydXB0ZWRBZ2VudHMiOjIsImluYWN0aXZlQWdlbnRzIjowLCJvcGVyYXRpb25hbEFnZW50cyI6MH0.dUa8EpeRkqPRShcGX9nA8rsdWy5pgK_LqqMH8UlFNAw"}}},{"disruptedAgents":1,"inactiveAgents":0,"operationalAgents":0,"id":"0oaspgg7vhl9Oerki1d7","name":"aditya2.com","type":"AD","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"a53sm2us5z5Vyg5nb1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1765801080000,"isLatestGAedVersion":false,"poolId":"0oaspgg7vhl9Oerki1d7","name":"EC2AMAZ-EP3O6VQ","isHidden":false}],"_links":{}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 12:02:11 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.333718667s
+    - id: 1
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/agentPools
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"disruptedAgents":0,"inactiveAgents":1,"operationalAgents":0,"id":"00onkw1sbuAh3Q06I1d7","name":"RADIUS Agents","type":"RADIUS","operationalStatus":"INACTIVE","agents":[{"latestGAedVersion":false,"id":"ragrcku61rlGP58de1d7","type":"RADIUS","operationalStatus":"INACTIVE","version":"2.25.0","lastConnection":1791613310000,"isLatestGAedVersion":false,"poolId":"00onkw1sbuAh3Q06I1d7","name":"DhiwakarLaptop","isHidden":false}],"_links":{}},{"disruptedAgents":2,"inactiveAgents":0,"operationalAgents":0,"id":"0oaspf3cfatE1nDO31d7","name":"aditya.com","type":"AD","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"a53slzqkptH2xEJ1r1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1786394400000,"isLatestGAedVersion":false,"poolId":"0oaspf3cfatE1nDO31d7","name":"EC2AMAZ-5CEDHJG","isHidden":false},{"latestGAedVersion":false,"id":"a53slzqkpxPPHOvQz1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1796387880000,"isLatestGAedVersion":false,"poolId":"0oaspf3cfatE1nDO31d7","name":"EC2AMAZ-RAFQUMJ","isHidden":false}],"_links":{"next":{"href":"/api/v1/agentPools?poolType=AD&after=eyJhbGciOiJIUzI1NiJ9.eyJwb29sTmFtZSI6ImFkaXR5YS5jb20iLCJkaXNydXB0ZWRBZ2VudHMiOjIsImluYWN0aXZlQWdlbnRzIjowLCJvcGVyYXRpb25hbEFnZW50cyI6MH0.dUa8EpeRkqPRShcGX9nA8rsdWy5pgK_LqqMH8UlFNAw"}}},{"disruptedAgents":1,"inactiveAgents":0,"operationalAgents":0,"id":"0oaspgg7vhl9Oerki1d7","name":"aditya2.com","type":"AD","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"a53sm2us5z5Vyg5nb1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1765801080000,"isLatestGAedVersion":false,"poolId":"0oaspgg7vhl9Oerki1d7","name":"EC2AMAZ-EP3O6VQ","isHidden":false}],"_links":{}},{"disruptedAgents":1,"inactiveAgents":0,"operationalAgents":0,"id":"00onkw1sbuAh3Q06I1d7","name":"OPP Agents","type":"OPP","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"cagrcmxblnO7lVF6r1d7","type":"OPP","operationalStatus":"DISRUPTED","version":"3.0.5","lastConnection":1761658950000,"isLatestGAedVersion":false,"poolId":"00onkw1sbuAh3Q06I1d7","name":"EC2AMAZ-T7S7DPC","isHidden":false}],"_links":{}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 12:02:12 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.19434625s
+    - id: 2
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 19
+        host: oie-00.dne-okta.com
+        body: |
+            {"agentType":"AD"}
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+            Content-Type:
+                - application/json
+        url: https://oie-00.dne-okta.com/api/v1/agentPools/0oaspgg7vhl9Oerki1d7/updates/settings
+        method: POST
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"agentType":"AD","releaseChannel":"GA","continueOnError":false,"latestVersion":"3.24.0","minimalSupportedVersion":"3.8.0","poolId":"0oaspgg7vhl9Oerki1d7","poolName":"aditya2.com"}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 12:02:13 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.062348542s
+    - id: 3
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/agentPools
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"disruptedAgents":2,"inactiveAgents":0,"operationalAgents":0,"id":"0oaspf3cfatE1nDO31d7","name":"aditya.com","type":"AD","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"a53slzqkptH2xEJ1r1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1786394400000,"isLatestGAedVersion":false,"poolId":"0oaspf3cfatE1nDO31d7","name":"EC2AMAZ-5CEDHJG","isHidden":false},{"latestGAedVersion":false,"id":"a53slzqkpxPPHOvQz1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1796387880000,"isLatestGAedVersion":false,"poolId":"0oaspf3cfatE1nDO31d7","name":"EC2AMAZ-RAFQUMJ","isHidden":false}],"_links":{"next":{"href":"/api/v1/agentPools?poolType=AD&after=eyJhbGciOiJIUzI1NiJ9.eyJwb29sTmFtZSI6ImFkaXR5YS5jb20iLCJkaXNydXB0ZWRBZ2VudHMiOjIsImluYWN0aXZlQWdlbnRzIjowLCJvcGVyYXRpb25hbEFnZW50cyI6MH0.dUa8EpeRkqPRShcGX9nA8rsdWy5pgK_LqqMH8UlFNAw"}}},{"disruptedAgents":1,"inactiveAgents":0,"operationalAgents":0,"id":"0oaspgg7vhl9Oerki1d7","name":"aditya2.com","type":"AD","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"a53sm2us5z5Vyg5nb1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1765801080000,"isLatestGAedVersion":false,"poolId":"0oaspgg7vhl9Oerki1d7","name":"EC2AMAZ-EP3O6VQ","isHidden":false}],"_links":{}},{"disruptedAgents":0,"inactiveAgents":1,"operationalAgents":0,"id":"00onkw1sbuAh3Q06I1d7","name":"RADIUS Agents","type":"RADIUS","operationalStatus":"INACTIVE","agents":[{"latestGAedVersion":false,"id":"ragrcku61rlGP58de1d7","type":"RADIUS","operationalStatus":"INACTIVE","version":"2.25.0","lastConnection":1791613310000,"isLatestGAedVersion":false,"poolId":"00onkw1sbuAh3Q06I1d7","name":"DhiwakarLaptop","isHidden":false}],"_links":{}},{"disruptedAgents":1,"inactiveAgents":0,"operationalAgents":0,"id":"00onkw1sbuAh3Q06I1d7","name":"OPP Agents","type":"OPP","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"cagrcmxblnO7lVF6r1d7","type":"OPP","operationalStatus":"DISRUPTED","version":"3.0.5","lastConnection":1761658950000,"isLatestGAedVersion":false,"poolId":"00onkw1sbuAh3Q06I1d7","name":"EC2AMAZ-T7S7DPC","isHidden":false}],"_links":{}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 12:02:14 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 897.45125ms
+    - id: 4
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/agentPools
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"disruptedAgents":1,"inactiveAgents":0,"operationalAgents":0,"id":"00onkw1sbuAh3Q06I1d7","name":"OPP Agents","type":"OPP","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"cagrcmxblnO7lVF6r1d7","type":"OPP","operationalStatus":"DISRUPTED","version":"3.0.5","lastConnection":1761658950000,"isLatestGAedVersion":false,"poolId":"00onkw1sbuAh3Q06I1d7","name":"EC2AMAZ-T7S7DPC","isHidden":false}],"_links":{}},{"disruptedAgents":2,"inactiveAgents":0,"operationalAgents":0,"id":"0oaspf3cfatE1nDO31d7","name":"aditya.com","type":"AD","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"a53slzqkptH2xEJ1r1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1786394400000,"isLatestGAedVersion":false,"poolId":"0oaspf3cfatE1nDO31d7","name":"EC2AMAZ-5CEDHJG","isHidden":false},{"latestGAedVersion":false,"id":"a53slzqkpxPPHOvQz1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1796387880000,"isLatestGAedVersion":false,"poolId":"0oaspf3cfatE1nDO31d7","name":"EC2AMAZ-RAFQUMJ","isHidden":false}],"_links":{"next":{"href":"/api/v1/agentPools?poolType=AD&after=eyJhbGciOiJIUzI1NiJ9.eyJwb29sTmFtZSI6ImFkaXR5YS5jb20iLCJkaXNydXB0ZWRBZ2VudHMiOjIsImluYWN0aXZlQWdlbnRzIjowLCJvcGVyYXRpb25hbEFnZW50cyI6MH0.dUa8EpeRkqPRShcGX9nA8rsdWy5pgK_LqqMH8UlFNAw"}}},{"disruptedAgents":1,"inactiveAgents":0,"operationalAgents":0,"id":"0oaspgg7vhl9Oerki1d7","name":"aditya2.com","type":"AD","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"a53sm2us5z5Vyg5nb1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1765801080000,"isLatestGAedVersion":false,"poolId":"0oaspgg7vhl9Oerki1d7","name":"EC2AMAZ-EP3O6VQ","isHidden":false}],"_links":{}},{"disruptedAgents":0,"inactiveAgents":1,"operationalAgents":0,"id":"00onkw1sbuAh3Q06I1d7","name":"RADIUS Agents","type":"RADIUS","operationalStatus":"INACTIVE","agents":[{"latestGAedVersion":false,"id":"ragrcku61rlGP58de1d7","type":"RADIUS","operationalStatus":"INACTIVE","version":"2.25.0","lastConnection":1791613310000,"isLatestGAedVersion":false,"poolId":"00onkw1sbuAh3Q06I1d7","name":"DhiwakarLaptop","isHidden":false}],"_links":{}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 12:02:16 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.191678042s
+    - id: 5
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/agentPools/0oaspgg7vhl9Oerki1d7/updates/settings
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"agentType":"AD","releaseChannel":"GA","continueOnError":false,"latestVersion":"3.24.0","minimalSupportedVersion":"3.8.0","poolId":"0oaspgg7vhl9Oerki1d7","poolName":"aditya2.com"}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 12:02:17 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 919.959291ms
+    - id: 6
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/agentPools
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"disruptedAgents":2,"inactiveAgents":0,"operationalAgents":0,"id":"0oaspf3cfatE1nDO31d7","name":"aditya.com","type":"AD","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"a53slzqkptH2xEJ1r1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1786394400000,"isLatestGAedVersion":false,"poolId":"0oaspf3cfatE1nDO31d7","name":"EC2AMAZ-5CEDHJG","isHidden":false},{"latestGAedVersion":false,"id":"a53slzqkpxPPHOvQz1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1796387880000,"isLatestGAedVersion":false,"poolId":"0oaspf3cfatE1nDO31d7","name":"EC2AMAZ-RAFQUMJ","isHidden":false}],"_links":{"next":{"href":"/api/v1/agentPools?poolType=AD&after=eyJhbGciOiJIUzI1NiJ9.eyJwb29sTmFtZSI6ImFkaXR5YS5jb20iLCJkaXNydXB0ZWRBZ2VudHMiOjIsImluYWN0aXZlQWdlbnRzIjowLCJvcGVyYXRpb25hbEFnZW50cyI6MH0.dUa8EpeRkqPRShcGX9nA8rsdWy5pgK_LqqMH8UlFNAw"}}},{"disruptedAgents":1,"inactiveAgents":0,"operationalAgents":0,"id":"0oaspgg7vhl9Oerki1d7","name":"aditya2.com","type":"AD","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"a53sm2us5z5Vyg5nb1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1765801080000,"isLatestGAedVersion":false,"poolId":"0oaspgg7vhl9Oerki1d7","name":"EC2AMAZ-EP3O6VQ","isHidden":false}],"_links":{}},{"disruptedAgents":0,"inactiveAgents":1,"operationalAgents":0,"id":"00onkw1sbuAh3Q06I1d7","name":"RADIUS Agents","type":"RADIUS","operationalStatus":"INACTIVE","agents":[{"latestGAedVersion":false,"id":"ragrcku61rlGP58de1d7","type":"RADIUS","operationalStatus":"INACTIVE","version":"2.25.0","lastConnection":1791613310000,"isLatestGAedVersion":false,"poolId":"00onkw1sbuAh3Q06I1d7","name":"DhiwakarLaptop","isHidden":false}],"_links":{}},{"disruptedAgents":1,"inactiveAgents":0,"operationalAgents":0,"id":"00onkw1sbuAh3Q06I1d7","name":"OPP Agents","type":"OPP","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"cagrcmxblnO7lVF6r1d7","type":"OPP","operationalStatus":"DISRUPTED","version":"3.0.5","lastConnection":1761658950000,"isLatestGAedVersion":false,"poolId":"00onkw1sbuAh3Q06I1d7","name":"EC2AMAZ-T7S7DPC","isHidden":false}],"_links":{}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 12:02:18 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 891.139584ms
+    - id: 7
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/agentPools
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"disruptedAgents":1,"inactiveAgents":0,"operationalAgents":0,"id":"00onkw1sbuAh3Q06I1d7","name":"OPP Agents","type":"OPP","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"cagrcmxblnO7lVF6r1d7","type":"OPP","operationalStatus":"DISRUPTED","version":"3.0.5","lastConnection":1761658950000,"isLatestGAedVersion":false,"poolId":"00onkw1sbuAh3Q06I1d7","name":"EC2AMAZ-T7S7DPC","isHidden":false}],"_links":{}},{"disruptedAgents":2,"inactiveAgents":0,"operationalAgents":0,"id":"0oaspf3cfatE1nDO31d7","name":"aditya.com","type":"AD","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"a53slzqkptH2xEJ1r1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1786394400000,"isLatestGAedVersion":false,"poolId":"0oaspf3cfatE1nDO31d7","name":"EC2AMAZ-5CEDHJG","isHidden":false},{"latestGAedVersion":false,"id":"a53slzqkpxPPHOvQz1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1796387880000,"isLatestGAedVersion":false,"poolId":"0oaspf3cfatE1nDO31d7","name":"EC2AMAZ-RAFQUMJ","isHidden":false}],"_links":{"next":{"href":"/api/v1/agentPools?poolType=AD&after=eyJhbGciOiJIUzI1NiJ9.eyJwb29sTmFtZSI6ImFkaXR5YS5jb20iLCJkaXNydXB0ZWRBZ2VudHMiOjIsImluYWN0aXZlQWdlbnRzIjowLCJvcGVyYXRpb25hbEFnZW50cyI6MH0.dUa8EpeRkqPRShcGX9nA8rsdWy5pgK_LqqMH8UlFNAw"}}},{"disruptedAgents":1,"inactiveAgents":0,"operationalAgents":0,"id":"0oaspgg7vhl9Oerki1d7","name":"aditya2.com","type":"AD","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"a53sm2us5z5Vyg5nb1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1765801080000,"isLatestGAedVersion":false,"poolId":"0oaspgg7vhl9Oerki1d7","name":"EC2AMAZ-EP3O6VQ","isHidden":false}],"_links":{}},{"disruptedAgents":0,"inactiveAgents":1,"operationalAgents":0,"id":"00onkw1sbuAh3Q06I1d7","name":"RADIUS Agents","type":"RADIUS","operationalStatus":"INACTIVE","agents":[{"latestGAedVersion":false,"id":"ragrcku61rlGP58de1d7","type":"RADIUS","operationalStatus":"INACTIVE","version":"2.25.0","lastConnection":1791613310000,"isLatestGAedVersion":false,"poolId":"00onkw1sbuAh3Q06I1d7","name":"DhiwakarLaptop","isHidden":false}],"_links":{}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 12:02:19 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.207466416s
+    - id: 8
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/agentPools/0oaspgg7vhl9Oerki1d7/updates/settings
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"agentType":"AD","releaseChannel":"GA","continueOnError":false,"latestVersion":"3.24.0","minimalSupportedVersion":"3.8.0","poolId":"0oaspgg7vhl9Oerki1d7","poolName":"aditya2.com"}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 12:02:20 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.17669875s
+    - id: 9
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/agentPools
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"disruptedAgents":1,"inactiveAgents":0,"operationalAgents":0,"id":"00onkw1sbuAh3Q06I1d7","name":"OPP Agents","type":"OPP","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"cagrcmxblnO7lVF6r1d7","type":"OPP","operationalStatus":"DISRUPTED","version":"3.0.5","lastConnection":1761658950000,"isLatestGAedVersion":false,"poolId":"00onkw1sbuAh3Q06I1d7","name":"EC2AMAZ-T7S7DPC","isHidden":false}],"_links":{}},{"disruptedAgents":0,"inactiveAgents":1,"operationalAgents":0,"id":"00onkw1sbuAh3Q06I1d7","name":"RADIUS Agents","type":"RADIUS","operationalStatus":"INACTIVE","agents":[{"latestGAedVersion":false,"id":"ragrcku61rlGP58de1d7","type":"RADIUS","operationalStatus":"INACTIVE","version":"2.25.0","lastConnection":1791613310000,"isLatestGAedVersion":false,"poolId":"00onkw1sbuAh3Q06I1d7","name":"DhiwakarLaptop","isHidden":false}],"_links":{}},{"disruptedAgents":2,"inactiveAgents":0,"operationalAgents":0,"id":"0oaspf3cfatE1nDO31d7","name":"aditya.com","type":"AD","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"a53slzqkptH2xEJ1r1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1786394400000,"isLatestGAedVersion":false,"poolId":"0oaspf3cfatE1nDO31d7","name":"EC2AMAZ-5CEDHJG","isHidden":false},{"latestGAedVersion":false,"id":"a53slzqkpxPPHOvQz1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1796387880000,"isLatestGAedVersion":false,"poolId":"0oaspf3cfatE1nDO31d7","name":"EC2AMAZ-RAFQUMJ","isHidden":false}],"_links":{"next":{"href":"/api/v1/agentPools?poolType=AD&after=eyJhbGciOiJIUzI1NiJ9.eyJwb29sTmFtZSI6ImFkaXR5YS5jb20iLCJkaXNydXB0ZWRBZ2VudHMiOjIsImluYWN0aXZlQWdlbnRzIjowLCJvcGVyYXRpb25hbEFnZW50cyI6MH0.dUa8EpeRkqPRShcGX9nA8rsdWy5pgK_LqqMH8UlFNAw"}}},{"disruptedAgents":1,"inactiveAgents":0,"operationalAgents":0,"id":"0oaspgg7vhl9Oerki1d7","name":"aditya2.com","type":"AD","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"a53sm2us5z5Vyg5nb1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1765801080000,"isLatestGAedVersion":false,"poolId":"0oaspgg7vhl9Oerki1d7","name":"EC2AMAZ-EP3O6VQ","isHidden":false}],"_links":{}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 12:02:21 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.265127208s
+    - id: 10
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/agentPools
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"disruptedAgents":2,"inactiveAgents":0,"operationalAgents":0,"id":"0oaspf3cfatE1nDO31d7","name":"aditya.com","type":"AD","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"a53slzqkptH2xEJ1r1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1786394400000,"isLatestGAedVersion":false,"poolId":"0oaspf3cfatE1nDO31d7","name":"EC2AMAZ-5CEDHJG","isHidden":false},{"latestGAedVersion":false,"id":"a53slzqkpxPPHOvQz1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1796387880000,"isLatestGAedVersion":false,"poolId":"0oaspf3cfatE1nDO31d7","name":"EC2AMAZ-RAFQUMJ","isHidden":false}],"_links":{"next":{"href":"/api/v1/agentPools?poolType=AD&after=eyJhbGciOiJIUzI1NiJ9.eyJwb29sTmFtZSI6ImFkaXR5YS5jb20iLCJkaXNydXB0ZWRBZ2VudHMiOjIsImluYWN0aXZlQWdlbnRzIjowLCJvcGVyYXRpb25hbEFnZW50cyI6MH0.dUa8EpeRkqPRShcGX9nA8rsdWy5pgK_LqqMH8UlFNAw"}}},{"disruptedAgents":1,"inactiveAgents":0,"operationalAgents":0,"id":"0oaspgg7vhl9Oerki1d7","name":"aditya2.com","type":"AD","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"a53sm2us5z5Vyg5nb1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1765801080000,"isLatestGAedVersion":false,"poolId":"0oaspgg7vhl9Oerki1d7","name":"EC2AMAZ-EP3O6VQ","isHidden":false}],"_links":{}},{"disruptedAgents":0,"inactiveAgents":1,"operationalAgents":0,"id":"00onkw1sbuAh3Q06I1d7","name":"RADIUS Agents","type":"RADIUS","operationalStatus":"INACTIVE","agents":[{"latestGAedVersion":false,"id":"ragrcku61rlGP58de1d7","type":"RADIUS","operationalStatus":"INACTIVE","version":"2.25.0","lastConnection":1791613310000,"isLatestGAedVersion":false,"poolId":"00onkw1sbuAh3Q06I1d7","name":"DhiwakarLaptop","isHidden":false}],"_links":{}},{"disruptedAgents":1,"inactiveAgents":0,"operationalAgents":0,"id":"00onkw1sbuAh3Q06I1d7","name":"OPP Agents","type":"OPP","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"cagrcmxblnO7lVF6r1d7","type":"OPP","operationalStatus":"DISRUPTED","version":"3.0.5","lastConnection":1761658950000,"isLatestGAedVersion":false,"poolId":"00onkw1sbuAh3Q06I1d7","name":"EC2AMAZ-T7S7DPC","isHidden":false}],"_links":{}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 12:02:22 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 890.181333ms
+    - id: 11
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/agentPools/0oaspgg7vhl9Oerki1d7/updates/settings
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"agentType":"AD","releaseChannel":"GA","continueOnError":false,"latestVersion":"3.24.0","minimalSupportedVersion":"3.8.0","poolId":"0oaspgg7vhl9Oerki1d7","poolName":"aditya2.com"}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 12:02:24 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.158765459s
+    - id: 12
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/agentPools
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"disruptedAgents":1,"inactiveAgents":0,"operationalAgents":0,"id":"00onkw1sbuAh3Q06I1d7","name":"OPP Agents","type":"OPP","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"cagrcmxblnO7lVF6r1d7","type":"OPP","operationalStatus":"DISRUPTED","version":"3.0.5","lastConnection":1761658950000,"isLatestGAedVersion":false,"poolId":"00onkw1sbuAh3Q06I1d7","name":"EC2AMAZ-T7S7DPC","isHidden":false}],"_links":{}},{"disruptedAgents":2,"inactiveAgents":0,"operationalAgents":0,"id":"0oaspf3cfatE1nDO31d7","name":"aditya.com","type":"AD","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"a53slzqkptH2xEJ1r1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1786394400000,"isLatestGAedVersion":false,"poolId":"0oaspf3cfatE1nDO31d7","name":"EC2AMAZ-5CEDHJG","isHidden":false},{"latestGAedVersion":false,"id":"a53slzqkpxPPHOvQz1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1796387880000,"isLatestGAedVersion":false,"poolId":"0oaspf3cfatE1nDO31d7","name":"EC2AMAZ-RAFQUMJ","isHidden":false}],"_links":{"next":{"href":"/api/v1/agentPools?poolType=AD&after=eyJhbGciOiJIUzI1NiJ9.eyJwb29sTmFtZSI6ImFkaXR5YS5jb20iLCJkaXNydXB0ZWRBZ2VudHMiOjIsImluYWN0aXZlQWdlbnRzIjowLCJvcGVyYXRpb25hbEFnZW50cyI6MH0.dUa8EpeRkqPRShcGX9nA8rsdWy5pgK_LqqMH8UlFNAw"}}},{"disruptedAgents":1,"inactiveAgents":0,"operationalAgents":0,"id":"0oaspgg7vhl9Oerki1d7","name":"aditya2.com","type":"AD","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"a53sm2us5z5Vyg5nb1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1765801080000,"isLatestGAedVersion":false,"poolId":"0oaspgg7vhl9Oerki1d7","name":"EC2AMAZ-EP3O6VQ","isHidden":false}],"_links":{}},{"disruptedAgents":0,"inactiveAgents":1,"operationalAgents":0,"id":"00onkw1sbuAh3Q06I1d7","name":"RADIUS Agents","type":"RADIUS","operationalStatus":"INACTIVE","agents":[{"latestGAedVersion":false,"id":"ragrcku61rlGP58de1d7","type":"RADIUS","operationalStatus":"INACTIVE","version":"2.25.0","lastConnection":1791613310000,"isLatestGAedVersion":false,"poolId":"00onkw1sbuAh3Q06I1d7","name":"DhiwakarLaptop","isHidden":false}],"_links":{}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 12:02:25 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 898.261625ms
+    - id: 13
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/agentPools
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"disruptedAgents":0,"inactiveAgents":1,"operationalAgents":0,"id":"00onkw1sbuAh3Q06I1d7","name":"RADIUS Agents","type":"RADIUS","operationalStatus":"INACTIVE","agents":[{"latestGAedVersion":false,"id":"ragrcku61rlGP58de1d7","type":"RADIUS","operationalStatus":"INACTIVE","version":"2.25.0","lastConnection":1791613310000,"isLatestGAedVersion":false,"poolId":"00onkw1sbuAh3Q06I1d7","name":"DhiwakarLaptop","isHidden":false}],"_links":{}},{"disruptedAgents":1,"inactiveAgents":0,"operationalAgents":0,"id":"00onkw1sbuAh3Q06I1d7","name":"OPP Agents","type":"OPP","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"cagrcmxblnO7lVF6r1d7","type":"OPP","operationalStatus":"DISRUPTED","version":"3.0.5","lastConnection":1761658950000,"isLatestGAedVersion":false,"poolId":"00onkw1sbuAh3Q06I1d7","name":"EC2AMAZ-T7S7DPC","isHidden":false}],"_links":{}},{"disruptedAgents":2,"inactiveAgents":0,"operationalAgents":0,"id":"0oaspf3cfatE1nDO31d7","name":"aditya.com","type":"AD","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"a53slzqkptH2xEJ1r1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1786394400000,"isLatestGAedVersion":false,"poolId":"0oaspf3cfatE1nDO31d7","name":"EC2AMAZ-5CEDHJG","isHidden":false},{"latestGAedVersion":false,"id":"a53slzqkpxPPHOvQz1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1796387880000,"isLatestGAedVersion":false,"poolId":"0oaspf3cfatE1nDO31d7","name":"EC2AMAZ-RAFQUMJ","isHidden":false}],"_links":{"next":{"href":"/api/v1/agentPools?poolType=AD&after=eyJhbGciOiJIUzI1NiJ9.eyJwb29sTmFtZSI6ImFkaXR5YS5jb20iLCJkaXNydXB0ZWRBZ2VudHMiOjIsImluYWN0aXZlQWdlbnRzIjowLCJvcGVyYXRpb25hbEFnZW50cyI6MH0.dUa8EpeRkqPRShcGX9nA8rsdWy5pgK_LqqMH8UlFNAw"}}},{"disruptedAgents":1,"inactiveAgents":0,"operationalAgents":0,"id":"0oaspgg7vhl9Oerki1d7","name":"aditya2.com","type":"AD","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"a53sm2us5z5Vyg5nb1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1765801080000,"isLatestGAedVersion":false,"poolId":"0oaspgg7vhl9Oerki1d7","name":"EC2AMAZ-EP3O6VQ","isHidden":false}],"_links":{}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 12:02:26 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.219166208s
+    - id: 14
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/agentPools/0oaspgg7vhl9Oerki1d7/updates/settings
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"agentType":"AD","releaseChannel":"GA","continueOnError":false,"latestVersion":"3.24.0","minimalSupportedVersion":"3.8.0","poolId":"0oaspgg7vhl9Oerki1d7","poolName":"aditya2.com"}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 12:02:27 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.18617925s
+    - id: 15
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/agentPools
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"disruptedAgents":0,"inactiveAgents":1,"operationalAgents":0,"id":"00onkw1sbuAh3Q06I1d7","name":"RADIUS Agents","type":"RADIUS","operationalStatus":"INACTIVE","agents":[{"latestGAedVersion":false,"id":"ragrcku61rlGP58de1d7","type":"RADIUS","operationalStatus":"INACTIVE","version":"2.25.0","lastConnection":1791613310000,"isLatestGAedVersion":false,"poolId":"00onkw1sbuAh3Q06I1d7","name":"DhiwakarLaptop","isHidden":false}],"_links":{}},{"disruptedAgents":2,"inactiveAgents":0,"operationalAgents":0,"id":"0oaspf3cfatE1nDO31d7","name":"aditya.com","type":"AD","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"a53slzqkptH2xEJ1r1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1786394400000,"isLatestGAedVersion":false,"poolId":"0oaspf3cfatE1nDO31d7","name":"EC2AMAZ-5CEDHJG","isHidden":false},{"latestGAedVersion":false,"id":"a53slzqkpxPPHOvQz1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1796387880000,"isLatestGAedVersion":false,"poolId":"0oaspf3cfatE1nDO31d7","name":"EC2AMAZ-RAFQUMJ","isHidden":false}],"_links":{"next":{"href":"/api/v1/agentPools?poolType=AD&after=eyJhbGciOiJIUzI1NiJ9.eyJwb29sTmFtZSI6ImFkaXR5YS5jb20iLCJkaXNydXB0ZWRBZ2VudHMiOjIsImluYWN0aXZlQWdlbnRzIjowLCJvcGVyYXRpb25hbEFnZW50cyI6MH0.dUa8EpeRkqPRShcGX9nA8rsdWy5pgK_LqqMH8UlFNAw"}}},{"disruptedAgents":1,"inactiveAgents":0,"operationalAgents":0,"id":"0oaspgg7vhl9Oerki1d7","name":"aditya2.com","type":"AD","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"a53sm2us5z5Vyg5nb1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1765801080000,"isLatestGAedVersion":false,"poolId":"0oaspgg7vhl9Oerki1d7","name":"EC2AMAZ-EP3O6VQ","isHidden":false}],"_links":{}},{"disruptedAgents":1,"inactiveAgents":0,"operationalAgents":0,"id":"00onkw1sbuAh3Q06I1d7","name":"OPP Agents","type":"OPP","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"cagrcmxblnO7lVF6r1d7","type":"OPP","operationalStatus":"DISRUPTED","version":"3.0.5","lastConnection":1761658950000,"isLatestGAedVersion":false,"poolId":"00onkw1sbuAh3Q06I1d7","name":"EC2AMAZ-T7S7DPC","isHidden":false}],"_links":{}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 12:02:28 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 883.597958ms
+    - id: 16
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 148
+        host: oie-00.dne-okta.com
+        body: |
+            {"agentType":"AD","continueOnError":true,"latestVersion":"3.24.0","minimalSupportedVersion":"3.8.0","poolName":"aditya2.com","releaseChannel":"GA"}
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+            Content-Type:
+                - application/json
+        url: https://oie-00.dne-okta.com/api/v1/agentPools/0oaspgg7vhl9Oerki1d7/updates/settings
+        method: POST
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"agentType":"AD","releaseChannel":"GA","continueOnError":true,"latestVersion":"3.24.0","minimalSupportedVersion":"3.8.0","poolId":"0oaspgg7vhl9Oerki1d7","poolName":"aditya2.com"}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 12:02:30 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.512729459s
+    - id: 17
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/agentPools
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"disruptedAgents":1,"inactiveAgents":0,"operationalAgents":0,"id":"00onkw1sbuAh3Q06I1d7","name":"OPP Agents","type":"OPP","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"cagrcmxblnO7lVF6r1d7","type":"OPP","operationalStatus":"DISRUPTED","version":"3.0.5","lastConnection":1761658950000,"isLatestGAedVersion":false,"poolId":"00onkw1sbuAh3Q06I1d7","name":"EC2AMAZ-T7S7DPC","isHidden":false}],"_links":{}},{"disruptedAgents":2,"inactiveAgents":0,"operationalAgents":0,"id":"0oaspf3cfatE1nDO31d7","name":"aditya.com","type":"AD","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"a53slzqkptH2xEJ1r1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1786394400000,"isLatestGAedVersion":false,"poolId":"0oaspf3cfatE1nDO31d7","name":"EC2AMAZ-5CEDHJG","isHidden":false},{"latestGAedVersion":false,"id":"a53slzqkpxPPHOvQz1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1796387880000,"isLatestGAedVersion":false,"poolId":"0oaspf3cfatE1nDO31d7","name":"EC2AMAZ-RAFQUMJ","isHidden":false}],"_links":{"next":{"href":"/api/v1/agentPools?poolType=AD&after=eyJhbGciOiJIUzI1NiJ9.eyJwb29sTmFtZSI6ImFkaXR5YS5jb20iLCJkaXNydXB0ZWRBZ2VudHMiOjIsImluYWN0aXZlQWdlbnRzIjowLCJvcGVyYXRpb25hbEFnZW50cyI6MH0.dUa8EpeRkqPRShcGX9nA8rsdWy5pgK_LqqMH8UlFNAw"}}},{"disruptedAgents":1,"inactiveAgents":0,"operationalAgents":0,"id":"0oaspgg7vhl9Oerki1d7","name":"aditya2.com","type":"AD","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"a53sm2us5z5Vyg5nb1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1765801080000,"isLatestGAedVersion":false,"poolId":"0oaspgg7vhl9Oerki1d7","name":"EC2AMAZ-EP3O6VQ","isHidden":false}],"_links":{}},{"disruptedAgents":0,"inactiveAgents":1,"operationalAgents":0,"id":"00onkw1sbuAh3Q06I1d7","name":"RADIUS Agents","type":"RADIUS","operationalStatus":"INACTIVE","agents":[{"latestGAedVersion":false,"id":"ragrcku61rlGP58de1d7","type":"RADIUS","operationalStatus":"INACTIVE","version":"2.25.0","lastConnection":1791613310000,"isLatestGAedVersion":false,"poolId":"00onkw1sbuAh3Q06I1d7","name":"DhiwakarLaptop","isHidden":false}],"_links":{}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 12:02:31 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.170645667s
+    - id: 18
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/agentPools
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"disruptedAgents":2,"inactiveAgents":0,"operationalAgents":0,"id":"0oaspf3cfatE1nDO31d7","name":"aditya.com","type":"AD","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"a53slzqkptH2xEJ1r1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1786394400000,"isLatestGAedVersion":false,"poolId":"0oaspf3cfatE1nDO31d7","name":"EC2AMAZ-5CEDHJG","isHidden":false},{"latestGAedVersion":false,"id":"a53slzqkpxPPHOvQz1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1796387880000,"isLatestGAedVersion":false,"poolId":"0oaspf3cfatE1nDO31d7","name":"EC2AMAZ-RAFQUMJ","isHidden":false}],"_links":{"next":{"href":"/api/v1/agentPools?poolType=AD&after=eyJhbGciOiJIUzI1NiJ9.eyJwb29sTmFtZSI6ImFkaXR5YS5jb20iLCJkaXNydXB0ZWRBZ2VudHMiOjIsImluYWN0aXZlQWdlbnRzIjowLCJvcGVyYXRpb25hbEFnZW50cyI6MH0.dUa8EpeRkqPRShcGX9nA8rsdWy5pgK_LqqMH8UlFNAw"}}},{"disruptedAgents":1,"inactiveAgents":0,"operationalAgents":0,"id":"0oaspgg7vhl9Oerki1d7","name":"aditya2.com","type":"AD","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"a53sm2us5z5Vyg5nb1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1765801080000,"isLatestGAedVersion":false,"poolId":"0oaspgg7vhl9Oerki1d7","name":"EC2AMAZ-EP3O6VQ","isHidden":false}],"_links":{}},{"disruptedAgents":0,"inactiveAgents":1,"operationalAgents":0,"id":"00onkw1sbuAh3Q06I1d7","name":"RADIUS Agents","type":"RADIUS","operationalStatus":"INACTIVE","agents":[{"latestGAedVersion":false,"id":"ragrcku61rlGP58de1d7","type":"RADIUS","operationalStatus":"INACTIVE","version":"2.25.0","lastConnection":1791613310000,"isLatestGAedVersion":false,"poolId":"00onkw1sbuAh3Q06I1d7","name":"DhiwakarLaptop","isHidden":false}],"_links":{}},{"disruptedAgents":1,"inactiveAgents":0,"operationalAgents":0,"id":"00onkw1sbuAh3Q06I1d7","name":"OPP Agents","type":"OPP","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"cagrcmxblnO7lVF6r1d7","type":"OPP","operationalStatus":"DISRUPTED","version":"3.0.5","lastConnection":1761658950000,"isLatestGAedVersion":false,"poolId":"00onkw1sbuAh3Q06I1d7","name":"EC2AMAZ-T7S7DPC","isHidden":false}],"_links":{}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 12:02:32 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.174036833s
+    - id: 19
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/agentPools/0oaspgg7vhl9Oerki1d7/updates/settings
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"agentType":"AD","releaseChannel":"GA","continueOnError":true,"latestVersion":"3.24.0","minimalSupportedVersion":"3.8.0","poolId":"0oaspgg7vhl9Oerki1d7","poolName":"aditya2.com"}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 12:02:33 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 916.162375ms
+    - id: 20
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/agentPools
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"disruptedAgents":0,"inactiveAgents":1,"operationalAgents":0,"id":"00onkw1sbuAh3Q06I1d7","name":"RADIUS Agents","type":"RADIUS","operationalStatus":"INACTIVE","agents":[{"latestGAedVersion":false,"id":"ragrcku61rlGP58de1d7","type":"RADIUS","operationalStatus":"INACTIVE","version":"2.25.0","lastConnection":1791613310000,"isLatestGAedVersion":false,"poolId":"00onkw1sbuAh3Q06I1d7","name":"DhiwakarLaptop","isHidden":false}],"_links":{}},{"disruptedAgents":1,"inactiveAgents":0,"operationalAgents":0,"id":"00onkw1sbuAh3Q06I1d7","name":"OPP Agents","type":"OPP","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"cagrcmxblnO7lVF6r1d7","type":"OPP","operationalStatus":"DISRUPTED","version":"3.0.5","lastConnection":1761658950000,"isLatestGAedVersion":false,"poolId":"00onkw1sbuAh3Q06I1d7","name":"EC2AMAZ-T7S7DPC","isHidden":false}],"_links":{}},{"disruptedAgents":2,"inactiveAgents":0,"operationalAgents":0,"id":"0oaspf3cfatE1nDO31d7","name":"aditya.com","type":"AD","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"a53slzqkptH2xEJ1r1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1786394400000,"isLatestGAedVersion":false,"poolId":"0oaspf3cfatE1nDO31d7","name":"EC2AMAZ-5CEDHJG","isHidden":false},{"latestGAedVersion":false,"id":"a53slzqkpxPPHOvQz1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1796387880000,"isLatestGAedVersion":false,"poolId":"0oaspf3cfatE1nDO31d7","name":"EC2AMAZ-RAFQUMJ","isHidden":false}],"_links":{"next":{"href":"/api/v1/agentPools?poolType=AD&after=eyJhbGciOiJIUzI1NiJ9.eyJwb29sTmFtZSI6ImFkaXR5YS5jb20iLCJkaXNydXB0ZWRBZ2VudHMiOjIsImluYWN0aXZlQWdlbnRzIjowLCJvcGVyYXRpb25hbEFnZW50cyI6MH0.dUa8EpeRkqPRShcGX9nA8rsdWy5pgK_LqqMH8UlFNAw"}}},{"disruptedAgents":1,"inactiveAgents":0,"operationalAgents":0,"id":"0oaspgg7vhl9Oerki1d7","name":"aditya2.com","type":"AD","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"a53sm2us5z5Vyg5nb1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1765801080000,"isLatestGAedVersion":false,"poolId":"0oaspgg7vhl9Oerki1d7","name":"EC2AMAZ-EP3O6VQ","isHidden":false}],"_links":{}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 12:02:35 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.175750625s
+    - id: 21
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/agentPools
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"disruptedAgents":2,"inactiveAgents":0,"operationalAgents":0,"id":"0oaspf3cfatE1nDO31d7","name":"aditya.com","type":"AD","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"a53slzqkptH2xEJ1r1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1786394400000,"isLatestGAedVersion":false,"poolId":"0oaspf3cfatE1nDO31d7","name":"EC2AMAZ-5CEDHJG","isHidden":false},{"latestGAedVersion":false,"id":"a53slzqkpxPPHOvQz1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1796387880000,"isLatestGAedVersion":false,"poolId":"0oaspf3cfatE1nDO31d7","name":"EC2AMAZ-RAFQUMJ","isHidden":false}],"_links":{"next":{"href":"/api/v1/agentPools?poolType=AD&after=eyJhbGciOiJIUzI1NiJ9.eyJwb29sTmFtZSI6ImFkaXR5YS5jb20iLCJkaXNydXB0ZWRBZ2VudHMiOjIsImluYWN0aXZlQWdlbnRzIjowLCJvcGVyYXRpb25hbEFnZW50cyI6MH0.dUa8EpeRkqPRShcGX9nA8rsdWy5pgK_LqqMH8UlFNAw"}}},{"disruptedAgents":1,"inactiveAgents":0,"operationalAgents":0,"id":"0oaspgg7vhl9Oerki1d7","name":"aditya2.com","type":"AD","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"a53sm2us5z5Vyg5nb1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1765801080000,"isLatestGAedVersion":false,"poolId":"0oaspgg7vhl9Oerki1d7","name":"EC2AMAZ-EP3O6VQ","isHidden":false}],"_links":{}},{"disruptedAgents":1,"inactiveAgents":0,"operationalAgents":0,"id":"00onkw1sbuAh3Q06I1d7","name":"OPP Agents","type":"OPP","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"cagrcmxblnO7lVF6r1d7","type":"OPP","operationalStatus":"DISRUPTED","version":"3.0.5","lastConnection":1761658950000,"isLatestGAedVersion":false,"poolId":"00onkw1sbuAh3Q06I1d7","name":"EC2AMAZ-T7S7DPC","isHidden":false}],"_links":{}},{"disruptedAgents":0,"inactiveAgents":1,"operationalAgents":0,"id":"00onkw1sbuAh3Q06I1d7","name":"RADIUS Agents","type":"RADIUS","operationalStatus":"INACTIVE","agents":[{"latestGAedVersion":false,"id":"ragrcku61rlGP58de1d7","type":"RADIUS","operationalStatus":"INACTIVE","version":"2.25.0","lastConnection":1791613310000,"isLatestGAedVersion":false,"poolId":"00onkw1sbuAh3Q06I1d7","name":"DhiwakarLaptop","isHidden":false}],"_links":{}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 12:02:36 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.168740041s
+    - id: 22
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/agentPools/0oaspgg7vhl9Oerki1d7/updates/settings
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"agentType":"AD","releaseChannel":"GA","continueOnError":true,"latestVersion":"3.24.0","minimalSupportedVersion":"3.8.0","poolId":"0oaspgg7vhl9Oerki1d7","poolName":"aditya2.com"}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 12:02:37 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.179100042s
+    - id: 23
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/agentPools
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"disruptedAgents":0,"inactiveAgents":1,"operationalAgents":0,"id":"00onkw1sbuAh3Q06I1d7","name":"RADIUS Agents","type":"RADIUS","operationalStatus":"INACTIVE","agents":[{"latestGAedVersion":false,"id":"ragrcku61rlGP58de1d7","type":"RADIUS","operationalStatus":"INACTIVE","version":"2.25.0","lastConnection":1791613310000,"isLatestGAedVersion":false,"poolId":"00onkw1sbuAh3Q06I1d7","name":"DhiwakarLaptop","isHidden":false}],"_links":{}},{"disruptedAgents":1,"inactiveAgents":0,"operationalAgents":0,"id":"00onkw1sbuAh3Q06I1d7","name":"OPP Agents","type":"OPP","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"cagrcmxblnO7lVF6r1d7","type":"OPP","operationalStatus":"DISRUPTED","version":"3.0.5","lastConnection":1761658950000,"isLatestGAedVersion":false,"poolId":"00onkw1sbuAh3Q06I1d7","name":"EC2AMAZ-T7S7DPC","isHidden":false}],"_links":{}},{"disruptedAgents":2,"inactiveAgents":0,"operationalAgents":0,"id":"0oaspf3cfatE1nDO31d7","name":"aditya.com","type":"AD","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"a53slzqkptH2xEJ1r1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1786394400000,"isLatestGAedVersion":false,"poolId":"0oaspf3cfatE1nDO31d7","name":"EC2AMAZ-5CEDHJG","isHidden":false},{"latestGAedVersion":false,"id":"a53slzqkpxPPHOvQz1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1796387880000,"isLatestGAedVersion":false,"poolId":"0oaspf3cfatE1nDO31d7","name":"EC2AMAZ-RAFQUMJ","isHidden":false}],"_links":{"next":{"href":"/api/v1/agentPools?poolType=AD&after=eyJhbGciOiJIUzI1NiJ9.eyJwb29sTmFtZSI6ImFkaXR5YS5jb20iLCJkaXNydXB0ZWRBZ2VudHMiOjIsImluYWN0aXZlQWdlbnRzIjowLCJvcGVyYXRpb25hbEFnZW50cyI6MH0.dUa8EpeRkqPRShcGX9nA8rsdWy5pgK_LqqMH8UlFNAw"}}},{"disruptedAgents":1,"inactiveAgents":0,"operationalAgents":0,"id":"0oaspgg7vhl9Oerki1d7","name":"aditya2.com","type":"AD","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"a53sm2us5z5Vyg5nb1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1765801080000,"isLatestGAedVersion":false,"poolId":"0oaspgg7vhl9Oerki1d7","name":"EC2AMAZ-EP3O6VQ","isHidden":false}],"_links":{}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 12:02:39 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.184331959s
+    - id: 24
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/agentPools/0oaspgg7vhl9Oerki1d7/updates/settings
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"agentType":"AD","releaseChannel":"GA","continueOnError":true,"latestVersion":"3.24.0","minimalSupportedVersion":"3.8.0","poolId":"0oaspgg7vhl9Oerki1d7","poolName":"aditya2.com"}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 12:02:40 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.1681595s
+    - id: 25
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/agentPools
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"disruptedAgents":2,"inactiveAgents":0,"operationalAgents":0,"id":"0oaspf3cfatE1nDO31d7","name":"aditya.com","type":"AD","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"a53slzqkptH2xEJ1r1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1786394400000,"isLatestGAedVersion":false,"poolId":"0oaspf3cfatE1nDO31d7","name":"EC2AMAZ-5CEDHJG","isHidden":false},{"latestGAedVersion":false,"id":"a53slzqkpxPPHOvQz1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1796387880000,"isLatestGAedVersion":false,"poolId":"0oaspf3cfatE1nDO31d7","name":"EC2AMAZ-RAFQUMJ","isHidden":false}],"_links":{"next":{"href":"/api/v1/agentPools?poolType=AD&after=eyJhbGciOiJIUzI1NiJ9.eyJwb29sTmFtZSI6ImFkaXR5YS5jb20iLCJkaXNydXB0ZWRBZ2VudHMiOjIsImluYWN0aXZlQWdlbnRzIjowLCJvcGVyYXRpb25hbEFnZW50cyI6MH0.dUa8EpeRkqPRShcGX9nA8rsdWy5pgK_LqqMH8UlFNAw"}}},{"disruptedAgents":1,"inactiveAgents":0,"operationalAgents":0,"id":"0oaspgg7vhl9Oerki1d7","name":"aditya2.com","type":"AD","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"a53sm2us5z5Vyg5nb1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1765801080000,"isLatestGAedVersion":false,"poolId":"0oaspgg7vhl9Oerki1d7","name":"EC2AMAZ-EP3O6VQ","isHidden":false}],"_links":{}},{"disruptedAgents":1,"inactiveAgents":0,"operationalAgents":0,"id":"00onkw1sbuAh3Q06I1d7","name":"OPP Agents","type":"OPP","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"cagrcmxblnO7lVF6r1d7","type":"OPP","operationalStatus":"DISRUPTED","version":"3.0.5","lastConnection":1761658950000,"isLatestGAedVersion":false,"poolId":"00onkw1sbuAh3Q06I1d7","name":"EC2AMAZ-T7S7DPC","isHidden":false}],"_links":{}},{"disruptedAgents":0,"inactiveAgents":1,"operationalAgents":0,"id":"00onkw1sbuAh3Q06I1d7","name":"RADIUS Agents","type":"RADIUS","operationalStatus":"INACTIVE","agents":[{"latestGAedVersion":false,"id":"ragrcku61rlGP58de1d7","type":"RADIUS","operationalStatus":"INACTIVE","version":"2.25.0","lastConnection":1791613310000,"isLatestGAedVersion":false,"poolId":"00onkw1sbuAh3Q06I1d7","name":"DhiwakarLaptop","isHidden":false}],"_links":{}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 12:02:41 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.183015958s
+    - id: 26
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 149
+        host: oie-00.dne-okta.com
+        body: |
+            {"agentType":"AD","continueOnError":false,"latestVersion":"3.24.0","minimalSupportedVersion":"3.8.0","poolName":"aditya2.com","releaseChannel":"GA"}
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+            Content-Type:
+                - application/json
+        url: https://oie-00.dne-okta.com/api/v1/agentPools/0oaspgg7vhl9Oerki1d7/updates/settings
+        method: POST
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"agentType":"AD","releaseChannel":"GA","continueOnError":false,"latestVersion":"3.24.0","minimalSupportedVersion":"3.8.0","poolId":"0oaspgg7vhl9Oerki1d7","poolName":"aditya2.com"}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 12:02:43 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.444990833s
+    - id: 27
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/agentPools
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"disruptedAgents":0,"inactiveAgents":1,"operationalAgents":0,"id":"00onkw1sbuAh3Q06I1d7","name":"RADIUS Agents","type":"RADIUS","operationalStatus":"INACTIVE","agents":[{"latestGAedVersion":false,"id":"ragrcku61rlGP58de1d7","type":"RADIUS","operationalStatus":"INACTIVE","version":"2.25.0","lastConnection":1791613310000,"isLatestGAedVersion":false,"poolId":"00onkw1sbuAh3Q06I1d7","name":"DhiwakarLaptop","isHidden":false}],"_links":{}},{"disruptedAgents":2,"inactiveAgents":0,"operationalAgents":0,"id":"0oaspf3cfatE1nDO31d7","name":"aditya.com","type":"AD","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"a53slzqkptH2xEJ1r1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1786394400000,"isLatestGAedVersion":false,"poolId":"0oaspf3cfatE1nDO31d7","name":"EC2AMAZ-5CEDHJG","isHidden":false},{"latestGAedVersion":false,"id":"a53slzqkpxPPHOvQz1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1796387880000,"isLatestGAedVersion":false,"poolId":"0oaspf3cfatE1nDO31d7","name":"EC2AMAZ-RAFQUMJ","isHidden":false}],"_links":{"next":{"href":"/api/v1/agentPools?poolType=AD&after=eyJhbGciOiJIUzI1NiJ9.eyJwb29sTmFtZSI6ImFkaXR5YS5jb20iLCJkaXNydXB0ZWRBZ2VudHMiOjIsImluYWN0aXZlQWdlbnRzIjowLCJvcGVyYXRpb25hbEFnZW50cyI6MH0.dUa8EpeRkqPRShcGX9nA8rsdWy5pgK_LqqMH8UlFNAw"}}},{"disruptedAgents":1,"inactiveAgents":0,"operationalAgents":0,"id":"0oaspgg7vhl9Oerki1d7","name":"aditya2.com","type":"AD","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"a53sm2us5z5Vyg5nb1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1765801080000,"isLatestGAedVersion":false,"poolId":"0oaspgg7vhl9Oerki1d7","name":"EC2AMAZ-EP3O6VQ","isHidden":false}],"_links":{}},{"disruptedAgents":1,"inactiveAgents":0,"operationalAgents":0,"id":"00onkw1sbuAh3Q06I1d7","name":"OPP Agents","type":"OPP","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"cagrcmxblnO7lVF6r1d7","type":"OPP","operationalStatus":"DISRUPTED","version":"3.0.5","lastConnection":1761658950000,"isLatestGAedVersion":false,"poolId":"00onkw1sbuAh3Q06I1d7","name":"EC2AMAZ-T7S7DPC","isHidden":false}],"_links":{}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 12:02:44 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 899.734458ms
+    - id: 28
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/agentPools
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"disruptedAgents":1,"inactiveAgents":0,"operationalAgents":0,"id":"00onkw1sbuAh3Q06I1d7","name":"OPP Agents","type":"OPP","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"cagrcmxblnO7lVF6r1d7","type":"OPP","operationalStatus":"DISRUPTED","version":"3.0.5","lastConnection":1761658950000,"isLatestGAedVersion":false,"poolId":"00onkw1sbuAh3Q06I1d7","name":"EC2AMAZ-T7S7DPC","isHidden":false}],"_links":{}},{"disruptedAgents":0,"inactiveAgents":1,"operationalAgents":0,"id":"00onkw1sbuAh3Q06I1d7","name":"RADIUS Agents","type":"RADIUS","operationalStatus":"INACTIVE","agents":[{"latestGAedVersion":false,"id":"ragrcku61rlGP58de1d7","type":"RADIUS","operationalStatus":"INACTIVE","version":"2.25.0","lastConnection":1791613310000,"isLatestGAedVersion":false,"poolId":"00onkw1sbuAh3Q06I1d7","name":"DhiwakarLaptop","isHidden":false}],"_links":{}},{"disruptedAgents":2,"inactiveAgents":0,"operationalAgents":0,"id":"0oaspf3cfatE1nDO31d7","name":"aditya.com","type":"AD","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"a53slzqkptH2xEJ1r1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1786394400000,"isLatestGAedVersion":false,"poolId":"0oaspf3cfatE1nDO31d7","name":"EC2AMAZ-5CEDHJG","isHidden":false},{"latestGAedVersion":false,"id":"a53slzqkpxPPHOvQz1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1796387880000,"isLatestGAedVersion":false,"poolId":"0oaspf3cfatE1nDO31d7","name":"EC2AMAZ-RAFQUMJ","isHidden":false}],"_links":{"next":{"href":"/api/v1/agentPools?poolType=AD&after=eyJhbGciOiJIUzI1NiJ9.eyJwb29sTmFtZSI6ImFkaXR5YS5jb20iLCJkaXNydXB0ZWRBZ2VudHMiOjIsImluYWN0aXZlQWdlbnRzIjowLCJvcGVyYXRpb25hbEFnZW50cyI6MH0.dUa8EpeRkqPRShcGX9nA8rsdWy5pgK_LqqMH8UlFNAw"}}},{"disruptedAgents":1,"inactiveAgents":0,"operationalAgents":0,"id":"0oaspgg7vhl9Oerki1d7","name":"aditya2.com","type":"AD","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"a53sm2us5z5Vyg5nb1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1765801080000,"isLatestGAedVersion":false,"poolId":"0oaspgg7vhl9Oerki1d7","name":"EC2AMAZ-EP3O6VQ","isHidden":false}],"_links":{}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 12:02:45 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.178417166s
+    - id: 29
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/agentPools/0oaspgg7vhl9Oerki1d7/updates/settings
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"agentType":"AD","releaseChannel":"GA","continueOnError":false,"latestVersion":"3.24.0","minimalSupportedVersion":"3.8.0","poolId":"0oaspgg7vhl9Oerki1d7","poolName":"aditya2.com"}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 12:02:46 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 891.300917ms
+    - id: 30
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/agentPools
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"disruptedAgents":0,"inactiveAgents":1,"operationalAgents":0,"id":"00onkw1sbuAh3Q06I1d7","name":"RADIUS Agents","type":"RADIUS","operationalStatus":"INACTIVE","agents":[{"latestGAedVersion":false,"id":"ragrcku61rlGP58de1d7","type":"RADIUS","operationalStatus":"INACTIVE","version":"2.25.0","lastConnection":1791613310000,"isLatestGAedVersion":false,"poolId":"00onkw1sbuAh3Q06I1d7","name":"DhiwakarLaptop","isHidden":false}],"_links":{}},{"disruptedAgents":1,"inactiveAgents":0,"operationalAgents":0,"id":"00onkw1sbuAh3Q06I1d7","name":"OPP Agents","type":"OPP","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"cagrcmxblnO7lVF6r1d7","type":"OPP","operationalStatus":"DISRUPTED","version":"3.0.5","lastConnection":1761658950000,"isLatestGAedVersion":false,"poolId":"00onkw1sbuAh3Q06I1d7","name":"EC2AMAZ-T7S7DPC","isHidden":false}],"_links":{}},{"disruptedAgents":2,"inactiveAgents":0,"operationalAgents":0,"id":"0oaspf3cfatE1nDO31d7","name":"aditya.com","type":"AD","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"a53slzqkptH2xEJ1r1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1786394400000,"isLatestGAedVersion":false,"poolId":"0oaspf3cfatE1nDO31d7","name":"EC2AMAZ-5CEDHJG","isHidden":false},{"latestGAedVersion":false,"id":"a53slzqkpxPPHOvQz1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1796387880000,"isLatestGAedVersion":false,"poolId":"0oaspf3cfatE1nDO31d7","name":"EC2AMAZ-RAFQUMJ","isHidden":false}],"_links":{"next":{"href":"/api/v1/agentPools?poolType=AD&after=eyJhbGciOiJIUzI1NiJ9.eyJwb29sTmFtZSI6ImFkaXR5YS5jb20iLCJkaXNydXB0ZWRBZ2VudHMiOjIsImluYWN0aXZlQWdlbnRzIjowLCJvcGVyYXRpb25hbEFnZW50cyI6MH0.dUa8EpeRkqPRShcGX9nA8rsdWy5pgK_LqqMH8UlFNAw"}}},{"disruptedAgents":1,"inactiveAgents":0,"operationalAgents":0,"id":"0oaspgg7vhl9Oerki1d7","name":"aditya2.com","type":"AD","operationalStatus":"DISRUPTED","agents":[{"latestGAedVersion":false,"id":"a53sm2us5z5Vyg5nb1d7","type":"AD","operationalStatus":"DISRUPTED","version":"3.22.0","lastConnection":1765801080000,"isLatestGAedVersion":false,"poolId":"0oaspgg7vhl9Oerki1d7","name":"EC2AMAZ-EP3O6VQ","isHidden":false}],"_links":{}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 12:02:47 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 890.271667ms
