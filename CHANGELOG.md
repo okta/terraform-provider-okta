@@ -14,6 +14,7 @@
 
 ### BUG FIXES
 
+* **`okta_campaign` (resource and data source)**: Reading a campaign in a Campaign Staging state (`STAGING_ELIGIBLE`, `STAGING_IN_PROGRESS`, `STAGING_READY`, `STAGING_FAILED` or `STAGING_OUTDATED`) no longer fails. Previously the Governance SDK rejected these statuses, which broke every plan and apply in orgs with Campaign Staging enabled. Bumps `okta-governance-sdk-golang` to v2.0.2. [#3073](https://github.com/okta/terraform-provider-okta/pull/3073) by [manmohan-shaw-okta](https://github.com/manmohan-shaw-okta)
 * **`okta_authenticator`** (resource and data source): `settings` keys the provider didn't model were silently dropped, so they were never sent to Okta and never read back into state. Because the authenticator update replaces the whole settings object, Okta then reset them to their defaults: for example the email authenticator's `tokenSettings` (`characterSet`, `codeLength`, available with configurable email OTP) always reverted to 6 digits and `NUMERIC`, including when only `tokenLifetimeInMinutes` changed. All keys are now sent and read back. Keys that Okta returns but that aren't set in `settings` (such as `oauthClientId` on `custom_app`) no longer produce a diff.
 
 ## 8.0.0 (Nov 23, 2026)

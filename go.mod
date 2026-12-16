@@ -93,7 +93,7 @@ require (
 	github.com/mitchellh/mapstructure v1.5.0 // indirect
 	github.com/mitchellh/reflectwalk v1.0.2 // indirect
 	github.com/oklog/run v1.1.0 // indirect
-	github.com/okta/okta-governance-sdk-golang/v2 v2.0.1
+	github.com/okta/okta-governance-sdk-golang/v2 v2.0.2
 	github.com/pkg/errors v0.9.1 // indirect
 	github.com/posener/complete v1.2.3 // indirect
 	github.com/russellhaering/goxmldsig v1.6.0 // indirect
