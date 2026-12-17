@@ -1,217 +1,119 @@
+// Copyright 2025 - Present Okta, Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
 package idaas_test
 
 import (
 	"context"
 	"fmt"
-	"strings"
+	"net/http"
+	"os"
 	"testing"
 
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/resource"
-	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/terraform"
 	"github.com/okta/terraform-provider-okta/okta/acctest"
 	"github.com/okta/terraform-provider-okta/okta/resources"
-	"github.com/okta/terraform-provider-okta/okta/services/idaas"
-	"github.com/okta/terraform-provider-okta/okta/utils"
-	"github.com/okta/terraform-provider-okta/sdk"
 )
 
-func TestAccResourceOktaEventHook_crud(t *testing.T) {
-	resourceName := "okta_event_hook.test"
+// testAccCheckEventHookDestroy verifies every okta_event_hook in state was deleted
+// upstream by reading it back and expecting a 404.
+func testAccCheckEventHookDestroy(s *terraform.State) error {
+	if os.Getenv("OKTA_VCR_TF_ACC") == "play" {
+		return nil
+	}
+	for _, rs := range s.RootModule().Resources {
+		if rs.Type != resources.OktaIDaaSEventHook {
+			continue
+		}
+		_, httpResp, err := iDaaSAPIClientForTestUtil.OktaSDKClientV9().EventHookAPI.GetEventHook(
+			context.Background(),
+			rs.Primary.ID,
+		).Execute()
+		if httpResp != nil && httpResp.StatusCode == http.StatusNotFound {
+			continue
+		}
+		if err != nil {
+			return fmt.Errorf("error checking destroy of %s %s: %w", resources.OktaIDaaSEventHook, rs.Primary.ID, err)
+		}
+		return fmt.Errorf("%s %s still exists after destroy", resources.OktaIDaaSEventHook, rs.Primary.ID)
+	}
+	return nil
+}
+
+func TestAccResourceOktaEventHook_basic(t *testing.T) {
 	mgr := newFixtureManager("resources", resources.OktaIDaaSEventHook, t.Name())
 	config := mgr.GetFixtures("basic.tf", t)
-	updatedConfig := mgr.GetFixtures("basic_updated.tf", t)
-	activatedConfig := mgr.GetFixtures("basic_activated.tf", t)
+	updatedConfig := mgr.GetFixtures("updated.tf", t)
+	resourceName := fmt.Sprintf("%s.test", resources.OktaIDaaSEventHook)
+	name := acctest.BuildResourceName(mgr.Seed)
+	uri := fmt.Sprintf("https://example.com/%s", name)
+	filterExpr := "event.target.?[type eq 'User'].size()>0"
 
 	acctest.OktaResourceTest(t, resource.TestCase{
 		PreCheck:                 acctest.AccPreCheck(t),
 		ErrorCheck:               testAccErrorChecks(t),
 		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactoriesForTestAcc(t),
-		CheckDestroy:             checkResourceDestroy(resources.OktaIDaaSEventHook, eventHookExists),
+		CheckDestroy:             testAccCheckEventHookDestroy,
 		Steps: []resource.TestStep{
 			{
 				Config: config,
 				Check: resource.ComposeTestCheckFunc(
-					ensureResourceExists(resourceName, eventHookExists),
-					resource.TestCheckResourceAttr(resourceName, "name", acctest.BuildResourceName(mgr.Seed)),
-					resource.TestCheckResourceAttr(resourceName, "status", idaas.StatusActive),
+					resource.TestCheckResourceAttrSet(resourceName, "id"),
+					resource.TestCheckResourceAttrSet(resourceName, "created_by"),
+					resource.TestCheckResourceAttr(resourceName, "name", name),
+					// Create activates the hook after POST.
+					resource.TestCheckResourceAttr(resourceName, "status", "ACTIVE"),
+					resource.TestCheckResourceAttr(resourceName, "verification_status", "UNVERIFIED"),
 					resource.TestCheckResourceAttr(resourceName, "channel.type", "HTTP"),
 					resource.TestCheckResourceAttr(resourceName, "channel.version", "1.0.0"),
-					resource.TestCheckResourceAttr(resourceName, "channel.uri", "https://example.com/test"),
-					resource.TestCheckResourceAttr(resourceName, "auth.type", "HEADER"),
-					resource.TestCheckResourceAttr(resourceName, "auth.key", "Authorization"),
-					testCheckResourceSetAttr(
-						resourceName,
-						"events",
-						idaas.EventSet(&sdk.EventSubscriptions{
-							Type:  "EVENT_TYPE",
-							Items: []string{"user.lifecycle.create", "user.lifecycle.delete.initiated"},
-						}),
-					),
+					resource.TestCheckResourceAttr(resourceName, "channel.config.uri", uri),
+					resource.TestCheckResourceAttr(resourceName, "channel.config.method", "POST"),
+					resource.TestCheckResourceAttr(resourceName, "events.type", "EVENT_TYPE"),
+					resource.TestCheckResourceAttr(resourceName, "events.items.#", "2"),
+					resource.TestCheckResourceAttr(resourceName, "events.items.0", "user.lifecycle.create"),
+					resource.TestCheckResourceAttr(resourceName, "events.items.1", "user.lifecycle.delete.initiated"),
+					// Single nested block inside a list item — regression for the write-path fix in db9bd7f5.
+					resource.TestCheckResourceAttr(resourceName, "events.filter.event_filter_map.#", "1"),
+					resource.TestCheckResourceAttr(resourceName, "events.filter.event_filter_map.0.event", "user.lifecycle.create"),
+					resource.TestCheckResourceAttr(resourceName, "events.filter.event_filter_map.0.condition.expression", filterExpr),
 				),
+			},
+			{
+				// Re-plan after apply must be empty (no perpetual diff).
+				Config:   config,
+				PlanOnly: true,
 			},
 			{
 				Config: updatedConfig,
 				Check: resource.ComposeTestCheckFunc(
-					ensureResourceExists(resourceName, eventHookExists),
-					resource.TestCheckResourceAttr(resourceName, "name", acctest.BuildResourceName(mgr.Seed)),
-					resource.TestCheckResourceAttr(resourceName, "status", idaas.StatusInactive),
-					resource.TestCheckResourceAttr(resourceName, "channel.type", "HTTP"),
-					resource.TestCheckResourceAttr(resourceName, "channel.version", "1.0.0"),
-					resource.TestCheckResourceAttr(resourceName, "channel.uri", "https://example.com/testUpdated"),
-					resource.TestCheckResourceAttr(resourceName, "auth.type", "HEADER"),
-					resource.TestCheckResourceAttr(resourceName, "auth.key", "Authorization"),
-					testCheckResourceSetAttr(
-						resourceName,
-						"headers",
-						testMakeEventHookHeadersSet([]*sdk.EventHookChannelConfigHeader{
-							{
-								Key:   "x-test-header",
-								Value: "test stuff",
-							},
-							{
-								Key:   "x-another-header",
-								Value: "more test stuff",
-							},
-						}),
-					),
-					testCheckResourceSetAttr(
-						resourceName,
-						"events",
-						idaas.EventSet(&sdk.EventSubscriptions{
-							Type: "EVENT_TYPE",
-							Items: []string{
-								"user.lifecycle.create",
-								"user.lifecycle.delete.initiated",
-								"user.account.update_profile",
-							},
-						},
-						),
-					),
+					resource.TestCheckResourceAttr(resourceName, "description", name+" Updated"),
+					resource.TestCheckResourceAttr(resourceName, "name", name),
+					resource.TestCheckResourceAttr(resourceName, "status", "ACTIVE"),
+					resource.TestCheckResourceAttr(resourceName, "channel.config.uri", uri),
+					resource.TestCheckResourceAttr(resourceName, "events.filter.event_filter_map.0.condition.expression", filterExpr),
 				),
 			},
 			{
-				Config: activatedConfig,
-				Check: resource.ComposeTestCheckFunc(
-					ensureResourceExists(resourceName, eventHookExists),
-					resource.TestCheckResourceAttr(resourceName, "name", acctest.BuildResourceName(mgr.Seed)),
-					resource.TestCheckResourceAttr(resourceName, "status", idaas.StatusActive),
-					resource.TestCheckResourceAttr(resourceName, "channel.type", "HTTP"),
-					resource.TestCheckResourceAttr(resourceName, "channel.version", "1.0.0"),
-					resource.TestCheckResourceAttr(resourceName, "channel.uri", "https://example.com/test"),
-					resource.TestCheckResourceAttr(resourceName, "auth.type", "HEADER"),
-					resource.TestCheckResourceAttr(resourceName, "auth.key", "Authorization"),
-					testCheckResourceSetAttr(
-						resourceName,
-						"events",
-						idaas.EventSet(&sdk.EventSubscriptions{
-							Type:  "EVENT_TYPE",
-							Items: []string{"user.lifecycle.create", "user.lifecycle.delete.initiated"},
-						}),
-					),
-				),
+				Config:   updatedConfig,
+				PlanOnly: true,
+			},
+			{
+				ResourceName:      resourceName,
+				ImportState:       true,
+				ImportStateVerify: true,
 			},
 		},
 	})
-}
-
-func eventHookExists(id string) (bool, error) {
-	client := iDaaSAPIClientForTestUtil.OktaSDKClientV2()
-	eh, resp, err := client.EventHook.GetEventHook(context.Background(), id)
-	if err := utils.SuppressErrorOn404(resp, err); err != nil {
-		return false, err
-	}
-	return eh != nil, nil
-}
-
-func testMakeEventHookHeadersSet(headers []*sdk.EventHookChannelConfigHeader) *schema.Set {
-	h := make([]interface{}, len(headers))
-	for i, header := range headers {
-		h[i] = map[string]interface{}{
-			"key":   header.Key,
-			"value": header.Value,
-		}
-	}
-	return schema.NewSet(schema.HashResource(idaas.HeaderSchema), h)
-}
-
-// Create a TestCheckFunc that compares a Set to the current state
-// Works for TypeSet attributes with TypeString elements or Resource elements
-// Resource elements cannot be nested
-func testCheckResourceSetAttr(resourceName, attribute string, set *schema.Set) resource.TestCheckFunc {
-	return func(s *terraform.State) error {
-		ms := s.RootModule()
-		rs, ok := ms.Resources[resourceName]
-		if !ok {
-			return fmt.Errorf("not found: %s in %s", resourceName, ms.Path)
-		}
-
-		is := rs.Primary
-		if is == nil {
-			return fmt.Errorf("no primary instance: %s in %s", resourceName, ms.Path)
-		}
-
-		// Look through all attributes looking for attributes that match the one we're looking for
-		// and building a map keyed by the item's hash.  In the end, for a set of strings, the found
-		// map will look something like this:
-		// map[
-		//   "123456": "value",
-		//   "234567": "value2",
-		// ]
-		// and for a set of maps it will look something like this:
-		// map[
-		//   "12345": map[
-		//     "key1": "value1",
-		//     "key2": "value2",
-		//   ]
-		//   "23456": map[
-		//     "key1": "value3",
-		//     "key2": "value4",
-		//   ]
-		// ]
-		found := make(map[string]interface{})
-		for k, v := range is.Attributes {
-			if strings.HasPrefix(k, attribute) &&
-				!strings.HasSuffix(k, ".#") &&
-				!strings.HasSuffix(k, ".%") {
-				// k will be "attribute.12345" or "attribute.12345.subAttribute"
-				// This will split the attribute key into either two or three pieces.
-				// If this attribute is a set of strings, then it will be two elements:
-				//    { attributeName, hash }
-				// If this attribute is a set of maps, then it will be three elements:
-				//    { attributeName, hash, subAttribute }
-				bits := strings.SplitN(k, ".", 3)
-				itemHash := bits[1]
-
-				if len(bits) == 2 {
-					found[itemHash] = v
-				} else {
-					subAttribute := bits[2]
-					entry := found[itemHash]
-					if entry == nil {
-						entry = make(map[string]interface{})
-					}
-					entry.(map[string]interface{})[subAttribute] = v
-					found[itemHash] = entry
-				}
-			}
-		}
-
-		newSet := &schema.Set{F: set.F}
-		for _, item := range found {
-			newSet.Add(item)
-		}
-
-		if !set.Equal(newSet) {
-			return fmt.Errorf(
-				"%s: Attribute %s does not match expecation.  Expected: %v, Found: %v",
-				resourceName,
-				attribute,
-				set.List(),
-				newSet.List(),
-			)
-		}
-
-		return nil
-	}
 }

@@ -1,0 +1,648 @@
+---
+version: 2
+interactions:
+    - id: 0
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 102
+        host: oie-00.dne-okta.com
+        body: |
+            {"description":"Collection for an assignment test","name":"testAcc-collection-assignment-2011506606"}
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+            Content-Type:
+                - application/json
+        url: https://oie-00.dne-okta.com/governance/api/v2/collections
+        method: POST
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 518
+        body: '{"name":"testAcc-collection-assignment-2011506606","description":"Collection for an assignment test","id":"col1nxm9biW4qrodi1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-12-08T07:11:51Z","lastUpdated":"2026-12-08T07:11:51Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"resources":{"href":"https://oie-00.dne-okta.com/governance/api/v2/collections/col1nxm9biW4qrodi1d7/resources","hints":{}}},"orn":"orn:oktapreview:governance:00otivnuq1X5554yc1d7:collections:col1nxm9biW4qrodi1d7"}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "518"
+            Content-Type:
+                - application/json
+            Date:
+                - Tue, 08 Dec 2026 07:11:51 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 201 Created
+        code: 201
+        duration: 1.338824625s
+    - id: 1
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 205
+        host: oie-00.dne-okta.com
+        body: |
+            {"credentials":{"password":{}},"profile":{"email":"collections_assignment_test@example.com","firstName":"TestAcc","lastName":"blah","login":"collections_assignment_test@example.com","postalAddress":null}}
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+            Content-Type:
+                - application/json
+        url: https://oie-00.dne-okta.com/api/v1/users
+        method: POST
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"id":"00u16yo2jq6tCS6jN1d8","status":"PROVISIONED","created":"2026-12-08T07:11:52.000Z","activated":"2026-12-08T07:11:53.000Z","statusChanged":"2026-12-08T07:11:53.000Z","lastLogin":null,"lastUpdated":"2026-12-08T07:11:53.000Z","passwordChanged":null,"realmId":"guotivlj45ZSJtnfF1d7","type":{"id":"otytivnus5k8rPk4X1d7"},"profile":{"firstName":"TestAcc","lastName":"blah","mobilePhone":null,"secondEmail":null,"login":"collections_assignment_test@example.com","email":"collections_assignment_test@example.com"},"credentials":{"provider":{"type":"OKTA","name":"OKTA"}},"_links":{"suspend":{"href":"https://oie-00.dne-okta.com/api/v1/users/00u16yo2jq6tCS6jN1d8/lifecycle/suspend","method":"POST"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/osctivnus5k8rPk4X1d7"},"resetPassword":{"href":"https://oie-00.dne-okta.com/api/v1/users/00u16yo2jq6tCS6jN1d8/lifecycle/reset_password","method":"POST"},"reactivate":{"href":"https://oie-00.dne-okta.com/api/v1/users/00u16yo2jq6tCS6jN1d8/lifecycle/reactivate","method":"POST"},"self":{"href":"https://oie-00.dne-okta.com/api/v1/users/00u16yo2jq6tCS6jN1d8"},"resetFactors":{"href":"https://oie-00.dne-okta.com/api/v1/users/00u16yo2jq6tCS6jN1d8/lifecycle/reset_factors","method":"POST"},"type":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otytivnus5k8rPk4X1d7"},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/users/00u16yo2jq6tCS6jN1d8/lifecycle/deactivate","method":"POST"}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Tue, 08 Dec 2026 07:11:53 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 3.89405675s
+    - id: 2
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/users/00u16yo2jq6tCS6jN1d8
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"id":"00u16yo2jq6tCS6jN1d8","status":"PROVISIONED","created":"2026-12-08T07:11:52.000Z","activated":"2026-12-08T07:11:53.000Z","statusChanged":"2026-12-08T07:11:53.000Z","lastLogin":null,"lastUpdated":"2026-12-08T07:11:53.000Z","passwordChanged":null,"realmId":"guotivlj45ZSJtnfF1d7","type":{"id":"otytivnus5k8rPk4X1d7"},"profile":{"firstName":"TestAcc","lastName":"blah","mobilePhone":null,"secondEmail":null,"login":"collections_assignment_test@example.com","email":"collections_assignment_test@example.com"},"credentials":{"provider":{"type":"OKTA","name":"OKTA"}},"_links":{"suspend":{"href":"https://oie-00.dne-okta.com/api/v1/users/00u16yo2jq6tCS6jN1d8/lifecycle/suspend","method":"POST"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/osctivnus5k8rPk4X1d7"},"resetPassword":{"href":"https://oie-00.dne-okta.com/api/v1/users/00u16yo2jq6tCS6jN1d8/lifecycle/reset_password","method":"POST"},"reactivate":{"href":"https://oie-00.dne-okta.com/api/v1/users/00u16yo2jq6tCS6jN1d8/lifecycle/reactivate","method":"POST"},"self":{"href":"https://oie-00.dne-okta.com/api/v1/users/00u16yo2jq6tCS6jN1d8"},"resetFactors":{"href":"https://oie-00.dne-okta.com/api/v1/users/00u16yo2jq6tCS6jN1d8/lifecycle/reset_factors","method":"POST"},"type":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otytivnus5k8rPk4X1d7"},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/users/00u16yo2jq6tCS6jN1d8/lifecycle/deactivate","method":"POST"}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Tue, 08 Dec 2026 07:11:55 GMT
+            Etag:
+                - W/"daa14e7a6c734532511ece82f8c07fcadd709c3104084bb13ab5e505f8066098"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.680312916s
+    - id: 3
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 87
+        host: oie-00.dne-okta.com
+        body: |
+            [{"actor":"API","principal":{"externalId":"00u16yo2jq6tCS6jN1d8","type":"OKTA_USER"}}]
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+            Content-Type:
+                - application/json
+        url: https://oie-00.dne-okta.com/governance/api/v2/collections/col1nxm9biW4qrodi1d7/assignments
+        method: POST
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 75
+        body: '[{"actor":"API","id":"cla1nxm9bk4pg4BvB1d7","assignmentType":"INDIVIDUAL"}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "75"
+            Content-Type:
+                - application/json
+            Date:
+                - Tue, 08 Dec 2026 07:11:57 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 201 Created
+        code: 201
+        duration: 1.236568417s
+    - id: 4
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/users/00u16yo2jq6tCS6jN1d8
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"id":"00u16yo2jq6tCS6jN1d8","status":"PROVISIONED","created":"2026-12-08T07:11:52.000Z","activated":"2026-12-08T07:11:53.000Z","statusChanged":"2026-12-08T07:11:53.000Z","lastLogin":null,"lastUpdated":"2026-12-08T07:11:53.000Z","passwordChanged":null,"realmId":"guotivlj45ZSJtnfF1d7","type":{"id":"otytivnus5k8rPk4X1d7"},"profile":{"firstName":"TestAcc","lastName":"blah","mobilePhone":null,"secondEmail":null,"login":"collections_assignment_test@example.com","email":"collections_assignment_test@example.com"},"credentials":{"provider":{"type":"OKTA","name":"OKTA"}},"_links":{"suspend":{"href":"https://oie-00.dne-okta.com/api/v1/users/00u16yo2jq6tCS6jN1d8/lifecycle/suspend","method":"POST"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/osctivnus5k8rPk4X1d7"},"resetPassword":{"href":"https://oie-00.dne-okta.com/api/v1/users/00u16yo2jq6tCS6jN1d8/lifecycle/reset_password","method":"POST"},"reactivate":{"href":"https://oie-00.dne-okta.com/api/v1/users/00u16yo2jq6tCS6jN1d8/lifecycle/reactivate","method":"POST"},"self":{"href":"https://oie-00.dne-okta.com/api/v1/users/00u16yo2jq6tCS6jN1d8"},"resetFactors":{"href":"https://oie-00.dne-okta.com/api/v1/users/00u16yo2jq6tCS6jN1d8/lifecycle/reset_factors","method":"POST"},"type":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otytivnus5k8rPk4X1d7"},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/users/00u16yo2jq6tCS6jN1d8/lifecycle/deactivate","method":"POST"}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Tue, 08 Dec 2026 07:11:58 GMT
+            Etag:
+                - W/"daa14e7a6c734532511ece82f8c07fcadd709c3104084bb13ab5e505f8066098"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.359852708s
+    - id: 5
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/governance/api/v2/collections/col1nxm9biW4qrodi1d7
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"name":"testAcc-collection-assignment-2011506606","description":"Collection for an assignment test","id":"col1nxm9biW4qrodi1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-12-08T07:11:51Z","lastUpdated":"2026-12-08T07:11:51Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"resources":{"href":"https://oie-00.dne-okta.com/governance/api/v2/collections/col1nxm9biW4qrodi1d7/resources","hints":{}}},"orn":"orn:oktapreview:governance:00otivnuq1X5554yc1d7:collections:col1nxm9biW4qrodi1d7","counts":{"principalAssignmentCount":1,"resourceCount":0}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Tue, 08 Dec 2026 07:11:58 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.487549917s
+    - id: 6
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/governance/api/v2/collections/col1nxm9biW4qrodi1d7/assignments
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"data":[{"principal":{"externalId":"00u16yo2jq6tCS6jN1d8","type":"OKTA_USER"},"actor":"API","collectionId":"col1nxm9biW4qrodi1d7","id":"cla1nxm9bk4pg4BvB1d7","assignmentType":"INDIVIDUAL","principalProfile":{"id":"00u16yo2jq6tCS6jN1d8","email":"collections_assignment_test@example.com","firstName":"TestAcc","lastName":"blah","login":"collections_assignment_test@example.com","status":"ACTIVE"}}],"_links":{"self":{"href":"https://oie-00.dne-okta.com/governance/api/v2/collections/col1nxm9biW4qrodi1d7/assignments?limit=20","hints":{}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Tue, 08 Dec 2026 07:12:00 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/governance/api/v2/collections/col1nxm9biW4qrodi1d7/assignments?limit=20>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.193818083s
+    - id: 7
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/governance/api/v2/collections/col1nxm9biW4qrodi1d7
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"name":"testAcc-collection-assignment-2011506606","description":"Collection for an assignment test","id":"col1nxm9biW4qrodi1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-12-08T07:11:51Z","lastUpdated":"2026-12-08T07:11:51Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"resources":{"href":"https://oie-00.dne-okta.com/governance/api/v2/collections/col1nxm9biW4qrodi1d7/resources","hints":{}}},"orn":"orn:oktapreview:governance:00otivnuq1X5554yc1d7:collections:col1nxm9biW4qrodi1d7","counts":{"principalAssignmentCount":1,"resourceCount":0}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Tue, 08 Dec 2026 07:12:01 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.439737292s
+    - id: 8
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/users/00u16yo2jq6tCS6jN1d8
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"id":"00u16yo2jq6tCS6jN1d8","status":"PROVISIONED","created":"2026-12-08T07:11:52.000Z","activated":"2026-12-08T07:11:53.000Z","statusChanged":"2026-12-08T07:11:53.000Z","lastLogin":null,"lastUpdated":"2026-12-08T07:11:53.000Z","passwordChanged":null,"realmId":"guotivlj45ZSJtnfF1d7","type":{"id":"otytivnus5k8rPk4X1d7"},"profile":{"firstName":"TestAcc","lastName":"blah","mobilePhone":null,"secondEmail":null,"login":"collections_assignment_test@example.com","email":"collections_assignment_test@example.com"},"credentials":{"provider":{"type":"OKTA","name":"OKTA"}},"_links":{"suspend":{"href":"https://oie-00.dne-okta.com/api/v1/users/00u16yo2jq6tCS6jN1d8/lifecycle/suspend","method":"POST"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/osctivnus5k8rPk4X1d7"},"resetPassword":{"href":"https://oie-00.dne-okta.com/api/v1/users/00u16yo2jq6tCS6jN1d8/lifecycle/reset_password","method":"POST"},"reactivate":{"href":"https://oie-00.dne-okta.com/api/v1/users/00u16yo2jq6tCS6jN1d8/lifecycle/reactivate","method":"POST"},"self":{"href":"https://oie-00.dne-okta.com/api/v1/users/00u16yo2jq6tCS6jN1d8"},"resetFactors":{"href":"https://oie-00.dne-okta.com/api/v1/users/00u16yo2jq6tCS6jN1d8/lifecycle/reset_factors","method":"POST"},"type":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otytivnus5k8rPk4X1d7"},"deactivate":{"href":"https://oie-00.dne-okta.com/api/v1/users/00u16yo2jq6tCS6jN1d8/lifecycle/deactivate","method":"POST"}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Tue, 08 Dec 2026 07:12:01 GMT
+            Etag:
+                - W/"daa14e7a6c734532511ece82f8c07fcadd709c3104084bb13ab5e505f8066098"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.5954295s
+    - id: 9
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/governance/api/v2/collections/col1nxm9biW4qrodi1d7/assignments
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"data":[{"principal":{"externalId":"00u16yo2jq6tCS6jN1d8","type":"OKTA_USER"},"actor":"API","collectionId":"col1nxm9biW4qrodi1d7","id":"cla1nxm9bk4pg4BvB1d7","assignmentType":"INDIVIDUAL","principalProfile":{"id":"00u16yo2jq6tCS6jN1d8","email":"collections_assignment_test@example.com","firstName":"TestAcc","lastName":"blah","login":"collections_assignment_test@example.com","status":"ACTIVE"}}],"_links":{"self":{"href":"https://oie-00.dne-okta.com/governance/api/v2/collections/col1nxm9biW4qrodi1d7/assignments?limit=20","hints":{}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Tue, 08 Dec 2026 07:12:03 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/governance/api/v2/collections/col1nxm9biW4qrodi1d7/assignments?limit=20>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.571711917s
+    - id: 10
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/governance/api/v2/collections/col1nxm9biW4qrodi1d7/assignments/cla1nxm9bk4pg4BvB1d7
+        method: DELETE
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 0
+        body: ""
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Date:
+                - Tue, 08 Dec 2026 07:12:04 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 204 No Content
+        code: 204
+        duration: 1.489038958s
+    - id: 11
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/users/00u16yo2jq6tCS6jN1d8
+        method: DELETE
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 0
+        body: ""
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Date:
+                - Tue, 08 Dec 2026 07:12:06 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 204 No Content
+        code: 204
+        duration: 1.849480584s
+    - id: 12
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/users/00u16yo2jq6tCS6jN1d8
+        method: DELETE
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 0
+        body: ""
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Date:
+                - Tue, 08 Dec 2026 07:12:09 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 204 No Content
+        code: 204
+        duration: 2.608570166s
+    - id: 13
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 153
+        host: oie-00.dne-okta.com
+        body: |
+            [{"actor":"API","expirationTime":"2027-12-31T23:59:59Z","principal":{"externalId":"00uto13wvy2Y5RCv91d7","type":"OKTA_USER"},"timeZone":"Asia/Kolkata"}]
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+            Content-Type:
+                - application/json
+        url: https://oie-00.dne-okta.com/governance/api/v2/collections/col1nxm9biW4qrodi1d7/assignments
+        method: POST
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 141
+        body: '[{"expirationTime":"2027-12-31T23:59:59Z","timeZone":"Asia/Kolkata","actor":"API","id":"cla1nxm9ipNTwsxTR1d7","assignmentType":"INDIVIDUAL"}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "141"
+            Content-Type:
+                - application/json
+            Date:
+                - Tue, 08 Dec 2026 07:12:10 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 201 Created
+        code: 201
+        duration: 1.217616291s
+    - id: 14
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/governance/api/v2/collections/col1nxm9biW4qrodi1d7
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"name":"testAcc-collection-assignment-2011506606","description":"Collection for an assignment test","id":"col1nxm9biW4qrodi1d7","createdBy":"00utivnuu1aaKzqqO1d7","created":"2026-12-08T07:11:51Z","lastUpdated":"2026-12-08T07:11:51Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","_links":{"resources":{"href":"https://oie-00.dne-okta.com/governance/api/v2/collections/col1nxm9biW4qrodi1d7/resources","hints":{}}},"orn":"orn:oktapreview:governance:00otivnuq1X5554yc1d7:collections:col1nxm9biW4qrodi1d7","counts":{"principalAssignmentCount":1,"resourceCount":0}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Tue, 08 Dec 2026 07:12:11 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.135670542s
+    - id: 15
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/governance/api/v2/collections/col1nxm9biW4qrodi1d7/assignments
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"data":[{"expirationTime":"2027-12-31T23:59:59Z","timeZone":"Asia/Kolkata","principal":{"externalId":"00uto13wvy2Y5RCv91d7","type":"OKTA_USER"},"actor":"API","collectionId":"col1nxm9biW4qrodi1d7","id":"cla1nxm9ipNTwsxTR1d7","assignmentType":"INDIVIDUAL","principalProfile":{"id":"00uto13wvy2Y5RCv91d7","email":"dhiwakar.ravikumar@okta.com","firstName":"Dhiwakar","lastName":"Ravikumar","login":"dhiwakar.ravikumar@okta.com","status":"ACTIVE"}}],"_links":{"self":{"href":"https://oie-00.dne-okta.com/governance/api/v2/collections/col1nxm9biW4qrodi1d7/assignments?limit=20","hints":{}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Tue, 08 Dec 2026 07:12:13 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/governance/api/v2/collections/col1nxm9biW4qrodi1d7/assignments?limit=20>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.600389583s
+    - id: 16
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/governance/api/v2/collections/col1nxm9biW4qrodi1d7/assignments
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"data":[{"expirationTime":"2027-12-31T23:59:59Z","timeZone":"Asia/Kolkata","principal":{"externalId":"00uto13wvy2Y5RCv91d7","type":"OKTA_USER"},"actor":"API","collectionId":"col1nxm9biW4qrodi1d7","id":"cla1nxm9ipNTwsxTR1d7","assignmentType":"INDIVIDUAL","principalProfile":{"id":"00uto13wvy2Y5RCv91d7","email":"dhiwakar.ravikumar@okta.com","firstName":"Dhiwakar","lastName":"Ravikumar","login":"dhiwakar.ravikumar@okta.com","status":"ACTIVE"}}],"_links":{"self":{"href":"https://oie-00.dne-okta.com/governance/api/v2/collections/col1nxm9biW4qrodi1d7/assignments?limit=20","hints":{}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Tue, 08 Dec 2026 07:12:15 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/governance/api/v2/collections/col1nxm9biW4qrodi1d7/assignments?limit=20>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.320704625s
+    - id: 17
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/governance/api/v2/collections/col1nxm9biW4qrodi1d7/assignments/cla1nxm9ipNTwsxTR1d7
+        method: DELETE
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 0
+        body: ""
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Date:
+                - Tue, 08 Dec 2026 07:12:16 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 204 No Content
+        code: 204
+        duration: 1.864382375s
+    - id: 18
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/governance/api/v2/collections/col1nxm9biW4qrodi1d7
+        method: DELETE
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 0
+        body: ""
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Date:
+                - Tue, 08 Dec 2026 07:12:18 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 204 No Content
+        code: 204
+        duration: 1.273612792s

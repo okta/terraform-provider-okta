@@ -19,7 +19,9 @@ import (
 	v6okta "github.com/okta/okta-sdk-golang/v6/okta"
 	v7okta "github.com/okta/okta-sdk-golang/v7/okta"
 	v8okta "github.com/okta/okta-sdk-golang/v8/okta"
+	v9okta "github.com/okta/okta-sdk-golang/v9/okta"
 	"github.com/okta/terraform-provider-okta/okta/internal/apimutex"
+	"github.com/okta/terraform-provider-okta/okta/internal/apprefresh"
 	"github.com/okta/terraform-provider-okta/okta/internal/transport"
 	"github.com/okta/terraform-provider-okta/okta/version"
 	"github.com/okta/terraform-provider-okta/sdk"
@@ -35,6 +37,7 @@ type contextKey string
 const RetryOnStatusCodes contextKey = "retryOnStatusCodes"
 
 type OktaIDaaSClient interface {
+	OktaSDKClientV9() *v9okta.APIClient
 	OktaSDKClientV8() *v8okta.APIClient
 	OktaSDKClientV7() *v7okta.APIClient
 	OktaSDKClientV6() *v6okta.APIClient
@@ -49,6 +52,7 @@ type OktaIDaaSClient interface {
 }
 
 type OktaAPIConfig struct {
+	AppReads       *apprefresh.Cache
 	AccessToken    string
 	ApiToken       string
 	Backoff        bool
@@ -68,6 +72,7 @@ type OktaAPIConfig struct {
 }
 
 type iDaaSAPIClient struct {
+	oktaSDKClientV9         *v9okta.APIClient
 	oktaSDKClientV8         *v8okta.APIClient
 	oktaSDKClientV7         *v7okta.APIClient
 	oktaSDKClientV6         *v6okta.APIClient
@@ -75,6 +80,10 @@ type iDaaSAPIClient struct {
 	oktaSDKClientV3         *okta.APIClient
 	oktaSDKClientV2         *sdk.Client
 	oktaSDKSupplementClient *sdk.APISupplement
+}
+
+func (c *iDaaSAPIClient) OktaSDKClientV9() *v9okta.APIClient {
+	return c.oktaSDKClientV9
 }
 
 func (c *iDaaSAPIClient) OktaSDKClientV8() *v8okta.APIClient {
@@ -106,10 +115,15 @@ func (c *iDaaSAPIClient) OktaSDKSupplementClient() *sdk.APISupplement {
 }
 
 func (c *iDaaSAPIClient) HTTPClient() *http.Client {
-	return c.oktaSDKClientV7.GetConfig().HTTPClient
+	return c.oktaSDKClientV8.GetConfig().HTTPClient
 }
 
 func NewOktaIDaaSAPIClient(c *OktaAPIConfig) (client OktaIDaaSClient, err error) {
+	v9client, err := oktaV9SDKClient(c)
+	if err != nil {
+		return
+	}
+
 	v8client, err := oktaV8SDKClient(c)
 	if err != nil {
 		return
@@ -148,6 +162,7 @@ func NewOktaIDaaSAPIClient(c *OktaAPIConfig) (client OktaIDaaSClient, err error)
 	}
 
 	client = &iDaaSAPIClient{
+		oktaSDKClientV9:         v9client,
 		oktaSDKClientV8:         v8client,
 		oktaSDKClientV7:         v7client,
 		oktaSDKClientV6:         v6client,
@@ -158,6 +173,15 @@ func NewOktaIDaaSAPIClient(c *OktaAPIConfig) (client OktaIDaaSClient, err error)
 	}
 
 	return
+}
+
+func oktaV9SDKClient(c *OktaAPIConfig) (client *v9okta.APIClient, err error) {
+	config, apiClient, err := getV9ClientConfig(c)
+	if err != nil {
+		return apiClient, err
+	}
+	client = v9okta.NewAPIClient(config)
+	return client, nil
 }
 
 func oktaV8SDKClient(c *OktaAPIConfig) (client *v8okta.APIClient, err error) {
@@ -222,13 +246,7 @@ func GetV3ClientConfig(c *OktaAPIConfig) (*okta.Configuration, *okta.APIClient, 
 		} else {
 			retryableClient.HTTPClient.Transport = logging.NewSubsystemLoggingHTTPTransport("Okta", retryableClient.HTTPClient.Transport)
 		}
-		if c.PrivateKey != "" {
-			retryableClient.CheckRetry = checkRetryDeferOn429
-			retryableClient.ErrorHandler = errHandlerPassThrough429
-		} else {
-			retryableClient.ErrorHandler = errHandler
-			retryableClient.CheckRetry = checkRetry
-		}
+		setRetryPolicy(retryableClient, c)
 		httpClient = retryableClient.StandardClient()
 		c.Logger.Info(fmt.Sprintf("v3 running with backoff http client, wait min %d, wait max %d, retry max %d", retryableClient.RetryWaitMin, retryableClient.RetryWaitMax, retryableClient.RetryMax))
 	} else {
@@ -252,6 +270,7 @@ func GetV3ClientConfig(c *OktaAPIConfig) (*okta.Configuration, *okta.APIClient, 
 		}
 		httpClient.Transport = transport.NewGovernedTransport(httpClient.Transport, apiMutex, c.Logger)
 	}
+	httpClient.Transport = apprefresh.InvalidateWrites(httpClient.Transport, c.AppReads)
 	var orgUrl string
 	var disableHTTPS bool
 	if c.HttpProxy != "" {

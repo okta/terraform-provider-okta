@@ -16,6 +16,8 @@ import (
 	oktav5sdk "github.com/okta/okta-sdk-golang/v5/okta"
 	v6okta "github.com/okta/okta-sdk-golang/v6/okta"
 	v7okta "github.com/okta/okta-sdk-golang/v7/okta"
+	v8okta "github.com/okta/okta-sdk-golang/v8/okta"
+	v9okta "github.com/okta/okta-sdk-golang/v9/okta"
 	"github.com/okta/terraform-provider-okta/okta/config"
 	"github.com/okta/terraform-provider-okta/okta/internal/mutexkv"
 	"github.com/okta/terraform-provider-okta/okta/resources"
@@ -58,6 +60,14 @@ func getOktaV5ClientFromMetadata(meta interface{}) *oktav5sdk.APIClient {
 	return meta.(*config.Config).OktaIDaaSClient.OktaSDKClientV5()
 }
 
+func getOktaV9ClientFromMetadata(meta interface{}) *v9okta.APIClient {
+	return meta.(*config.Config).OktaIDaaSClient.OktaSDKClientV9()
+}
+
+func getOktaV8ClientFromMetadata(meta interface{}) *v8okta.APIClient {
+	return meta.(*config.Config).OktaIDaaSClient.OktaSDKClientV8()
+}
+
 func getOktaV7ClientFromMetadata(meta interface{}) *v7okta.APIClient {
 	return meta.(*config.Config).OktaIDaaSClient.OktaSDKClientV7()
 }
@@ -97,11 +107,6 @@ func FWProviderResources() []func() resource.Resource {
 		newTrustedServerResource,
 		newBrandResource,
 		newLogStreamResource,
-		newPolicyDeviceAssuranceAndroidResource,
-		newPolicyDeviceAssuranceChromeOSResource,
-		newPolicyDeviceAssuranceIOSResource,
-		newPolicyDeviceAssuranceMacOSResource,
-		newPolicyDeviceAssuranceWindowsResource,
 		newCustomizedSigninResource,
 		newPreviewSigninResource,
 		newGroupOwnerResource,
@@ -158,6 +163,29 @@ func FWProviderResources() []func() resource.Resource {
 		newRoleSubscriptionResource,
 		newUserSubscriptionResource,
 		newThreatInsightSettingsResource,
+		newPolicyDeviceAssuranceAndroidResource,
+		newPolicyDeviceAssuranceChromeosResource,
+		newPolicyDeviceAssuranceIosResource,
+		newPolicyDeviceAssuranceMacosResource,
+		newPolicyDeviceAssuranceWindowsResource,
+		newPolicyRuleProfileEnrollmentResource,
+		newAuthenticatorTacResource,
+		newBehaviorAnomalousDeviceResource,
+		newBehaviorAnomalousIpResource,
+		newBehaviorAnomalousLocationResource,
+		newBehaviorVelocityResource,
+		newDevicePostureCheckResource,
+		newBehaviorNewAsnResource,
+		newEventHookResource,
+		newInlineHookResource,
+		newZoneIpResource,
+		newZoneDynamicResource,
+		newZoneDynamicV2Resource,
+		NewBotProtectionResource,
+		NewAppInterclientTrustResource,
+		NewBrandSignOutPageResource,
+		NewBreachedCredentialProtectionResource,
+		NewAuthenticatorAaguidResource,
 	}
 	// Wrap all resources with SafeResource for panic recovery
 	return resources.WrapResources(rawResources)
@@ -172,7 +200,6 @@ func FWProviderDataSources() []func() datasource.DataSource {
 		newLogStreamDataSource,
 		newAppsDataSource,
 		newUserTypeDataSource,
-		newDeviceAssurancePolicyDataSource,
 		newFeaturesDataSource,
 		newRealmDataSource,
 		newRealmAssignmentDataSource,
@@ -213,7 +240,35 @@ func FWProviderDataSources() []func() datasource.DataSource {
 		newUserSubscriptionDataSource,
 		newThreatInsightSettingsDataSource,
 		newCaptchaDataSource,
+		newOrgDataSource,
 		newOrgCaptchaDataSource,
+		newPolicyDeviceAssuranceWindowsDataSource,
+		newPolicyDeviceAssuranceMacosDataSource,
+		newPolicyDeviceAssuranceIosDataSource,
+		newPolicyDeviceAssuranceChromeosDataSource,
+		newPolicyDeviceAssuranceAndroidDataSource,
+		newAuthenticatorTacDataSource,
+		newBehaviorAnomalousDeviceDataSource,
+		newBehaviorAnomalousIpDataSource,
+		newBehaviorAnomalousLocationDataSource,
+		newBehaviorVelocityDataSource,
+		newDevicePostureCheckDataSource,
+		newBehaviorNewAsnDataSource,
+		newEventHookDataSource,
+		newInlineHookDataSource,
+		newZoneIpDataSource,
+		newZoneDynamicDataSource,
+		newZoneDynamicV2DataSource,
+		NewTrustedOriginDataSource,
+		NewBotProtectionConfigurationDataSource,
+		NewAppsInterclientTargetAppDataSource,
+		NewAppsInterclientAllowedAppDataSource,
+		NewBrandsPagesSignOutCustomizedDataSource,
+		NewBreachedCredentialProtectionConfigurationDataSource,
+		NewAuthenticatorAaguidDataSource,
+		newAuthorizationServersCredentialsKeysDataSource,
+		newAuthorizationServersPoliciesRulesDataSource,
+		newPushProvidersDataSource,
 	}
 }
 
@@ -261,7 +316,6 @@ func ProviderResources() map[string]*schema.Resource {
 		resources.OktaIDaaSEmailSender:                   resourceEmailSender(),
 		resources.OktaIDaaSEmailSenderVerification:       resourceEmailSenderVerification(),
 		resources.OktaIDaaSEmailSMTPServer:               resourceEmailSMTP(),
-		resources.OktaIDaaSEventHook:                     resourceEventHook(),
 		resources.OktaIDaaSEventHookVerification:         resourceEventHookVerification(),
 		resources.OktaIDaaSFactor:                        resourceFactor(),
 		resources.OktaIDaaSFactorTotp:                    resourceFactorTOTP(),
@@ -274,7 +328,6 @@ func ProviderResources() map[string]*schema.Resource {
 		resources.OktaIDaaSIdpSaml:                       resourceIdpSaml(),
 		resources.OktaIDaaSIdpSamlKey:                    resourceIdpSigningKey(),
 		resources.OktaIDaaSIdpSocial:                     resourceIdpSocial(),
-		resources.OktaIDaaSInlineHook:                    resourceInlineHook(),
 		resources.OktaIDaaSLinkDefinition:                resourceLinkDefinition(),
 		resources.OktaIDaaSLinkValue:                     resourceLinkValue(),
 		resources.OktaIDaaSNetworkZone:                   resourceNetworkZone(),
@@ -289,21 +342,19 @@ func ProviderResources() map[string]*schema.Resource {
 		resources.OktaIDaaSPolicyRuleIdpDiscovery:        resourcePolicyRuleIdpDiscovery(),
 		resources.OktaIDaaSPolicyRuleMfa:                 resourcePolicyMfaRule(),
 		resources.OktaIDaaSPolicyRulePassword:            resourcePolicyPasswordRule(),
-		resources.OktaIDaaSPolicyRuleProfileEnrollment:   resourcePolicyProfileEnrollmentRule(),
 		resources.OktaIDaaSPolicyRuleSignOn:              resourcePolicySignOnRule(),
 		resources.OktaIDaaSPolicySignOn:                  resourcePolicySignOn(),
 		resources.OktaIDaaSProfileMapping:                resourceProfileMapping(),
-		// resources.OktaIDaaSRateLimiting:                  resourceRateLimiting(),
-		resources.OktaIDaaSResourceSet:                resourceResourceSet(),
-		resources.OktaIDaaSSecurityNotificationEmails: resourceSecurityNotificationEmails(),
-		resources.OktaIDaaSTheme:                      resourceTheme(),
-		resources.OktaIDaaSUser:                       resourceUser(),
-		resources.OktaIDaaSUserAdminRoles:             resourceUserAdminRoles(),
-		resources.OktaIDaaSUserBaseSchemaProperty:     resourceUserBaseSchemaProperty(),
-		resources.OktaIDaaSUserFactorQuestion:         resourceUserFactorQuestion(),
-		resources.OktaIDaaSUserGroupMemberships:       resourceUserGroupMemberships(),
-		resources.OktaIDaaSUserSchemaProperty:         resourceUserCustomSchemaProperty(),
-		resources.OktaIDaaSUserType:                   resourceUserType(),
+		resources.OktaIDaaSResourceSet:                   resourceResourceSet(),
+		resources.OktaIDaaSSecurityNotificationEmails:    resourceSecurityNotificationEmails(),
+		resources.OktaIDaaSTheme:                         resourceTheme(),
+		resources.OktaIDaaSUser:                          resourceUser(),
+		resources.OktaIDaaSUserAdminRoles:                resourceUserAdminRoles(),
+		resources.OktaIDaaSUserBaseSchemaProperty:        resourceUserBaseSchemaProperty(),
+		resources.OktaIDaaSUserFactorQuestion:            resourceUserFactorQuestion(),
+		resources.OktaIDaaSUserGroupMemberships:          resourceUserGroupMemberships(),
+		resources.OktaIDaaSUserSchemaProperty:            resourceUserCustomSchemaProperty(),
+		resources.OktaIDaaSUserType:                      resourceUserType(),
 	})
 }
 

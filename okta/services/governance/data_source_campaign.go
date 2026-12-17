@@ -8,7 +8,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/types"
-	"github.com/okta/okta-governance-sdk-golang/governance"
+	"github.com/okta/okta-governance-sdk-golang/v2/governance"
 	"github.com/okta/terraform-provider-okta/okta/config"
 )
 
@@ -79,7 +79,7 @@ func (d *campaignDataSource) Schema(ctx context.Context, req datasource.SchemaRe
 			},
 			"status": schema.StringAttribute{
 				Computed:    true,
-				Description: "The status of the campaign.",
+				Description: "The status of the campaign. One of `SCHEDULED`, `LAUNCHING`, `ACTIVE`, `COMPLETED`, `DELETED`, `ERROR`, `STAGING_ELIGIBLE`, `STAGING_IN_PROGRESS`, `STAGING_READY`, `STAGING_FAILED` or `STAGING_OUTDATED`. The `STAGING_*` values apply to campaigns using Campaign Staging.",
 			},
 			"campaign_type": schema.StringAttribute{
 				Computed:    true,
