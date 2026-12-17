@@ -1,0 +1,382 @@
+---
+version: 2
+interactions:
+    - id: 0
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            filter:
+                - status eq "ACTIVE"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/agent-gateways/wlpv9w2b57iZgZrnMao5/authorization-servers?filter=status+eq+%22ACTIVE%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1231
+        body: '{"data":[{"authorizationServer":{"created":"2026-11-17T12:40:38Z","id":"ausv9w2engBehiZ9tao5","issuer":"https://oie-00.dne-okta.com/oauth2/ausv9w2engBehiZ9tao5","lastUpdated":"2026-11-17T12:40:38Z","metadata":{"authorizationEndpoint":"https://oie-00.dne-okta.com/oauth2/ausv9w2engBehiZ9tao5/v1/authorize","grantTypesSupported":["authorization_code","implicit","refresh_token","password","client_credentials","urn:ietf:params:oauth:grant-type:device_code","urn:openid:params:grant-type:ciba","urn:okta:params:oauth:grant-type:otp","http://auth0.com/oauth/grant-type/mfa-otp","urn:okta:params:oauth:grant-type:oob","http://auth0.com/oauth/grant-type/mfa-oob","urn:ietf:params:oauth:grant-type:jwt-bearer"],"tokenEndpoint":"https://oie-00.dne-okta.com/oauth2/ausv9w2engBehiZ9tao5/v1/token","tokenEndpointAuthMethod":"client_secret_basic"},"orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausv9w2engBehiZ9tao5","status":"ACTIVE","type":"OKTA"},"created":"2026-11-17T12:40:38Z","lastUpdated":"2026-11-17T12:40:38Z"}],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/agent-gateways/wlpv9w2b57iZgZrnMao5/authorization-servers?limit=20&filter=status%20eq%20%22ACTIVE%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "1231"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:24:09 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/resource-servers/api/v2/agent-gateways/wlpv9w2b57iZgZrnMao5/authorization-servers?limit=20&filter=status%20eq%20%22ACTIVE%22>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.494292083s
+    - id: 1
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/agent-gateways/wlpv9w2b57iZgZrnMao5/authorization-servers
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1197
+        body: '{"data":[{"authorizationServer":{"created":"2026-11-17T12:40:38Z","id":"ausv9w2engBehiZ9tao5","issuer":"https://oie-00.dne-okta.com/oauth2/ausv9w2engBehiZ9tao5","lastUpdated":"2026-11-17T12:40:38Z","metadata":{"authorizationEndpoint":"https://oie-00.dne-okta.com/oauth2/ausv9w2engBehiZ9tao5/v1/authorize","grantTypesSupported":["authorization_code","implicit","refresh_token","password","client_credentials","urn:ietf:params:oauth:grant-type:device_code","urn:openid:params:grant-type:ciba","urn:okta:params:oauth:grant-type:otp","http://auth0.com/oauth/grant-type/mfa-otp","urn:okta:params:oauth:grant-type:oob","http://auth0.com/oauth/grant-type/mfa-oob","urn:ietf:params:oauth:grant-type:jwt-bearer"],"tokenEndpoint":"https://oie-00.dne-okta.com/oauth2/ausv9w2engBehiZ9tao5/v1/token","tokenEndpointAuthMethod":"client_secret_basic"},"orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausv9w2engBehiZ9tao5","status":"ACTIVE","type":"OKTA"},"created":"2026-11-17T12:40:38Z","lastUpdated":"2026-11-17T12:40:38Z"}],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/agent-gateways/wlpv9w2b57iZgZrnMao5/authorization-servers?limit=20"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "1197"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:24:09 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/resource-servers/api/v2/agent-gateways/wlpv9w2b57iZgZrnMao5/authorization-servers?limit=20>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.501962125s
+    - id: 2
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/agent-gateways/wlpv9w2b57iZgZrnMao5/authorization-servers
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1197
+        body: '{"data":[{"authorizationServer":{"created":"2026-11-17T12:40:38Z","id":"ausv9w2engBehiZ9tao5","issuer":"https://oie-00.dne-okta.com/oauth2/ausv9w2engBehiZ9tao5","lastUpdated":"2026-11-17T12:40:38Z","metadata":{"authorizationEndpoint":"https://oie-00.dne-okta.com/oauth2/ausv9w2engBehiZ9tao5/v1/authorize","grantTypesSupported":["authorization_code","implicit","refresh_token","password","client_credentials","urn:ietf:params:oauth:grant-type:device_code","urn:openid:params:grant-type:ciba","urn:okta:params:oauth:grant-type:otp","http://auth0.com/oauth/grant-type/mfa-otp","urn:okta:params:oauth:grant-type:oob","http://auth0.com/oauth/grant-type/mfa-oob","urn:ietf:params:oauth:grant-type:jwt-bearer"],"tokenEndpoint":"https://oie-00.dne-okta.com/oauth2/ausv9w2engBehiZ9tao5/v1/token","tokenEndpointAuthMethod":"client_secret_basic"},"orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausv9w2engBehiZ9tao5","status":"ACTIVE","type":"OKTA"},"created":"2026-11-17T12:40:38Z","lastUpdated":"2026-11-17T12:40:38Z"}],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/agent-gateways/wlpv9w2b57iZgZrnMao5/authorization-servers?limit=20"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "1197"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:24:10 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/resource-servers/api/v2/agent-gateways/wlpv9w2b57iZgZrnMao5/authorization-servers?limit=20>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+            Report-To:
+                - '{"group":"csp","max_age":31536000,"endpoints":[{"url":"https://oktacsp.report-uri.com/a/t/g"}],"include_subdomains":true}'
+        status: 200 OK
+        code: 200
+        duration: 1.094833083s
+    - id: 3
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            filter:
+                - status eq "ACTIVE"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/agent-gateways/wlpv9w2b57iZgZrnMao5/authorization-servers?filter=status+eq+%22ACTIVE%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1231
+        body: '{"data":[{"authorizationServer":{"created":"2026-11-17T12:40:38Z","id":"ausv9w2engBehiZ9tao5","issuer":"https://oie-00.dne-okta.com/oauth2/ausv9w2engBehiZ9tao5","lastUpdated":"2026-11-17T12:40:38Z","metadata":{"authorizationEndpoint":"https://oie-00.dne-okta.com/oauth2/ausv9w2engBehiZ9tao5/v1/authorize","grantTypesSupported":["authorization_code","implicit","refresh_token","password","client_credentials","urn:ietf:params:oauth:grant-type:device_code","urn:openid:params:grant-type:ciba","urn:okta:params:oauth:grant-type:otp","http://auth0.com/oauth/grant-type/mfa-otp","urn:okta:params:oauth:grant-type:oob","http://auth0.com/oauth/grant-type/mfa-oob","urn:ietf:params:oauth:grant-type:jwt-bearer"],"tokenEndpoint":"https://oie-00.dne-okta.com/oauth2/ausv9w2engBehiZ9tao5/v1/token","tokenEndpointAuthMethod":"client_secret_basic"},"orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausv9w2engBehiZ9tao5","status":"ACTIVE","type":"OKTA"},"created":"2026-11-17T12:40:38Z","lastUpdated":"2026-11-17T12:40:38Z"}],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/agent-gateways/wlpv9w2b57iZgZrnMao5/authorization-servers?limit=20&filter=status%20eq%20%22ACTIVE%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "1231"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:24:11 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/resource-servers/api/v2/agent-gateways/wlpv9w2b57iZgZrnMao5/authorization-servers?limit=20&filter=status%20eq%20%22ACTIVE%22>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.1416845s
+    - id: 4
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/agent-gateways/wlpv9w2b57iZgZrnMao5/authorization-servers
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1197
+        body: '{"data":[{"authorizationServer":{"created":"2026-11-17T12:40:38Z","id":"ausv9w2engBehiZ9tao5","issuer":"https://oie-00.dne-okta.com/oauth2/ausv9w2engBehiZ9tao5","lastUpdated":"2026-11-17T12:40:38Z","metadata":{"authorizationEndpoint":"https://oie-00.dne-okta.com/oauth2/ausv9w2engBehiZ9tao5/v1/authorize","grantTypesSupported":["authorization_code","implicit","refresh_token","password","client_credentials","urn:ietf:params:oauth:grant-type:device_code","urn:openid:params:grant-type:ciba","urn:okta:params:oauth:grant-type:otp","http://auth0.com/oauth/grant-type/mfa-otp","urn:okta:params:oauth:grant-type:oob","http://auth0.com/oauth/grant-type/mfa-oob","urn:ietf:params:oauth:grant-type:jwt-bearer"],"tokenEndpoint":"https://oie-00.dne-okta.com/oauth2/ausv9w2engBehiZ9tao5/v1/token","tokenEndpointAuthMethod":"client_secret_basic"},"orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausv9w2engBehiZ9tao5","status":"ACTIVE","type":"OKTA"},"created":"2026-11-17T12:40:38Z","lastUpdated":"2026-11-17T12:40:38Z"}],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/agent-gateways/wlpv9w2b57iZgZrnMao5/authorization-servers?limit=20"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "1197"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:24:12 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/resource-servers/api/v2/agent-gateways/wlpv9w2b57iZgZrnMao5/authorization-servers?limit=20>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+            Report-To:
+                - '{"group":"csp","max_age":31536000,"endpoints":[{"url":"https://oktacsp.report-uri.com/a/t/g"}],"include_subdomains":true}'
+        status: 200 OK
+        code: 200
+        duration: 1.0963255s
+    - id: 5
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            filter:
+                - status eq "ACTIVE"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/agent-gateways/wlpv9w2b57iZgZrnMao5/authorization-servers?filter=status+eq+%22ACTIVE%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1231
+        body: '{"data":[{"authorizationServer":{"created":"2026-11-17T12:40:38Z","id":"ausv9w2engBehiZ9tao5","issuer":"https://oie-00.dne-okta.com/oauth2/ausv9w2engBehiZ9tao5","lastUpdated":"2026-11-17T12:40:38Z","metadata":{"authorizationEndpoint":"https://oie-00.dne-okta.com/oauth2/ausv9w2engBehiZ9tao5/v1/authorize","grantTypesSupported":["authorization_code","implicit","refresh_token","password","client_credentials","urn:ietf:params:oauth:grant-type:device_code","urn:openid:params:grant-type:ciba","urn:okta:params:oauth:grant-type:otp","http://auth0.com/oauth/grant-type/mfa-otp","urn:okta:params:oauth:grant-type:oob","http://auth0.com/oauth/grant-type/mfa-oob","urn:ietf:params:oauth:grant-type:jwt-bearer"],"tokenEndpoint":"https://oie-00.dne-okta.com/oauth2/ausv9w2engBehiZ9tao5/v1/token","tokenEndpointAuthMethod":"client_secret_basic"},"orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausv9w2engBehiZ9tao5","status":"ACTIVE","type":"OKTA"},"created":"2026-11-17T12:40:38Z","lastUpdated":"2026-11-17T12:40:38Z"}],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/agent-gateways/wlpv9w2b57iZgZrnMao5/authorization-servers?limit=20&filter=status%20eq%20%22ACTIVE%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "1231"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:24:12 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/resource-servers/api/v2/agent-gateways/wlpv9w2b57iZgZrnMao5/authorization-servers?limit=20&filter=status%20eq%20%22ACTIVE%22>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.118386s
+    - id: 6
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/agent-gateways/wlpv9w2b57iZgZrnMao5/authorization-servers
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1197
+        body: '{"data":[{"authorizationServer":{"created":"2026-11-17T12:40:38Z","id":"ausv9w2engBehiZ9tao5","issuer":"https://oie-00.dne-okta.com/oauth2/ausv9w2engBehiZ9tao5","lastUpdated":"2026-11-17T12:40:38Z","metadata":{"authorizationEndpoint":"https://oie-00.dne-okta.com/oauth2/ausv9w2engBehiZ9tao5/v1/authorize","grantTypesSupported":["authorization_code","implicit","refresh_token","password","client_credentials","urn:ietf:params:oauth:grant-type:device_code","urn:openid:params:grant-type:ciba","urn:okta:params:oauth:grant-type:otp","http://auth0.com/oauth/grant-type/mfa-otp","urn:okta:params:oauth:grant-type:oob","http://auth0.com/oauth/grant-type/mfa-oob","urn:ietf:params:oauth:grant-type:jwt-bearer"],"tokenEndpoint":"https://oie-00.dne-okta.com/oauth2/ausv9w2engBehiZ9tao5/v1/token","tokenEndpointAuthMethod":"client_secret_basic"},"orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausv9w2engBehiZ9tao5","status":"ACTIVE","type":"OKTA"},"created":"2026-11-17T12:40:38Z","lastUpdated":"2026-11-17T12:40:38Z"}],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/agent-gateways/wlpv9w2b57iZgZrnMao5/authorization-servers?limit=20"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "1197"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:24:13 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/resource-servers/api/v2/agent-gateways/wlpv9w2b57iZgZrnMao5/authorization-servers?limit=20>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.121433875s
+    - id: 7
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            filter:
+                - status eq "ACTIVE"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/agent-gateways/wlpv9w2b57iZgZrnMao5/authorization-servers?filter=status+eq+%22ACTIVE%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1231
+        body: '{"data":[{"authorizationServer":{"created":"2026-11-17T12:40:38Z","id":"ausv9w2engBehiZ9tao5","issuer":"https://oie-00.dne-okta.com/oauth2/ausv9w2engBehiZ9tao5","lastUpdated":"2026-11-17T12:40:38Z","metadata":{"authorizationEndpoint":"https://oie-00.dne-okta.com/oauth2/ausv9w2engBehiZ9tao5/v1/authorize","grantTypesSupported":["authorization_code","implicit","refresh_token","password","client_credentials","urn:ietf:params:oauth:grant-type:device_code","urn:openid:params:grant-type:ciba","urn:okta:params:oauth:grant-type:otp","http://auth0.com/oauth/grant-type/mfa-otp","urn:okta:params:oauth:grant-type:oob","http://auth0.com/oauth/grant-type/mfa-oob","urn:ietf:params:oauth:grant-type:jwt-bearer"],"tokenEndpoint":"https://oie-00.dne-okta.com/oauth2/ausv9w2engBehiZ9tao5/v1/token","tokenEndpointAuthMethod":"client_secret_basic"},"orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausv9w2engBehiZ9tao5","status":"ACTIVE","type":"OKTA"},"created":"2026-11-17T12:40:38Z","lastUpdated":"2026-11-17T12:40:38Z"}],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/agent-gateways/wlpv9w2b57iZgZrnMao5/authorization-servers?limit=20&filter=status%20eq%20%22ACTIVE%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "1231"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:24:13 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/resource-servers/api/v2/agent-gateways/wlpv9w2b57iZgZrnMao5/authorization-servers?limit=20&filter=status%20eq%20%22ACTIVE%22>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.131616083s
+    - id: 8
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            filter:
+                - status eq "ACTIVE"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/agent-gateways/wlpv9w2b57iZgZrnMao5/authorization-servers?filter=status+eq+%22ACTIVE%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1231
+        body: '{"data":[{"authorizationServer":{"created":"2026-11-17T12:40:38Z","id":"ausv9w2engBehiZ9tao5","issuer":"https://oie-00.dne-okta.com/oauth2/ausv9w2engBehiZ9tao5","lastUpdated":"2026-11-17T12:40:38Z","metadata":{"authorizationEndpoint":"https://oie-00.dne-okta.com/oauth2/ausv9w2engBehiZ9tao5/v1/authorize","grantTypesSupported":["authorization_code","implicit","refresh_token","password","client_credentials","urn:ietf:params:oauth:grant-type:device_code","urn:openid:params:grant-type:ciba","urn:okta:params:oauth:grant-type:otp","http://auth0.com/oauth/grant-type/mfa-otp","urn:okta:params:oauth:grant-type:oob","http://auth0.com/oauth/grant-type/mfa-oob","urn:ietf:params:oauth:grant-type:jwt-bearer"],"tokenEndpoint":"https://oie-00.dne-okta.com/oauth2/ausv9w2engBehiZ9tao5/v1/token","tokenEndpointAuthMethod":"client_secret_basic"},"orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausv9w2engBehiZ9tao5","status":"ACTIVE","type":"OKTA"},"created":"2026-11-17T12:40:38Z","lastUpdated":"2026-11-17T12:40:38Z"}],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/agent-gateways/wlpv9w2b57iZgZrnMao5/authorization-servers?limit=20&filter=status%20eq%20%22ACTIVE%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "1231"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:24:14 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/resource-servers/api/v2/agent-gateways/wlpv9w2b57iZgZrnMao5/authorization-servers?limit=20&filter=status%20eq%20%22ACTIVE%22>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.103230791s
+    - id: 9
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/agent-gateways/wlpv9w2b57iZgZrnMao5/authorization-servers
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1197
+        body: '{"data":[{"authorizationServer":{"created":"2026-11-17T12:40:38Z","id":"ausv9w2engBehiZ9tao5","issuer":"https://oie-00.dne-okta.com/oauth2/ausv9w2engBehiZ9tao5","lastUpdated":"2026-11-17T12:40:38Z","metadata":{"authorizationEndpoint":"https://oie-00.dne-okta.com/oauth2/ausv9w2engBehiZ9tao5/v1/authorize","grantTypesSupported":["authorization_code","implicit","refresh_token","password","client_credentials","urn:ietf:params:oauth:grant-type:device_code","urn:openid:params:grant-type:ciba","urn:okta:params:oauth:grant-type:otp","http://auth0.com/oauth/grant-type/mfa-otp","urn:okta:params:oauth:grant-type:oob","http://auth0.com/oauth/grant-type/mfa-oob","urn:ietf:params:oauth:grant-type:jwt-bearer"],"tokenEndpoint":"https://oie-00.dne-okta.com/oauth2/ausv9w2engBehiZ9tao5/v1/token","tokenEndpointAuthMethod":"client_secret_basic"},"orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausv9w2engBehiZ9tao5","status":"ACTIVE","type":"OKTA"},"created":"2026-11-17T12:40:38Z","lastUpdated":"2026-11-17T12:40:38Z"}],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/agent-gateways/wlpv9w2b57iZgZrnMao5/authorization-servers?limit=20"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "1197"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:24:14 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/resource-servers/api/v2/agent-gateways/wlpv9w2b57iZgZrnMao5/authorization-servers?limit=20>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.116860875s

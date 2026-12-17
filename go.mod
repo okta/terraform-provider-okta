@@ -2,6 +2,8 @@ module github.com/okta/terraform-provider-okta
 
 go 1.26.2
 
+replace github.com/okta4AI/okta4AI-for-ai-agents-sdk-golang => /Users/aditya.anand/GolandProjects/okta-for-ai-agents-sdk-golang/okta4AI
+
 require (
 	github.com/BurntSushi/toml v1.6.0
 	github.com/cenkalti/backoff v2.2.1+incompatible
@@ -25,6 +27,8 @@ require (
 	github.com/jarcoal/httpmock v1.4.1
 	github.com/kelseyhightower/envconfig v1.4.0
 	github.com/lestrrat-go/jwx v1.2.31
+	github.com/okta/okta-for-ai-agents-golang v0.0.0-00010101000000-000000000000
+	github.com/okta/okta-governance-sdk-golang/v2 v2.0.2
 	github.com/okta/okta-sdk-golang/v4 v4.1.2
 	github.com/okta/okta-sdk-golang/v5 v5.0.6
 	github.com/okta/okta-sdk-golang/v6 v6.1.7
@@ -93,7 +97,6 @@ require (
 	github.com/mitchellh/mapstructure v1.5.0 // indirect
 	github.com/mitchellh/reflectwalk v1.0.2 // indirect
 	github.com/oklog/run v1.1.0 // indirect
-	github.com/okta/okta-governance-sdk-golang/v2 v2.0.2
 	github.com/pkg/errors v0.9.1 // indirect
 	github.com/posener/complete v1.2.3 // indirect
 	github.com/russellhaering/goxmldsig v1.6.0 // indirect
@@ -124,3 +127,5 @@ require (
 	google.golang.org/protobuf v1.36.11 // indirect
 	gopkg.in/yaml.v2 v2.3.0 // indirect
 )
+
+replace github.com/okta/okta-for-ai-agents-golang => /Users/aditya.anand/GolandProjects/okta-for-ai-sdk-golang

@@ -28,6 +28,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-sdk/v2/diag"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/resource"
 	schema_sdk "github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
+	okta4AI "github.com/okta/okta-for-ai-agents-golang/okta4aa"
 	"github.com/okta/okta-governance-sdk-golang/v2/governance"
 	v4SdkOkta "github.com/okta/okta-sdk-golang/v4/okta"
 	v5SdkOkta "github.com/okta/okta-sdk-golang/v5/okta"
@@ -148,6 +149,8 @@ type vcrManager struct {
 	IdaaSCassettesPath      string
 	GovernanceFixturesHome  string
 	GovernanceCassettesPath string
+	Okta4aaFixturesHome     string
+	Okta4aaCassettesPath    string
 	CurrentCassette         string
 	VCRModeName             string
 }
@@ -159,6 +162,8 @@ func newVCRManager(testName string) *vcrManager {
 	idaasCassettesPath := path.Join(idaasVcrFixturesHome, testName)
 	governanceVcrFixturesHome := path.Join(dir, "../../../test/fixtures/vcr/governance")
 	governanceCassettesPath := path.Join(governanceVcrFixturesHome, testName)
+	okta4aaVcrFixturesHome := path.Join(dir, "../../../test/fixtures/vcr/okta4aa")
+	okta4aaCassettesPath := path.Join(okta4aaVcrFixturesHome, testName)
 
 	return &vcrManager{
 		Name:                    testName,
@@ -166,6 +171,8 @@ func newVCRManager(testName string) *vcrManager {
 		IdaaSCassettesPath:      idaasCassettesPath,
 		GovernanceFixturesHome:  governanceVcrFixturesHome,
 		GovernanceCassettesPath: governanceCassettesPath,
+		Okta4aaFixturesHome:     okta4aaVcrFixturesHome,
+		Okta4aaCassettesPath:    okta4aaCassettesPath,
 		CurrentCassette:         os.Getenv("OKTA_VCR_CASSETTE"),
 		VCRModeName:             os.Getenv("OKTA_VCR_TF_ACC"),
 	}
@@ -217,6 +224,18 @@ func vcrCachedConfigV2(ctx context.Context, d *schema_sdk.ResourceData, configur
 	cfg.SetGovernanceAPIClient(governanceTestClient)
 	governanceTestClient.SetTransport(rt)
 
+	// okta4aa tests also call the Okta4AI SDK client, which has its own HTTP client: route it
+	// through the same recorder, so its interactions land in the same cassette and are saved when
+	// closeRecorder stops the (shared) recorder.
+	if mgr.IsOkta4aa() {
+		okta4aiTestClient := NewVcrOkta4AIClient(d)
+		if okta4aiTestClient == nil {
+			return nil, diag.Errorf("failed to create VCR Okta4AI client")
+		}
+		cfg.SetOkta4AI(okta4aiTestClient)
+		okta4aiTestClient.SetTransport(rt)
+	}
+
 	providerConfigsLock.Lock()
 	providerConfigs[mgr.TestAndCassetteNameKey()] = cfg
 	providerConfigsLock.Unlock()
@@ -229,7 +248,6 @@ func newVCRRecorder(mgr *vcrManager, transport http.RoundTripper) (rec *recorder
 	vcrOpts := []recorder.Option{
 		recorder.WithMatcher(vcrMatcher()),
 		recorder.WithHook(vcrHook(mgr), recorder.AfterCaptureHook),
-		recorder.WithHook(vcrRedactClientSecretsHook(), recorder.BeforeSaveHook),
 		recorder.WithMode(mgr.VCRMode()),
 		recorder.WithSkipRequestLatency(true),
 		recorder.WithRealTransport(transport),
@@ -290,7 +308,17 @@ func (m *vcrManager) CassettePath() string {
 	if m.isGovernanceTest() {
 		return path.Join(m.GovernanceCassettesPath, m.CurrentCassette)
 	}
+	if m.IsOkta4aa() {
+		return path.Join(m.Okta4aaCassettesPath, m.CurrentCassette)
+	}
 	return path.Join(m.IdaaSCassettesPath, m.CurrentCassette)
+}
+
+// IsOkta4aa the test is running from the okta4aa service package, whose
+// cassettes live in test/fixtures/vcr/okta4aa.
+func (m *vcrManager) IsOkta4aa() bool {
+	wd, _ := os.Getwd()
+	return strings.Contains(strings.ToLower(wd), "okta4aa")
 }
 
 // isGovernanceTest reports whether the test is running from the governance
@@ -338,11 +366,13 @@ func (m *vcrManager) Cassettes() []string {
 	}
 
 	// Read only the directory CassettePath() will load from. A test's cassettes
-	// live under either idaas/ or governance/, never both, so bailing out when
+	// live under exactly one of idaas/, governance/ or okta4aa/, so bailing out when
 	// the idaas/ directory is missing silently skipped every governance test.
 	dir := m.IdaaSCassettesPath
 	if m.isGovernanceTest() {
 		dir = m.GovernanceCassettesPath
+	} else if m.IsOkta4aa() {
+		dir = m.Okta4aaCassettesPath
 	}
 	files, err := os.ReadDir(dir)
 	if err != nil {
@@ -523,6 +553,17 @@ func vcrHook(mgr *vcrManager) func(*cassette.Interaction) error {
 		i.Response.Headers.Del("Link")
 		for _, val := range headerLinks {
 			i.Response.Headers.Add("Link", val)
+		}
+
+		// Location (e.g. the operation URL of an asynchronous 202 response) carries the org
+		// hostname too; rewrite it like Link so the real org never reaches the cassette.
+		if locations, ok := i.Response.Headers["Location"]; ok {
+			locations = replaceHeaderValues(locations, orgAdminHostname, vcrAdminHostname)
+			locations = replaceHeaderValues(locations, orgHostname, vcrHostname)
+			i.Response.Headers.Del("Location")
+			for _, val := range locations {
+				i.Response.Headers.Add("Location", val)
+			}
 		}
 
 		return nil
@@ -710,6 +751,8 @@ var (
 	_ HttpClientHelper         = &vcrIDaaSTestClient{}
 	_ api.OktaGovernanceClient = &vcrGovernanceTestClient{}
 	_ HttpClientHelper         = &vcrGovernanceTestClient{}
+	_ api.Okta4AIClient        = &vcrOkta4AITestClient{}
+	_ HttpClientHelper         = &vcrOkta4AITestClient{}
 )
 
 type HttpClientHelper interface {
@@ -806,6 +849,39 @@ func NewVcrGovernanceClient(d *schema_sdk.ResourceData) *vcrGovernanceTestClient
 	}
 
 	return client
+}
+
+type vcrOkta4AITestClient struct {
+	sdkClient *okta4AI.APIClient
+	transport http.RoundTripper
+}
+
+func NewVcrOkta4AIClient(d *schema_sdk.ResourceData) *vcrOkta4AITestClient {
+	c := config.NewConfig(d)
+	c.Backoff = false
+	if err := c.LoadAPIClient(); err != nil {
+		fmt.Printf("Error loading API client: %v", err)
+		return nil
+	}
+
+	sdkClient := c.Okta4AIClient.Okta4AISDKClient()
+	return &vcrOkta4AITestClient{
+		sdkClient: sdkClient,
+		transport: sdkClient.GetConfig().HTTPClient.Transport,
+	}
+}
+
+func (c *vcrOkta4AITestClient) Okta4AISDKClient() *okta4AI.APIClient {
+	return c.sdkClient
+}
+
+func (c *vcrOkta4AITestClient) Transport() http.RoundTripper {
+	return c.transport
+}
+
+func (c *vcrOkta4AITestClient) SetTransport(rt http.RoundTripper) {
+	c.transport = rt
+	c.sdkClient.GetConfig().HTTPClient.Transport = rt
 }
 
 func (c *vcrIDaaSTestClient) Transport() http.RoundTripper {

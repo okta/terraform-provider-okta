@@ -1,0 +1,421 @@
+---
+version: 2
+interactions:
+    - id: 0
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 265
+        host: oie-00.dne-okta.com
+        body: |
+            {"from":{"clientOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:office365:0oautxdhNWOdr5J9qao5","tokenType":"ACCESS_TOKEN","type":"OKTA_AUTHORIZATION_SERVER"},"to":{"resourceOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:workload-principals:mcp:wlputxd97zgaV8w5Rao5"}}
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+            Content-Type:
+                - application/json
+        url: https://oie-00.dne-okta.com/workload-principals/api/v2/delegation-links
+        method: POST
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 396
+        body: '{"from":{"clientOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:office365:0oautxdhNWOdr5J9qao5","tokenType":"ACCESS_TOKEN","type":"OKTA_AUTHORIZATION_SERVER"},"id":"dlk14s3ftn3ipR6ROao6","to":{"authorizationServerOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausu6ayw5WeizA26Vao5","resourceOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:workload-principals:mcp:wlputxd97zgaV8w5Rao5"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "396"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:38:18 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 201 Created
+        code: 201
+        duration: 1.391075791s
+    - id: 1
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            filter:
+                - to.resourceOrn eq "orn:okta:directory:00otxk5i5T0Rk59Z3ao5:workload-principals:mcp:wlputxd97zgaV8w5Rao5"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/workload-principals/api/v2/delegation-links?filter=to.resourceOrn+eq+%22orn%3Aokta%3Adirectory%3A00otxk5i5T0Rk59Z3ao5%3Aworkload-principals%3Amcp%3Awlputxd97zgaV8w5Rao5%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1019
+        body: '{"data":[{"from":{"clientOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:office365:0oautxdhNWOdr5J9qao5","tokenType":"ACCESS_TOKEN","type":"OKTA_AUTHORIZATION_SERVER"},"id":"dlk14s3ftn3ipR6ROao6","to":{"authorizationServerOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausu6ayw5WeizA26Vao5","resourceOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:workload-principals:mcp:wlputxd97zgaV8w5Rao5"}},{"from":{"clientOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:workload-principals:ai-agents:wlpuftziufktQBaZGao5","tokenType":"ACCESS_TOKEN","type":"OKTA_AUTHORIZATION_SERVER"},"id":"dlkutxdbcw2hGuUjxao5","to":{"authorizationServerOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausu6ayw5WeizA26Vao5","resourceOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:workload-principals:mcp:wlputxd97zgaV8w5Rao5"}}],"_links":{"self":"/workload-principals/api/v2/delegation-links?limit=20&filter=to.resourceOrn%20eq%20%22orn:okta:directory:00otxk5i5T0Rk59Z3ao5:workload-principals:mcp:wlputxd97zgaV8w5Rao5%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "1019"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:38:19 GMT
+            Link:
+                - </workload-principals/api/v2/delegation-links?limit=20&filter=to.resourceOrn%20eq%20%22orn:okta:directory:00otxk5i5T0Rk59Z3ao5:workload-principals:mcp:wlputxd97zgaV8w5Rao5%22>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+            Report-To:
+                - '{"group":"csp","max_age":31536000,"endpoints":[{"url":"https://oktacsp.report-uri.com/a/t/g"}],"include_subdomains":true}'
+        status: 200 OK
+        code: 200
+        duration: 1.125248083s
+    - id: 2
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            filter:
+                - from.clientOrn eq "orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:office365:0oautxdhNWOdr5J9qao5"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/workload-principals/api/v2/delegation-links?filter=from.clientOrn+eq+%22orn%3Aokta%3Aidp%3A00otxk5i5T0Rk59Z3ao5%3Aapps%3Aoffice365%3A0oautxdhNWOdr5J9qao5%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 586
+        body: '{"data":[{"from":{"clientOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:office365:0oautxdhNWOdr5J9qao5","tokenType":"ACCESS_TOKEN","type":"OKTA_AUTHORIZATION_SERVER"},"id":"dlk14s3ftn3ipR6ROao6","to":{"authorizationServerOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausu6ayw5WeizA26Vao5","resourceOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:workload-principals:mcp:wlputxd97zgaV8w5Rao5"}}],"_links":{"self":"/workload-principals/api/v2/delegation-links?limit=20&filter=from.clientOrn%20eq%20%22orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:office365:0oautxdhNWOdr5J9qao5%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "586"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:38:19 GMT
+            Link:
+                - </workload-principals/api/v2/delegation-links?limit=20&filter=from.clientOrn%20eq%20%22orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:office365:0oautxdhNWOdr5J9qao5%22>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.144084958s
+    - id: 3
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            filter:
+                - from.clientOrn eq "orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:office365:0oautxdhNWOdr5J9qao5"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/workload-principals/api/v2/delegation-links?filter=from.clientOrn+eq+%22orn%3Aokta%3Aidp%3A00otxk5i5T0Rk59Z3ao5%3Aapps%3Aoffice365%3A0oautxdhNWOdr5J9qao5%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 586
+        body: '{"data":[{"from":{"clientOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:office365:0oautxdhNWOdr5J9qao5","tokenType":"ACCESS_TOKEN","type":"OKTA_AUTHORIZATION_SERVER"},"id":"dlk14s3ftn3ipR6ROao6","to":{"authorizationServerOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausu6ayw5WeizA26Vao5","resourceOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:workload-principals:mcp:wlputxd97zgaV8w5Rao5"}}],"_links":{"self":"/workload-principals/api/v2/delegation-links?limit=20&filter=from.clientOrn%20eq%20%22orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:office365:0oautxdhNWOdr5J9qao5%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "586"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:38:20 GMT
+            Link:
+                - </workload-principals/api/v2/delegation-links?limit=20&filter=from.clientOrn%20eq%20%22orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:office365:0oautxdhNWOdr5J9qao5%22>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.123728916s
+    - id: 4
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            filter:
+                - to.resourceOrn eq "orn:okta:directory:00otxk5i5T0Rk59Z3ao5:workload-principals:mcp:wlputxd97zgaV8w5Rao5"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/workload-principals/api/v2/delegation-links?filter=to.resourceOrn+eq+%22orn%3Aokta%3Adirectory%3A00otxk5i5T0Rk59Z3ao5%3Aworkload-principals%3Amcp%3Awlputxd97zgaV8w5Rao5%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1019
+        body: '{"data":[{"from":{"clientOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:office365:0oautxdhNWOdr5J9qao5","tokenType":"ACCESS_TOKEN","type":"OKTA_AUTHORIZATION_SERVER"},"id":"dlk14s3ftn3ipR6ROao6","to":{"authorizationServerOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausu6ayw5WeizA26Vao5","resourceOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:workload-principals:mcp:wlputxd97zgaV8w5Rao5"}},{"from":{"clientOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:workload-principals:ai-agents:wlpuftziufktQBaZGao5","tokenType":"ACCESS_TOKEN","type":"OKTA_AUTHORIZATION_SERVER"},"id":"dlkutxdbcw2hGuUjxao5","to":{"authorizationServerOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausu6ayw5WeizA26Vao5","resourceOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:workload-principals:mcp:wlputxd97zgaV8w5Rao5"}}],"_links":{"self":"/workload-principals/api/v2/delegation-links?limit=20&filter=to.resourceOrn%20eq%20%22orn:okta:directory:00otxk5i5T0Rk59Z3ao5:workload-principals:mcp:wlputxd97zgaV8w5Rao5%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "1019"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:38:21 GMT
+            Link:
+                - </workload-principals/api/v2/delegation-links?limit=20&filter=to.resourceOrn%20eq%20%22orn:okta:directory:00otxk5i5T0Rk59Z3ao5:workload-principals:mcp:wlputxd97zgaV8w5Rao5%22>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.138102083s
+    - id: 5
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/workload-principals/api/v2/delegation-links/dlk14s3ftn3ipR6ROao6
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 396
+        body: '{"from":{"clientOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:office365:0oautxdhNWOdr5J9qao5","tokenType":"ACCESS_TOKEN","type":"OKTA_AUTHORIZATION_SERVER"},"id":"dlk14s3ftn3ipR6ROao6","to":{"authorizationServerOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausu6ayw5WeizA26Vao5","resourceOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:workload-principals:mcp:wlputxd97zgaV8w5Rao5"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "396"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:38:22 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.109263584s
+    - id: 6
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            filter:
+                - from.clientOrn eq "orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:office365:0oautxdhNWOdr5J9qao5"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/workload-principals/api/v2/delegation-links?filter=from.clientOrn+eq+%22orn%3Aokta%3Aidp%3A00otxk5i5T0Rk59Z3ao5%3Aapps%3Aoffice365%3A0oautxdhNWOdr5J9qao5%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 586
+        body: '{"data":[{"from":{"clientOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:office365:0oautxdhNWOdr5J9qao5","tokenType":"ACCESS_TOKEN","type":"OKTA_AUTHORIZATION_SERVER"},"id":"dlk14s3ftn3ipR6ROao6","to":{"authorizationServerOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausu6ayw5WeizA26Vao5","resourceOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:workload-principals:mcp:wlputxd97zgaV8w5Rao5"}}],"_links":{"self":"/workload-principals/api/v2/delegation-links?limit=20&filter=from.clientOrn%20eq%20%22orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:office365:0oautxdhNWOdr5J9qao5%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "586"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:38:23 GMT
+            Link:
+                - </workload-principals/api/v2/delegation-links?limit=20&filter=from.clientOrn%20eq%20%22orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:office365:0oautxdhNWOdr5J9qao5%22>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.125742125s
+    - id: 7
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            filter:
+                - to.resourceOrn eq "orn:okta:directory:00otxk5i5T0Rk59Z3ao5:workload-principals:mcp:wlputxd97zgaV8w5Rao5"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/workload-principals/api/v2/delegation-links?filter=to.resourceOrn+eq+%22orn%3Aokta%3Adirectory%3A00otxk5i5T0Rk59Z3ao5%3Aworkload-principals%3Amcp%3Awlputxd97zgaV8w5Rao5%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1019
+        body: '{"data":[{"from":{"clientOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:office365:0oautxdhNWOdr5J9qao5","tokenType":"ACCESS_TOKEN","type":"OKTA_AUTHORIZATION_SERVER"},"id":"dlk14s3ftn3ipR6ROao6","to":{"authorizationServerOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausu6ayw5WeizA26Vao5","resourceOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:workload-principals:mcp:wlputxd97zgaV8w5Rao5"}},{"from":{"clientOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:workload-principals:ai-agents:wlpuftziufktQBaZGao5","tokenType":"ACCESS_TOKEN","type":"OKTA_AUTHORIZATION_SERVER"},"id":"dlkutxdbcw2hGuUjxao5","to":{"authorizationServerOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausu6ayw5WeizA26Vao5","resourceOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:workload-principals:mcp:wlputxd97zgaV8w5Rao5"}}],"_links":{"self":"/workload-principals/api/v2/delegation-links?limit=20&filter=to.resourceOrn%20eq%20%22orn:okta:directory:00otxk5i5T0Rk59Z3ao5:workload-principals:mcp:wlputxd97zgaV8w5Rao5%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "1019"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:38:23 GMT
+            Link:
+                - </workload-principals/api/v2/delegation-links?limit=20&filter=to.resourceOrn%20eq%20%22orn:okta:directory:00otxk5i5T0Rk59Z3ao5:workload-principals:mcp:wlputxd97zgaV8w5Rao5%22>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+            Report-To:
+                - '{"group":"csp","max_age":31536000,"endpoints":[{"url":"https://oktacsp.report-uri.com/a/t/g"}],"include_subdomains":true}'
+        status: 200 OK
+        code: 200
+        duration: 1.13208275s
+    - id: 8
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            filter:
+                - to.resourceOrn eq "orn:okta:directory:00otxk5i5T0Rk59Z3ao5:workload-principals:mcp:wlputxd97zgaV8w5Rao5"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/workload-principals/api/v2/delegation-links?filter=to.resourceOrn+eq+%22orn%3Aokta%3Adirectory%3A00otxk5i5T0Rk59Z3ao5%3Aworkload-principals%3Amcp%3Awlputxd97zgaV8w5Rao5%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1019
+        body: '{"data":[{"from":{"clientOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:office365:0oautxdhNWOdr5J9qao5","tokenType":"ACCESS_TOKEN","type":"OKTA_AUTHORIZATION_SERVER"},"id":"dlk14s3ftn3ipR6ROao6","to":{"authorizationServerOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausu6ayw5WeizA26Vao5","resourceOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:workload-principals:mcp:wlputxd97zgaV8w5Rao5"}},{"from":{"clientOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:workload-principals:ai-agents:wlpuftziufktQBaZGao5","tokenType":"ACCESS_TOKEN","type":"OKTA_AUTHORIZATION_SERVER"},"id":"dlkutxdbcw2hGuUjxao5","to":{"authorizationServerOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausu6ayw5WeizA26Vao5","resourceOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:workload-principals:mcp:wlputxd97zgaV8w5Rao5"}}],"_links":{"self":"/workload-principals/api/v2/delegation-links?limit=20&filter=to.resourceOrn%20eq%20%22orn:okta:directory:00otxk5i5T0Rk59Z3ao5:workload-principals:mcp:wlputxd97zgaV8w5Rao5%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "1019"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:38:24 GMT
+            Link:
+                - </workload-principals/api/v2/delegation-links?limit=20&filter=to.resourceOrn%20eq%20%22orn:okta:directory:00otxk5i5T0Rk59Z3ao5:workload-principals:mcp:wlputxd97zgaV8w5Rao5%22>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.116361084s
+    - id: 9
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            filter:
+                - from.clientOrn eq "orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:office365:0oautxdhNWOdr5J9qao5"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/workload-principals/api/v2/delegation-links?filter=from.clientOrn+eq+%22orn%3Aokta%3Aidp%3A00otxk5i5T0Rk59Z3ao5%3Aapps%3Aoffice365%3A0oautxdhNWOdr5J9qao5%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 586
+        body: '{"data":[{"from":{"clientOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:office365:0oautxdhNWOdr5J9qao5","tokenType":"ACCESS_TOKEN","type":"OKTA_AUTHORIZATION_SERVER"},"id":"dlk14s3ftn3ipR6ROao6","to":{"authorizationServerOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausu6ayw5WeizA26Vao5","resourceOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:workload-principals:mcp:wlputxd97zgaV8w5Rao5"}}],"_links":{"self":"/workload-principals/api/v2/delegation-links?limit=20&filter=from.clientOrn%20eq%20%22orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:office365:0oautxdhNWOdr5J9qao5%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "586"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:38:24 GMT
+            Link:
+                - </workload-principals/api/v2/delegation-links?limit=20&filter=from.clientOrn%20eq%20%22orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:office365:0oautxdhNWOdr5J9qao5%22>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.118386625s
+    - id: 10
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/workload-principals/api/v2/delegation-links/dlk14s3ftn3ipR6ROao6
+        method: DELETE
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 0
+        body: ""
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Date:
+                - Thu, 17 Dec 2026 21:38:25 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 204 No Content
+        code: 204
+        duration: 1.128116625s
