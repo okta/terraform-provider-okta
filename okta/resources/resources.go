@@ -49,6 +49,8 @@ const (
 	OktaIDaaSAuthServerPolicyRule                     = "okta_auth_server_policy_rule"
 	OktaIDaaSAuthServerScope                          = "okta_auth_server_scope"
 	OktaIDaaSAuthServerScopes                         = "okta_auth_server_scopes"
+	OktaIDaaSAuthorizationServersCredentialsKeys      = "okta_authorization_servers_credentials_keys"
+	OktaIDaaSAuthorizationServersPoliciesRules        = "okta_authorization_servers_policies_rules"
 	OktaIDaaSBehavior                                 = "okta_behavior"
 	OktaIDaaSBehaviors                                = "okta_behaviors"
 	OktaIDaaSBrand                                    = "okta_brand"
