@@ -269,6 +269,8 @@ func FWProviderDataSources() []func() datasource.DataSource {
 		newPolicyDeviceAssurancesDataSource,
 		newDevicePostureChecksDataSource,
 		newDevicePostureChecksDefaultDataSource,
+		newAuthorizationServersCredentialsKeysDataSource,
+		newAuthorizationServersPoliciesRulesDataSource,
 		newPushProvidersDataSource,
 	}
 }
