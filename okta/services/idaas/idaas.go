@@ -188,6 +188,7 @@ func FWProviderResources() []func() resource.Resource {
 		NewBreachedCredentialProtectionResource,
 		NewAttackProtectionAuthenticatorSettingsResource,
 		NewFirstPartyAppSettingsResource,
+		NewUserLockoutSettingsResource,
 		NewAuthenticatorAaguidResource,
 	}
 	// Wrap all resources with SafeResource for panic recovery
@@ -272,6 +273,7 @@ func FWProviderDataSources() []func() datasource.DataSource {
 		NewBreachedCredentialProtectionConfigurationDataSource,
 		NewAuthenticatorSettingDataSource,
 		NewFirstPartyAppSettingDataSource,
+		NewUserLockoutSettingDataSource,
 		NewAuthenticatorAaguidDataSource,
 		newCaptchasDataSource,
 		newApiTokensDataSource,
