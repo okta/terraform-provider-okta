@@ -242,6 +242,7 @@ func FWProviderDataSources() []func() datasource.DataSource {
 		newBehaviorAnomalousLocationDataSource,
 		newBehaviorVelocityDataSource,
 		newDevicePostureCheckDataSource,
+		newPushProvidersDataSource,
 	}
 }
 
