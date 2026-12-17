@@ -1,0 +1,379 @@
+---
+version: 2
+interactions:
+    - id: 0
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 590
+        host: oie-00.dne-okta.com
+        body: |
+            {"configuration":{"serviceAccountJson":{"auth_provider_x509_cert_url":"https://www.googleapis.com/oauth2/v1/certs","auth_uri":"https://accounts.google.com/o/oauth2/auth","client_email":"SERVICE_ACCOUNT_EMAIL","client_id":"CLIENT_ID","client_x509_cert_url":"https://www.googleapis.com/robot/v1/metadata/x509/SERVICE_ACCOUNT_EMAIL","private_key":"-----BEGIN PRIVATE KEY-----REDACTED-----END PRIVATE KEY-----","private_key_id":"KEY_ID","project_id":"PROJECT_ID","token_uri":"https://oauth2.googleapis.com/token","type":"service_account"}},"name":"testAcc_1388940577_fcm","providerType":"FCM"}
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+            Content-Type:
+                - application/json
+        url: https://oie-00.dne-okta.com/api/v1/push-providers
+        method: POST
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"id":"ppc17cnzrq3F90fYc1d8","providerType":"FCM","name":"testAcc_1388940577_fcm","lastUpdatedDate":"2026-12-16T11:56:16.000Z","configuration":{"projectId":"PROJECT_ID"},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/push-providers/ppc17cnzrq3F90fYc1d8","hints":{"allow":["GET","PUT","DELETE"]}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Wed, 16 Dec 2026 11:56:16 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.13125425s
+    - id: 1
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/push-providers
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"id":"ppc17chxtp4eAix511d8","providerType":"FCM","name":"abcd","lastUpdatedDate":"2026-12-16T10:06:34.000Z","configuration":{"fileName":"firebase-service-account.json","projectId":"tf-acc-test-project"},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/push-providers/ppc17chxtp4eAix511d8","hints":{"allow":["GET","PUT","DELETE"]}}}},{"id":"ppc17cnzrq3F90fYc1d8","providerType":"FCM","name":"testAcc_1388940577_fcm","lastUpdatedDate":"2026-12-16T11:56:16.000Z","configuration":{"projectId":"PROJECT_ID"},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/push-providers/ppc17cnzrq3F90fYc1d8","hints":{"allow":["GET","PUT","DELETE"]}}}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Wed, 16 Dec 2026 11:56:17 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.070769125s
+    - id: 2
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            type:
+                - FCM
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/push-providers?type=FCM
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"id":"ppc17chxtp4eAix511d8","providerType":"FCM","name":"abcd","lastUpdatedDate":"2026-12-16T10:06:34.000Z","configuration":{"fileName":"firebase-service-account.json","projectId":"tf-acc-test-project"},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/push-providers/ppc17chxtp4eAix511d8","hints":{"allow":["GET","PUT","DELETE"]}}}},{"id":"ppc17cnzrq3F90fYc1d8","providerType":"FCM","name":"testAcc_1388940577_fcm","lastUpdatedDate":"2026-12-16T11:56:16.000Z","configuration":{"projectId":"PROJECT_ID"},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/push-providers/ppc17cnzrq3F90fYc1d8","hints":{"allow":["GET","PUT","DELETE"]}}}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Wed, 16 Dec 2026 11:56:18 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.331647209s
+    - id: 3
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            type:
+                - FCM
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/push-providers?type=FCM
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"id":"ppc17chxtp4eAix511d8","providerType":"FCM","name":"abcd","lastUpdatedDate":"2026-12-16T10:06:34.000Z","configuration":{"fileName":"firebase-service-account.json","projectId":"tf-acc-test-project"},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/push-providers/ppc17chxtp4eAix511d8","hints":{"allow":["GET","PUT","DELETE"]}}}},{"id":"ppc17cnzrq3F90fYc1d8","providerType":"FCM","name":"testAcc_1388940577_fcm","lastUpdatedDate":"2026-12-16T11:56:16.000Z","configuration":{"projectId":"PROJECT_ID"},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/push-providers/ppc17cnzrq3F90fYc1d8","hints":{"allow":["GET","PUT","DELETE"]}}}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Wed, 16 Dec 2026 11:56:19 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.285744625s
+    - id: 4
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/push-providers
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"id":"ppc17chxtp4eAix511d8","providerType":"FCM","name":"abcd","lastUpdatedDate":"2026-12-16T10:06:34.000Z","configuration":{"fileName":"firebase-service-account.json","projectId":"tf-acc-test-project"},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/push-providers/ppc17chxtp4eAix511d8","hints":{"allow":["GET","PUT","DELETE"]}}}},{"id":"ppc17cnzrq3F90fYc1d8","providerType":"FCM","name":"testAcc_1388940577_fcm","lastUpdatedDate":"2026-12-16T11:56:16.000Z","configuration":{"projectId":"PROJECT_ID"},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/push-providers/ppc17cnzrq3F90fYc1d8","hints":{"allow":["GET","PUT","DELETE"]}}}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Wed, 16 Dec 2026 11:56:19 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.285697334s
+    - id: 5
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/push-providers/ppc17cnzrq3F90fYc1d8
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"id":"ppc17cnzrq3F90fYc1d8","providerType":"FCM","name":"testAcc_1388940577_fcm","lastUpdatedDate":"2026-12-16T11:56:16.000Z","configuration":{"projectId":"PROJECT_ID"},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/push-providers/ppc17cnzrq3F90fYc1d8","hints":{"allow":["GET","PUT","DELETE"]}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Wed, 16 Dec 2026 11:56:20 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.276014542s
+    - id: 6
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            type:
+                - FCM
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/push-providers?type=FCM
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"id":"ppc17chxtp4eAix511d8","providerType":"FCM","name":"abcd","lastUpdatedDate":"2026-12-16T10:06:34.000Z","configuration":{"fileName":"firebase-service-account.json","projectId":"tf-acc-test-project"},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/push-providers/ppc17chxtp4eAix511d8","hints":{"allow":["GET","PUT","DELETE"]}}}},{"id":"ppc17cnzrq3F90fYc1d8","providerType":"FCM","name":"testAcc_1388940577_fcm","lastUpdatedDate":"2026-12-16T11:56:16.000Z","configuration":{"projectId":"PROJECT_ID"},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/push-providers/ppc17cnzrq3F90fYc1d8","hints":{"allow":["GET","PUT","DELETE"]}}}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Wed, 16 Dec 2026 11:56:22 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.037322792s
+    - id: 7
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/push-providers
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"id":"ppc17chxtp4eAix511d8","providerType":"FCM","name":"abcd","lastUpdatedDate":"2026-12-16T10:06:34.000Z","configuration":{"fileName":"firebase-service-account.json","projectId":"tf-acc-test-project"},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/push-providers/ppc17chxtp4eAix511d8","hints":{"allow":["GET","PUT","DELETE"]}}}},{"id":"ppc17cnzrq3F90fYc1d8","providerType":"FCM","name":"testAcc_1388940577_fcm","lastUpdatedDate":"2026-12-16T11:56:16.000Z","configuration":{"projectId":"PROJECT_ID"},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/push-providers/ppc17cnzrq3F90fYc1d8","hints":{"allow":["GET","PUT","DELETE"]}}}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Wed, 16 Dec 2026 11:56:22 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.425044958s
+    - id: 8
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            type:
+                - FCM
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/push-providers?type=FCM
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"id":"ppc17chxtp4eAix511d8","providerType":"FCM","name":"abcd","lastUpdatedDate":"2026-12-16T10:06:34.000Z","configuration":{"fileName":"firebase-service-account.json","projectId":"tf-acc-test-project"},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/push-providers/ppc17chxtp4eAix511d8","hints":{"allow":["GET","PUT","DELETE"]}}}},{"id":"ppc17cnzrq3F90fYc1d8","providerType":"FCM","name":"testAcc_1388940577_fcm","lastUpdatedDate":"2026-12-16T11:56:16.000Z","configuration":{"projectId":"PROJECT_ID"},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/push-providers/ppc17cnzrq3F90fYc1d8","hints":{"allow":["GET","PUT","DELETE"]}}}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Wed, 16 Dec 2026 11:56:23 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.377619291s
+    - id: 9
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/push-providers
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"id":"ppc17chxtp4eAix511d8","providerType":"FCM","name":"abcd","lastUpdatedDate":"2026-12-16T10:06:34.000Z","configuration":{"fileName":"firebase-service-account.json","projectId":"tf-acc-test-project"},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/push-providers/ppc17chxtp4eAix511d8","hints":{"allow":["GET","PUT","DELETE"]}}}},{"id":"ppc17cnzrq3F90fYc1d8","providerType":"FCM","name":"testAcc_1388940577_fcm","lastUpdatedDate":"2026-12-16T11:56:16.000Z","configuration":{"projectId":"PROJECT_ID"},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/push-providers/ppc17cnzrq3F90fYc1d8","hints":{"allow":["GET","PUT","DELETE"]}}}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Wed, 16 Dec 2026 11:56:23 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.3917765s
+    - id: 10
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/push-providers/ppc17cnzrq3F90fYc1d8
+        method: DELETE
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 0
+        body: ""
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Date:
+                - Wed, 16 Dec 2026 11:56:25 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 204 No Content
+        code: 204
+        duration: 1.30347225s
