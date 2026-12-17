@@ -43,7 +43,6 @@ type apiTokensDataSource struct {
 // ApiTokensItemModel is one element returned by the list endpoint.
 type apiTokensItemModel struct {
 	ID          types.String `tfsdk:"id"`
-	Link        types.Object `tfsdk:"link"`
 	ClientName  types.String `tfsdk:"client_name"`
 	Created     types.String `tfsdk:"created"`
 	ExpiresAt   types.String `tfsdk:"expires_at"`
@@ -52,20 +51,6 @@ type apiTokensItemModel struct {
 	Network     types.Object `tfsdk:"network"`
 	TokenWindow types.String `tfsdk:"token_window"`
 	UserId      types.String `tfsdk:"user_id"`
-}
-
-// ApiTokensDataSourceModelLinkModel is the nested model for link.
-type ApiTokensDataSourceModelLinkModel struct {
-	Self *ApiTokensDataSourceModelLinkModelSelfModel `tfsdk:"self"`
-}
-
-// ApiTokensDataSourceModelLinkModelSelfModel is the nested model for self.
-type ApiTokensDataSourceModelLinkModelSelfModel struct {
-	Hints     *ApiTokensDataSourceModelLinkModelSelfModelHintsModel `tfsdk:"hints"`
-	Href      types.String                                          `tfsdk:"href"`
-	Name      types.String                                          `tfsdk:"name"`
-	Templated types.Bool                                            `tfsdk:"templated"`
-	Type      types.String                                          `tfsdk:"type"`
 }
 
 // ApiTokensDataSourceModelLinkModelSelfModelHintsModel is the nested model for hints.
@@ -113,11 +98,6 @@ func (d *apiTokensDataSource) Schema(_ context.Context, _ datasource.SchemaReque
 				NestedObject: schema.NestedBlockObject{
 					Attributes: map[string]schema.Attribute{
 						"id": schema.StringAttribute{Computed: true},
-						"link": schema.ObjectAttribute{
-							MarkdownDescription: "Specifies link relations (see [Web Linking](https://www.",
-							AttributeTypes:      map[string]attr.Type{"self": types.ObjectType{AttrTypes: map[string]attr.Type{"hints": types.ObjectType{AttrTypes: map[string]attr.Type{"allow": types.ListType{ElemType: types.StringType}}}, "href": types.StringType, "name": types.StringType, "templated": types.BoolType, "type": types.StringType}}},
-							Computed:            true,
-						},
 						"client_name": schema.StringAttribute{
 							MarkdownDescription: "ClientName",
 							Computed:            true,
@@ -219,56 +199,6 @@ func (d *apiTokensDataSource) Read(ctx context.Context, req datasource.ReadReque
 			item.Name = types.StringValue(string(result.GetName()))
 			item.TokenWindow = types.StringValue(string(result.GetTokenWindow()))
 			item.UserId = types.StringValue(string(result.GetUserId()))
-			{
-				// link is a Computed object attribute: fill its typed shape, then convert.
-				var linkHolder3 struct {
-					Link *ApiTokensDataSourceModelLinkModel
-				}
-				if linkRaw4, ok := result.GetLinkOk(); ok && linkRaw4 != nil {
-					linkModel4 := &ApiTokensDataSourceModelLinkModel{}
-					if selfRaw5, ok := linkRaw4.GetSelfOk(); ok && selfRaw5 != nil {
-						selfModel5 := &ApiTokensDataSourceModelLinkModelSelfModel{}
-						if hintsRaw6, ok := selfRaw5.GetHintsOk(); ok && hintsRaw6 != nil {
-							hintsModel6 := &ApiTokensDataSourceModelLinkModelSelfModelHintsModel{}
-							{
-								listVal, listDiags := types.ListValueFrom(ctx, types.StringType, hintsRaw6.GetAllow())
-								resp.Diagnostics.Append(listDiags...)
-								hintsModel6.Allow = listVal
-							}
-							selfModel5.Hints = hintsModel6
-						}
-						if v, ok := selfRaw5.GetHrefOk(); ok && v != nil {
-							selfModel5.Href = types.StringValue(string(*v))
-						} else {
-							selfModel5.Href = types.StringNull()
-						}
-						if v, ok := selfRaw5.GetNameOk(); ok && v != nil {
-							selfModel5.Name = types.StringValue(string(*v))
-						} else {
-							selfModel5.Name = types.StringNull()
-						}
-						if v, ok := selfRaw5.GetTemplatedOk(); ok && v != nil {
-							selfModel5.Templated = types.BoolValue(*v)
-						} else {
-							selfModel5.Templated = types.BoolNull()
-						}
-						if v, ok := selfRaw5.GetTypeOk(); ok && v != nil {
-							selfModel5.Type = types.StringValue(string(*v))
-						} else {
-							selfModel5.Type = types.StringNull()
-						}
-						linkModel4.Self = selfModel5
-					}
-					linkHolder3.Link = linkModel4
-				}
-				if linkHolder3.Link != nil {
-					obj, objDiags := types.ObjectValueFrom(ctx, map[string]attr.Type{"self": types.ObjectType{AttrTypes: map[string]attr.Type{"hints": types.ObjectType{AttrTypes: map[string]attr.Type{"allow": types.ListType{ElemType: types.StringType}}}, "href": types.StringType, "name": types.StringType, "templated": types.BoolType, "type": types.StringType}}}, linkHolder3.Link)
-					resp.Diagnostics.Append(objDiags...)
-					item.Link = obj
-				} else {
-					item.Link = types.ObjectNull(map[string]attr.Type{"self": types.ObjectType{AttrTypes: map[string]attr.Type{"hints": types.ObjectType{AttrTypes: map[string]attr.Type{"allow": types.ListType{ElemType: types.StringType}}}, "href": types.StringType, "name": types.StringType, "templated": types.BoolType, "type": types.StringType}}})
-				}
-			}
 
 			{
 				// network is a Computed object attribute: fill its typed shape, then convert.
