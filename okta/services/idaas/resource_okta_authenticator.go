@@ -71,10 +71,10 @@ deactivated if it's not in use by any other policy.`,
 			"settings": {
 				Type:             schema.TypeString,
 				Optional:         true,
-				Description:      "Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `security_key`. Every key is sent to Okta as written; keys that Okta returns but that aren't set here are ignored when detecting changes. Okta replaces the whole settings object on update, so keys left out are reset to their defaults.",
+				Description:      "Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `security_key`. Every key is sent to Okta as written, and only the keys set here are tracked for changes. Okta replaces the whole settings object on update, so keys left out are reset to their defaults.",
 				ValidateDiagFunc: stringIsJSON,
 				StateFunc:        utils.NormalizeDataJSON,
-				DiffSuppressFunc: utils.NoChangeInObjectSubsetFromUnmarshaledJSON,
+				DiffSuppressFunc: utils.NoChangeInObjectWithSortedSlicesFromUnmarshaledJSON,
 			},
 			"provider_json": {
 				Type:             schema.TypeString,
@@ -443,9 +443,19 @@ func establishAuthenticator(authenticator *sdk.Authenticator, d *schema.Resource
 	_ = d.Set("type", authenticator.Type)
 	if authenticator.Settings != nil {
 		b, _ := json.Marshal(authenticator.Settings)
-		dataMap := map[string]interface{}{}
-		_ = json.Unmarshal([]byte(string(b)), &dataMap)
-		b, _ = json.Marshal(dataMap)
+		var settings any = map[string]any{}
+		_ = json.Unmarshal(b, &settings)
+		// Keep only the keys already in state (or config, during create and
+		// update) so keys Okta adds on its own don't show as a diff, while a
+		// key removed from the config still does. On import there is no prior
+		// value, so the full object is stored.
+		if prior, ok := d.Get("settings").(string); ok && prior != "" {
+			var shape any
+			if err := json.Unmarshal([]byte(prior), &shape); err == nil {
+				settings = utils.KeepKeysFrom(settings, shape)
+			}
+		}
+		b, _ = json.Marshal(settings)
 		_ = d.Set("settings", string(b))
 	}
 

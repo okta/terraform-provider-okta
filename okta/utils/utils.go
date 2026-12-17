@@ -898,70 +898,27 @@ func NoChangeInObjectWithSortedSlicesFromUnmarshaledJSON(k, oldJSON, newJSON str
 	return reflect.DeepEqual(oldObj, newObj)
 }
 
-// NoChangeInObjectSubsetFromUnmarshaledJSON Intended for use by a
-// DiffSuppressFunc where state holds the full API object but config only
-// manages some of its keys. Returns true when every key present in the config
-// (newJSON) has an equal value in state (oldJSON); keys that exist only in
-// state are ignored, recursively. Arrays must have the same length and their
-// elements are matched order-independently. A blank newJSON returns true.
-func NoChangeInObjectSubsetFromUnmarshaledJSON(k, oldJSON, newJSON string, d *schema.ResourceData) bool {
-	if newJSON == "" {
-		return true
+// KeepKeysFrom returns value with every object key that is not also present
+// in shape removed, recursively. It is used on read to keep only the keys of a
+// JSON attribute that the config manages, so keys the API adds on its own don't
+// show up as a diff while keys removed from the config still do. Values always
+// come from value; arrays and scalars are returned as-is.
+func KeepKeysFrom(value, shape any) any {
+	v, ok := value.(map[string]any)
+	if !ok {
+		return value
 	}
-
-	var oldObj any
-	var newObj any
-	if err := json.Unmarshal([]byte(oldJSON), &oldObj); err != nil {
-		return false
+	s, ok := shape.(map[string]any)
+	if !ok {
+		return value
 	}
-	if err := json.Unmarshal([]byte(newJSON), &newObj); err != nil {
-		return false
+	out := make(map[string]any, len(s))
+	for key, shapeVal := range s {
+		if val, ok := v[key]; ok {
+			out[key] = KeepKeysFrom(val, shapeVal)
+		}
 	}
-
-	return jsonIsSubset(newObj, oldObj)
-}
-
-// jsonIsSubset reports whether sub is contained in super. Objects match when
-// every key of sub is present in super with a matching value; arrays match when
-// they have the same length and each sub element matches a distinct super
-// element; scalars must be equal.
-func jsonIsSubset(sub, super any) bool {
-	switch s := sub.(type) {
-	case map[string]any:
-		sup, ok := super.(map[string]any)
-		if !ok {
-			return false
-		}
-		for key, val := range s {
-			supVal, ok := sup[key]
-			if !ok || !jsonIsSubset(val, supVal) {
-				return false
-			}
-		}
-		return true
-	case []any:
-		sup, ok := super.([]any)
-		if !ok || len(s) != len(sup) {
-			return false
-		}
-		used := make([]bool, len(sup))
-		for _, subElem := range s {
-			found := false
-			for i, supElem := range sup {
-				if !used[i] && jsonIsSubset(subElem, supElem) {
-					used[i] = true
-					found = true
-					break
-				}
-			}
-			if !found {
-				return false
-			}
-		}
-		return true
-	default:
-		return reflect.DeepEqual(sub, super)
-	}
+	return out
 }
 
 func sortSlices(obj any) any {

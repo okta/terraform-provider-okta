@@ -126,7 +126,7 @@ resource "okta_authenticator" "email" {
 - `provider_secret_key` (String) (DUO specific) - The Duo Security secret key.  Conflicts with `provider_json` argument.
 - `provider_shared_secret` (String, Sensitive) An authentication key that must be defined when the RADIUS server is configured, and must be the same on both the RADIUS client and server. Used only for authenticators with type `security_key`. Conflicts with `provider_json` argument.
 - `provider_user_name_template` (String) Username template expected by the provider. Used only for authenticators with type `security_key`.  Conflicts with `provider_json` argument.
-- `settings` (String) Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `security_key`. Every key is sent to Okta as written; keys that Okta returns but that aren't set here are ignored when detecting changes. Okta replaces the whole settings object on update, so keys left out are reset to their defaults.
+- `settings` (String) Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `security_key`. Every key is sent to Okta as written, and only the keys set here are tracked for changes. Okta replaces the whole settings object on update, so keys left out are reset to their defaults.
 - `status` (String) Authenticator status: `ACTIVE` or `INACTIVE`. Default: `ACTIVE`
 
 ### Read-Only
