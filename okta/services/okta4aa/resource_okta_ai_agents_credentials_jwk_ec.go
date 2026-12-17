@@ -72,7 +72,7 @@ func (r *aiAgentsCredentialsJwkEcResource) Configure(_ context.Context, req reso
 
 func (r *aiAgentsCredentialsJwkEcResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description: "The AI Agent Public Keys V2 API provides a set of operations to manage public [JSON Web Key](https://datatracker.",
+		Description: "The AI Agent Public Keys V2 API provides a set of operations to manage public [JSON Web Key](https://datatracker.ietf.org/doc/html/rfc7517) (JWK) credentials that are used for AI agents. See [Manage AI agents](https://help.okta.com/okta_help.htm?type=oie&id=ai-agent).",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
 				Description: "The unique identifier for the resource.",

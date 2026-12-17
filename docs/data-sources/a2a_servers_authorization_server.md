@@ -39,7 +39,7 @@ Read-Only:
 - `id` (String) Unique identifier for the authorization server.
 - `issuer` (String) OAuth 2.0 issuer of the authorization server.
 - `last_updated` (String) Timestamp when the authorization server was last updated.
-- `orn` (String) The [ORN](https://developer.okta.com/docs/reference/okta-resource-names/) of the authorization server.
+- `orn` (String) The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the authorization server.
 - `status` (String) Current status of the authorization server in its lifecycle.
 - `subject_mapping_expression` (String) Okta Expression Language formula that computes the `sub` claim value for the ID-JAG token minted for this authorization server.
 - `type` (String) How the authorization server's metadata is sourced.

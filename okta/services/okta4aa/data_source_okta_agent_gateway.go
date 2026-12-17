@@ -82,7 +82,7 @@ func (d *agentGatewayDataSource) Schema(_ context.Context, _ datasource.SchemaRe
 				Computed:            true,
 			},
 			"orn": schema.StringAttribute{
-				MarkdownDescription: "The [ORN](https://developer.",
+				MarkdownDescription: "The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the agent gateway.",
 				Computed:            true,
 			},
 			"status": schema.StringAttribute{

@@ -124,7 +124,7 @@ func (d *aiAgentProviderDataSource) Schema(_ context.Context, _ datasource.Schem
 				Computed:            true,
 			},
 			"source_orn": schema.StringAttribute{
-				MarkdownDescription: "The [ORN](https://developer.",
+				MarkdownDescription: "The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the source.",
 				Computed:            true,
 			},
 			"source_type": schema.StringAttribute{
@@ -145,11 +145,11 @@ func (d *aiAgentProviderDataSource) Schema(_ context.Context, _ datasource.Schem
 				Description: "Owners",
 				Attributes: map[string]schema.Attribute{
 					"group_orn": schema.StringAttribute{
-						Description: "The resource-owner group [ORN](https://developer.",
+						Description: "The resource-owner group [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn).",
 						Computed:    true,
 					},
 					"user_orns": schema.ListAttribute{
-						Description: "List of resource-owner user [ORNs](https://developer.",
+						Description: "List of resource-owner user [ORNs](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn).",
 						ElementType: types.StringType,
 						Computed:    true,
 					},

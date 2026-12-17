@@ -1,0 +1,515 @@
+---
+version: 2
+interactions:
+    - id: 0
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 264
+        host: oie-00.dne-okta.com
+        body: |
+            {"metadata":{"description":"Terraform acceptance test API server for okta_api_servers","displayName":"testAcc-api-servers-3015624511","scopesSupported":["read:items"]},"registrationType":"MANUAL","resourceUrl":"https://testacc-api-servers-3015624511.example.com"}
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+            Content-Type:
+                - application/json
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers
+        method: POST
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 514
+        body: '{"created":"2026-12-17T21:37:48Z","id":"api14s20ogowZr6Iuao6","lastUpdated":"2026-12-17T21:37:48Z","metadata":{"description":"Terraform acceptance test API server for okta_api_servers","displayName":"testAcc-api-servers-3015624511","scopesSupported":["read:items"]},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:api:api14s20ogowZr6Iuao6","resourceUrl":"https://testacc-api-servers-3015624511.example.com","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "514"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:37:48 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+            Report-To:
+                - '{"group":"csp","max_age":31536000,"endpoints":[{"url":"https://oktacsp.report-uri.com/a/t/g"}],"include_subdomains":true}'
+        status: 201 Created
+        code: 201
+        duration: 1.198609042s
+    - id: 1
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers/api14s20ogowZr6Iuao6/lifecycle/activate
+        method: POST
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 514
+        body: '{"created":"2026-12-17T21:37:48Z","id":"api14s20ogowZr6Iuao6","lastUpdated":"2026-12-17T21:37:48Z","metadata":{"description":"Terraform acceptance test API server for okta_api_servers","displayName":"testAcc-api-servers-3015624511","scopesSupported":["read:items"]},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:api:api14s20ogowZr6Iuao6","resourceUrl":"https://testacc-api-servers-3015624511.example.com","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "514"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:37:49 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.144196041s
+    - id: 2
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers/api14s20ogowZr6Iuao6
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 514
+        body: '{"created":"2026-12-17T21:37:48Z","id":"api14s20ogowZr6Iuao6","lastUpdated":"2026-12-17T21:37:48Z","metadata":{"description":"Terraform acceptance test API server for okta_api_servers","displayName":"testAcc-api-servers-3015624511","scopesSupported":["read:items"]},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:api:api14s20ogowZr6Iuao6","resourceUrl":"https://testacc-api-servers-3015624511.example.com","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "514"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:37:51 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+            Report-To:
+                - '{"group":"csp","max_age":31536000,"endpoints":[{"url":"https://oktacsp.report-uri.com/a/t/g"}],"include_subdomains":true}'
+        status: 200 OK
+        code: 200
+        duration: 1.08391175s
+    - id: 3
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            search:
+                - metadata.displayName eq "testAcc-api-servers-3015624511"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers?search=metadata.displayName+eq+%22testAcc-api-servers-3015624511%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 694
+        body: '{"data":[{"created":"2026-12-17T21:37:48Z","id":"api14s20ogowZr6Iuao6","lastUpdated":"2026-12-17T21:37:48Z","metadata":{"description":"Terraform acceptance test API server for okta_api_servers","displayName":"testAcc-api-servers-3015624511","scopesSupported":["read:items"]},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:api:api14s20ogowZr6Iuao6","resourceUrl":"https://testacc-api-servers-3015624511.example.com","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}}],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers?limit=20&search=metadata.displayName+eq+%22testAcc-api-servers-3015624511%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "694"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:37:52 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers?limit=20&search=metadata.displayName+eq+%22testAcc-api-servers-3015624511%22>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.114679792s
+    - id: 4
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1738
+        body: '{"data":[{"created":"2026-12-17T21:37:48Z","id":"api14s20ogowZr6Iuao6","lastUpdated":"2026-12-17T21:37:48Z","metadata":{"description":"Terraform acceptance test API server for okta_api_servers","displayName":"testAcc-api-servers-3015624511","scopesSupported":["read:items"]},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:api:api14s20ogowZr6Iuao6","resourceUrl":"https://testacc-api-servers-3015624511.example.com","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}},{"created":"2026-11-09T17:15:25Z","id":"apiunc3ciEUiFW0RDao5","lastUpdated":"2026-11-09T17:15:25Z","metadata":{"displayName":"atlassian resource server"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:api:apiunc3ciEUiFW0RDao5","resourceUrl":"https://mcp.atlassian.com/v2/mcp","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":1,"clientAuthSettings":1}}},{"created":"2026-11-02T19:16:43Z","id":"apiu7ekkWd3XS5E6bao5","lastUpdated":"2026-11-02T19:16:43Z","metadata":{"displayName":"dummy-server-2"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:api:apiu7ekkWd3XS5E6bao5","resourceUrl":"https://example3.com","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":1,"clientAuthSettings":0}}},{"created":"2026-11-02T07:18:26Z","id":"apiu6lp0bMC6CPS9qao5","lastUpdated":"2026-11-02T07:18:26Z","metadata":{"displayName":"dummy-server"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:api:apiu6lp0bMC6CPS9qao5","resourceUrl":"https://api.example-2.com","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}}],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers?limit=20"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "1738"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:37:52 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers?limit=20>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.127840833s
+    - id: 5
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1738
+        body: '{"data":[{"created":"2026-12-17T21:37:48Z","id":"api14s20ogowZr6Iuao6","lastUpdated":"2026-12-17T21:37:48Z","metadata":{"description":"Terraform acceptance test API server for okta_api_servers","displayName":"testAcc-api-servers-3015624511","scopesSupported":["read:items"]},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:api:api14s20ogowZr6Iuao6","resourceUrl":"https://testacc-api-servers-3015624511.example.com","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}},{"created":"2026-11-09T17:15:25Z","id":"apiunc3ciEUiFW0RDao5","lastUpdated":"2026-11-09T17:15:25Z","metadata":{"displayName":"atlassian resource server"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:api:apiunc3ciEUiFW0RDao5","resourceUrl":"https://mcp.atlassian.com/v2/mcp","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":1,"clientAuthSettings":1}}},{"created":"2026-11-02T19:16:43Z","id":"apiu7ekkWd3XS5E6bao5","lastUpdated":"2026-11-02T19:16:43Z","metadata":{"displayName":"dummy-server-2"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:api:apiu7ekkWd3XS5E6bao5","resourceUrl":"https://example3.com","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":1,"clientAuthSettings":0}}},{"created":"2026-11-02T07:18:26Z","id":"apiu6lp0bMC6CPS9qao5","lastUpdated":"2026-11-02T07:18:26Z","metadata":{"displayName":"dummy-server"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:api:apiu6lp0bMC6CPS9qao5","resourceUrl":"https://api.example-2.com","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}}],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers?limit=20"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "1738"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:37:53 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers?limit=20>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.1080425s
+    - id: 6
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            search:
+                - metadata.displayName eq "testAcc-api-servers-3015624511"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers?search=metadata.displayName+eq+%22testAcc-api-servers-3015624511%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 694
+        body: '{"data":[{"created":"2026-12-17T21:37:48Z","id":"api14s20ogowZr6Iuao6","lastUpdated":"2026-12-17T21:37:48Z","metadata":{"description":"Terraform acceptance test API server for okta_api_servers","displayName":"testAcc-api-servers-3015624511","scopesSupported":["read:items"]},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:api:api14s20ogowZr6Iuao6","resourceUrl":"https://testacc-api-servers-3015624511.example.com","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}}],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers?limit=20&search=metadata.displayName+eq+%22testAcc-api-servers-3015624511%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "694"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:37:53 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers?limit=20&search=metadata.displayName+eq+%22testAcc-api-servers-3015624511%22>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.236207083s
+    - id: 7
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers/api14s20ogowZr6Iuao6
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 514
+        body: '{"created":"2026-12-17T21:37:48Z","id":"api14s20ogowZr6Iuao6","lastUpdated":"2026-12-17T21:37:48Z","metadata":{"description":"Terraform acceptance test API server for okta_api_servers","displayName":"testAcc-api-servers-3015624511","scopesSupported":["read:items"]},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:api:api14s20ogowZr6Iuao6","resourceUrl":"https://testacc-api-servers-3015624511.example.com","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "514"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:37:54 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+            Report-To:
+                - '{"group":"csp","max_age":31536000,"endpoints":[{"url":"https://oktacsp.report-uri.com/a/t/g"}],"include_subdomains":true}'
+        status: 200 OK
+        code: 200
+        duration: 1.161356375s
+    - id: 8
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            search:
+                - metadata.displayName eq "testAcc-api-servers-3015624511"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers?search=metadata.displayName+eq+%22testAcc-api-servers-3015624511%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 694
+        body: '{"data":[{"created":"2026-12-17T21:37:48Z","id":"api14s20ogowZr6Iuao6","lastUpdated":"2026-12-17T21:37:48Z","metadata":{"description":"Terraform acceptance test API server for okta_api_servers","displayName":"testAcc-api-servers-3015624511","scopesSupported":["read:items"]},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:api:api14s20ogowZr6Iuao6","resourceUrl":"https://testacc-api-servers-3015624511.example.com","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}}],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers?limit=20&search=metadata.displayName+eq+%22testAcc-api-servers-3015624511%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "694"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:37:55 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers?limit=20&search=metadata.displayName+eq+%22testAcc-api-servers-3015624511%22>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.127967375s
+    - id: 9
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1738
+        body: '{"data":[{"created":"2026-12-17T21:37:48Z","id":"api14s20ogowZr6Iuao6","lastUpdated":"2026-12-17T21:37:48Z","metadata":{"description":"Terraform acceptance test API server for okta_api_servers","displayName":"testAcc-api-servers-3015624511","scopesSupported":["read:items"]},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:api:api14s20ogowZr6Iuao6","resourceUrl":"https://testacc-api-servers-3015624511.example.com","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}},{"created":"2026-11-09T17:15:25Z","id":"apiunc3ciEUiFW0RDao5","lastUpdated":"2026-11-09T17:15:25Z","metadata":{"displayName":"atlassian resource server"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:api:apiunc3ciEUiFW0RDao5","resourceUrl":"https://mcp.atlassian.com/v2/mcp","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":1,"clientAuthSettings":1}}},{"created":"2026-11-02T19:16:43Z","id":"apiu7ekkWd3XS5E6bao5","lastUpdated":"2026-11-02T19:16:43Z","metadata":{"displayName":"dummy-server-2"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:api:apiu7ekkWd3XS5E6bao5","resourceUrl":"https://example3.com","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":1,"clientAuthSettings":0}}},{"created":"2026-11-02T07:18:26Z","id":"apiu6lp0bMC6CPS9qao5","lastUpdated":"2026-11-02T07:18:26Z","metadata":{"displayName":"dummy-server"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:api:apiu6lp0bMC6CPS9qao5","resourceUrl":"https://api.example-2.com","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}}],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers?limit=20"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "1738"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:37:55 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers?limit=20>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+            Report-To:
+                - '{"group":"csp","max_age":31536000,"endpoints":[{"url":"https://oktacsp.report-uri.com/a/t/g"}],"include_subdomains":true}'
+        status: 200 OK
+        code: 200
+        duration: 1.142296708s
+    - id: 10
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            search:
+                - metadata.displayName eq "testAcc-api-servers-3015624511"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers?search=metadata.displayName+eq+%22testAcc-api-servers-3015624511%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 694
+        body: '{"data":[{"created":"2026-12-17T21:37:48Z","id":"api14s20ogowZr6Iuao6","lastUpdated":"2026-12-17T21:37:48Z","metadata":{"description":"Terraform acceptance test API server for okta_api_servers","displayName":"testAcc-api-servers-3015624511","scopesSupported":["read:items"]},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:api:api14s20ogowZr6Iuao6","resourceUrl":"https://testacc-api-servers-3015624511.example.com","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}}],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers?limit=20&search=metadata.displayName+eq+%22testAcc-api-servers-3015624511%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "694"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:37:57 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers?limit=20&search=metadata.displayName+eq+%22testAcc-api-servers-3015624511%22>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.124238834s
+    - id: 11
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1738
+        body: '{"data":[{"created":"2026-12-17T21:37:48Z","id":"api14s20ogowZr6Iuao6","lastUpdated":"2026-12-17T21:37:48Z","metadata":{"description":"Terraform acceptance test API server for okta_api_servers","displayName":"testAcc-api-servers-3015624511","scopesSupported":["read:items"]},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:api:api14s20ogowZr6Iuao6","resourceUrl":"https://testacc-api-servers-3015624511.example.com","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}},{"created":"2026-11-09T17:15:25Z","id":"apiunc3ciEUiFW0RDao5","lastUpdated":"2026-11-09T17:15:25Z","metadata":{"displayName":"atlassian resource server"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:api:apiunc3ciEUiFW0RDao5","resourceUrl":"https://mcp.atlassian.com/v2/mcp","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":1,"clientAuthSettings":1}}},{"created":"2026-11-02T19:16:43Z","id":"apiu7ekkWd3XS5E6bao5","lastUpdated":"2026-11-02T19:16:43Z","metadata":{"displayName":"dummy-server-2"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:api:apiu7ekkWd3XS5E6bao5","resourceUrl":"https://example3.com","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":1,"clientAuthSettings":0}}},{"created":"2026-11-02T07:18:26Z","id":"apiu6lp0bMC6CPS9qao5","lastUpdated":"2026-11-02T07:18:26Z","metadata":{"displayName":"dummy-server"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:api:apiu6lp0bMC6CPS9qao5","resourceUrl":"https://api.example-2.com","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}}],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers?limit=20"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "1738"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:37:57 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers?limit=20>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.125879208s
+    - id: 12
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers/api14s20ogowZr6Iuao6/lifecycle/deactivate
+        method: POST
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 516
+        body: '{"created":"2026-12-17T21:37:48Z","id":"api14s20ogowZr6Iuao6","lastUpdated":"2026-12-17T21:37:58Z","metadata":{"description":"Terraform acceptance test API server for okta_api_servers","displayName":"testAcc-api-servers-3015624511","scopesSupported":["read:items"]},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:api:api14s20ogowZr6Iuao6","resourceUrl":"https://testacc-api-servers-3015624511.example.com","status":"INACTIVE","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "516"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:37:58 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.14863075s
+    - id: 13
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers/api14s20ogowZr6Iuao6
+        method: DELETE
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 0
+        body: ""
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Date:
+                - Thu, 17 Dec 2026 21:37:59 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 204 No Content
+        code: 204
+        duration: 1.13056375s

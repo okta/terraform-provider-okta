@@ -46,14 +46,14 @@ resource "okta_mcp_server" "oin" {
 - `resource_server_global_id` (String) ID of the resource server in the Okta Integration Network (OIN) catalog that the MCP server was registered from. Required when `registration_type` is `OIN`.
 - `resource_url` (String) The URL of the MCP server resource. Required when `registration_type` is `DISCOVERABLE` or `MANUAL`.
 - `metadata` (Block, Optional) Metadata for the MCP server. See [below](#nested-schema-for-metadata).
-- `oauth_client` (Block, Optional) The MCP server's own OAuth client identity. See [below](#nested-schema-for-oauth_client).
 - `org_config_property_values` (Block List) Values for the org-configured properties that the OIN catalog entry defines. See [below](#nested-schema-for-org_config_property_values).
 
 ### Read-Only
 
 - `id` (String) The unique identifier for the resource.
 - `authorization_server_count` (Number) Number of authorization servers linked to this MCP server.
-- `orn` (String) The [ORN](https://developer.okta.com/docs/reference/okta-resource-names/) of the MCP server.
+- `oauth_client` (Object) The MCP server's own OAuth client identity, used when the MCP server acts as a client to a downstream resource. See [below](#nested-schema-for-oauth_client).
+- `orn` (String) The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the MCP server.
 - `status` (String) Current status of the MCP server in its lifecycle.
 
 <a id="nested-schema-for-metadata"></a>
@@ -73,7 +73,7 @@ Read-Only:
 - `client_id` (String) The OAuth client ID that Okta uses when issuing downstream tokens for this MCP server.
 - `connection_count` (Number) Number of resource connections defined on the MCP server's client identity.
 - `grant_types` (List of String) OAuth 2.0 grant types for the client identity.
-- `orn` (String) The [ORN](https://developer.okta.com/docs/reference/okta-resource-names/) of the client identity.
+- `orn` (String) The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the client identity.
 - `status` (String) Status of the MCP server's client identity.
 - `token_endpoint_auth_method` (String) The client authentication method that the MCP server uses at the Okta token endpoint.
 

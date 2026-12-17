@@ -110,7 +110,7 @@ func (d *mcpServerDataSource) Schema(_ context.Context, _ datasource.SchemaReque
 				Computed:            true,
 			},
 			"orn": schema.StringAttribute{
-				MarkdownDescription: "The [ORN](https://developer.",
+				MarkdownDescription: "The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the MCP server.",
 				Computed:            true,
 			},
 			"resource_server_global_id": schema.StringAttribute{
@@ -165,12 +165,12 @@ func (d *mcpServerDataSource) Schema(_ context.Context, _ datasource.SchemaReque
 						Computed:    true,
 					},
 					"grant_types": schema.ListAttribute{
-						Description: "The OAuth 2.",
+						Description: "The OAuth 2.0 grant types that the MCP server's client identity can use at the Okta token endpoint. Fixed by Okta and not configurable.",
 						ElementType: types.StringType,
 						Computed:    true,
 					},
 					"orn": schema.StringAttribute{
-						Description: "The [ORN](https://developer.",
+						Description: "The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the MCP server.",
 						Computed:    true,
 					},
 					"status": schema.StringAttribute{

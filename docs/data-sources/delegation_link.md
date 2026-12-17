@@ -36,8 +36,8 @@ output "delegation_link_token_type" {
 
 Read-Only:
 
-- `app_instance_orn` (String) The [ORN](https://developer.
-- `client_orn` (String) The [Okta Resource Name (ORN)](/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the OAuth 2.
+- `app_instance_orn` (String) The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the app instance.
+- `client_orn` (String) The [Okta Resource Name (ORN)](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the OAuth 2.0 client whose tokens are accepted.
 - `token_type` (String) The type of token accepted by the delegation link.
 
 Optional:
@@ -49,5 +49,5 @@ Optional:
 
 Read-Only:
 
-- `authorization_server_orn` (String) The [Okta Resource Name (ORN)](/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the custom authorization server that protects the target resource.
-- `resource_orn` (String) The [Okta Resource Name (ORN)](/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the target resource.
+- `authorization_server_orn` (String) The [Okta Resource Name (ORN)](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the custom authorization server that protects the target resource.
+- `resource_orn` (String) The [Okta Resource Name (ORN)](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the target resource

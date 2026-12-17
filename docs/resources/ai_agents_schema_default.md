@@ -51,12 +51,89 @@ resource "okta_ai_agents_schema_default" "example" {
 <a id="nested-schema-for-definitions"></a>
 ### Nested Schema for `definitions`
 
-- `custom` (Block, Optional) The `#custom` subschema: attributes your org adds to AI agents.
-  - `properties` (String) JSON object of custom attributes, keyed by attribute name. Each value is an attribute definition with fields such as `title`, `type`, `description`, `mutability` and `required`. Build it with `jsonencode()`.
-  - `id` (String, Read-Only) The subschema name.
-  - `type` (String, Read-Only) The object type.
-  - `required` (List of String, Read-Only) Names of the custom attributes that are required.
-- `base` (Block, Optional) The `#base` subschema: Okta's built-in attributes (`name`, `description`, `external_id`, `platform`). You normally leave this out of your configuration. Okta defines the base attributes, and they are only read back when you configure this block or import the resource.
+Optional:
+
+- `base` (Block) The `#base` subschema: Okta's built-in attributes (`name`, `description`, `external_id`, `platform`). You normally leave this out of your configuration. Okta defines the base attributes, and they are only read back when you configure this block or import the resource. (see [below for nested schema](#nested-schema-for-definitionsbase))
+- `custom` (Block) The `#custom` subschema: attributes your org adds to AI agents. (see [below for nested schema](#nested-schema-for-definitionscustom))
+
+<a id="nested-schema-for-definitionsbase"></a>
+### Nested Schema for `definitions.base`
+
+Optional:
+
+- `properties` (Block) The `#base` object properties. (see [below for nested schema](#nested-schema-for-definitionsbaseproperties))
+
+Read-Only:
+
+- `id` (String) The subschema name.
+- `required` (List of String) Names of the base attributes that are required.
+- `type` (String) The object type.
+
+<a id="nested-schema-for-definitionsbaseproperties"></a>
+### Nested Schema for `definitions.base.properties`
+
+Optional:
+
+- `description` (Block) The AI agent's description. (see [below for nested schema](#nested-schema-for-base-property))
+- `external_id` (Block) The AI agent's ID on the external platform. (see [below for nested schema](#nested-schema-for-base-property))
+- `name` (Block) The AI agent's name. (see [below for nested schema](#nested-schema-for-base-property))
+- `platform` (Block) The platform the AI agent was built on. (see [below for nested schema](#nested-schema-for-base-property))
+
+<a id="nested-schema-for-base-property"></a>
+### Nested Schema for `definitions.base.properties.<property>`
+
+All four base properties (`description`, `external_id`, `name`, `platform`) have the same attributes.
+
+Optional:
+
+- `description` (String) Description of the property.
+- `enum` (List of String) Enumerated values of the property.
+- `master` (Block) Defines the source of truth for the property value. (see [below for nested schema](#nested-schema-for-base-propertymaster))
+- `max_length` (Number) Maximum character length of a string property.
+- `min_length` (Number) Minimum character length of a string property.
+- `mutability` (String) Defines the mutability of the property.
+- `one_of` (Block List) Non-empty array of valid JSON schemas. (see [below for nested schema](#nested-schema-for-base-propertyone_of))
+- `permissions` (Block List) Access control permissions for the property. (see [below for nested schema](#nested-schema-for-base-propertypermissions))
+- `required` (Boolean) Whether the property is required.
+- `scope` (String) Determines the property access scope.
+- `title` (String) Display name for the property.
+- `type` (String) Type of property.
+
+<a id="nested-schema-for-base-propertymaster"></a>
+### Nested Schema for `definitions.base.properties.<property>.master`
+
+Optional:
+
+- `type` (String) Determines the master source.
+
+<a id="nested-schema-for-base-propertyone_of"></a>
+### Nested Schema for `definitions.base.properties.<property>.one_of`
+
+Optional:
+
+- `const` (String) The enumerated value.
+- `title` (String) The display name for the enum value.
+
+<a id="nested-schema-for-base-propertypermissions"></a>
+### Nested Schema for `definitions.base.properties.<property>.permissions`
+
+Optional:
+
+- `action` (String) Allowed action for the property.
+- `principal` (String) Security principal.
+
+<a id="nested-schema-for-definitionscustom"></a>
+### Nested Schema for `definitions.custom`
+
+Optional:
+
+- `properties` (String) JSON object of custom attributes, keyed by attribute name. Each value is an attribute definition with fields such as `title`, `type`, `description`, `mutability` and `required`. Build it with `jsonencode()`.
+
+Read-Only:
+
+- `id` (String) The subschema name.
+- `required` (List of String) Names of the custom attributes that are required.
+- `type` (String) The object type.
 
 ~> **Note:** Custom attributes in `definitions.custom.properties` are sent to Okta but not read back. If someone changes them outside Terraform, `terraform plan` does not show a difference, and importing the resource does not fill them in.
 

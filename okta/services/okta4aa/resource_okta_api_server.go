@@ -90,7 +90,7 @@ func (r *apiServerResource) Schema(_ context.Context, _ resource.SchemaRequest, 
 				},
 			},
 			"orn": schema.StringAttribute{
-				Description: "The [ORN](https://developer.",
+				Description: "The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the API server.",
 				Computed:    true,
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
@@ -129,7 +129,7 @@ func (r *apiServerResource) Schema(_ context.Context, _ resource.SchemaRequest, 
 						Optional:    true,
 					},
 					"scopes_supported": schema.ListAttribute{
-						Description: "The OAuth 2.",
+						Description: "The OAuth 2.0 scopes that the API server supports. Provide these when you manually register an API server.",
 						ElementType: types.StringType,
 						Optional:    true,
 					},
@@ -139,7 +139,7 @@ func (r *apiServerResource) Schema(_ context.Context, _ resource.SchemaRequest, 
 						Description: "The app instance that represents the API resource server in the Cross App Access (XAA) flow.",
 						Attributes: map[string]schema.Attribute{
 							"orn": schema.StringAttribute{
-								Description: "The [ORN](https://developer.",
+								Description: "The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the app instance.",
 								Optional:    true,
 							},
 						},

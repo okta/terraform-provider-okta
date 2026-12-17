@@ -118,7 +118,7 @@ func (d *connectionDataSource) Schema(_ context.Context, _ datasource.SchemaRequ
 				Required:            true,
 			},
 			"orn": schema.StringAttribute{
-				MarkdownDescription: "The [ORN](https://developer.",
+				MarkdownDescription: "The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the resource connection.",
 				Computed:            true,
 			},
 			"resource_identifier": schema.StringAttribute{
@@ -160,7 +160,7 @@ func (d *connectionDataSource) Schema(_ context.Context, _ datasource.SchemaRequ
 						Computed:    true,
 					},
 					"orn": schema.StringAttribute{
-						Description: "The [ORN](https://developer.",
+						Description: "The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the resource connection.",
 						Computed:    true,
 					},
 				},
@@ -199,7 +199,7 @@ func (d *connectionDataSource) Schema(_ context.Context, _ datasource.SchemaRequ
 								Computed:    true,
 							},
 							"orn": schema.StringAttribute{
-								Description: "The [ORN](https://developer.",
+								Description: "The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the client authentication settings.",
 								Computed:    true,
 							},
 							"scopes": schema.ListAttribute{
@@ -227,7 +227,7 @@ func (d *connectionDataSource) Schema(_ context.Context, _ datasource.SchemaRequ
 						Computed:    true,
 					},
 					"orn": schema.StringAttribute{
-						Description: "The [ORN](https://developer.",
+						Description: "The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the resource connection.",
 						Computed:    true,
 					},
 					"resource_type": schema.StringAttribute{
@@ -248,7 +248,7 @@ func (d *connectionDataSource) Schema(_ context.Context, _ datasource.SchemaRequ
 								Computed:    true,
 							},
 							"orn": schema.StringAttribute{
-								Description: "The [ORN](https://developer.",
+								Description: "The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the app instance.",
 								Computed:    true,
 							},
 						},

@@ -111,7 +111,7 @@ func (r *apiServersAuthorizationServerResource) Schema(_ context.Context, _ reso
 				},
 			},
 			"orn": schema.StringAttribute{
-				Description: "The [ORN](https://developer.",
+				Description: "The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of an existing Okta custom or external authorization server.",
 				Required:    true,
 			},
 		},

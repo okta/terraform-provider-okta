@@ -128,7 +128,7 @@ func (r *clientAuthSettingResource) Schema(_ context.Context, _ resource.SchemaR
 				},
 			},
 			"authorization_server_orn": schema.StringAttribute{
-				Description: "The [ORN](https://developer.",
+				Description: "The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of an authorization server associated with the resource. This field is required for resources that may be associated with multiple authorization servers, such as MCP servers.",
 				Optional:    true,
 				Computed:    true,
 				PlanModifiers: []planmodifier.String{
@@ -163,7 +163,7 @@ func (r *clientAuthSettingResource) Schema(_ context.Context, _ resource.SchemaR
 				},
 			},
 			"resource_orn": schema.StringAttribute{
-				Description: "The [ORN](https://developer.",
+				Description: "The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the target entity. This entity both provides authorization server resolution information and represents the consumer of the resultant OAuth tokens. Only entities which support STS connections or agent import may be referenced.",
 				Required:    true,
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
@@ -188,7 +188,7 @@ func (r *clientAuthSettingResource) Schema(_ context.Context, _ resource.SchemaR
 				Description: "OAuth protocol configuration for the connection.",
 				Attributes: map[string]schema.Attribute{
 					"grant_types": schema.ListAttribute{
-						Description: "The OAuth 2.",
+						Description: "The OAuth 2.0 grant types used for this connection. Currently constrained to a single value.",
 						ElementType: types.StringType,
 						Optional:    true,
 					},

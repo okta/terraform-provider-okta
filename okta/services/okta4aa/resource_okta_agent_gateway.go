@@ -82,7 +82,7 @@ func (r *agentGatewayResource) Schema(_ context.Context, _ resource.SchemaReques
 				},
 			},
 			"orn": schema.StringAttribute{
-				Description: "The [ORN](https://developer.",
+				Description: "The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the agent gateway.",
 				Computed:    true,
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),

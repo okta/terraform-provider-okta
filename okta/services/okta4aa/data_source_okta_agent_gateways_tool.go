@@ -78,11 +78,11 @@ func (d *agentGatewaysToolDataSource) Schema(_ context.Context, _ datasource.Sch
 				Required:            true,
 			},
 			"connection_orn": schema.StringAttribute{
-				MarkdownDescription: "The [ORN](https://developer.",
+				MarkdownDescription: "The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the connection that provides authentication for the resource server this tool is bound to.",
 				Computed:            true,
 			},
 			"source_orn": schema.StringAttribute{
-				MarkdownDescription: "The [ORN](https://developer.",
+				MarkdownDescription: "The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the source tool on the upstream resource server.",
 				Computed:            true,
 			},
 			"status": schema.StringAttribute{

@@ -157,7 +157,7 @@ func (r *aiAgentProviderResource) Schema(_ context.Context, _ resource.SchemaReq
 				},
 			},
 			"source_orn": schema.StringAttribute{
-				Description: "The [ORN](https://developer.",
+				Description: "The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the source.",
 				Required:    true,
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
@@ -191,11 +191,11 @@ func (r *aiAgentProviderResource) Schema(_ context.Context, _ resource.SchemaReq
 				Description: "Owners",
 				Attributes: map[string]schema.Attribute{
 					"group_orn": schema.StringAttribute{
-						Description: "The resource-owner group [ORN](https://developer.",
+						Description: "The resource-owner group ORN.",
 						Optional:    true,
 					},
 					"user_orns": schema.ListAttribute{
-						Description: "List of resource-owner user [ORNs](https://developer.",
+						Description: "List of resource-owner user ORNs.",
 						ElementType: types.StringType,
 						Optional:    true,
 					},

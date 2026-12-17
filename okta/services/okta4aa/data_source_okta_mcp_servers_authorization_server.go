@@ -135,7 +135,7 @@ func (d *mcpServersAuthorizationServerDataSource) Schema(_ context.Context, _ da
 						Computed:    true,
 					},
 					"issuer": schema.StringAttribute{
-						Description: "OAuth 2.",
+						Description: "OAuth 2.0 issuer identifier for the authorization server.",
 						Computed:    true,
 					},
 					"last_updated": schema.StringAttribute{
@@ -143,7 +143,7 @@ func (d *mcpServersAuthorizationServerDataSource) Schema(_ context.Context, _ da
 						Computed:    true,
 					},
 					"orn": schema.StringAttribute{
-						Description: "The [ORN](https://developer.",
+						Description: "The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the authorization server.",
 						Computed:    true,
 					},
 					"status": schema.StringAttribute{
@@ -168,7 +168,7 @@ func (d *mcpServersAuthorizationServerDataSource) Schema(_ context.Context, _ da
 								Computed:    true,
 							},
 							"grant_types_supported": schema.ListAttribute{
-								Description: "OAuth 2.",
+								Description: "OAuth 2.0 grant types supported by this authorization server.",
 								ElementType: types.StringType,
 								Computed:    true,
 							},
@@ -183,7 +183,7 @@ func (d *mcpServersAuthorizationServerDataSource) Schema(_ context.Context, _ da
 								Computed:    true,
 							},
 							"registration_endpoint": schema.StringAttribute{
-								Description: "URL of the OAuth 2.",
+								Description: "URL of the OAuth 2.0 Dynamic Client Registration endpoint.",
 								Computed:    true,
 							},
 							"token_endpoint": schema.StringAttribute{

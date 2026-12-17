@@ -555,6 +555,17 @@ func vcrHook(mgr *vcrManager) func(*cassette.Interaction) error {
 			i.Response.Headers.Add("Link", val)
 		}
 
+		// Location (e.g. the operation URL of an asynchronous 202 response) carries the org
+		// hostname too; rewrite it like Link so the real org never reaches the cassette.
+		if locations, ok := i.Response.Headers["Location"]; ok {
+			locations = replaceHeaderValues(locations, orgAdminHostname, vcrAdminHostname)
+			locations = replaceHeaderValues(locations, orgHostname, vcrHostname)
+			i.Response.Headers.Del("Location")
+			for _, val := range locations {
+				i.Response.Headers.Add("Location", val)
+			}
+		}
+
 		return nil
 	}
 }
