@@ -268,6 +268,7 @@ func FWProviderDataSources() []func() datasource.DataSource {
 		NewAuthenticatorAaguidDataSource,
 		newCaptchasDataSource,
 		newApiTokensDataSource,
+		newPushProvidersDataSource,
 	}
 }
 
