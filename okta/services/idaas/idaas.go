@@ -266,6 +266,8 @@ func FWProviderDataSources() []func() datasource.DataSource {
 		NewBrandsPagesSignOutCustomizedDataSource,
 		NewBreachedCredentialProtectionConfigurationDataSource,
 		NewAuthenticatorAaguidDataSource,
+		newAuthorizationServersCredentialsKeysDataSource,
+		newAuthorizationServersPoliciesRulesDataSource,
 		newPushProvidersDataSource,
 	}
 }
