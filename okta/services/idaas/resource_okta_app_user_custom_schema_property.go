@@ -131,6 +131,10 @@ func setAppUserSchemaProperty(ctx context.Context, d *schema.ResourceData, meta 
 	if err != nil {
 		return err
 	}
+	// Serialize writes to this app's user schema: concurrent POSTs to it return 200 but can
+	// silently drop one another's changes (GH-1972, OKTA-1342550).
+	oktaMutexKV.Lock(appUserSchemaMutexKey(d.Get("app_id").(string)))
+	defer oktaMutexKV.Unlock(appUserSchemaMutexKey(d.Get("app_id").(string)))
 	boc := utils.NewExponentialBackOffWithContext(ctx, 30*time.Second)
 	err = backoff.Retry(func() error {
 		if err := updateAppUserSubSchemaProperty(ctx, d, meta); err != nil {
@@ -217,6 +221,8 @@ func resourceAppUserSchemaPropertyUpdate(ctx context.Context, d *schema.Resource
 func resourceAppUserSchemaPropertyDelete(ctx context.Context, d *schema.ResourceData, meta interface{}) diag.Diagnostics {
 	custom := BuildCustomUserSchema(d.Get("index").(string), nil)
 	retypeUserSchemaPropertyEnums(custom)
+	oktaMutexKV.Lock(appUserSchemaMutexKey(d.Get("app_id").(string)))
+	defer oktaMutexKV.Unlock(appUserSchemaMutexKey(d.Get("app_id").(string)))
 	_, _, err := getOktaClientFromMetadata(meta).UserSchema.UpdateApplicationUserProfile(ctx, d.Get("app_id").(string), *custom)
 	if err != nil {
 		return diag.Errorf("failed to delete application user schema property: %v", err)

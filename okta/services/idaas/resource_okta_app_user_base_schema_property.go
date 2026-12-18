@@ -94,6 +94,9 @@ func updateAppUserBaseSubschema(ctx context.Context, d *schema.ResourceData, met
 		return diag.FromErr(err)
 	}
 	base := buildBaseUserSchema(d)
+	// Same schema endpoint as okta_app_user_schema_property: serialize with it (see appUserSchemaMutexKey).
+	oktaMutexKV.Lock(appUserSchemaMutexKey(d.Get("app_id").(string)))
+	defer oktaMutexKV.Unlock(appUserSchemaMutexKey(d.Get("app_id").(string)))
 	url := fmt.Sprintf("/api/v1/meta/schemas/apps/%v/default", d.Get("app_id").(string))
 	re := getOktaClientFromMetadata(meta).GetRequestExecutor()
 	req, err := re.WithAccept("application/json").WithContentType("application/json").

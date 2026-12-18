@@ -669,3 +669,10 @@ func coerceStringValue(elemType string, value interface{}) (interface{}, error) 
 func userSchemaMutexKey(schemaID string) string {
 	return "user-schema/" + schemaID
 }
+
+// appUserSchemaMutexKey is the oktaMutexKV key serializing writes to one app's user schema
+// (/api/v1/meta/schemas/apps/{appId}/default). Concurrent POSTs to it return 200 but can
+// silently drop one another's changes (GH-1972).
+func appUserSchemaMutexKey(appID string) string {
+	return "app-user-schema/" + appID
+}
