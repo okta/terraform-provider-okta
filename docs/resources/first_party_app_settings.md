@@ -26,7 +26,7 @@ resource "okta_first_party_app_settings" "example" {
 
 ### Required
 
-- `app_name` (String) The key name for the Okta app
+- `app_name` (String) The key name for the Okta app. The only supported value is `admin-console`.
 
 ### Optional
 

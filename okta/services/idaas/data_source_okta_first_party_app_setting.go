@@ -23,6 +23,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/types"
 
 	"github.com/okta/terraform-provider-okta/okta/config"
+	"github.com/okta/terraform-provider-okta/okta/utils"
 )
 
 var (
@@ -90,7 +91,7 @@ func (d *firstPartyAppSettingDataSource) Read(ctx context.Context, req datasourc
 			resp.Diagnostics.AddError("Not Found", "first_party_app_setting with the given ID was not found.")
 			return
 		}
-		resp.Diagnostics.AddError("Error reading first_party_app_setting", err.Error())
+		resp.Diagnostics.AddError("Error reading first_party_app_setting", utils.APIErrorDetail(err))
 		return
 	}
 	state.ID = types.StringValue(id)

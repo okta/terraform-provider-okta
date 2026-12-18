@@ -17,6 +17,7 @@ package idaas
 
 import (
 	"context"
+	"fmt"
 
 	frameworkPath "github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
@@ -26,17 +27,37 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 
+	"github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
+	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	okta "github.com/okta/okta-sdk-golang/v9/okta"
 
 	"github.com/okta/terraform-provider-okta/okta/config"
+	"github.com/okta/terraform-provider-okta/okta/utils"
 )
 
 // Ensure interface compliance
 var (
-	_ resource.Resource                = &firstPartyAppSettingsResource{}
-	_ resource.ResourceWithConfigure   = &firstPartyAppSettingsResource{}
-	_ resource.ResourceWithImportState = &firstPartyAppSettingsResource{}
+	_ resource.Resource                   = &firstPartyAppSettingsResource{}
+	_ resource.ResourceWithConfigure      = &firstPartyAppSettingsResource{}
+	_ resource.ResourceWithImportState    = &firstPartyAppSettingsResource{}
+	_ resource.ResourceWithValidateConfig = &firstPartyAppSettingsResource{}
 )
+
+// ValidateConfig enforces config rules the per-attribute schema cannot express: attributes that
+// only some request-body variants require, and cross-attribute constraints.
+func (r *firstPartyAppSettingsResource) ValidateConfig(ctx context.Context, req resource.ValidateConfigRequest, resp *resource.ValidateConfigResponse) {
+	var config firstPartyAppSettingsModel
+	resp.Diagnostics.Append(req.Config.Get(ctx, &config)...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+	idle, lifetime := config.SessionIdleTimeoutMinutes, config.SessionMaxLifetimeMinutes
+	if !idle.IsNull() && !idle.IsUnknown() && !lifetime.IsNull() && !lifetime.IsUnknown() && idle.ValueInt64() > lifetime.ValueInt64() {
+		resp.Diagnostics.AddAttributeError(frameworkPath.Root("session_idle_timeout_minutes"), "Invalid session timeouts",
+			fmt.Sprintf("session_idle_timeout_minutes (%d) must not be greater than session_max_lifetime_minutes (%d).", idle.ValueInt64(), lifetime.ValueInt64()))
+	}
+}
 
 // FirstPartyAppSettingsResource defines the resource implementation.
 type firstPartyAppSettingsResource struct {
@@ -75,10 +96,13 @@ func (r *firstPartyAppSettingsResource) Schema(_ context.Context, _ resource.Sch
 				},
 			},
 			"app_name": schema.StringAttribute{
-				Description: "The key name for the Okta app",
+				Description: "The key name for the Okta app. The only supported value is `admin-console`.",
 				Required:    true,
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),
+				},
+				Validators: []validator.String{
+					stringvalidator.OneOf("admin-console"),
 				},
 			},
 			"session_idle_timeout_minutes": schema.Int64Attribute{
@@ -88,6 +112,9 @@ func (r *firstPartyAppSettingsResource) Schema(_ context.Context, _ resource.Sch
 				PlanModifiers: []planmodifier.Int64{
 					int64planmodifier.UseStateForUnknown(),
 				},
+				Validators: []validator.Int64{
+					int64validator.Between(1, 120),
+				},
 			},
 			"session_max_lifetime_minutes": schema.Int64Attribute{
 				Description: "The absolute maximum session lifetime of the Okta Admin Console.",
@@ -95,6 +122,9 @@ func (r *firstPartyAppSettingsResource) Schema(_ context.Context, _ resource.Sch
 				Computed:    true,
 				PlanModifiers: []planmodifier.Int64{
 					int64planmodifier.UseStateForUnknown(),
+				},
+				Validators: []validator.Int64{
+					int64validator.Between(1, 1440),
 				},
 			},
 		},
@@ -128,7 +158,7 @@ func (r *firstPartyAppSettingsResource) Read(ctx context.Context, req resource.R
 			resp.State.RemoveResource(ctx)
 			return
 		}
-		resp.Diagnostics.AddError("Error reading first_party_app_settings", err.Error())
+		resp.Diagnostics.AddError("Error reading first_party_app_settings", utils.APIErrorDetail(err))
 		return
 	}
 	// Map API response fields to state (scalar types only; WriteOnly fields are skipped — response type doesn't have them)
@@ -162,7 +192,7 @@ func (r *firstPartyAppSettingsResource) Create(ctx context.Context, req resource
 	createReq = createReq.AdminConsoleSettings(*body)
 	result, _, err := createReq.Execute()
 	if err != nil {
-		resp.Diagnostics.AddError("Error creating first_party_app_settings", err.Error())
+		resp.Diagnostics.AddError("Error creating first_party_app_settings", utils.APIErrorDetail(err))
 		return
 	}
 
@@ -190,7 +220,7 @@ func (r *firstPartyAppSettingsResource) Update(ctx context.Context, req resource
 
 	client := r.Config.OktaIDaaSClient.OktaSDKClientV9()
 
-	// Build request body from plan — only send changed fields
+	// Build the request body from the plan (unknown values are left out)
 	updateReq := client.OktaApplicationSettingsAPI.ReplaceFirstPartyAppSettings(ctx, appName)
 	updateBody := okta.NewAdminConsoleSettingsWithDefaults()
 	if !plan.SessionIdleTimeoutMinutes.IsNull() && !plan.SessionIdleTimeoutMinutes.IsUnknown() {
@@ -202,7 +232,7 @@ func (r *firstPartyAppSettingsResource) Update(ctx context.Context, req resource
 	updateReq = updateReq.AdminConsoleSettings(*updateBody)
 	result, _, err := updateReq.Execute()
 	if err != nil {
-		resp.Diagnostics.AddError("Error updating first_party_app_settings", err.Error())
+		resp.Diagnostics.AddError("Error updating first_party_app_settings", utils.APIErrorDetail(err))
 		return
 	}
 	// Start from the plan: an attribute the update response does not report (or that is not mapped
@@ -245,7 +275,7 @@ func (r *firstPartyAppSettingsResource) Delete(ctx context.Context, req resource
 	resetBody.SetSessionMaxLifetimeMinutes(int32(720))
 	resetReq = resetReq.AdminConsoleSettings(*resetBody)
 	if _, httpResp, err := resetReq.Execute(); err != nil && !IsNotFound(httpResp) {
-		resp.Diagnostics.AddError("Error resetting first_party_app_settings to defaults", err.Error())
+		resp.Diagnostics.AddError("Error resetting first_party_app_settings to defaults", utils.APIErrorDetail(err))
 		return
 	}
 }
