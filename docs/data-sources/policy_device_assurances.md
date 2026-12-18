@@ -43,7 +43,35 @@ Read-Only:
 - `last_update` (String) When the policy was last updated.
 - `last_updated_by` (String) ID of the user who last updated the policy.
 - `name` (String) Display name of the policy.
+- `os_version` (Block) Operating system version requirement. Set for Android, iOS, macOS and Windows policies. (see [below for nested schema](#nestedblock--items--os_version))
+- `os_version_constraints` (Block List) Operating system version requirements per major version. Only set for Windows policies. (see [below for nested schema](#nestedblock--items--os_version_constraints))
 - `platform` (String) Platform of the policy: `ANDROID`, `CHROMEOS`, `IOS`, `MACOS` or `WINDOWS`.
 - `secure_hardware_present` (Boolean) Whether the policy requires secure hardware. Only set for Android, macOS and Windows policies.
 
-Platform-specific settings (OS version, disk encryption, screen lock, third-party signal providers, grace period, ...) are not part of the list; read them with the platform's data source.
+<a id="nestedblock--items--os_version"></a>
+### Nested Schema for `items.os_version`
+
+Read-Only:
+
+- `dynamic_version_requirement` (Block) Dynamic OS version requirement, relative to the latest release. Not set for Windows policies. (see [below for nested schema](#nestedblock--items--dynamic_version_requirement))
+- `minimum` (String) Minimum operating system version.
+
+<a id="nestedblock--items--os_version_constraints"></a>
+### Nested Schema for `items.os_version_constraints`
+
+Read-Only:
+
+- `dynamic_version_requirement` (Block) Dynamic OS version requirement for this major version. (see [below for nested schema](#nestedblock--items--dynamic_version_requirement))
+- `major_version_constraint` (String) The Windows major version the constraint applies to, for example `WINDOWS_11`.
+- `minimum` (String) Minimum operating system version for this major version.
+
+<a id="nestedblock--items--dynamic_version_requirement"></a>
+### Nested Schema for `items.os_version.dynamic_version_requirement` and `items.os_version_constraints.dynamic_version_requirement`
+
+Read-Only:
+
+- `distance_from_latest_major` (Number) Number of major versions behind the latest release that is still allowed.
+- `latest_security_patch` (Boolean) Whether the latest security patch is required.
+- `type` (String) Type of the dynamic OS version requirement, for example `EXACT` or `MINIMUM`.
+
+Other platform-specific settings (disk encryption, screen lock, third-party signal providers, grace period) are not part of the list; read them with the platform's data source.

@@ -21,6 +21,7 @@ import (
 	"net/http"
 	"sort"
 
+	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -43,16 +44,22 @@ type policyDeviceAssurancesDataSource struct {
 
 // PolicyDeviceAssurancesItemModel is one element returned by the list endpoint.
 type policyDeviceAssurancesItemModel struct {
-	ID                     types.String `tfsdk:"id"`
-	CreatedBy              types.String `tfsdk:"created_by"`
-	CreatedDate            types.String `tfsdk:"created_date"`
-	DisplayRemediationMode types.String `tfsdk:"display_remediation_mode"`
-	Jailbreak              types.Bool   `tfsdk:"jailbreak"`
-	LastUpdate             types.String `tfsdk:"last_update"`
-	LastUpdatedBy          types.String `tfsdk:"last_updated_by"`
-	Name                   types.String `tfsdk:"name"`
-	Platform               types.String `tfsdk:"platform"`
-	SecureHardwarePresent  types.Bool   `tfsdk:"secure_hardware_present"`
+	ID                        types.String `tfsdk:"id"`
+	CreatedBy                 types.String `tfsdk:"created_by"`
+	CreatedDate               types.String `tfsdk:"created_date"`
+	DiskEncryptionType        types.Object `tfsdk:"disk_encryption_type"`
+	DisplayRemediationMode    types.String `tfsdk:"display_remediation_mode"`
+	GracePeriod               types.Object `tfsdk:"grace_period"`
+	Jailbreak                 types.Bool   `tfsdk:"jailbreak"`
+	LastUpdate                types.String `tfsdk:"last_update"`
+	LastUpdatedBy             types.String `tfsdk:"last_updated_by"`
+	Name                      types.String `tfsdk:"name"`
+	OsVersion                 types.Object `tfsdk:"os_version"`
+	OsVersionConstraints      types.List   `tfsdk:"os_version_constraints"`
+	Platform                  types.String `tfsdk:"platform"`
+	ScreenLockType            types.Object `tfsdk:"screen_lock_type"`
+	SecureHardwarePresent     types.Bool   `tfsdk:"secure_hardware_present"`
+	ThirdPartySignalProviders types.Object `tfsdk:"third_party_signal_providers"`
 }
 
 // PolicyDeviceAssurancesDataSourceModelDiskEncryptionTypeModel is the nested model for disk_encryption_type.
@@ -62,8 +69,7 @@ type PolicyDeviceAssurancesDataSourceModelDiskEncryptionTypeModel struct {
 
 // PolicyDeviceAssurancesDataSourceModelGracePeriodModel is the nested model for grace_period.
 type PolicyDeviceAssurancesDataSourceModelGracePeriodModel struct {
-	Expiry types.String `tfsdk:"expiry"`
-	Type   types.String `tfsdk:"type"`
+	Type types.String `tfsdk:"type"`
 }
 
 // PolicyDeviceAssurancesDataSourceModelOsVersionModel is the nested model for os_version.
@@ -192,8 +198,18 @@ func (d *policyDeviceAssurancesDataSource) Schema(_ context.Context, _ datasourc
 							MarkdownDescription: "When the device assurance policy was created.",
 							Computed:            true,
 						},
+						"disk_encryption_type": schema.ObjectAttribute{
+							MarkdownDescription: "List of disk encryption type, can be `FULL`, `USER`",
+							AttributeTypes:      map[string]attr.Type{"include": types.ListType{ElemType: types.StringType}},
+							Computed:            true,
+						},
 						"display_remediation_mode": schema.StringAttribute{
 							MarkdownDescription: "Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance",
+							Computed:            true,
+						},
+						"grace_period": schema.ObjectAttribute{
+							MarkdownDescription: "Represents the Grace Period configuration for the device assurance policy",
+							AttributeTypes:      map[string]attr.Type{"type": types.StringType},
 							Computed:            true,
 						},
 						"jailbreak": schema.BoolAttribute{
@@ -212,12 +228,32 @@ func (d *policyDeviceAssurancesDataSource) Schema(_ context.Context, _ datasourc
 							MarkdownDescription: "Display name of the device assurance policy",
 							Computed:            true,
 						},
+						"os_version": schema.ObjectAttribute{
+							MarkdownDescription: "Specifies the OS version requirement.",
+							AttributeTypes:      map[string]attr.Type{"dynamic_version_requirement": types.ObjectType{AttrTypes: map[string]attr.Type{"distance_from_latest_major": types.Int64Type, "latest_security_patch": types.BoolType, "type": types.StringType}}, "minimum": types.StringType},
+							Computed:            true,
+						},
+						"os_version_constraints": schema.ListAttribute{
+							MarkdownDescription: "Specifies the OS version requirements.",
+							ElementType:         types.ObjectType{AttrTypes: map[string]attr.Type{"dynamic_version_requirement": types.ObjectType{AttrTypes: map[string]attr.Type{"distance_from_latest_major": types.Int64Type, "latest_security_patch": types.BoolType, "type": types.StringType}}, "major_version_constraint": types.StringType, "minimum": types.StringType}},
+							Computed:            true,
+						},
 						"platform": schema.StringAttribute{
 							MarkdownDescription: "Platform",
 							Computed:            true,
 						},
+						"screen_lock_type": schema.ObjectAttribute{
+							MarkdownDescription: "List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`",
+							AttributeTypes:      map[string]attr.Type{"include": types.ListType{ElemType: types.StringType}},
+							Computed:            true,
+						},
 						"secure_hardware_present": schema.BoolAttribute{
 							MarkdownDescription: "Indicates if the device contains a secure hardware functionality",
+							Computed:            true,
+						},
+						"third_party_signal_providers": schema.ObjectAttribute{
+							MarkdownDescription: "Settings for third-party signal providers (based on the `ANDROID` platform)",
+							AttributeTypes:      map[string]attr.Type{"android_device_trust": types.ObjectType{AttrTypes: map[string]attr.Type{"device_integrity_level": types.StringType, "network_proxy_disabled": types.BoolType, "play_protect_verdict": types.StringType, "require_major_version_update": types.BoolType, "screen_lock_complexity": types.StringType, "usb_debugging_disabled": types.BoolType, "wifi_secured": types.BoolType}}, "device_posture_id_p": types.ObjectType{AttrTypes: map[string]attr.Type{"compliant": types.BoolType, "managed": types.BoolType}}, "dtc": types.ObjectType{AttrTypes: map[string]attr.Type{"allow_screen_lock": types.BoolType, "browser_version": types.ObjectType{AttrTypes: map[string]attr.Type{"minimum": types.StringType}}, "built_in_dns_client_enabled": types.BoolType, "chrome_remote_desktop_app_blocked": types.BoolType, "device_enrollment_domain": types.StringType, "disk_encrypted": types.BoolType, "key_trust_level": types.StringType, "managed_device": types.BoolType, "os_firewall": types.BoolType, "os_version": types.ObjectType{AttrTypes: map[string]attr.Type{"minimum": types.StringType}}, "password_protection_warning_trigger": types.StringType, "realtime_url_check_mode": types.BoolType, "safe_browsing_protection_level": types.StringType, "screen_lock_secured": types.BoolType, "site_isolation_enabled": types.BoolType}}},
 							Computed:            true,
 						},
 					},
@@ -277,6 +313,12 @@ func (d *policyDeviceAssurancesDataSource) Read(ctx context.Context, req datasou
 			// The variant read below sets the id from the concrete item; the index is the fallback
 			// for a variant without one.
 			item.ID = types.StringValue(fmt.Sprintf("%d", _i))
+			item.DiskEncryptionType = types.ObjectNull(map[string]attr.Type{"include": types.ListType{ElemType: types.StringType}})
+			item.GracePeriod = types.ObjectNull(map[string]attr.Type{"type": types.StringType})
+			item.OsVersion = types.ObjectNull(map[string]attr.Type{"dynamic_version_requirement": types.ObjectType{AttrTypes: map[string]attr.Type{"distance_from_latest_major": types.Int64Type, "latest_security_patch": types.BoolType, "type": types.StringType}}, "minimum": types.StringType})
+			item.OsVersionConstraints = types.ListNull(types.ObjectType{AttrTypes: map[string]attr.Type{"dynamic_version_requirement": types.ObjectType{AttrTypes: map[string]attr.Type{"distance_from_latest_major": types.Int64Type, "latest_security_patch": types.BoolType, "type": types.StringType}}, "major_version_constraint": types.StringType, "minimum": types.StringType}})
+			item.ScreenLockType = types.ObjectNull(map[string]attr.Type{"include": types.ListType{ElemType: types.StringType}})
+			item.ThirdPartySignalProviders = types.ObjectNull(map[string]attr.Type{"android_device_trust": types.ObjectType{AttrTypes: map[string]attr.Type{"device_integrity_level": types.StringType, "network_proxy_disabled": types.BoolType, "play_protect_verdict": types.StringType, "require_major_version_update": types.BoolType, "screen_lock_complexity": types.StringType, "usb_debugging_disabled": types.BoolType, "wifi_secured": types.BoolType}}, "device_posture_id_p": types.ObjectType{AttrTypes: map[string]attr.Type{"compliant": types.BoolType, "managed": types.BoolType}}, "dtc": types.ObjectType{AttrTypes: map[string]attr.Type{"allow_screen_lock": types.BoolType, "browser_version": types.ObjectType{AttrTypes: map[string]attr.Type{"minimum": types.StringType}}, "built_in_dns_client_enabled": types.BoolType, "chrome_remote_desktop_app_blocked": types.BoolType, "device_enrollment_domain": types.StringType, "disk_encrypted": types.BoolType, "key_trust_level": types.StringType, "managed_device": types.BoolType, "os_firewall": types.BoolType, "os_version": types.ObjectType{AttrTypes: map[string]attr.Type{"minimum": types.StringType}}, "password_protection_warning_trigger": types.StringType, "realtime_url_check_mode": types.BoolType, "safe_browsing_protection_level": types.StringType, "screen_lock_secured": types.BoolType, "site_isolation_enabled": types.BoolType}}})
 			// Polymorphic item: read every field through the concrete variant's own getter.
 			switch variant := result.GetActualInstance().(type) {
 			case *okta.DeviceAssuranceAndroidPlatform:
@@ -290,6 +332,183 @@ func (d *policyDeviceAssurancesDataSource) Read(ctx context.Context, req datasou
 				item.Name = types.StringValue(string(variant.GetName()))
 				item.Platform = types.StringValue(string(variant.GetPlatform()))
 				item.SecureHardwarePresent = types.BoolValue(variant.GetSecureHardwarePresent())
+				{
+					// disk_encryption_type is a Computed object attribute: fill its typed shape, then convert.
+					var diskEncryptionTypeHolder0 struct {
+						DiskEncryptionType *PolicyDeviceAssurancesDataSourceModelDiskEncryptionTypeModel
+					}
+					if diskEncryptionTypeRaw1, ok := variant.GetDiskEncryptionTypeOk(); ok && diskEncryptionTypeRaw1 != nil {
+						diskEncryptionTypeModel1 := &PolicyDeviceAssurancesDataSourceModelDiskEncryptionTypeModel{}
+						{
+							listVal, listDiags := types.ListValueFrom(ctx, types.StringType, diskEncryptionTypeRaw1.GetInclude())
+							resp.Diagnostics.Append(listDiags...)
+							diskEncryptionTypeModel1.Include = listVal
+						}
+						diskEncryptionTypeHolder0.DiskEncryptionType = diskEncryptionTypeModel1
+					}
+					if diskEncryptionTypeHolder0.DiskEncryptionType != nil {
+						obj, objDiags := types.ObjectValueFrom(ctx, map[string]attr.Type{"include": types.ListType{ElemType: types.StringType}}, diskEncryptionTypeHolder0.DiskEncryptionType)
+						resp.Diagnostics.Append(objDiags...)
+						item.DiskEncryptionType = obj
+					} else {
+						item.DiskEncryptionType = types.ObjectNull(map[string]attr.Type{"include": types.ListType{ElemType: types.StringType}})
+					}
+				}
+				{
+					// grace_period is a Computed object attribute: fill its typed shape, then convert.
+					var gracePeriodHolder0 struct {
+						GracePeriod *PolicyDeviceAssurancesDataSourceModelGracePeriodModel
+					}
+					if gracePeriodRaw1, ok := variant.GetGracePeriodOk(); ok && gracePeriodRaw1 != nil {
+						gracePeriodModel1 := &PolicyDeviceAssurancesDataSourceModelGracePeriodModel{}
+						if v, ok := gracePeriodRaw1.GetTypeOk(); ok && v != nil {
+							gracePeriodModel1.Type = types.StringValue(string(*v))
+						} else {
+							gracePeriodModel1.Type = types.StringNull()
+						}
+						gracePeriodHolder0.GracePeriod = gracePeriodModel1
+					}
+					if gracePeriodHolder0.GracePeriod != nil {
+						obj, objDiags := types.ObjectValueFrom(ctx, map[string]attr.Type{"type": types.StringType}, gracePeriodHolder0.GracePeriod)
+						resp.Diagnostics.Append(objDiags...)
+						item.GracePeriod = obj
+					} else {
+						item.GracePeriod = types.ObjectNull(map[string]attr.Type{"type": types.StringType})
+					}
+				}
+				{
+					// os_version is a Computed object attribute: fill its typed shape, then convert.
+					var osVersionHolder0 struct {
+						OsVersion *PolicyDeviceAssurancesDataSourceModelOsVersionModel
+					}
+					if osVersionRaw1, ok := variant.GetOsVersionOk(); ok && osVersionRaw1 != nil {
+						osVersionModel1 := &PolicyDeviceAssurancesDataSourceModelOsVersionModel{}
+						if dynamicVersionRequirementRaw2, ok := osVersionRaw1.GetDynamicVersionRequirementOk(); ok && dynamicVersionRequirementRaw2 != nil {
+							dynamicVersionRequirementModel2 := &PolicyDeviceAssurancesDataSourceModelOsVersionModelDynamicVersionRequirementModel{}
+							if v, ok := dynamicVersionRequirementRaw2.GetDistanceFromLatestMajorOk(); ok && v != nil {
+								dynamicVersionRequirementModel2.DistanceFromLatestMajor = types.Int64Value(int64(*v))
+							} else {
+								dynamicVersionRequirementModel2.DistanceFromLatestMajor = types.Int64Null()
+							}
+							if v, ok := dynamicVersionRequirementRaw2.GetLatestSecurityPatchOk(); ok && v != nil {
+								dynamicVersionRequirementModel2.LatestSecurityPatch = types.BoolValue(*v)
+							} else {
+								dynamicVersionRequirementModel2.LatestSecurityPatch = types.BoolNull()
+							}
+							if v, ok := dynamicVersionRequirementRaw2.GetTypeOk(); ok && v != nil {
+								dynamicVersionRequirementModel2.Type = types.StringValue(string(*v))
+							} else {
+								dynamicVersionRequirementModel2.Type = types.StringNull()
+							}
+							osVersionModel1.DynamicVersionRequirement = dynamicVersionRequirementModel2
+						}
+						if v, ok := osVersionRaw1.GetMinimumOk(); ok && v != nil {
+							osVersionModel1.Minimum = types.StringValue(string(*v))
+						} else {
+							osVersionModel1.Minimum = types.StringNull()
+						}
+						osVersionHolder0.OsVersion = osVersionModel1
+					}
+					if osVersionHolder0.OsVersion != nil {
+						obj, objDiags := types.ObjectValueFrom(ctx, map[string]attr.Type{"dynamic_version_requirement": types.ObjectType{AttrTypes: map[string]attr.Type{"distance_from_latest_major": types.Int64Type, "latest_security_patch": types.BoolType, "type": types.StringType}}, "minimum": types.StringType}, osVersionHolder0.OsVersion)
+						resp.Diagnostics.Append(objDiags...)
+						item.OsVersion = obj
+					} else {
+						item.OsVersion = types.ObjectNull(map[string]attr.Type{"dynamic_version_requirement": types.ObjectType{AttrTypes: map[string]attr.Type{"distance_from_latest_major": types.Int64Type, "latest_security_patch": types.BoolType, "type": types.StringType}}, "minimum": types.StringType})
+					}
+				}
+				{
+					// screen_lock_type is a Computed object attribute: fill its typed shape, then convert.
+					var screenLockTypeHolder0 struct {
+						ScreenLockType *PolicyDeviceAssurancesDataSourceModelScreenLockTypeModel
+					}
+					if screenLockTypeRaw1, ok := variant.GetScreenLockTypeOk(); ok && screenLockTypeRaw1 != nil {
+						screenLockTypeModel1 := &PolicyDeviceAssurancesDataSourceModelScreenLockTypeModel{}
+						{
+							listVal, listDiags := types.ListValueFrom(ctx, types.StringType, screenLockTypeRaw1.GetInclude())
+							resp.Diagnostics.Append(listDiags...)
+							screenLockTypeModel1.Include = listVal
+						}
+						screenLockTypeHolder0.ScreenLockType = screenLockTypeModel1
+					}
+					if screenLockTypeHolder0.ScreenLockType != nil {
+						obj, objDiags := types.ObjectValueFrom(ctx, map[string]attr.Type{"include": types.ListType{ElemType: types.StringType}}, screenLockTypeHolder0.ScreenLockType)
+						resp.Diagnostics.Append(objDiags...)
+						item.ScreenLockType = obj
+					} else {
+						item.ScreenLockType = types.ObjectNull(map[string]attr.Type{"include": types.ListType{ElemType: types.StringType}})
+					}
+				}
+				{
+					// third_party_signal_providers is a Computed object attribute: fill its typed shape, then convert.
+					var thirdPartySignalProvidersHolder0 struct {
+						ThirdPartySignalProviders *PolicyDeviceAssurancesDataSourceModelThirdPartySignalProvidersModel
+					}
+					if thirdPartySignalProvidersRaw1, ok := variant.GetThirdPartySignalProvidersOk(); ok && thirdPartySignalProvidersRaw1 != nil {
+						thirdPartySignalProvidersModel1 := &PolicyDeviceAssurancesDataSourceModelThirdPartySignalProvidersModel{}
+						if androidDeviceTrustRaw2, ok := thirdPartySignalProvidersRaw1.GetAndroidDeviceTrustOk(); ok && androidDeviceTrustRaw2 != nil {
+							androidDeviceTrustModel2 := &PolicyDeviceAssurancesDataSourceModelThirdPartySignalProvidersModelAndroidDeviceTrustModel{}
+							if v, ok := androidDeviceTrustRaw2.GetDeviceIntegrityLevelOk(); ok && v != nil {
+								androidDeviceTrustModel2.DeviceIntegrityLevel = types.StringValue(string(*v))
+							} else {
+								androidDeviceTrustModel2.DeviceIntegrityLevel = types.StringNull()
+							}
+							if v, ok := androidDeviceTrustRaw2.GetNetworkProxyDisabledOk(); ok && v != nil {
+								androidDeviceTrustModel2.NetworkProxyDisabled = types.BoolValue(*v)
+							} else {
+								androidDeviceTrustModel2.NetworkProxyDisabled = types.BoolNull()
+							}
+							if v, ok := androidDeviceTrustRaw2.GetPlayProtectVerdictOk(); ok && v != nil {
+								androidDeviceTrustModel2.PlayProtectVerdict = types.StringValue(string(*v))
+							} else {
+								androidDeviceTrustModel2.PlayProtectVerdict = types.StringNull()
+							}
+							if v, ok := androidDeviceTrustRaw2.GetRequireMajorVersionUpdateOk(); ok && v != nil {
+								androidDeviceTrustModel2.RequireMajorVersionUpdate = types.BoolValue(*v)
+							} else {
+								androidDeviceTrustModel2.RequireMajorVersionUpdate = types.BoolNull()
+							}
+							if v, ok := androidDeviceTrustRaw2.GetScreenLockComplexityOk(); ok && v != nil {
+								androidDeviceTrustModel2.ScreenLockComplexity = types.StringValue(string(*v))
+							} else {
+								androidDeviceTrustModel2.ScreenLockComplexity = types.StringNull()
+							}
+							if v, ok := androidDeviceTrustRaw2.GetUsbDebuggingDisabledOk(); ok && v != nil {
+								androidDeviceTrustModel2.UsbDebuggingDisabled = types.BoolValue(*v)
+							} else {
+								androidDeviceTrustModel2.UsbDebuggingDisabled = types.BoolNull()
+							}
+							if v, ok := androidDeviceTrustRaw2.GetWifiSecuredOk(); ok && v != nil {
+								androidDeviceTrustModel2.WifiSecured = types.BoolValue(*v)
+							} else {
+								androidDeviceTrustModel2.WifiSecured = types.BoolNull()
+							}
+							thirdPartySignalProvidersModel1.AndroidDeviceTrust = androidDeviceTrustModel2
+						}
+						if devicePostureIdPRaw2, ok := thirdPartySignalProvidersRaw1.GetDevicePostureIdPOk(); ok && devicePostureIdPRaw2 != nil {
+							devicePostureIdPModel2 := &PolicyDeviceAssurancesDataSourceModelThirdPartySignalProvidersModelDevicePostureIdPModel{}
+							if v, ok := devicePostureIdPRaw2.GetCompliantOk(); ok && v != nil {
+								devicePostureIdPModel2.Compliant = types.BoolValue(*v)
+							} else {
+								devicePostureIdPModel2.Compliant = types.BoolNull()
+							}
+							if v, ok := devicePostureIdPRaw2.GetManagedOk(); ok && v != nil {
+								devicePostureIdPModel2.Managed = types.BoolValue(*v)
+							} else {
+								devicePostureIdPModel2.Managed = types.BoolNull()
+							}
+							thirdPartySignalProvidersModel1.DevicePostureIdP = devicePostureIdPModel2
+						}
+						thirdPartySignalProvidersHolder0.ThirdPartySignalProviders = thirdPartySignalProvidersModel1
+					}
+					if thirdPartySignalProvidersHolder0.ThirdPartySignalProviders != nil {
+						obj, objDiags := types.ObjectValueFrom(ctx, map[string]attr.Type{"android_device_trust": types.ObjectType{AttrTypes: map[string]attr.Type{"device_integrity_level": types.StringType, "network_proxy_disabled": types.BoolType, "play_protect_verdict": types.StringType, "require_major_version_update": types.BoolType, "screen_lock_complexity": types.StringType, "usb_debugging_disabled": types.BoolType, "wifi_secured": types.BoolType}}, "device_posture_id_p": types.ObjectType{AttrTypes: map[string]attr.Type{"compliant": types.BoolType, "managed": types.BoolType}}, "dtc": types.ObjectType{AttrTypes: map[string]attr.Type{"allow_screen_lock": types.BoolType, "browser_version": types.ObjectType{AttrTypes: map[string]attr.Type{"minimum": types.StringType}}, "built_in_dns_client_enabled": types.BoolType, "chrome_remote_desktop_app_blocked": types.BoolType, "device_enrollment_domain": types.StringType, "disk_encrypted": types.BoolType, "key_trust_level": types.StringType, "managed_device": types.BoolType, "os_firewall": types.BoolType, "os_version": types.ObjectType{AttrTypes: map[string]attr.Type{"minimum": types.StringType}}, "password_protection_warning_trigger": types.StringType, "realtime_url_check_mode": types.BoolType, "safe_browsing_protection_level": types.StringType, "screen_lock_secured": types.BoolType, "site_isolation_enabled": types.BoolType}}}, thirdPartySignalProvidersHolder0.ThirdPartySignalProviders)
+						resp.Diagnostics.Append(objDiags...)
+						item.ThirdPartySignalProviders = obj
+					} else {
+						item.ThirdPartySignalProviders = types.ObjectNull(map[string]attr.Type{"android_device_trust": types.ObjectType{AttrTypes: map[string]attr.Type{"device_integrity_level": types.StringType, "network_proxy_disabled": types.BoolType, "play_protect_verdict": types.StringType, "require_major_version_update": types.BoolType, "screen_lock_complexity": types.StringType, "usb_debugging_disabled": types.BoolType, "wifi_secured": types.BoolType}}, "device_posture_id_p": types.ObjectType{AttrTypes: map[string]attr.Type{"compliant": types.BoolType, "managed": types.BoolType}}, "dtc": types.ObjectType{AttrTypes: map[string]attr.Type{"allow_screen_lock": types.BoolType, "browser_version": types.ObjectType{AttrTypes: map[string]attr.Type{"minimum": types.StringType}}, "built_in_dns_client_enabled": types.BoolType, "chrome_remote_desktop_app_blocked": types.BoolType, "device_enrollment_domain": types.StringType, "disk_encrypted": types.BoolType, "key_trust_level": types.StringType, "managed_device": types.BoolType, "os_firewall": types.BoolType, "os_version": types.ObjectType{AttrTypes: map[string]attr.Type{"minimum": types.StringType}}, "password_protection_warning_trigger": types.StringType, "realtime_url_check_mode": types.BoolType, "safe_browsing_protection_level": types.StringType, "screen_lock_secured": types.BoolType, "site_isolation_enabled": types.BoolType}}})
+					}
+				}
 			case *okta.DeviceAssuranceChromeOSPlatform:
 				item.ID = types.StringValue(variant.GetId())
 				item.CreatedBy = types.StringValue(string(variant.GetCreatedBy()))
@@ -299,6 +518,146 @@ func (d *policyDeviceAssurancesDataSource) Read(ctx context.Context, req datasou
 				item.LastUpdatedBy = types.StringValue(string(variant.GetLastUpdatedBy()))
 				item.Name = types.StringValue(string(variant.GetName()))
 				item.Platform = types.StringValue(string(variant.GetPlatform()))
+				{
+					// grace_period is a Computed object attribute: fill its typed shape, then convert.
+					var gracePeriodHolder0 struct {
+						GracePeriod *PolicyDeviceAssurancesDataSourceModelGracePeriodModel
+					}
+					if gracePeriodRaw1, ok := variant.GetGracePeriodOk(); ok && gracePeriodRaw1 != nil {
+						gracePeriodModel1 := &PolicyDeviceAssurancesDataSourceModelGracePeriodModel{}
+						if v, ok := gracePeriodRaw1.GetTypeOk(); ok && v != nil {
+							gracePeriodModel1.Type = types.StringValue(string(*v))
+						} else {
+							gracePeriodModel1.Type = types.StringNull()
+						}
+						gracePeriodHolder0.GracePeriod = gracePeriodModel1
+					}
+					if gracePeriodHolder0.GracePeriod != nil {
+						obj, objDiags := types.ObjectValueFrom(ctx, map[string]attr.Type{"type": types.StringType}, gracePeriodHolder0.GracePeriod)
+						resp.Diagnostics.Append(objDiags...)
+						item.GracePeriod = obj
+					} else {
+						item.GracePeriod = types.ObjectNull(map[string]attr.Type{"type": types.StringType})
+					}
+				}
+				{
+					// third_party_signal_providers is a Computed object attribute: fill its typed shape, then convert.
+					var thirdPartySignalProvidersHolder0 struct {
+						ThirdPartySignalProviders *PolicyDeviceAssurancesDataSourceModelThirdPartySignalProvidersModel
+					}
+					if thirdPartySignalProvidersRaw1, ok := variant.GetThirdPartySignalProvidersOk(); ok && thirdPartySignalProvidersRaw1 != nil {
+						thirdPartySignalProvidersModel1 := &PolicyDeviceAssurancesDataSourceModelThirdPartySignalProvidersModel{}
+						if devicePostureIdPRaw2, ok := thirdPartySignalProvidersRaw1.GetDevicePostureIdPOk(); ok && devicePostureIdPRaw2 != nil {
+							devicePostureIdPModel2 := &PolicyDeviceAssurancesDataSourceModelThirdPartySignalProvidersModelDevicePostureIdPModel{}
+							if v, ok := devicePostureIdPRaw2.GetCompliantOk(); ok && v != nil {
+								devicePostureIdPModel2.Compliant = types.BoolValue(*v)
+							} else {
+								devicePostureIdPModel2.Compliant = types.BoolNull()
+							}
+							if v, ok := devicePostureIdPRaw2.GetManagedOk(); ok && v != nil {
+								devicePostureIdPModel2.Managed = types.BoolValue(*v)
+							} else {
+								devicePostureIdPModel2.Managed = types.BoolNull()
+							}
+							thirdPartySignalProvidersModel1.DevicePostureIdP = devicePostureIdPModel2
+						}
+						if dtcRaw2, ok := thirdPartySignalProvidersRaw1.GetDtcOk(); ok && dtcRaw2 != nil {
+							dtcModel2 := &PolicyDeviceAssurancesDataSourceModelThirdPartySignalProvidersModelDtcModel{}
+							if v, ok := dtcRaw2.GetAllowScreenLockOk(); ok && v != nil {
+								dtcModel2.AllowScreenLock = types.BoolValue(*v)
+							} else {
+								dtcModel2.AllowScreenLock = types.BoolNull()
+							}
+							if browserVersionRaw3, ok := dtcRaw2.GetBrowserVersionOk(); ok && browserVersionRaw3 != nil {
+								browserVersionModel3 := &PolicyDeviceAssurancesDataSourceModelThirdPartySignalProvidersModelDtcModelBrowserVersionModel{}
+								if v, ok := browserVersionRaw3.GetMinimumOk(); ok && v != nil {
+									browserVersionModel3.Minimum = types.StringValue(string(*v))
+								} else {
+									browserVersionModel3.Minimum = types.StringNull()
+								}
+								dtcModel2.BrowserVersion = browserVersionModel3
+							}
+							if v, ok := dtcRaw2.GetBuiltInDnsClientEnabledOk(); ok && v != nil {
+								dtcModel2.BuiltInDnsClientEnabled = types.BoolValue(*v)
+							} else {
+								dtcModel2.BuiltInDnsClientEnabled = types.BoolNull()
+							}
+							if v, ok := dtcRaw2.GetChromeRemoteDesktopAppBlockedOk(); ok && v != nil {
+								dtcModel2.ChromeRemoteDesktopAppBlocked = types.BoolValue(*v)
+							} else {
+								dtcModel2.ChromeRemoteDesktopAppBlocked = types.BoolNull()
+							}
+							if v, ok := dtcRaw2.GetDeviceEnrollmentDomainOk(); ok && v != nil {
+								dtcModel2.DeviceEnrollmentDomain = types.StringValue(string(*v))
+							} else {
+								dtcModel2.DeviceEnrollmentDomain = types.StringNull()
+							}
+							if v, ok := dtcRaw2.GetDiskEncryptedOk(); ok && v != nil {
+								dtcModel2.DiskEncrypted = types.BoolValue(*v)
+							} else {
+								dtcModel2.DiskEncrypted = types.BoolNull()
+							}
+							if v, ok := dtcRaw2.GetKeyTrustLevelOk(); ok && v != nil {
+								dtcModel2.KeyTrustLevel = types.StringValue(string(*v))
+							} else {
+								dtcModel2.KeyTrustLevel = types.StringNull()
+							}
+							if v, ok := dtcRaw2.GetManagedDeviceOk(); ok && v != nil {
+								dtcModel2.ManagedDevice = types.BoolValue(*v)
+							} else {
+								dtcModel2.ManagedDevice = types.BoolNull()
+							}
+							if v, ok := dtcRaw2.GetOsFirewallOk(); ok && v != nil {
+								dtcModel2.OsFirewall = types.BoolValue(*v)
+							} else {
+								dtcModel2.OsFirewall = types.BoolNull()
+							}
+							if osVersionRaw3, ok := dtcRaw2.GetOsVersionOk(); ok && osVersionRaw3 != nil {
+								osVersionModel3 := &PolicyDeviceAssurancesDataSourceModelThirdPartySignalProvidersModelDtcModelOsVersionModel{}
+								if v, ok := osVersionRaw3.GetMinimumOk(); ok && v != nil {
+									osVersionModel3.Minimum = types.StringValue(string(*v))
+								} else {
+									osVersionModel3.Minimum = types.StringNull()
+								}
+								dtcModel2.OsVersion = osVersionModel3
+							}
+							if v, ok := dtcRaw2.GetPasswordProtectionWarningTriggerOk(); ok && v != nil {
+								dtcModel2.PasswordProtectionWarningTrigger = types.StringValue(string(*v))
+							} else {
+								dtcModel2.PasswordProtectionWarningTrigger = types.StringNull()
+							}
+							if v, ok := dtcRaw2.GetRealtimeUrlCheckModeOk(); ok && v != nil {
+								dtcModel2.RealtimeUrlCheckMode = types.BoolValue(*v)
+							} else {
+								dtcModel2.RealtimeUrlCheckMode = types.BoolNull()
+							}
+							if v, ok := dtcRaw2.GetSafeBrowsingProtectionLevelOk(); ok && v != nil {
+								dtcModel2.SafeBrowsingProtectionLevel = types.StringValue(string(*v))
+							} else {
+								dtcModel2.SafeBrowsingProtectionLevel = types.StringNull()
+							}
+							if v, ok := dtcRaw2.GetScreenLockSecuredOk(); ok && v != nil {
+								dtcModel2.ScreenLockSecured = types.BoolValue(*v)
+							} else {
+								dtcModel2.ScreenLockSecured = types.BoolNull()
+							}
+							if v, ok := dtcRaw2.GetSiteIsolationEnabledOk(); ok && v != nil {
+								dtcModel2.SiteIsolationEnabled = types.BoolValue(*v)
+							} else {
+								dtcModel2.SiteIsolationEnabled = types.BoolNull()
+							}
+							thirdPartySignalProvidersModel1.Dtc = dtcModel2
+						}
+						thirdPartySignalProvidersHolder0.ThirdPartySignalProviders = thirdPartySignalProvidersModel1
+					}
+					if thirdPartySignalProvidersHolder0.ThirdPartySignalProviders != nil {
+						obj, objDiags := types.ObjectValueFrom(ctx, map[string]attr.Type{"android_device_trust": types.ObjectType{AttrTypes: map[string]attr.Type{"device_integrity_level": types.StringType, "network_proxy_disabled": types.BoolType, "play_protect_verdict": types.StringType, "require_major_version_update": types.BoolType, "screen_lock_complexity": types.StringType, "usb_debugging_disabled": types.BoolType, "wifi_secured": types.BoolType}}, "device_posture_id_p": types.ObjectType{AttrTypes: map[string]attr.Type{"compliant": types.BoolType, "managed": types.BoolType}}, "dtc": types.ObjectType{AttrTypes: map[string]attr.Type{"allow_screen_lock": types.BoolType, "browser_version": types.ObjectType{AttrTypes: map[string]attr.Type{"minimum": types.StringType}}, "built_in_dns_client_enabled": types.BoolType, "chrome_remote_desktop_app_blocked": types.BoolType, "device_enrollment_domain": types.StringType, "disk_encrypted": types.BoolType, "key_trust_level": types.StringType, "managed_device": types.BoolType, "os_firewall": types.BoolType, "os_version": types.ObjectType{AttrTypes: map[string]attr.Type{"minimum": types.StringType}}, "password_protection_warning_trigger": types.StringType, "realtime_url_check_mode": types.BoolType, "safe_browsing_protection_level": types.StringType, "screen_lock_secured": types.BoolType, "site_isolation_enabled": types.BoolType}}}, thirdPartySignalProvidersHolder0.ThirdPartySignalProviders)
+						resp.Diagnostics.Append(objDiags...)
+						item.ThirdPartySignalProviders = obj
+					} else {
+						item.ThirdPartySignalProviders = types.ObjectNull(map[string]attr.Type{"android_device_trust": types.ObjectType{AttrTypes: map[string]attr.Type{"device_integrity_level": types.StringType, "network_proxy_disabled": types.BoolType, "play_protect_verdict": types.StringType, "require_major_version_update": types.BoolType, "screen_lock_complexity": types.StringType, "usb_debugging_disabled": types.BoolType, "wifi_secured": types.BoolType}}, "device_posture_id_p": types.ObjectType{AttrTypes: map[string]attr.Type{"compliant": types.BoolType, "managed": types.BoolType}}, "dtc": types.ObjectType{AttrTypes: map[string]attr.Type{"allow_screen_lock": types.BoolType, "browser_version": types.ObjectType{AttrTypes: map[string]attr.Type{"minimum": types.StringType}}, "built_in_dns_client_enabled": types.BoolType, "chrome_remote_desktop_app_blocked": types.BoolType, "device_enrollment_domain": types.StringType, "disk_encrypted": types.BoolType, "key_trust_level": types.StringType, "managed_device": types.BoolType, "os_firewall": types.BoolType, "os_version": types.ObjectType{AttrTypes: map[string]attr.Type{"minimum": types.StringType}}, "password_protection_warning_trigger": types.StringType, "realtime_url_check_mode": types.BoolType, "safe_browsing_protection_level": types.StringType, "screen_lock_secured": types.BoolType, "site_isolation_enabled": types.BoolType}}})
+					}
+				}
 			case *okta.DeviceAssuranceIOSPlatform:
 				item.ID = types.StringValue(variant.GetId())
 				item.CreatedBy = types.StringValue(string(variant.GetCreatedBy()))
@@ -309,6 +668,122 @@ func (d *policyDeviceAssurancesDataSource) Read(ctx context.Context, req datasou
 				item.LastUpdatedBy = types.StringValue(string(variant.GetLastUpdatedBy()))
 				item.Name = types.StringValue(string(variant.GetName()))
 				item.Platform = types.StringValue(string(variant.GetPlatform()))
+				{
+					// grace_period is a Computed object attribute: fill its typed shape, then convert.
+					var gracePeriodHolder0 struct {
+						GracePeriod *PolicyDeviceAssurancesDataSourceModelGracePeriodModel
+					}
+					if gracePeriodRaw1, ok := variant.GetGracePeriodOk(); ok && gracePeriodRaw1 != nil {
+						gracePeriodModel1 := &PolicyDeviceAssurancesDataSourceModelGracePeriodModel{}
+						if v, ok := gracePeriodRaw1.GetTypeOk(); ok && v != nil {
+							gracePeriodModel1.Type = types.StringValue(string(*v))
+						} else {
+							gracePeriodModel1.Type = types.StringNull()
+						}
+						gracePeriodHolder0.GracePeriod = gracePeriodModel1
+					}
+					if gracePeriodHolder0.GracePeriod != nil {
+						obj, objDiags := types.ObjectValueFrom(ctx, map[string]attr.Type{"type": types.StringType}, gracePeriodHolder0.GracePeriod)
+						resp.Diagnostics.Append(objDiags...)
+						item.GracePeriod = obj
+					} else {
+						item.GracePeriod = types.ObjectNull(map[string]attr.Type{"type": types.StringType})
+					}
+				}
+				{
+					// os_version is a Computed object attribute: fill its typed shape, then convert.
+					var osVersionHolder0 struct {
+						OsVersion *PolicyDeviceAssurancesDataSourceModelOsVersionModel
+					}
+					if osVersionRaw1, ok := variant.GetOsVersionOk(); ok && osVersionRaw1 != nil {
+						osVersionModel1 := &PolicyDeviceAssurancesDataSourceModelOsVersionModel{}
+						if dynamicVersionRequirementRaw2, ok := osVersionRaw1.GetDynamicVersionRequirementOk(); ok && dynamicVersionRequirementRaw2 != nil {
+							dynamicVersionRequirementModel2 := &PolicyDeviceAssurancesDataSourceModelOsVersionModelDynamicVersionRequirementModel{}
+							if v, ok := dynamicVersionRequirementRaw2.GetDistanceFromLatestMajorOk(); ok && v != nil {
+								dynamicVersionRequirementModel2.DistanceFromLatestMajor = types.Int64Value(int64(*v))
+							} else {
+								dynamicVersionRequirementModel2.DistanceFromLatestMajor = types.Int64Null()
+							}
+							if v, ok := dynamicVersionRequirementRaw2.GetLatestSecurityPatchOk(); ok && v != nil {
+								dynamicVersionRequirementModel2.LatestSecurityPatch = types.BoolValue(*v)
+							} else {
+								dynamicVersionRequirementModel2.LatestSecurityPatch = types.BoolNull()
+							}
+							if v, ok := dynamicVersionRequirementRaw2.GetTypeOk(); ok && v != nil {
+								dynamicVersionRequirementModel2.Type = types.StringValue(string(*v))
+							} else {
+								dynamicVersionRequirementModel2.Type = types.StringNull()
+							}
+							osVersionModel1.DynamicVersionRequirement = dynamicVersionRequirementModel2
+						}
+						if v, ok := osVersionRaw1.GetMinimumOk(); ok && v != nil {
+							osVersionModel1.Minimum = types.StringValue(string(*v))
+						} else {
+							osVersionModel1.Minimum = types.StringNull()
+						}
+						osVersionHolder0.OsVersion = osVersionModel1
+					}
+					if osVersionHolder0.OsVersion != nil {
+						obj, objDiags := types.ObjectValueFrom(ctx, map[string]attr.Type{"dynamic_version_requirement": types.ObjectType{AttrTypes: map[string]attr.Type{"distance_from_latest_major": types.Int64Type, "latest_security_patch": types.BoolType, "type": types.StringType}}, "minimum": types.StringType}, osVersionHolder0.OsVersion)
+						resp.Diagnostics.Append(objDiags...)
+						item.OsVersion = obj
+					} else {
+						item.OsVersion = types.ObjectNull(map[string]attr.Type{"dynamic_version_requirement": types.ObjectType{AttrTypes: map[string]attr.Type{"distance_from_latest_major": types.Int64Type, "latest_security_patch": types.BoolType, "type": types.StringType}}, "minimum": types.StringType})
+					}
+				}
+				{
+					// screen_lock_type is a Computed object attribute: fill its typed shape, then convert.
+					var screenLockTypeHolder0 struct {
+						ScreenLockType *PolicyDeviceAssurancesDataSourceModelScreenLockTypeModel
+					}
+					if screenLockTypeRaw1, ok := variant.GetScreenLockTypeOk(); ok && screenLockTypeRaw1 != nil {
+						screenLockTypeModel1 := &PolicyDeviceAssurancesDataSourceModelScreenLockTypeModel{}
+						{
+							listVal, listDiags := types.ListValueFrom(ctx, types.StringType, screenLockTypeRaw1.GetInclude())
+							resp.Diagnostics.Append(listDiags...)
+							screenLockTypeModel1.Include = listVal
+						}
+						screenLockTypeHolder0.ScreenLockType = screenLockTypeModel1
+					}
+					if screenLockTypeHolder0.ScreenLockType != nil {
+						obj, objDiags := types.ObjectValueFrom(ctx, map[string]attr.Type{"include": types.ListType{ElemType: types.StringType}}, screenLockTypeHolder0.ScreenLockType)
+						resp.Diagnostics.Append(objDiags...)
+						item.ScreenLockType = obj
+					} else {
+						item.ScreenLockType = types.ObjectNull(map[string]attr.Type{"include": types.ListType{ElemType: types.StringType}})
+					}
+				}
+				{
+					// third_party_signal_providers is a Computed object attribute: fill its typed shape, then convert.
+					var thirdPartySignalProvidersHolder0 struct {
+						ThirdPartySignalProviders *PolicyDeviceAssurancesDataSourceModelThirdPartySignalProvidersModel
+					}
+					if thirdPartySignalProvidersRaw1, ok := variant.GetThirdPartySignalProvidersOk(); ok && thirdPartySignalProvidersRaw1 != nil {
+						thirdPartySignalProvidersModel1 := &PolicyDeviceAssurancesDataSourceModelThirdPartySignalProvidersModel{}
+						if devicePostureIdPRaw2, ok := thirdPartySignalProvidersRaw1.GetDevicePostureIdPOk(); ok && devicePostureIdPRaw2 != nil {
+							devicePostureIdPModel2 := &PolicyDeviceAssurancesDataSourceModelThirdPartySignalProvidersModelDevicePostureIdPModel{}
+							if v, ok := devicePostureIdPRaw2.GetCompliantOk(); ok && v != nil {
+								devicePostureIdPModel2.Compliant = types.BoolValue(*v)
+							} else {
+								devicePostureIdPModel2.Compliant = types.BoolNull()
+							}
+							if v, ok := devicePostureIdPRaw2.GetManagedOk(); ok && v != nil {
+								devicePostureIdPModel2.Managed = types.BoolValue(*v)
+							} else {
+								devicePostureIdPModel2.Managed = types.BoolNull()
+							}
+							thirdPartySignalProvidersModel1.DevicePostureIdP = devicePostureIdPModel2
+						}
+						thirdPartySignalProvidersHolder0.ThirdPartySignalProviders = thirdPartySignalProvidersModel1
+					}
+					if thirdPartySignalProvidersHolder0.ThirdPartySignalProviders != nil {
+						obj, objDiags := types.ObjectValueFrom(ctx, map[string]attr.Type{"android_device_trust": types.ObjectType{AttrTypes: map[string]attr.Type{"device_integrity_level": types.StringType, "network_proxy_disabled": types.BoolType, "play_protect_verdict": types.StringType, "require_major_version_update": types.BoolType, "screen_lock_complexity": types.StringType, "usb_debugging_disabled": types.BoolType, "wifi_secured": types.BoolType}}, "device_posture_id_p": types.ObjectType{AttrTypes: map[string]attr.Type{"compliant": types.BoolType, "managed": types.BoolType}}, "dtc": types.ObjectType{AttrTypes: map[string]attr.Type{"allow_screen_lock": types.BoolType, "browser_version": types.ObjectType{AttrTypes: map[string]attr.Type{"minimum": types.StringType}}, "built_in_dns_client_enabled": types.BoolType, "chrome_remote_desktop_app_blocked": types.BoolType, "device_enrollment_domain": types.StringType, "disk_encrypted": types.BoolType, "key_trust_level": types.StringType, "managed_device": types.BoolType, "os_firewall": types.BoolType, "os_version": types.ObjectType{AttrTypes: map[string]attr.Type{"minimum": types.StringType}}, "password_protection_warning_trigger": types.StringType, "realtime_url_check_mode": types.BoolType, "safe_browsing_protection_level": types.StringType, "screen_lock_secured": types.BoolType, "site_isolation_enabled": types.BoolType}}}, thirdPartySignalProvidersHolder0.ThirdPartySignalProviders)
+						resp.Diagnostics.Append(objDiags...)
+						item.ThirdPartySignalProviders = obj
+					} else {
+						item.ThirdPartySignalProviders = types.ObjectNull(map[string]attr.Type{"android_device_trust": types.ObjectType{AttrTypes: map[string]attr.Type{"device_integrity_level": types.StringType, "network_proxy_disabled": types.BoolType, "play_protect_verdict": types.StringType, "require_major_version_update": types.BoolType, "screen_lock_complexity": types.StringType, "usb_debugging_disabled": types.BoolType, "wifi_secured": types.BoolType}}, "device_posture_id_p": types.ObjectType{AttrTypes: map[string]attr.Type{"compliant": types.BoolType, "managed": types.BoolType}}, "dtc": types.ObjectType{AttrTypes: map[string]attr.Type{"allow_screen_lock": types.BoolType, "browser_version": types.ObjectType{AttrTypes: map[string]attr.Type{"minimum": types.StringType}}, "built_in_dns_client_enabled": types.BoolType, "chrome_remote_desktop_app_blocked": types.BoolType, "device_enrollment_domain": types.StringType, "disk_encrypted": types.BoolType, "key_trust_level": types.StringType, "managed_device": types.BoolType, "os_firewall": types.BoolType, "os_version": types.ObjectType{AttrTypes: map[string]attr.Type{"minimum": types.StringType}}, "password_protection_warning_trigger": types.StringType, "realtime_url_check_mode": types.BoolType, "safe_browsing_protection_level": types.StringType, "screen_lock_secured": types.BoolType, "site_isolation_enabled": types.BoolType}}})
+					}
+				}
 			case *okta.DeviceAssuranceMacOSPlatform:
 				item.ID = types.StringValue(variant.GetId())
 				item.CreatedBy = types.StringValue(string(variant.GetCreatedBy()))
@@ -319,6 +794,221 @@ func (d *policyDeviceAssurancesDataSource) Read(ctx context.Context, req datasou
 				item.Name = types.StringValue(string(variant.GetName()))
 				item.Platform = types.StringValue(string(variant.GetPlatform()))
 				item.SecureHardwarePresent = types.BoolValue(variant.GetSecureHardwarePresent())
+				{
+					// disk_encryption_type is a Computed object attribute: fill its typed shape, then convert.
+					var diskEncryptionTypeHolder0 struct {
+						DiskEncryptionType *PolicyDeviceAssurancesDataSourceModelDiskEncryptionTypeModel
+					}
+					if diskEncryptionTypeRaw1, ok := variant.GetDiskEncryptionTypeOk(); ok && diskEncryptionTypeRaw1 != nil {
+						diskEncryptionTypeModel1 := &PolicyDeviceAssurancesDataSourceModelDiskEncryptionTypeModel{}
+						{
+							listVal, listDiags := types.ListValueFrom(ctx, types.StringType, diskEncryptionTypeRaw1.GetInclude())
+							resp.Diagnostics.Append(listDiags...)
+							diskEncryptionTypeModel1.Include = listVal
+						}
+						diskEncryptionTypeHolder0.DiskEncryptionType = diskEncryptionTypeModel1
+					}
+					if diskEncryptionTypeHolder0.DiskEncryptionType != nil {
+						obj, objDiags := types.ObjectValueFrom(ctx, map[string]attr.Type{"include": types.ListType{ElemType: types.StringType}}, diskEncryptionTypeHolder0.DiskEncryptionType)
+						resp.Diagnostics.Append(objDiags...)
+						item.DiskEncryptionType = obj
+					} else {
+						item.DiskEncryptionType = types.ObjectNull(map[string]attr.Type{"include": types.ListType{ElemType: types.StringType}})
+					}
+				}
+				{
+					// grace_period is a Computed object attribute: fill its typed shape, then convert.
+					var gracePeriodHolder0 struct {
+						GracePeriod *PolicyDeviceAssurancesDataSourceModelGracePeriodModel
+					}
+					if gracePeriodRaw1, ok := variant.GetGracePeriodOk(); ok && gracePeriodRaw1 != nil {
+						gracePeriodModel1 := &PolicyDeviceAssurancesDataSourceModelGracePeriodModel{}
+						if v, ok := gracePeriodRaw1.GetTypeOk(); ok && v != nil {
+							gracePeriodModel1.Type = types.StringValue(string(*v))
+						} else {
+							gracePeriodModel1.Type = types.StringNull()
+						}
+						gracePeriodHolder0.GracePeriod = gracePeriodModel1
+					}
+					if gracePeriodHolder0.GracePeriod != nil {
+						obj, objDiags := types.ObjectValueFrom(ctx, map[string]attr.Type{"type": types.StringType}, gracePeriodHolder0.GracePeriod)
+						resp.Diagnostics.Append(objDiags...)
+						item.GracePeriod = obj
+					} else {
+						item.GracePeriod = types.ObjectNull(map[string]attr.Type{"type": types.StringType})
+					}
+				}
+				{
+					// os_version is a Computed object attribute: fill its typed shape, then convert.
+					var osVersionHolder0 struct {
+						OsVersion *PolicyDeviceAssurancesDataSourceModelOsVersionModel
+					}
+					if osVersionRaw1, ok := variant.GetOsVersionOk(); ok && osVersionRaw1 != nil {
+						osVersionModel1 := &PolicyDeviceAssurancesDataSourceModelOsVersionModel{}
+						if dynamicVersionRequirementRaw2, ok := osVersionRaw1.GetDynamicVersionRequirementOk(); ok && dynamicVersionRequirementRaw2 != nil {
+							dynamicVersionRequirementModel2 := &PolicyDeviceAssurancesDataSourceModelOsVersionModelDynamicVersionRequirementModel{}
+							if v, ok := dynamicVersionRequirementRaw2.GetDistanceFromLatestMajorOk(); ok && v != nil {
+								dynamicVersionRequirementModel2.DistanceFromLatestMajor = types.Int64Value(int64(*v))
+							} else {
+								dynamicVersionRequirementModel2.DistanceFromLatestMajor = types.Int64Null()
+							}
+							if v, ok := dynamicVersionRequirementRaw2.GetLatestSecurityPatchOk(); ok && v != nil {
+								dynamicVersionRequirementModel2.LatestSecurityPatch = types.BoolValue(*v)
+							} else {
+								dynamicVersionRequirementModel2.LatestSecurityPatch = types.BoolNull()
+							}
+							if v, ok := dynamicVersionRequirementRaw2.GetTypeOk(); ok && v != nil {
+								dynamicVersionRequirementModel2.Type = types.StringValue(string(*v))
+							} else {
+								dynamicVersionRequirementModel2.Type = types.StringNull()
+							}
+							osVersionModel1.DynamicVersionRequirement = dynamicVersionRequirementModel2
+						}
+						if v, ok := osVersionRaw1.GetMinimumOk(); ok && v != nil {
+							osVersionModel1.Minimum = types.StringValue(string(*v))
+						} else {
+							osVersionModel1.Minimum = types.StringNull()
+						}
+						osVersionHolder0.OsVersion = osVersionModel1
+					}
+					if osVersionHolder0.OsVersion != nil {
+						obj, objDiags := types.ObjectValueFrom(ctx, map[string]attr.Type{"dynamic_version_requirement": types.ObjectType{AttrTypes: map[string]attr.Type{"distance_from_latest_major": types.Int64Type, "latest_security_patch": types.BoolType, "type": types.StringType}}, "minimum": types.StringType}, osVersionHolder0.OsVersion)
+						resp.Diagnostics.Append(objDiags...)
+						item.OsVersion = obj
+					} else {
+						item.OsVersion = types.ObjectNull(map[string]attr.Type{"dynamic_version_requirement": types.ObjectType{AttrTypes: map[string]attr.Type{"distance_from_latest_major": types.Int64Type, "latest_security_patch": types.BoolType, "type": types.StringType}}, "minimum": types.StringType})
+					}
+				}
+				{
+					// screen_lock_type is a Computed object attribute: fill its typed shape, then convert.
+					var screenLockTypeHolder0 struct {
+						ScreenLockType *PolicyDeviceAssurancesDataSourceModelScreenLockTypeModel
+					}
+					if screenLockTypeRaw1, ok := variant.GetScreenLockTypeOk(); ok && screenLockTypeRaw1 != nil {
+						screenLockTypeModel1 := &PolicyDeviceAssurancesDataSourceModelScreenLockTypeModel{}
+						{
+							listVal, listDiags := types.ListValueFrom(ctx, types.StringType, screenLockTypeRaw1.GetInclude())
+							resp.Diagnostics.Append(listDiags...)
+							screenLockTypeModel1.Include = listVal
+						}
+						screenLockTypeHolder0.ScreenLockType = screenLockTypeModel1
+					}
+					if screenLockTypeHolder0.ScreenLockType != nil {
+						obj, objDiags := types.ObjectValueFrom(ctx, map[string]attr.Type{"include": types.ListType{ElemType: types.StringType}}, screenLockTypeHolder0.ScreenLockType)
+						resp.Diagnostics.Append(objDiags...)
+						item.ScreenLockType = obj
+					} else {
+						item.ScreenLockType = types.ObjectNull(map[string]attr.Type{"include": types.ListType{ElemType: types.StringType}})
+					}
+				}
+				{
+					// third_party_signal_providers is a Computed object attribute: fill its typed shape, then convert.
+					var thirdPartySignalProvidersHolder0 struct {
+						ThirdPartySignalProviders *PolicyDeviceAssurancesDataSourceModelThirdPartySignalProvidersModel
+					}
+					if thirdPartySignalProvidersRaw1, ok := variant.GetThirdPartySignalProvidersOk(); ok && thirdPartySignalProvidersRaw1 != nil {
+						thirdPartySignalProvidersModel1 := &PolicyDeviceAssurancesDataSourceModelThirdPartySignalProvidersModel{}
+						if devicePostureIdPRaw2, ok := thirdPartySignalProvidersRaw1.GetDevicePostureIdPOk(); ok && devicePostureIdPRaw2 != nil {
+							devicePostureIdPModel2 := &PolicyDeviceAssurancesDataSourceModelThirdPartySignalProvidersModelDevicePostureIdPModel{}
+							if v, ok := devicePostureIdPRaw2.GetCompliantOk(); ok && v != nil {
+								devicePostureIdPModel2.Compliant = types.BoolValue(*v)
+							} else {
+								devicePostureIdPModel2.Compliant = types.BoolNull()
+							}
+							if v, ok := devicePostureIdPRaw2.GetManagedOk(); ok && v != nil {
+								devicePostureIdPModel2.Managed = types.BoolValue(*v)
+							} else {
+								devicePostureIdPModel2.Managed = types.BoolNull()
+							}
+							thirdPartySignalProvidersModel1.DevicePostureIdP = devicePostureIdPModel2
+						}
+						if dtcRaw2, ok := thirdPartySignalProvidersRaw1.GetDtcOk(); ok && dtcRaw2 != nil {
+							dtcModel2 := &PolicyDeviceAssurancesDataSourceModelThirdPartySignalProvidersModelDtcModel{}
+							if browserVersionRaw3, ok := dtcRaw2.GetBrowserVersionOk(); ok && browserVersionRaw3 != nil {
+								browserVersionModel3 := &PolicyDeviceAssurancesDataSourceModelThirdPartySignalProvidersModelDtcModelBrowserVersionModel{}
+								if v, ok := browserVersionRaw3.GetMinimumOk(); ok && v != nil {
+									browserVersionModel3.Minimum = types.StringValue(string(*v))
+								} else {
+									browserVersionModel3.Minimum = types.StringNull()
+								}
+								dtcModel2.BrowserVersion = browserVersionModel3
+							}
+							if v, ok := dtcRaw2.GetBuiltInDnsClientEnabledOk(); ok && v != nil {
+								dtcModel2.BuiltInDnsClientEnabled = types.BoolValue(*v)
+							} else {
+								dtcModel2.BuiltInDnsClientEnabled = types.BoolNull()
+							}
+							if v, ok := dtcRaw2.GetChromeRemoteDesktopAppBlockedOk(); ok && v != nil {
+								dtcModel2.ChromeRemoteDesktopAppBlocked = types.BoolValue(*v)
+							} else {
+								dtcModel2.ChromeRemoteDesktopAppBlocked = types.BoolNull()
+							}
+							if v, ok := dtcRaw2.GetDeviceEnrollmentDomainOk(); ok && v != nil {
+								dtcModel2.DeviceEnrollmentDomain = types.StringValue(string(*v))
+							} else {
+								dtcModel2.DeviceEnrollmentDomain = types.StringNull()
+							}
+							if v, ok := dtcRaw2.GetDiskEncryptedOk(); ok && v != nil {
+								dtcModel2.DiskEncrypted = types.BoolValue(*v)
+							} else {
+								dtcModel2.DiskEncrypted = types.BoolNull()
+							}
+							if v, ok := dtcRaw2.GetKeyTrustLevelOk(); ok && v != nil {
+								dtcModel2.KeyTrustLevel = types.StringValue(string(*v))
+							} else {
+								dtcModel2.KeyTrustLevel = types.StringNull()
+							}
+							if v, ok := dtcRaw2.GetOsFirewallOk(); ok && v != nil {
+								dtcModel2.OsFirewall = types.BoolValue(*v)
+							} else {
+								dtcModel2.OsFirewall = types.BoolNull()
+							}
+							if osVersionRaw3, ok := dtcRaw2.GetOsVersionOk(); ok && osVersionRaw3 != nil {
+								osVersionModel3 := &PolicyDeviceAssurancesDataSourceModelThirdPartySignalProvidersModelDtcModelOsVersionModel{}
+								if v, ok := osVersionRaw3.GetMinimumOk(); ok && v != nil {
+									osVersionModel3.Minimum = types.StringValue(string(*v))
+								} else {
+									osVersionModel3.Minimum = types.StringNull()
+								}
+								dtcModel2.OsVersion = osVersionModel3
+							}
+							if v, ok := dtcRaw2.GetPasswordProtectionWarningTriggerOk(); ok && v != nil {
+								dtcModel2.PasswordProtectionWarningTrigger = types.StringValue(string(*v))
+							} else {
+								dtcModel2.PasswordProtectionWarningTrigger = types.StringNull()
+							}
+							if v, ok := dtcRaw2.GetRealtimeUrlCheckModeOk(); ok && v != nil {
+								dtcModel2.RealtimeUrlCheckMode = types.BoolValue(*v)
+							} else {
+								dtcModel2.RealtimeUrlCheckMode = types.BoolNull()
+							}
+							if v, ok := dtcRaw2.GetSafeBrowsingProtectionLevelOk(); ok && v != nil {
+								dtcModel2.SafeBrowsingProtectionLevel = types.StringValue(string(*v))
+							} else {
+								dtcModel2.SafeBrowsingProtectionLevel = types.StringNull()
+							}
+							if v, ok := dtcRaw2.GetScreenLockSecuredOk(); ok && v != nil {
+								dtcModel2.ScreenLockSecured = types.BoolValue(*v)
+							} else {
+								dtcModel2.ScreenLockSecured = types.BoolNull()
+							}
+							if v, ok := dtcRaw2.GetSiteIsolationEnabledOk(); ok && v != nil {
+								dtcModel2.SiteIsolationEnabled = types.BoolValue(*v)
+							} else {
+								dtcModel2.SiteIsolationEnabled = types.BoolNull()
+							}
+							thirdPartySignalProvidersModel1.Dtc = dtcModel2
+						}
+						thirdPartySignalProvidersHolder0.ThirdPartySignalProviders = thirdPartySignalProvidersModel1
+					}
+					if thirdPartySignalProvidersHolder0.ThirdPartySignalProviders != nil {
+						obj, objDiags := types.ObjectValueFrom(ctx, map[string]attr.Type{"android_device_trust": types.ObjectType{AttrTypes: map[string]attr.Type{"device_integrity_level": types.StringType, "network_proxy_disabled": types.BoolType, "play_protect_verdict": types.StringType, "require_major_version_update": types.BoolType, "screen_lock_complexity": types.StringType, "usb_debugging_disabled": types.BoolType, "wifi_secured": types.BoolType}}, "device_posture_id_p": types.ObjectType{AttrTypes: map[string]attr.Type{"compliant": types.BoolType, "managed": types.BoolType}}, "dtc": types.ObjectType{AttrTypes: map[string]attr.Type{"allow_screen_lock": types.BoolType, "browser_version": types.ObjectType{AttrTypes: map[string]attr.Type{"minimum": types.StringType}}, "built_in_dns_client_enabled": types.BoolType, "chrome_remote_desktop_app_blocked": types.BoolType, "device_enrollment_domain": types.StringType, "disk_encrypted": types.BoolType, "key_trust_level": types.StringType, "managed_device": types.BoolType, "os_firewall": types.BoolType, "os_version": types.ObjectType{AttrTypes: map[string]attr.Type{"minimum": types.StringType}}, "password_protection_warning_trigger": types.StringType, "realtime_url_check_mode": types.BoolType, "safe_browsing_protection_level": types.StringType, "screen_lock_secured": types.BoolType, "site_isolation_enabled": types.BoolType}}}, thirdPartySignalProvidersHolder0.ThirdPartySignalProviders)
+						resp.Diagnostics.Append(objDiags...)
+						item.ThirdPartySignalProviders = obj
+					} else {
+						item.ThirdPartySignalProviders = types.ObjectNull(map[string]attr.Type{"android_device_trust": types.ObjectType{AttrTypes: map[string]attr.Type{"device_integrity_level": types.StringType, "network_proxy_disabled": types.BoolType, "play_protect_verdict": types.StringType, "require_major_version_update": types.BoolType, "screen_lock_complexity": types.StringType, "usb_debugging_disabled": types.BoolType, "wifi_secured": types.BoolType}}, "device_posture_id_p": types.ObjectType{AttrTypes: map[string]attr.Type{"compliant": types.BoolType, "managed": types.BoolType}}, "dtc": types.ObjectType{AttrTypes: map[string]attr.Type{"allow_screen_lock": types.BoolType, "browser_version": types.ObjectType{AttrTypes: map[string]attr.Type{"minimum": types.StringType}}, "built_in_dns_client_enabled": types.BoolType, "chrome_remote_desktop_app_blocked": types.BoolType, "device_enrollment_domain": types.StringType, "disk_encrypted": types.BoolType, "key_trust_level": types.StringType, "managed_device": types.BoolType, "os_firewall": types.BoolType, "os_version": types.ObjectType{AttrTypes: map[string]attr.Type{"minimum": types.StringType}}, "password_protection_warning_trigger": types.StringType, "realtime_url_check_mode": types.BoolType, "safe_browsing_protection_level": types.StringType, "screen_lock_secured": types.BoolType, "site_isolation_enabled": types.BoolType}}})
+					}
+				}
 			case *okta.DeviceAssuranceWindowsPlatform:
 				item.ID = types.StringValue(variant.GetId())
 				item.CreatedBy = types.StringValue(string(variant.GetCreatedBy()))
@@ -329,6 +1019,252 @@ func (d *policyDeviceAssurancesDataSource) Read(ctx context.Context, req datasou
 				item.Name = types.StringValue(string(variant.GetName()))
 				item.Platform = types.StringValue(string(variant.GetPlatform()))
 				item.SecureHardwarePresent = types.BoolValue(variant.GetSecureHardwarePresent())
+				{
+					// disk_encryption_type is a Computed object attribute: fill its typed shape, then convert.
+					var diskEncryptionTypeHolder0 struct {
+						DiskEncryptionType *PolicyDeviceAssurancesDataSourceModelDiskEncryptionTypeModel
+					}
+					if diskEncryptionTypeRaw1, ok := variant.GetDiskEncryptionTypeOk(); ok && diskEncryptionTypeRaw1 != nil {
+						diskEncryptionTypeModel1 := &PolicyDeviceAssurancesDataSourceModelDiskEncryptionTypeModel{}
+						{
+							listVal, listDiags := types.ListValueFrom(ctx, types.StringType, diskEncryptionTypeRaw1.GetInclude())
+							resp.Diagnostics.Append(listDiags...)
+							diskEncryptionTypeModel1.Include = listVal
+						}
+						diskEncryptionTypeHolder0.DiskEncryptionType = diskEncryptionTypeModel1
+					}
+					if diskEncryptionTypeHolder0.DiskEncryptionType != nil {
+						obj, objDiags := types.ObjectValueFrom(ctx, map[string]attr.Type{"include": types.ListType{ElemType: types.StringType}}, diskEncryptionTypeHolder0.DiskEncryptionType)
+						resp.Diagnostics.Append(objDiags...)
+						item.DiskEncryptionType = obj
+					} else {
+						item.DiskEncryptionType = types.ObjectNull(map[string]attr.Type{"include": types.ListType{ElemType: types.StringType}})
+					}
+				}
+				{
+					// grace_period is a Computed object attribute: fill its typed shape, then convert.
+					var gracePeriodHolder0 struct {
+						GracePeriod *PolicyDeviceAssurancesDataSourceModelGracePeriodModel
+					}
+					if gracePeriodRaw1, ok := variant.GetGracePeriodOk(); ok && gracePeriodRaw1 != nil {
+						gracePeriodModel1 := &PolicyDeviceAssurancesDataSourceModelGracePeriodModel{}
+						if v, ok := gracePeriodRaw1.GetTypeOk(); ok && v != nil {
+							gracePeriodModel1.Type = types.StringValue(string(*v))
+						} else {
+							gracePeriodModel1.Type = types.StringNull()
+						}
+						gracePeriodHolder0.GracePeriod = gracePeriodModel1
+					}
+					if gracePeriodHolder0.GracePeriod != nil {
+						obj, objDiags := types.ObjectValueFrom(ctx, map[string]attr.Type{"type": types.StringType}, gracePeriodHolder0.GracePeriod)
+						resp.Diagnostics.Append(objDiags...)
+						item.GracePeriod = obj
+					} else {
+						item.GracePeriod = types.ObjectNull(map[string]attr.Type{"type": types.StringType})
+					}
+				}
+				{
+					// os_version is a Computed object attribute: fill its typed shape, then convert.
+					var osVersionHolder0 struct {
+						OsVersion *PolicyDeviceAssurancesDataSourceModelOsVersionModel
+					}
+					if osVersionRaw1, ok := variant.GetOsVersionOk(); ok && osVersionRaw1 != nil {
+						osVersionModel1 := &PolicyDeviceAssurancesDataSourceModelOsVersionModel{}
+						if v, ok := osVersionRaw1.GetMinimumOk(); ok && v != nil {
+							osVersionModel1.Minimum = types.StringValue(string(*v))
+						} else {
+							osVersionModel1.Minimum = types.StringNull()
+						}
+						osVersionHolder0.OsVersion = osVersionModel1
+					}
+					if osVersionHolder0.OsVersion != nil {
+						obj, objDiags := types.ObjectValueFrom(ctx, map[string]attr.Type{"dynamic_version_requirement": types.ObjectType{AttrTypes: map[string]attr.Type{"distance_from_latest_major": types.Int64Type, "latest_security_patch": types.BoolType, "type": types.StringType}}, "minimum": types.StringType}, osVersionHolder0.OsVersion)
+						resp.Diagnostics.Append(objDiags...)
+						item.OsVersion = obj
+					} else {
+						item.OsVersion = types.ObjectNull(map[string]attr.Type{"dynamic_version_requirement": types.ObjectType{AttrTypes: map[string]attr.Type{"distance_from_latest_major": types.Int64Type, "latest_security_patch": types.BoolType, "type": types.StringType}}, "minimum": types.StringType})
+					}
+				}
+				{
+					// os_version_constraints is a Computed list of objects: fill its typed shape, then convert.
+					var osVersionConstraintsHolder0 struct {
+						OsVersionConstraints []PolicyDeviceAssurancesDataSourceModelOsVersionConstraintsModel
+					}
+					if apiList := variant.GetOsVersionConstraints(); len(apiList) > 0 {
+						osVersionConstraintsList1 := make([]PolicyDeviceAssurancesDataSourceModelOsVersionConstraintsModel, 0, len(apiList))
+						for _, apiItem := range apiList {
+							osVersionConstraintsItem1 := &PolicyDeviceAssurancesDataSourceModelOsVersionConstraintsModel{}
+							if dynamicVersionRequirementRaw3, ok := apiItem.GetDynamicVersionRequirementOk(); ok && dynamicVersionRequirementRaw3 != nil {
+								dynamicVersionRequirementModel3 := &PolicyDeviceAssurancesDataSourceModelOsVersionConstraintsModelDynamicVersionRequirementModel{}
+								if v, ok := dynamicVersionRequirementRaw3.GetDistanceFromLatestMajorOk(); ok && v != nil {
+									dynamicVersionRequirementModel3.DistanceFromLatestMajor = types.Int64Value(int64(*v))
+								} else {
+									dynamicVersionRequirementModel3.DistanceFromLatestMajor = types.Int64Null()
+								}
+								if v, ok := dynamicVersionRequirementRaw3.GetLatestSecurityPatchOk(); ok && v != nil {
+									dynamicVersionRequirementModel3.LatestSecurityPatch = types.BoolValue(*v)
+								} else {
+									dynamicVersionRequirementModel3.LatestSecurityPatch = types.BoolNull()
+								}
+								if v, ok := dynamicVersionRequirementRaw3.GetTypeOk(); ok && v != nil {
+									dynamicVersionRequirementModel3.Type = types.StringValue(string(*v))
+								} else {
+									dynamicVersionRequirementModel3.Type = types.StringNull()
+								}
+								osVersionConstraintsItem1.DynamicVersionRequirement = dynamicVersionRequirementModel3
+							}
+							if v, ok := apiItem.GetMajorVersionConstraintOk(); ok && v != nil {
+								osVersionConstraintsItem1.MajorVersionConstraint = types.StringValue(string(*v))
+							} else {
+								osVersionConstraintsItem1.MajorVersionConstraint = types.StringNull()
+							}
+							if v, ok := apiItem.GetMinimumOk(); ok && v != nil {
+								osVersionConstraintsItem1.Minimum = types.StringValue(string(*v))
+							} else {
+								osVersionConstraintsItem1.Minimum = types.StringNull()
+							}
+							osVersionConstraintsList1 = append(osVersionConstraintsList1, *osVersionConstraintsItem1)
+						}
+						osVersionConstraintsHolder0.OsVersionConstraints = osVersionConstraintsList1
+					}
+					if len(osVersionConstraintsHolder0.OsVersionConstraints) > 0 {
+						listVal, listDiags := types.ListValueFrom(ctx, types.ObjectType{AttrTypes: map[string]attr.Type{"dynamic_version_requirement": types.ObjectType{AttrTypes: map[string]attr.Type{"distance_from_latest_major": types.Int64Type, "latest_security_patch": types.BoolType, "type": types.StringType}}, "major_version_constraint": types.StringType, "minimum": types.StringType}}, osVersionConstraintsHolder0.OsVersionConstraints)
+						resp.Diagnostics.Append(listDiags...)
+						item.OsVersionConstraints = listVal
+					} else {
+						item.OsVersionConstraints = types.ListNull(types.ObjectType{AttrTypes: map[string]attr.Type{"dynamic_version_requirement": types.ObjectType{AttrTypes: map[string]attr.Type{"distance_from_latest_major": types.Int64Type, "latest_security_patch": types.BoolType, "type": types.StringType}}, "major_version_constraint": types.StringType, "minimum": types.StringType}})
+					}
+				}
+				{
+					// screen_lock_type is a Computed object attribute: fill its typed shape, then convert.
+					var screenLockTypeHolder0 struct {
+						ScreenLockType *PolicyDeviceAssurancesDataSourceModelScreenLockTypeModel
+					}
+					if screenLockTypeRaw1, ok := variant.GetScreenLockTypeOk(); ok && screenLockTypeRaw1 != nil {
+						screenLockTypeModel1 := &PolicyDeviceAssurancesDataSourceModelScreenLockTypeModel{}
+						{
+							listVal, listDiags := types.ListValueFrom(ctx, types.StringType, screenLockTypeRaw1.GetInclude())
+							resp.Diagnostics.Append(listDiags...)
+							screenLockTypeModel1.Include = listVal
+						}
+						screenLockTypeHolder0.ScreenLockType = screenLockTypeModel1
+					}
+					if screenLockTypeHolder0.ScreenLockType != nil {
+						obj, objDiags := types.ObjectValueFrom(ctx, map[string]attr.Type{"include": types.ListType{ElemType: types.StringType}}, screenLockTypeHolder0.ScreenLockType)
+						resp.Diagnostics.Append(objDiags...)
+						item.ScreenLockType = obj
+					} else {
+						item.ScreenLockType = types.ObjectNull(map[string]attr.Type{"include": types.ListType{ElemType: types.StringType}})
+					}
+				}
+				{
+					// third_party_signal_providers is a Computed object attribute: fill its typed shape, then convert.
+					var thirdPartySignalProvidersHolder0 struct {
+						ThirdPartySignalProviders *PolicyDeviceAssurancesDataSourceModelThirdPartySignalProvidersModel
+					}
+					if thirdPartySignalProvidersRaw1, ok := variant.GetThirdPartySignalProvidersOk(); ok && thirdPartySignalProvidersRaw1 != nil {
+						thirdPartySignalProvidersModel1 := &PolicyDeviceAssurancesDataSourceModelThirdPartySignalProvidersModel{}
+						if devicePostureIdPRaw2, ok := thirdPartySignalProvidersRaw1.GetDevicePostureIdPOk(); ok && devicePostureIdPRaw2 != nil {
+							devicePostureIdPModel2 := &PolicyDeviceAssurancesDataSourceModelThirdPartySignalProvidersModelDevicePostureIdPModel{}
+							if v, ok := devicePostureIdPRaw2.GetCompliantOk(); ok && v != nil {
+								devicePostureIdPModel2.Compliant = types.BoolValue(*v)
+							} else {
+								devicePostureIdPModel2.Compliant = types.BoolNull()
+							}
+							if v, ok := devicePostureIdPRaw2.GetManagedOk(); ok && v != nil {
+								devicePostureIdPModel2.Managed = types.BoolValue(*v)
+							} else {
+								devicePostureIdPModel2.Managed = types.BoolNull()
+							}
+							thirdPartySignalProvidersModel1.DevicePostureIdP = devicePostureIdPModel2
+						}
+						if dtcRaw2, ok := thirdPartySignalProvidersRaw1.GetDtcOk(); ok && dtcRaw2 != nil {
+							dtcModel2 := &PolicyDeviceAssurancesDataSourceModelThirdPartySignalProvidersModelDtcModel{}
+							if browserVersionRaw3, ok := dtcRaw2.GetBrowserVersionOk(); ok && browserVersionRaw3 != nil {
+								browserVersionModel3 := &PolicyDeviceAssurancesDataSourceModelThirdPartySignalProvidersModelDtcModelBrowserVersionModel{}
+								if v, ok := browserVersionRaw3.GetMinimumOk(); ok && v != nil {
+									browserVersionModel3.Minimum = types.StringValue(string(*v))
+								} else {
+									browserVersionModel3.Minimum = types.StringNull()
+								}
+								dtcModel2.BrowserVersion = browserVersionModel3
+							}
+							if v, ok := dtcRaw2.GetBuiltInDnsClientEnabledOk(); ok && v != nil {
+								dtcModel2.BuiltInDnsClientEnabled = types.BoolValue(*v)
+							} else {
+								dtcModel2.BuiltInDnsClientEnabled = types.BoolNull()
+							}
+							if v, ok := dtcRaw2.GetChromeRemoteDesktopAppBlockedOk(); ok && v != nil {
+								dtcModel2.ChromeRemoteDesktopAppBlocked = types.BoolValue(*v)
+							} else {
+								dtcModel2.ChromeRemoteDesktopAppBlocked = types.BoolNull()
+							}
+							if v, ok := dtcRaw2.GetDeviceEnrollmentDomainOk(); ok && v != nil {
+								dtcModel2.DeviceEnrollmentDomain = types.StringValue(string(*v))
+							} else {
+								dtcModel2.DeviceEnrollmentDomain = types.StringNull()
+							}
+							if v, ok := dtcRaw2.GetDiskEncryptedOk(); ok && v != nil {
+								dtcModel2.DiskEncrypted = types.BoolValue(*v)
+							} else {
+								dtcModel2.DiskEncrypted = types.BoolNull()
+							}
+							if v, ok := dtcRaw2.GetKeyTrustLevelOk(); ok && v != nil {
+								dtcModel2.KeyTrustLevel = types.StringValue(string(*v))
+							} else {
+								dtcModel2.KeyTrustLevel = types.StringNull()
+							}
+							if v, ok := dtcRaw2.GetOsFirewallOk(); ok && v != nil {
+								dtcModel2.OsFirewall = types.BoolValue(*v)
+							} else {
+								dtcModel2.OsFirewall = types.BoolNull()
+							}
+							if osVersionRaw3, ok := dtcRaw2.GetOsVersionOk(); ok && osVersionRaw3 != nil {
+								osVersionModel3 := &PolicyDeviceAssurancesDataSourceModelThirdPartySignalProvidersModelDtcModelOsVersionModel{}
+								if v, ok := osVersionRaw3.GetMinimumOk(); ok && v != nil {
+									osVersionModel3.Minimum = types.StringValue(string(*v))
+								} else {
+									osVersionModel3.Minimum = types.StringNull()
+								}
+								dtcModel2.OsVersion = osVersionModel3
+							}
+							if v, ok := dtcRaw2.GetPasswordProtectionWarningTriggerOk(); ok && v != nil {
+								dtcModel2.PasswordProtectionWarningTrigger = types.StringValue(string(*v))
+							} else {
+								dtcModel2.PasswordProtectionWarningTrigger = types.StringNull()
+							}
+							if v, ok := dtcRaw2.GetRealtimeUrlCheckModeOk(); ok && v != nil {
+								dtcModel2.RealtimeUrlCheckMode = types.BoolValue(*v)
+							} else {
+								dtcModel2.RealtimeUrlCheckMode = types.BoolNull()
+							}
+							if v, ok := dtcRaw2.GetSafeBrowsingProtectionLevelOk(); ok && v != nil {
+								dtcModel2.SafeBrowsingProtectionLevel = types.StringValue(string(*v))
+							} else {
+								dtcModel2.SafeBrowsingProtectionLevel = types.StringNull()
+							}
+							if v, ok := dtcRaw2.GetScreenLockSecuredOk(); ok && v != nil {
+								dtcModel2.ScreenLockSecured = types.BoolValue(*v)
+							} else {
+								dtcModel2.ScreenLockSecured = types.BoolNull()
+							}
+							if v, ok := dtcRaw2.GetSiteIsolationEnabledOk(); ok && v != nil {
+								dtcModel2.SiteIsolationEnabled = types.BoolValue(*v)
+							} else {
+								dtcModel2.SiteIsolationEnabled = types.BoolNull()
+							}
+							thirdPartySignalProvidersModel1.Dtc = dtcModel2
+						}
+						thirdPartySignalProvidersHolder0.ThirdPartySignalProviders = thirdPartySignalProvidersModel1
+					}
+					if thirdPartySignalProvidersHolder0.ThirdPartySignalProviders != nil {
+						obj, objDiags := types.ObjectValueFrom(ctx, map[string]attr.Type{"android_device_trust": types.ObjectType{AttrTypes: map[string]attr.Type{"device_integrity_level": types.StringType, "network_proxy_disabled": types.BoolType, "play_protect_verdict": types.StringType, "require_major_version_update": types.BoolType, "screen_lock_complexity": types.StringType, "usb_debugging_disabled": types.BoolType, "wifi_secured": types.BoolType}}, "device_posture_id_p": types.ObjectType{AttrTypes: map[string]attr.Type{"compliant": types.BoolType, "managed": types.BoolType}}, "dtc": types.ObjectType{AttrTypes: map[string]attr.Type{"allow_screen_lock": types.BoolType, "browser_version": types.ObjectType{AttrTypes: map[string]attr.Type{"minimum": types.StringType}}, "built_in_dns_client_enabled": types.BoolType, "chrome_remote_desktop_app_blocked": types.BoolType, "device_enrollment_domain": types.StringType, "disk_encrypted": types.BoolType, "key_trust_level": types.StringType, "managed_device": types.BoolType, "os_firewall": types.BoolType, "os_version": types.ObjectType{AttrTypes: map[string]attr.Type{"minimum": types.StringType}}, "password_protection_warning_trigger": types.StringType, "realtime_url_check_mode": types.BoolType, "safe_browsing_protection_level": types.StringType, "screen_lock_secured": types.BoolType, "site_isolation_enabled": types.BoolType}}}, thirdPartySignalProvidersHolder0.ThirdPartySignalProviders)
+						resp.Diagnostics.Append(objDiags...)
+						item.ThirdPartySignalProviders = obj
+					} else {
+						item.ThirdPartySignalProviders = types.ObjectNull(map[string]attr.Type{"android_device_trust": types.ObjectType{AttrTypes: map[string]attr.Type{"device_integrity_level": types.StringType, "network_proxy_disabled": types.BoolType, "play_protect_verdict": types.StringType, "require_major_version_update": types.BoolType, "screen_lock_complexity": types.StringType, "usb_debugging_disabled": types.BoolType, "wifi_secured": types.BoolType}}, "device_posture_id_p": types.ObjectType{AttrTypes: map[string]attr.Type{"compliant": types.BoolType, "managed": types.BoolType}}, "dtc": types.ObjectType{AttrTypes: map[string]attr.Type{"allow_screen_lock": types.BoolType, "browser_version": types.ObjectType{AttrTypes: map[string]attr.Type{"minimum": types.StringType}}, "built_in_dns_client_enabled": types.BoolType, "chrome_remote_desktop_app_blocked": types.BoolType, "device_enrollment_domain": types.StringType, "disk_encrypted": types.BoolType, "key_trust_level": types.StringType, "managed_device": types.BoolType, "os_firewall": types.BoolType, "os_version": types.ObjectType{AttrTypes: map[string]attr.Type{"minimum": types.StringType}}, "password_protection_warning_trigger": types.StringType, "realtime_url_check_mode": types.BoolType, "safe_browsing_protection_level": types.StringType, "screen_lock_secured": types.BoolType, "site_isolation_enabled": types.BoolType}}})
+					}
+				}
 			}
 			state.Items = append(state.Items, item)
 		}
