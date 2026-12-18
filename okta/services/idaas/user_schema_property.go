@@ -661,3 +661,11 @@ func coerceStringValue(elemType string, value interface{}) (interface{}, error) 
 		return nil, fmt.Errorf("could not coerce %+v of type %T to string", value, value)
 	}
 }
+
+// userSchemaMutexKey is the oktaMutexKV key serializing writes to one user schema. The custom and
+// base schema property resources all POST to /api/v1/meta/schemas/user/{schemaId}; Okta answers
+// concurrent POSTs with 200 but can drop some of their changes, so a parallel apply would report
+// success while leaving properties unchanged (OKTA-1342550).
+func userSchemaMutexKey(schemaID string) string {
+	return "user-schema/" + schemaID
+}
