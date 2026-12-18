@@ -342,10 +342,17 @@ func testAppUserSchemaExists(index string) (bool, error) {
 	return false, nil
 }
 
-// TestAccResourceOktaAppUserSchemas_parallel_api_calls test coverage to ensure backoff
-// in create, update, delete for okta_app_user_schema_property resource is
-// operating correctly.
+// TestAccResourceOktaAppUserSchemas_parallel_api_calls test coverage to ensure
+// concurrent create, update, delete for okta_app_user_schema_property resources
+// on the same app all take effect (GH-1972).
+//
+// Live only: writes to one app's schema are serialized, but which resource takes
+// the lock first varies between runs, so the read-back GETs can't be replayed in
+// a fixed order from a cassette.
 func TestAccResourceOktaAppUserSchemas_parallel_api_calls(t *testing.T) {
+	if acctest.SkipVCRTest(t) {
+		return
+	}
 	mgr := newFixtureManager("resources", resources.OktaIDaaSAppUserSchemaProperty, t.Name())
 	config := mgr.GetFixtures("parallel_api_calls.tf", t)
 	ro := make([]interface{}, 5)
