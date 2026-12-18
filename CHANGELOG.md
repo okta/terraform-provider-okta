@@ -10,6 +10,7 @@
 
 ### FEATURES
 
+* Added new resource `okta_certificate_authority_mapping` for mapping Trusted Certificate Authorities to a device-identity scope (`DEVICE_REGISTRATION` or `MANAGEMENT_ATTESTATION`). The resource owns every mapping for its scope: Certificate Authorities not listed in `ca_ids` are unmapped, and destroying the resource unmaps all of them. Import it by scope. by [pranav-okta](https://github.com/pranav-okta)
 * Added new data source `okta_collections` for listing Okta Identity Governance resource collections. It reads every page, accepts an optional `filter` expression (by `name`, `id`, `resourceOrn` or `principalOrn`), and can include each collection's resource and assignment counts with `include_counts` [#3037](https://github.com/okta/terraform-provider-okta/issues/3037) by [aditya-okta](https://github.com/aditya-okta)
 
 ### BUG FIXES
