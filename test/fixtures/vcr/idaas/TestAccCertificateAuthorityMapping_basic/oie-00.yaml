@@ -1,0 +1,227 @@
+---
+version: 2
+interactions:
+    - id: 0
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 34
+        host: oie-00.dne-okta.com
+        body: |
+            [{"caId":"tcir63esnzDzUEkrb1d7"}]
+        form:
+            scope:
+                - MANAGEMENT_ATTESTATION
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+            Content-Type:
+                - application/json
+        url: https://oie-00.dne-okta.com/device-identity/api/v1/certificate-authority-mappings?scope=MANAGEMENT_ATTESTATION
+        method: PUT
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"id":"fcmkTRmQvPCvdORdUMGN","caId":"tcir63esnzDzUEkrb1d7","scope":"MANAGEMENT_ATTESTATION"}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Fri, 18 Dec 2026 09:49:37 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.075811583s
+    - id: 1
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            scope:
+                - MANAGEMENT_ATTESTATION
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/device-identity/api/v1/certificate-authority-mappings/certificate-authorities?scope=MANAGEMENT_ATTESTATION
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"id":"tcir63esnzDzUEkrb1d7","subjectDN":"CN=Organization Intermediate Authority, OU=00onkw1sbuAh3Q06I1d7, DC=oie-00, DC=okta, DC=com","issuerDN":"CN=Organization Root Authority, OU=00onkw1sbuAh3Q06I1d7, DC=oie-00, DC=okta, DC=com","createdDate":"2025-10-21T12:57:53.000Z","lastUpdatedDate":"2025-10-21T12:57:53.000Z","expirationDate":"2030-10-21T12:57:53.000Z","status":"VALID","caType":"OKTA_AS_CA","mapping":{"id":"fcmkTRmQvPCvdORdUMGN","scope":"MANAGEMENT_ATTESTATION"}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Fri, 18 Dec 2026 09:49:38 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.026540583s
+    - id: 2
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            scope:
+                - MANAGEMENT_ATTESTATION
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/device-identity/api/v1/certificate-authority-mappings/certificate-authorities?scope=MANAGEMENT_ATTESTATION
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"id":"tcir63esnzDzUEkrb1d7","subjectDN":"CN=Organization Intermediate Authority, OU=00onkw1sbuAh3Q06I1d7, DC=oie-00, DC=okta, DC=com","issuerDN":"CN=Organization Root Authority, OU=00onkw1sbuAh3Q06I1d7, DC=oie-00, DC=okta, DC=com","createdDate":"2025-10-21T12:57:53.000Z","lastUpdatedDate":"2025-10-21T12:57:53.000Z","expirationDate":"2030-10-21T12:57:53.000Z","status":"VALID","caType":"OKTA_AS_CA","mapping":{"id":"fcmkTRmQvPCvdORdUMGN","scope":"MANAGEMENT_ATTESTATION"}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Fri, 18 Dec 2026 09:49:40 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 980.992375ms
+    - id: 3
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            scope:
+                - MANAGEMENT_ATTESTATION
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/device-identity/api/v1/certificate-authority-mappings/certificate-authorities?scope=MANAGEMENT_ATTESTATION
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"id":"tcir63esnzDzUEkrb1d7","subjectDN":"CN=Organization Intermediate Authority, OU=00onkw1sbuAh3Q06I1d7, DC=oie-00, DC=okta, DC=com","issuerDN":"CN=Organization Root Authority, OU=00onkw1sbuAh3Q06I1d7, DC=oie-00, DC=okta, DC=com","createdDate":"2025-10-21T12:57:53.000Z","lastUpdatedDate":"2025-10-21T12:57:53.000Z","expirationDate":"2030-10-21T12:57:53.000Z","status":"VALID","caType":"OKTA_AS_CA","mapping":{"id":"fcmkTRmQvPCvdORdUMGN","scope":"MANAGEMENT_ATTESTATION"}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Fri, 18 Dec 2026 09:49:41 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 834.023875ms
+    - id: 4
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            scope:
+                - MANAGEMENT_ATTESTATION
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/device-identity/api/v1/certificate-authority-mappings/certificate-authorities?scope=MANAGEMENT_ATTESTATION
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"id":"tcir63esnzDzUEkrb1d7","subjectDN":"CN=Organization Intermediate Authority, OU=00onkw1sbuAh3Q06I1d7, DC=oie-00, DC=okta, DC=com","issuerDN":"CN=Organization Root Authority, OU=00onkw1sbuAh3Q06I1d7, DC=oie-00, DC=okta, DC=com","createdDate":"2025-10-21T12:57:53.000Z","lastUpdatedDate":"2025-10-21T12:57:53.000Z","expirationDate":"2030-10-21T12:57:53.000Z","status":"VALID","caType":"OKTA_AS_CA","mapping":{"id":"fcmkTRmQvPCvdORdUMGN","scope":"MANAGEMENT_ATTESTATION"}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Fri, 18 Dec 2026 09:49:43 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 840.975541ms
+    - id: 5
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 3
+        host: oie-00.dne-okta.com
+        body: |
+            []
+        form:
+            scope:
+                - MANAGEMENT_ATTESTATION
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+            Content-Type:
+                - application/json
+        url: https://oie-00.dne-okta.com/device-identity/api/v1/certificate-authority-mappings?scope=MANAGEMENT_ATTESTATION
+        method: PUT
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Fri, 18 Dec 2026 09:49:44 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 851.545291ms

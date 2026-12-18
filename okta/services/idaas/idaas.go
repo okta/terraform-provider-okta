@@ -185,6 +185,7 @@ func FWProviderResources() []func() resource.Resource {
 		NewAppInterclientTrustResource,
 		NewBrandSignOutPageResource,
 		NewBreachedCredentialProtectionResource,
+		NewCertificateAuthorityMappingResource,
 		NewAuthenticatorAaguidResource,
 	}
 	// Wrap all resources with SafeResource for panic recovery
