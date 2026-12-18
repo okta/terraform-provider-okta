@@ -128,8 +128,7 @@ func (r *realmAssignmentResource) Create(ctx context.Context, req resource.Creat
 
 	realmAssignment, response, err := r.config.OktaIDaaSClient.OktaSDKClientV5().RealmAssignmentAPI.CreateRealmAssignment(ctx).Body(*createRealmAssignmentRequest).Execute()
 	if err != nil {
-		body, ioErr := io.ReadAll(response.Body)
-		defer response.Body.Close()
+		body, ioErr := readRealmErrorBody(response)
 		if ioErr != nil {
 			resp.Diagnostics.AddError(err.Error(), "failed to read response body")
 			return
@@ -141,8 +140,7 @@ func (r *realmAssignmentResource) Create(ctx context.Context, req resource.Creat
 	if state.Status.ValueString() == "ACTIVE" {
 		response, err = r.config.OktaIDaaSClient.OktaSDKClientV5().RealmAssignmentAPI.ActivateRealmAssignment(ctx, *realmAssignment.Id).Execute()
 		if err != nil {
-			body, ioErr := io.ReadAll(response.Body)
-			defer response.Body.Close()
+			body, ioErr := readRealmErrorBody(response)
 			if ioErr != nil {
 				resp.Diagnostics.AddError(err.Error(), "failed to read response body")
 				return
@@ -202,8 +200,7 @@ func (r *realmAssignmentResource) Update(ctx context.Context, req resource.Updat
 
 	response, err := r.config.OktaIDaaSClient.OktaSDKClientV5().RealmAssignmentAPI.DeactivateRealmAssignment(ctx, state.ID.ValueString()).Execute()
 	if err != nil {
-		body, ioErr := io.ReadAll(response.Body)
-		defer response.Body.Close()
+		body, ioErr := readRealmErrorBody(response)
 		if ioErr != nil {
 			resp.Diagnostics.AddError(err.Error(), "failed to read response body")
 			return
@@ -231,8 +228,7 @@ func (r *realmAssignmentResource) Update(ctx context.Context, req resource.Updat
 
 	realmAssignment, response, err := r.config.OktaIDaaSClient.OktaSDKClientV5().RealmAssignmentAPI.ReplaceRealmAssignment(ctx, state.ID.ValueString()).Body(*updateRealmAssignmentRequest).Execute()
 	if err != nil {
-		body, ioErr := io.ReadAll(response.Body)
-		defer response.Body.Close()
+		body, ioErr := readRealmErrorBody(response)
 		if ioErr != nil {
 			resp.Diagnostics.AddError(err.Error(), "failed to read response body")
 			return
@@ -245,8 +241,7 @@ func (r *realmAssignmentResource) Update(ctx context.Context, req resource.Updat
 	if state.Status.ValueString() == "ACTIVE" {
 		response, err = r.config.OktaIDaaSClient.OktaSDKClientV5().RealmAssignmentAPI.ActivateRealmAssignment(ctx, *realmAssignment.Id).Execute()
 		if err != nil {
-			body, ioErr := io.ReadAll(response.Body)
-			defer response.Body.Close()
+			body, ioErr := readRealmErrorBody(response)
 			if ioErr != nil {
 				resp.Diagnostics.AddError(err.Error(), "failed to read response body")
 				return
@@ -277,8 +272,7 @@ func (r *realmAssignmentResource) Delete(ctx context.Context, req resource.Delet
 
 	response, err := r.config.OktaIDaaSClient.OktaSDKClientV5().RealmAssignmentAPI.DeactivateRealmAssignment(ctx, state.ID.ValueString()).Execute()
 	if err != nil {
-		body, ioErr := io.ReadAll(response.Body)
-		defer response.Body.Close()
+		body, ioErr := readRealmErrorBody(response)
 		if ioErr != nil {
 			resp.Diagnostics.AddError(err.Error(), "failed to read response body")
 			return
@@ -289,8 +283,7 @@ func (r *realmAssignmentResource) Delete(ctx context.Context, req resource.Delet
 
 	response, err = r.config.OktaIDaaSClient.OktaSDKClientV5().RealmAssignmentAPI.DeleteRealmAssignment(ctx, state.ID.ValueString()).Execute()
 	if err != nil {
-		body, ioErr := io.ReadAll(response.Body)
-		defer response.Body.Close()
+		body, ioErr := readRealmErrorBody(response)
 		if ioErr != nil {
 			resp.Diagnostics.AddError(err.Error(), "failed to read response body")
 			return
@@ -302,6 +295,16 @@ func (r *realmAssignmentResource) Delete(ctx context.Context, req resource.Delet
 
 func (r *realmAssignmentResource) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {
 	resource.ImportStatePassthroughID(ctx, path.Root("id"), req, resp)
+}
+
+// readRealmErrorBody returns the body of a failed realm API call. The body is
+// empty when no HTTP response was received, for instance on a network error.
+func readRealmErrorBody(response *v5okta.APIResponse) ([]byte, error) {
+	if response == nil || response.Response == nil {
+		return nil, nil
+	}
+	defer response.Body.Close()
+	return io.ReadAll(response.Body)
 }
 
 func mapRealmAssignmentResourceToState(realmAssignmentResource *v5okta.RealmAssignment, state *realmAssignmentModel) diag.Diagnostics {

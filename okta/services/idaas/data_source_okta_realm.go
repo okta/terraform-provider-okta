@@ -3,7 +3,6 @@ package idaas
 import (
 	"context"
 	"fmt"
-	"io"
 	"time"
 
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
@@ -80,8 +79,7 @@ func (r *realmDataSource) Read(ctx context.Context, req datasource.ReadRequest, 
 	if state.ID.ValueString() != "" {
 		realm, response, err := r.config.OktaIDaaSClient.OktaSDKClientV5().RealmAPI.GetRealm(ctx, state.ID.ValueString()).Execute()
 		if err != nil {
-			body, ioErr := io.ReadAll(response.Body)
-			defer response.Body.Close()
+			body, ioErr := readRealmErrorBody(response)
 			if ioErr != nil {
 				resp.Diagnostics.AddError(err.Error(), "failed to read response body")
 				return
@@ -96,8 +94,7 @@ func (r *realmDataSource) Read(ctx context.Context, req datasource.ReadRequest, 
 		err := retry.RetryContext(ctx, 3*time.Second, func() *retry.RetryError {
 			realms, response, err := r.config.OktaIDaaSClient.OktaSDKClientV5().RealmAPI.ListRealms(ctx).Search(searchString).Execute()
 			if err != nil {
-				body, ioErr := io.ReadAll(response.Body)
-				defer response.Body.Close()
+				body, ioErr := readRealmErrorBody(response)
 				if ioErr != nil {
 					resp.Diagnostics.AddError(err.Error(), "failed to read response body")
 					return retry.NonRetryableError(ioErr)

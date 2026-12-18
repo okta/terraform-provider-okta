@@ -111,7 +111,7 @@ func resourceBehaviorCreate(ctx context.Context, d *schema.ResourceData, meta in
 	}
 	_, rawResp, err := getOktaV5ClientFromMetadata(meta).BehaviorAPI.CreateBehaviorDetectionRuleExecute(buildBehavior(ctx, d))
 	if err != nil {
-		if 200 <= rawResp.StatusCode && rawResp.StatusCode <= 299 {
+		if rawResp != nil && rawResp.Response != nil && 200 <= rawResp.StatusCode && rawResp.StatusCode <= 299 {
 			if strings.HasPrefix(err.Error(), "parsing time") {
 				logger(meta).Info("error when parsing time, will process raw HTTP response")
 			}
@@ -139,7 +139,7 @@ func resourceBehaviorRead(ctx context.Context, d *schema.ResourceData, meta inte
 	logger(meta).Info("getting behavior", "id", d.Id())
 	_, rawResp, err := getOktaV5ClientFromMetadata(meta).BehaviorAPI.GetBehaviorDetectionRule(ctx, d.Id()).Execute()
 	if err != nil {
-		if 200 <= rawResp.StatusCode && rawResp.StatusCode <= 299 {
+		if rawResp != nil && rawResp.Response != nil && 200 <= rawResp.StatusCode && rawResp.StatusCode <= 299 {
 			if strings.HasPrefix(err.Error(), "parsing time") {
 				logger(meta).Info("error when parsing time, will process raw HTTP response")
 			}
@@ -191,7 +191,7 @@ func resourceBehaviorUpdate(ctx context.Context, d *schema.ResourceData, meta in
 	replaceBehaviorDetectionRule = replaceBehaviorDetectionRule.Rule(rule)
 	_, rawResp, err := replaceBehaviorDetectionRule.Execute()
 	if err != nil {
-		if 200 <= rawResp.StatusCode && rawResp.StatusCode <= 299 {
+		if rawResp != nil && rawResp.Response != nil && 200 <= rawResp.StatusCode && rawResp.StatusCode <= 299 {
 			if strings.HasPrefix(err.Error(), "parsing time") {
 				logger(meta).Info("error when parsing time, will process raw HTTP response")
 			}
@@ -284,7 +284,7 @@ func handleBehaviorLifecycle(ctx context.Context, d *schema.ResourceData, meta i
 		activateBehaviorDetectionRuleRequest := client.BehaviorAPI.ActivateBehaviorDetectionRule(ctx, d.Id())
 		_, rawResp, err := activateBehaviorDetectionRuleRequest.Execute()
 		if err != nil {
-			if 200 <= rawResp.StatusCode && rawResp.StatusCode <= 299 {
+			if rawResp != nil && rawResp.Response != nil && 200 <= rawResp.StatusCode && rawResp.StatusCode <= 299 {
 				if strings.HasPrefix(err.Error(), "parsing time") {
 					logger(meta).Info("error when parsing time, will process raw HTTP response")
 				}
@@ -301,7 +301,7 @@ func handleBehaviorLifecycle(ctx context.Context, d *schema.ResourceData, meta i
 	deactivateBehaviorDetectionRuleRequest := client.BehaviorAPI.DeactivateBehaviorDetectionRule(ctx, d.Id())
 	_, rawResp, err := deactivateBehaviorDetectionRuleRequest.Execute()
 	if err != nil {
-		if 200 <= rawResp.StatusCode && rawResp.StatusCode <= 299 {
+		if rawResp != nil && rawResp.Response != nil && 200 <= rawResp.StatusCode && rawResp.StatusCode <= 299 {
 			if strings.HasPrefix(err.Error(), "parsing time") {
 				logger(meta).Info("error when parsing time, will process raw HTTP response")
 			}
