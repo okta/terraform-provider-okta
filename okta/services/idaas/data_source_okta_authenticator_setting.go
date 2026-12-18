@@ -23,6 +23,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/types"
 
 	"github.com/okta/terraform-provider-okta/okta/config"
+	"github.com/okta/terraform-provider-okta/okta/utils"
 )
 
 var (
@@ -35,16 +36,10 @@ type authenticatorSettingDataSource struct {
 	Config *config.Config
 }
 
-// AuthenticatorSettingItemModel is one element returned by the list endpoint.
-type authenticatorSettingItemModel struct {
-	ID                                   types.String `tfsdk:"id"`
-	VerifyKnowledgeSecondWhen2faRequired types.Bool   `tfsdk:"verify_knowledge_second_when2fa_required"`
-}
-
 // AuthenticatorSettingDataSourceModel describes the data source data model.
 type authenticatorSettingDataSourceModel struct {
-	ID    types.String                    `tfsdk:"id"`
-	Items []authenticatorSettingItemModel `tfsdk:"items"`
+	ID                                   types.String `tfsdk:"id"`
+	VerifyKnowledgeSecondWhen2faRequired types.Bool   `tfsdk:"verify_knowledge_second_when2fa_required"`
 }
 
 func NewAuthenticatorSettingDataSource() datasource.DataSource {
@@ -67,19 +62,9 @@ func (d *authenticatorSettingDataSource) Schema(_ context.Context, _ datasource.
 				MarkdownDescription: "Unique identifier of the authenticator_setting.",
 				Computed:            true,
 			},
-		},
-		Blocks: map[string]schema.Block{
-			"items": schema.ListNestedBlock{
-				MarkdownDescription: "List of authenticator_setting items.",
-				NestedObject: schema.NestedBlockObject{
-					Attributes: map[string]schema.Attribute{
-						"id": schema.StringAttribute{Computed: true},
-						"verify_knowledge_second_when2fa_required": schema.BoolAttribute{
-							MarkdownDescription: "If true, requires users to verify a possession factor before verifying a knowledge factor when the assurance requires two-factor authentication (2FA).",
-							Computed:            true,
-						},
-					},
-				},
+			"verify_knowledge_second_when2fa_required": schema.BoolAttribute{
+				MarkdownDescription: "If true, requires users to verify a possession factor before verifying a knowledge factor when the assurance requires two-factor authentication (2FA).",
+				Computed:            true,
 			},
 		},
 	}
@@ -94,24 +79,18 @@ func (d *authenticatorSettingDataSource) Read(ctx context.Context, req datasourc
 	}
 
 	client := d.Config.OktaIDaaSClient.OktaSDKClientV9()
-	{
-		results, httpResp, err := client.AttackProtectionAPI.GetAuthenticatorSettings(ctx).Execute()
-		if err != nil {
-			if IsNotFound(httpResp) {
-				resp.Diagnostics.AddError("Not Found", "No authenticator_setting resources were found.")
-				return
-			}
-			resp.Diagnostics.AddError("Error listing authenticator_setting", err.Error())
+	result, httpResp, err := client.AttackProtectionAPI.GetAuthenticatorSettings(ctx).Execute()
+	if err != nil {
+		if IsNotFound(httpResp) {
+			resp.Diagnostics.AddError("Not Found", "authenticator_setting with the given ID was not found.")
 			return
 		}
-		result := results
-		_ = result // every property read may be skipped (SkipRead/exclude_properties); prevent "declared and not used"
-		item := authenticatorSettingItemModel{}
-		item.ID = types.StringValue("authenticator_setting")
-		item.VerifyKnowledgeSecondWhen2faRequired = types.BoolValue(result.GetVerifyKnowledgeSecondWhen2faRequired())
-		state.Items = append(state.Items, item)
-		state.ID = types.StringValue("okta_authenticator_setting_list")
+		resp.Diagnostics.AddError("Error reading authenticator_setting", utils.APIErrorDetail(err))
+		return
 	}
+	state.ID = types.StringValue("authenticator_setting")
+	_ = result // IDExpr may not reference result; prevent "declared and not used"
+	state.VerifyKnowledgeSecondWhen2faRequired = types.BoolValue(result.GetVerifyKnowledgeSecondWhen2faRequired())
 
 	resp.Diagnostics.Append(resp.State.Set(ctx, &state)...)
 }

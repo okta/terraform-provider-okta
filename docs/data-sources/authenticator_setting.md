@@ -20,14 +20,6 @@ data "okta_authenticator_setting" "example" {}
 ### Read-Only
 
 - `id` (String) Unique identifier of the authenticator_setting.
-- `items` (Block List) List of authenticator_setting items. (see [below for nested schema](#nestedblock--items))
-
-<a id="nestedblock--items"></a>
-### Nested Schema for `items`
-
-Read-Only:
-
-- `id` (String)
 - `verify_knowledge_second_when2fa_required` (Boolean) If true, requires users to verify a possession factor before verifying a knowledge factor when the assurance requires two-factor authentication (2FA).
 
 

@@ -29,6 +29,7 @@ import (
 	okta "github.com/okta/okta-sdk-golang/v9/okta"
 
 	"github.com/okta/terraform-provider-okta/okta/config"
+	"github.com/okta/terraform-provider-okta/okta/utils"
 )
 
 // Ensure interface compliance
@@ -103,7 +104,7 @@ func (r *attackProtectionAuthenticatorSettingsResource) Read(ctx context.Context
 			resp.State.RemoveResource(ctx)
 			return
 		}
-		resp.Diagnostics.AddError("Error reading attack_protection_authenticator_settings", err.Error())
+		resp.Diagnostics.AddError("Error reading attack_protection_authenticator_settings", utils.APIErrorDetail(err))
 		return
 	}
 	// Map API response fields to state (scalar types only; WriteOnly fields are skipped — response type doesn't have them)
@@ -131,7 +132,7 @@ func (r *attackProtectionAuthenticatorSettingsResource) Create(ctx context.Conte
 	createReq = createReq.AuthenticatorSettings(*body)
 	result, _, err := createReq.Execute()
 	if err != nil {
-		resp.Diagnostics.AddError("Error creating attack_protection_authenticator_settings", err.Error())
+		resp.Diagnostics.AddError("Error creating attack_protection_authenticator_settings", utils.APIErrorDetail(err))
 		return
 	}
 
@@ -156,7 +157,7 @@ func (r *attackProtectionAuthenticatorSettingsResource) Update(ctx context.Conte
 
 	client := r.Config.OktaIDaaSClient.OktaSDKClientV9()
 
-	// Build request body from plan — only send changed fields
+	// Build the request body from the plan (unknown values are left out)
 	updateReq := client.AttackProtectionAPI.ReplaceAuthenticatorSettings(ctx)
 	updateBody := okta.NewAttackProtectionAuthenticatorSettingsWithDefaults()
 	if !plan.VerifyKnowledgeSecondWhen2faRequired.IsNull() && !plan.VerifyKnowledgeSecondWhen2faRequired.IsUnknown() {
@@ -165,7 +166,7 @@ func (r *attackProtectionAuthenticatorSettingsResource) Update(ctx context.Conte
 	updateReq = updateReq.AuthenticatorSettings(*updateBody)
 	result, _, err := updateReq.Execute()
 	if err != nil {
-		resp.Diagnostics.AddError("Error updating attack_protection_authenticator_settings", err.Error())
+		resp.Diagnostics.AddError("Error updating attack_protection_authenticator_settings", utils.APIErrorDetail(err))
 		return
 	}
 	// Start from the plan: an attribute the update response does not report (or that is not mapped
@@ -187,9 +188,6 @@ func (r *attackProtectionAuthenticatorSettingsResource) Update(ctx context.Conte
 }
 
 func (r *attackProtectionAuthenticatorSettingsResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
-	if resp.Diagnostics.HasError() {
-		return
-	}
 
 	client := r.Config.OktaIDaaSClient.OktaSDKClientV9()
 	// No DELETE endpoint: restore the setting's defaults (config delete_reset_values).
@@ -198,7 +196,7 @@ func (r *attackProtectionAuthenticatorSettingsResource) Delete(ctx context.Conte
 	resetBody.SetVerifyKnowledgeSecondWhen2faRequired(false)
 	resetReq = resetReq.AuthenticatorSettings(*resetBody)
 	if _, httpResp, err := resetReq.Execute(); err != nil && !IsNotFound(httpResp) {
-		resp.Diagnostics.AddError("Error resetting attack_protection_authenticator_settings to defaults", err.Error())
+		resp.Diagnostics.AddError("Error resetting attack_protection_authenticator_settings to defaults", utils.APIErrorDetail(err))
 		return
 	}
 }
