@@ -20,14 +20,6 @@ data "okta_user_lockout_setting" "example" {}
 ### Read-Only
 
 - `id` (String) Unique identifier of the user_lockout_setting.
-- `items` (Block List) List of user_lockout_setting items. (see [below for nested schema](#nestedblock--items))
-
-<a id="nestedblock--items"></a>
-### Nested Schema for `items`
-
-Read-Only:
-
-- `id` (String)
 - `prevent_brute_force_lockout_from_unknown_devices` (Boolean) Prevents brute-force lockout from unknown devices for the password authenticator.
 
 

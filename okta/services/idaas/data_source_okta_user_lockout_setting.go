@@ -23,6 +23,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/types"
 
 	"github.com/okta/terraform-provider-okta/okta/config"
+	"github.com/okta/terraform-provider-okta/okta/utils"
 )
 
 var (
@@ -35,16 +36,10 @@ type userLockoutSettingDataSource struct {
 	Config *config.Config
 }
 
-// UserLockoutSettingItemModel is one element returned by the list endpoint.
-type userLockoutSettingItemModel struct {
-	ID                                         types.String `tfsdk:"id"`
-	PreventBruteForceLockoutFromUnknownDevices types.Bool   `tfsdk:"prevent_brute_force_lockout_from_unknown_devices"`
-}
-
 // UserLockoutSettingDataSourceModel describes the data source data model.
 type userLockoutSettingDataSourceModel struct {
-	ID    types.String                  `tfsdk:"id"`
-	Items []userLockoutSettingItemModel `tfsdk:"items"`
+	ID                                         types.String `tfsdk:"id"`
+	PreventBruteForceLockoutFromUnknownDevices types.Bool   `tfsdk:"prevent_brute_force_lockout_from_unknown_devices"`
 }
 
 func NewUserLockoutSettingDataSource() datasource.DataSource {
@@ -67,19 +62,9 @@ func (d *userLockoutSettingDataSource) Schema(_ context.Context, _ datasource.Sc
 				MarkdownDescription: "Unique identifier of the user_lockout_setting.",
 				Computed:            true,
 			},
-		},
-		Blocks: map[string]schema.Block{
-			"items": schema.ListNestedBlock{
-				MarkdownDescription: "List of user_lockout_setting items.",
-				NestedObject: schema.NestedBlockObject{
-					Attributes: map[string]schema.Attribute{
-						"id": schema.StringAttribute{Computed: true},
-						"prevent_brute_force_lockout_from_unknown_devices": schema.BoolAttribute{
-							MarkdownDescription: "Prevents brute-force lockout from unknown devices for the password authenticator.",
-							Computed:            true,
-						},
-					},
-				},
+			"prevent_brute_force_lockout_from_unknown_devices": schema.BoolAttribute{
+				MarkdownDescription: "Prevents brute-force lockout from unknown devices for the password authenticator.",
+				Computed:            true,
 			},
 		},
 	}
@@ -94,24 +79,18 @@ func (d *userLockoutSettingDataSource) Read(ctx context.Context, req datasource.
 	}
 
 	client := d.Config.OktaIDaaSClient.OktaSDKClientV9()
-	{
-		results, httpResp, err := client.AttackProtectionAPI.GetUserLockoutSettings(ctx).Execute()
-		if err != nil {
-			if IsNotFound(httpResp) {
-				resp.Diagnostics.AddError("Not Found", "No user_lockout_setting resources were found.")
-				return
-			}
-			resp.Diagnostics.AddError("Error listing user_lockout_setting", err.Error())
+	result, httpResp, err := client.AttackProtectionAPI.GetUserLockoutSettings(ctx).Execute()
+	if err != nil {
+		if IsNotFound(httpResp) {
+			resp.Diagnostics.AddError("Not Found", "user_lockout_setting with the given ID was not found.")
 			return
 		}
-		result := results
-		_ = result // every property read may be skipped (SkipRead/exclude_properties); prevent "declared and not used"
-		item := userLockoutSettingItemModel{}
-		item.ID = types.StringValue("user_lockout_setting")
-		item.PreventBruteForceLockoutFromUnknownDevices = types.BoolValue(result.GetPreventBruteForceLockoutFromUnknownDevices())
-		state.Items = append(state.Items, item)
-		state.ID = types.StringValue("okta_user_lockout_setting_list")
+		resp.Diagnostics.AddError("Error reading user_lockout_setting", utils.APIErrorDetail(err))
+		return
 	}
+	state.ID = types.StringValue("user_lockout_setting")
+	_ = result // IDExpr may not reference result; prevent "declared and not used"
+	state.PreventBruteForceLockoutFromUnknownDevices = types.BoolValue(result.GetPreventBruteForceLockoutFromUnknownDevices())
 
 	resp.Diagnostics.Append(resp.State.Set(ctx, &state)...)
 }
