@@ -355,14 +355,7 @@ func resourcePolicyPasswordDefaultRead(ctx context.Context, d *schema.ResourceDa
 		_ = d.Set("skip_unlock", policy.Settings.Delegation.Options.SkipUnlock)
 	}
 	if pw != nil && pw.Complexity != nil {
-		for _, v := range pw.Complexity.ExcludeAttributes {
-			switch v {
-			case "firstName":
-				_ = d.Set("password_exclude_first_name", true)
-			case "lastName":
-				_ = d.Set("password_exclude_last_name", true)
-			}
-		}
+		setPasswordExcludedAttrs(d, pw.Complexity.ExcludeAttributes)
 	}
 	if pw != nil && pw.Complexity != nil {
 		setPasswordComplexityExtras(d, pw.Complexity)

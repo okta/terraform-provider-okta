@@ -2,6 +2,7 @@ package idaas
 
 import (
 	"context"
+	"slices"
 
 	"github.com/hashicorp/terraform-plugin-sdk/v2/diag"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
@@ -304,14 +305,7 @@ func resourcePolicyPasswordRead(ctx context.Context, d *schema.ResourceData, met
 		_ = d.Set("skip_unlock", policy.Settings.Delegation.Options.SkipUnlock)
 	}
 	if pw != nil && pw.Complexity != nil {
-		for _, v := range pw.Complexity.ExcludeAttributes {
-			switch v {
-			case "firstName":
-				_ = d.Set("password_exclude_first_name", true)
-			case "lastName":
-				_ = d.Set("password_exclude_last_name", true)
-			}
-		}
+		setPasswordExcludedAttrs(d, pw.Complexity.ExcludeAttributes)
 	}
 	if err := syncPolicyFromUpstreamV6(d, policy); err != nil {
 		return diag.Errorf("failed to sync password policy: %v", err)
@@ -456,6 +450,14 @@ func getExcludedAttrs(excludeFirstName, excludeLastName bool) []string {
 		excludedAttrs = append(excludedAttrs, "lastName")
 	}
 	return excludedAttrs
+}
+
+// setPasswordExcludedAttrs sets both exclusion flags from the policy's
+// excludeAttributes, so a flag reads back as false once the attribute is
+// removed in Okta.
+func setPasswordExcludedAttrs(d *schema.ResourceData, excludedAttrs []string) {
+	_ = d.Set("password_exclude_first_name", slices.Contains(excludedAttrs, "firstName"))
+	_ = d.Set("password_exclude_last_name", slices.Contains(excludedAttrs, "lastName"))
 }
 
 // maxConsecutiveRepeatingCharactersKey is the API's JSON key for this setting.
