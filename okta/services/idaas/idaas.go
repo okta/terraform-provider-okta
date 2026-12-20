@@ -184,6 +184,7 @@ func FWProviderResources() []func() resource.Resource {
 		NewBotProtectionResource,
 		NewAppInterclientTrustResource,
 		NewBrandSignOutPageResource,
+		newThemeResource,
 		NewBreachedCredentialProtectionResource,
 		NewAuthenticatorAaguidResource,
 	}
@@ -350,7 +351,6 @@ func ProviderResources() map[string]*schema.Resource {
 		resources.OktaIDaaSProfileMapping:                resourceProfileMapping(),
 		resources.OktaIDaaSResourceSet:                   resourceResourceSet(),
 		resources.OktaIDaaSSecurityNotificationEmails:    resourceSecurityNotificationEmails(),
-		resources.OktaIDaaSTheme:                         resourceTheme(),
 		resources.OktaIDaaSUser:                          resourceUser(),
 		resources.OktaIDaaSUserAdminRoles:                resourceUserAdminRoles(),
 		resources.OktaIDaaSUserBaseSchemaProperty:        resourceUserBaseSchemaProperty(),
