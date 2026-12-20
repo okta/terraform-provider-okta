@@ -7,10 +7,6 @@ type SecurityQuestionUserFactorProfile struct {
 	QuestionText string `json:"questionText,omitempty"`
 }
 
-func NewSecurityQuestionUserFactorProfile() *SecurityQuestionUserFactorProfile {
-	return &SecurityQuestionUserFactorProfile{}
-}
-
 func (a *SecurityQuestionUserFactorProfile) IsUserFactorInstance() bool {
 	return true
 }

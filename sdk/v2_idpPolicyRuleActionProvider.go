@@ -6,10 +6,6 @@ type IdpPolicyRuleActionProvider struct {
 	Type string `json:"type,omitempty"`
 }
 
-func NewIdpPolicyRuleActionProvider() *IdpPolicyRuleActionProvider {
-	return &IdpPolicyRuleActionProvider{}
-}
-
 func (a *IdpPolicyRuleActionProvider) IsPolicyInstance() bool {
 	return true
 }

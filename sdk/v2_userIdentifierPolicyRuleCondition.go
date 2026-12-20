@@ -7,10 +7,6 @@ type UserIdentifierPolicyRuleCondition struct {
 	Type      string                                     `json:"type,omitempty"`
 }
 
-func NewUserIdentifierPolicyRuleCondition() *UserIdentifierPolicyRuleCondition {
-	return &UserIdentifierPolicyRuleCondition{}
-}
-
 func (a *UserIdentifierPolicyRuleCondition) IsPolicyInstance() bool {
 	return true
 }

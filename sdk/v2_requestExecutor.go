@@ -644,11 +644,6 @@ func (re *RequestExecutor) SetHTTPTransport(transport http.RoundTripper) {
 	re.httpClient.Transport = transport
 }
 
-func (re *RequestExecutor) AsBinary() *RequestExecutor {
-	re.binary = true
-	return re
-}
-
 func (re *RequestExecutor) WithAccept(acceptHeader string) *RequestExecutor {
 	re.headerAccept = acceptHeader
 	return re
@@ -656,11 +651,6 @@ func (re *RequestExecutor) WithAccept(acceptHeader string) *RequestExecutor {
 
 func (re *RequestExecutor) WithContentType(contentTypeHeader string) *RequestExecutor {
 	re.headerContentType = contentTypeHeader
-	return re
-}
-
-func (re *RequestExecutor) RefreshNext() *RequestExecutor {
-	re.freshCache = true
 	return re
 }
 

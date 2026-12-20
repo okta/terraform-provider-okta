@@ -9,10 +9,6 @@ type InactivityPolicyRuleCondition struct {
 	Unit      string `json:"unit,omitempty"`
 }
 
-func NewInactivityPolicyRuleCondition() *InactivityPolicyRuleCondition {
-	return &InactivityPolicyRuleCondition{}
-}
-
 func (a *InactivityPolicyRuleCondition) IsPolicyInstance() bool {
 	return true
 }

@@ -18,12 +18,6 @@ type SecurityQuestionUserFactor struct {
 	Profile     *SecurityQuestionUserFactorProfile `json:"profile,omitempty"`
 }
 
-func NewSecurityQuestionUserFactor() *SecurityQuestionUserFactor {
-	return &SecurityQuestionUserFactor{
-		FactorType: "question",
-	}
-}
-
 func (a *SecurityQuestionUserFactor) IsUserFactorInstance() bool {
 	return true
 }

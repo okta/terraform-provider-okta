@@ -122,26 +122,8 @@ func NewClient(ctx context.Context, conf ...ConfigSetter) (context.Context, *Cli
 	return contextReturn, c, nil
 }
 
-func ClientFromContext(ctx context.Context) (*Client, bool) {
-	u, ok := ctx.Value(clientContextKey{}).(*Client)
-	return u, ok
-}
-
 func (c *Client) GetConfig() *config {
 	return c.config
-}
-
-func (c *Client) SetConfig(conf ...ConfigSetter) (err error) {
-	config := c.config
-	for _, confSetter := range conf {
-		confSetter(config)
-	}
-	_, err = validateConfig(config)
-	if err != nil {
-		return
-	}
-	c.config = config
-	return
 }
 
 // GetRequestExecutor returns underlying request executor
@@ -218,10 +200,6 @@ func readConfigFromEnvironment(c config) *config {
 		return &c
 	}
 	return &c
-}
-
-func boolPtr(b bool) *bool {
-	return &b
 }
 
 func Int64Ptr(i int64) *int64 {

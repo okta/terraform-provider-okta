@@ -124,24 +124,3 @@ func (m *UserTypeResource) ListUserTypes(ctx context.Context) ([]*UserType, *Res
 
 	return userType, resp, nil
 }
-
-// Replace an existing User Type
-func (m *UserTypeResource) ReplaceUserType(ctx context.Context, typeId string, body UserType) (*UserType, *Response, error) {
-	url := fmt.Sprintf("/api/v1/meta/types/user/%v", typeId)
-
-	rq := m.client.CloneRequestExecutor()
-
-	req, err := rq.WithAccept("application/json").WithContentType("application/json").NewRequest("PUT", url, body)
-	if err != nil {
-		return nil, nil, err
-	}
-
-	var userType *UserType
-
-	resp, err := rq.Do(ctx, req, &userType)
-	if err != nil {
-		return nil, resp, err
-	}
-
-	return userType, resp, nil
-}

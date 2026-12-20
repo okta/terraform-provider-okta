@@ -7,10 +7,6 @@ type PasswordPolicyPasswordSettings struct {
 	Lockout    *PasswordPolicyPasswordSettingsLockout    `json:"lockout,omitempty"`
 }
 
-func NewPasswordPolicyPasswordSettings() *PasswordPolicyPasswordSettings {
-	return &PasswordPolicyPasswordSettings{}
-}
-
 func (a *PasswordPolicyPasswordSettings) IsPolicyInstance() bool {
 	return true
 }

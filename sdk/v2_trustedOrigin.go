@@ -24,26 +24,6 @@ type TrustedOrigin struct {
 	Status        string      `json:"status,omitempty"`
 }
 
-func (m *TrustedOriginResource) CreateOrigin(ctx context.Context, body TrustedOrigin) (*TrustedOrigin, *Response, error) {
-	url := "/api/v1/trustedOrigins"
-
-	rq := m.client.CloneRequestExecutor()
-
-	req, err := rq.WithAccept("application/json").WithContentType("application/json").NewRequest("POST", url, body)
-	if err != nil {
-		return nil, nil, err
-	}
-
-	var trustedOrigin *TrustedOrigin
-
-	resp, err := rq.Do(ctx, req, &trustedOrigin)
-	if err != nil {
-		return nil, resp, err
-	}
-
-	return trustedOrigin, resp, nil
-}
-
 func (m *TrustedOriginResource) GetOrigin(ctx context.Context, trustedOriginId string) (*TrustedOrigin, *Response, error) {
 	url := fmt.Sprintf("/api/v1/trustedOrigins/%v", trustedOriginId)
 
@@ -64,44 +44,6 @@ func (m *TrustedOriginResource) GetOrigin(ctx context.Context, trustedOriginId s
 	return trustedOrigin, resp, nil
 }
 
-func (m *TrustedOriginResource) UpdateOrigin(ctx context.Context, trustedOriginId string, body TrustedOrigin) (*TrustedOrigin, *Response, error) {
-	url := fmt.Sprintf("/api/v1/trustedOrigins/%v", trustedOriginId)
-
-	rq := m.client.CloneRequestExecutor()
-
-	req, err := rq.WithAccept("application/json").WithContentType("application/json").NewRequest("PUT", url, body)
-	if err != nil {
-		return nil, nil, err
-	}
-
-	var trustedOrigin *TrustedOrigin
-
-	resp, err := rq.Do(ctx, req, &trustedOrigin)
-	if err != nil {
-		return nil, resp, err
-	}
-
-	return trustedOrigin, resp, nil
-}
-
-func (m *TrustedOriginResource) DeleteOrigin(ctx context.Context, trustedOriginId string) (*Response, error) {
-	url := fmt.Sprintf("/api/v1/trustedOrigins/%v", trustedOriginId)
-
-	rq := m.client.CloneRequestExecutor()
-
-	req, err := rq.WithAccept("application/json").WithContentType("application/json").NewRequest("DELETE", url, nil)
-	if err != nil {
-		return nil, err
-	}
-
-	resp, err := m.client.requestExecutor.Do(ctx, req, nil)
-	if err != nil {
-		return resp, err
-	}
-
-	return resp, nil
-}
-
 func (m *TrustedOriginResource) ListOrigins(ctx context.Context, qp *query.Params) ([]*TrustedOrigin, *Response, error) {
 	url := "/api/v1/trustedOrigins"
 	if qp != nil {
@@ -116,46 +58,6 @@ func (m *TrustedOriginResource) ListOrigins(ctx context.Context, qp *query.Param
 	}
 
 	var trustedOrigin []*TrustedOrigin
-
-	resp, err := rq.Do(ctx, req, &trustedOrigin)
-	if err != nil {
-		return nil, resp, err
-	}
-
-	return trustedOrigin, resp, nil
-}
-
-func (m *TrustedOriginResource) ActivateOrigin(ctx context.Context, trustedOriginId string) (*TrustedOrigin, *Response, error) {
-	url := fmt.Sprintf("/api/v1/trustedOrigins/%v/lifecycle/activate", trustedOriginId)
-
-	rq := m.client.CloneRequestExecutor()
-
-	req, err := rq.WithAccept("application/json").WithContentType("application/json").NewRequest("POST", url, nil)
-	if err != nil {
-		return nil, nil, err
-	}
-
-	var trustedOrigin *TrustedOrigin
-
-	resp, err := rq.Do(ctx, req, &trustedOrigin)
-	if err != nil {
-		return nil, resp, err
-	}
-
-	return trustedOrigin, resp, nil
-}
-
-func (m *TrustedOriginResource) DeactivateOrigin(ctx context.Context, trustedOriginId string) (*TrustedOrigin, *Response, error) {
-	url := fmt.Sprintf("/api/v1/trustedOrigins/%v/lifecycle/deactivate", trustedOriginId)
-
-	rq := m.client.CloneRequestExecutor()
-
-	req, err := rq.WithAccept("application/json").WithContentType("application/json").NewRequest("POST", url, nil)
-	if err != nil {
-		return nil, nil, err
-	}
-
-	var trustedOrigin *TrustedOrigin
 
 	resp, err := rq.Do(ctx, req, &trustedOrigin)
 	if err != nil {

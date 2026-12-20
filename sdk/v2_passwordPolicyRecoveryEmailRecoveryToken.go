@@ -8,13 +8,6 @@ type PasswordPolicyRecoveryEmailRecoveryToken struct {
 	TokenLifetimeMinutesPtr *int64 `json:"tokenLifetimeMinutes"`
 }
 
-func NewPasswordPolicyRecoveryEmailRecoveryToken() *PasswordPolicyRecoveryEmailRecoveryToken {
-	return &PasswordPolicyRecoveryEmailRecoveryToken{
-		TokenLifetimeMinutes:    10080,
-		TokenLifetimeMinutesPtr: Int64Ptr(10080),
-	}
-}
-
 func (a *PasswordPolicyRecoveryEmailRecoveryToken) IsPolicyInstance() bool {
 	return true
 }

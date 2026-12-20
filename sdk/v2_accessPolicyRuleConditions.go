@@ -28,10 +28,6 @@ type AccessPolicyRuleConditions struct {
 	Office365Client       *Office365ClientCondition                      `json:"office365Client,omitempty"`
 }
 
-func NewAccessPolicyRuleConditions() *AccessPolicyRuleConditions {
-	return &AccessPolicyRuleConditions{}
-}
-
 func (a *AccessPolicyRuleConditions) IsPolicyInstance() bool {
 	return true
 }

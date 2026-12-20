@@ -6,10 +6,6 @@ type BeforeScheduledActionPolicyRuleCondition struct {
 	LifecycleAction *ScheduledUserLifecycleAction `json:"lifecycleAction,omitempty"`
 }
 
-func NewBeforeScheduledActionPolicyRuleCondition() *BeforeScheduledActionPolicyRuleCondition {
-	return &BeforeScheduledActionPolicyRuleCondition{}
-}
-
 func (a *BeforeScheduledActionPolicyRuleCondition) IsPolicyInstance() bool {
 	return true
 }
