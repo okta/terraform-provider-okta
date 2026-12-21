@@ -1,0 +1,333 @@
+---
+version: 2
+interactions:
+    - id: 0
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/api-tokens
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"id":"00T1ivjx1kFFJcpOr1d7","name":"Aditya-token-1","userId":"00utivnuu1aaKzqqO1d7","clientName":"Okta API","tokenWindow":"P30D","network":{"connection":"ANYWHERE"},"expiresAt":"2027-01-15T10:48:13.000Z","created":"2026-01-06T09:31:55.000Z","lastUpdated":"2026-12-16T10:48:13.000Z","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/api-tokens/00T1ivjx1kFFJcpOr1d7","hints":{"allow":["GET","DELETE"]}},"user":{"href":"https://oie-00.dne-okta.com/api/v1/users/00utivnuu1aaKzqqO1d7","hints":{"allow":["GET"]}}}},{"id":"00T1zgnu9raOFtFaa1d7","name":"Dhiwakar_TF_Token","userId":"00utivnuu1aaKzqqO1d7","clientName":"Okta API","tokenWindow":"P30D","network":{"connection":"ANYWHERE"},"expiresAt":"2027-01-15T07:08:45.000Z","created":"2026-12-15T08:24:51.000Z","lastUpdated":"2026-12-16T07:08:45.000Z","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/api-tokens/00T1zgnu9raOFtFaa1d7","hints":{"allow":["GET","DELETE"]}},"user":{"href":"https://oie-00.dne-okta.com/api/v1/users/00utivnuu1aaKzqqO1d7","hints":{"allow":["GET"]}}}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Wed, 16 Dec 2026 10:48:54 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.129511583s
+    - id: 1
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/api-tokens/00T1ivjx1kFFJcpOr1d7
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"id":"00T1ivjx1kFFJcpOr1d7","name":"Aditya-token-1","userId":"00utivnuu1aaKzqqO1d7","clientName":"Okta API","tokenWindow":"P30D","network":{"connection":"ANYWHERE"},"expiresAt":"2027-01-15T10:48:13.000Z","created":"2026-01-06T09:31:55.000Z","lastUpdated":"2026-12-16T10:48:13.000Z","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/api-tokens/00T1ivjx1kFFJcpOr1d7","hints":{"allow":["GET","DELETE"]}},"user":{"href":"https://oie-00.dne-okta.com/api/v1/users/00utivnuu1aaKzqqO1d7","hints":{"allow":["GET"]}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Wed, 16 Dec 2026 10:48:55 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 803.57225ms
+    - id: 2
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/api-tokens
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"id":"00T1ivjx1kFFJcpOr1d7","name":"Aditya-token-1","userId":"00utivnuu1aaKzqqO1d7","clientName":"Okta API","tokenWindow":"P30D","network":{"connection":"ANYWHERE"},"expiresAt":"2027-01-15T10:48:13.000Z","created":"2026-01-06T09:31:55.000Z","lastUpdated":"2026-12-16T10:48:13.000Z","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/api-tokens/00T1ivjx1kFFJcpOr1d7","hints":{"allow":["GET","DELETE"]}},"user":{"href":"https://oie-00.dne-okta.com/api/v1/users/00utivnuu1aaKzqqO1d7","hints":{"allow":["GET"]}}}},{"id":"00T1zgnu9raOFtFaa1d7","name":"Dhiwakar_TF_Token","userId":"00utivnuu1aaKzqqO1d7","clientName":"Okta API","tokenWindow":"P30D","network":{"connection":"ANYWHERE"},"expiresAt":"2027-01-15T07:08:45.000Z","created":"2026-12-15T08:24:51.000Z","lastUpdated":"2026-12-16T07:08:45.000Z","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/api-tokens/00T1zgnu9raOFtFaa1d7","hints":{"allow":["GET","DELETE"]}},"user":{"href":"https://oie-00.dne-okta.com/api/v1/users/00utivnuu1aaKzqqO1d7","hints":{"allow":["GET"]}}}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Wed, 16 Dec 2026 10:48:56 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.056473916s
+    - id: 3
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/api-tokens/00T1ivjx1kFFJcpOr1d7
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"id":"00T1ivjx1kFFJcpOr1d7","name":"Aditya-token-1","userId":"00utivnuu1aaKzqqO1d7","clientName":"Okta API","tokenWindow":"P30D","network":{"connection":"ANYWHERE"},"expiresAt":"2027-01-15T10:48:13.000Z","created":"2026-01-06T09:31:55.000Z","lastUpdated":"2026-12-16T10:48:13.000Z","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/api-tokens/00T1ivjx1kFFJcpOr1d7","hints":{"allow":["GET","DELETE"]}},"user":{"href":"https://oie-00.dne-okta.com/api/v1/users/00utivnuu1aaKzqqO1d7","hints":{"allow":["GET"]}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Wed, 16 Dec 2026 10:48:57 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 883.859459ms
+    - id: 4
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/api-tokens
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"id":"00T1ivjx1kFFJcpOr1d7","name":"Aditya-token-1","userId":"00utivnuu1aaKzqqO1d7","clientName":"Okta API","tokenWindow":"P30D","network":{"connection":"ANYWHERE"},"expiresAt":"2027-01-15T10:48:13.000Z","created":"2026-01-06T09:31:55.000Z","lastUpdated":"2026-12-16T10:48:13.000Z","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/api-tokens/00T1ivjx1kFFJcpOr1d7","hints":{"allow":["GET","DELETE"]}},"user":{"href":"https://oie-00.dne-okta.com/api/v1/users/00utivnuu1aaKzqqO1d7","hints":{"allow":["GET"]}}}},{"id":"00T1zgnu9raOFtFaa1d7","name":"Dhiwakar_TF_Token","userId":"00utivnuu1aaKzqqO1d7","clientName":"Okta API","tokenWindow":"P30D","network":{"connection":"ANYWHERE"},"expiresAt":"2027-01-15T07:08:45.000Z","created":"2026-12-15T08:24:51.000Z","lastUpdated":"2026-12-16T07:08:45.000Z","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/api-tokens/00T1zgnu9raOFtFaa1d7","hints":{"allow":["GET","DELETE"]}},"user":{"href":"https://oie-00.dne-okta.com/api/v1/users/00utivnuu1aaKzqqO1d7","hints":{"allow":["GET"]}}}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Wed, 16 Dec 2026 10:48:58 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.058890584s
+    - id: 5
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/api-tokens/00T1ivjx1kFFJcpOr1d7
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"id":"00T1ivjx1kFFJcpOr1d7","name":"Aditya-token-1","userId":"00utivnuu1aaKzqqO1d7","clientName":"Okta API","tokenWindow":"P30D","network":{"connection":"ANYWHERE"},"expiresAt":"2027-01-15T10:48:13.000Z","created":"2026-01-06T09:31:55.000Z","lastUpdated":"2026-12-16T10:48:13.000Z","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/api-tokens/00T1ivjx1kFFJcpOr1d7","hints":{"allow":["GET","DELETE"]}},"user":{"href":"https://oie-00.dne-okta.com/api/v1/users/00utivnuu1aaKzqqO1d7","hints":{"allow":["GET"]}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Wed, 16 Dec 2026 10:48:59 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 882.007583ms
+    - id: 6
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/api-tokens
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"id":"00T1ivjx1kFFJcpOr1d7","name":"Aditya-token-1","userId":"00utivnuu1aaKzqqO1d7","clientName":"Okta API","tokenWindow":"P30D","network":{"connection":"ANYWHERE"},"expiresAt":"2027-01-15T10:48:13.000Z","created":"2026-01-06T09:31:55.000Z","lastUpdated":"2026-12-16T10:48:13.000Z","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/api-tokens/00T1ivjx1kFFJcpOr1d7","hints":{"allow":["GET","DELETE"]}},"user":{"href":"https://oie-00.dne-okta.com/api/v1/users/00utivnuu1aaKzqqO1d7","hints":{"allow":["GET"]}}}},{"id":"00T1zgnu9raOFtFaa1d7","name":"Dhiwakar_TF_Token","userId":"00utivnuu1aaKzqqO1d7","clientName":"Okta API","tokenWindow":"P30D","network":{"connection":"ANYWHERE"},"expiresAt":"2027-01-15T07:08:45.000Z","created":"2026-12-15T08:24:51.000Z","lastUpdated":"2026-12-16T07:08:45.000Z","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/api-tokens/00T1zgnu9raOFtFaa1d7","hints":{"allow":["GET","DELETE"]}},"user":{"href":"https://oie-00.dne-okta.com/api/v1/users/00utivnuu1aaKzqqO1d7","hints":{"allow":["GET"]}}}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Wed, 16 Dec 2026 10:49:00 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.050926833s
+    - id: 7
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/api-tokens/00T1ivjx1kFFJcpOr1d7
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"id":"00T1ivjx1kFFJcpOr1d7","name":"Aditya-token-1","userId":"00utivnuu1aaKzqqO1d7","clientName":"Okta API","tokenWindow":"P30D","network":{"connection":"ANYWHERE"},"expiresAt":"2027-01-15T10:48:13.000Z","created":"2026-01-06T09:31:55.000Z","lastUpdated":"2026-12-16T10:48:13.000Z","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/api-tokens/00T1ivjx1kFFJcpOr1d7","hints":{"allow":["GET","DELETE"]}},"user":{"href":"https://oie-00.dne-okta.com/api/v1/users/00utivnuu1aaKzqqO1d7","hints":{"allow":["GET"]}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Wed, 16 Dec 2026 10:49:01 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.0739755s
+    - id: 8
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/api-tokens
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"id":"00T1ivjx1kFFJcpOr1d7","name":"Aditya-token-1","userId":"00utivnuu1aaKzqqO1d7","clientName":"Okta API","tokenWindow":"P30D","network":{"connection":"ANYWHERE"},"expiresAt":"2027-01-15T10:48:13.000Z","created":"2026-01-06T09:31:55.000Z","lastUpdated":"2026-12-16T10:48:13.000Z","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/api-tokens/00T1ivjx1kFFJcpOr1d7","hints":{"allow":["GET","DELETE"]}},"user":{"href":"https://oie-00.dne-okta.com/api/v1/users/00utivnuu1aaKzqqO1d7","hints":{"allow":["GET"]}}}},{"id":"00T1zgnu9raOFtFaa1d7","name":"Dhiwakar_TF_Token","userId":"00utivnuu1aaKzqqO1d7","clientName":"Okta API","tokenWindow":"P30D","network":{"connection":"ANYWHERE"},"expiresAt":"2027-01-15T07:08:45.000Z","created":"2026-12-15T08:24:51.000Z","lastUpdated":"2026-12-16T07:08:45.000Z","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/api-tokens/00T1zgnu9raOFtFaa1d7","hints":{"allow":["GET","DELETE"]}},"user":{"href":"https://oie-00.dne-okta.com/api/v1/users/00utivnuu1aaKzqqO1d7","hints":{"allow":["GET"]}}}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Wed, 16 Dec 2026 10:49:02 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 799.523125ms
+    - id: 9
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/api-tokens/00T1ivjx1kFFJcpOr1d7
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"id":"00T1ivjx1kFFJcpOr1d7","name":"Aditya-token-1","userId":"00utivnuu1aaKzqqO1d7","clientName":"Okta API","tokenWindow":"P30D","network":{"connection":"ANYWHERE"},"expiresAt":"2027-01-15T10:48:13.000Z","created":"2026-01-06T09:31:55.000Z","lastUpdated":"2026-12-16T10:48:13.000Z","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/api-tokens/00T1ivjx1kFFJcpOr1d7","hints":{"allow":["GET","DELETE"]}},"user":{"href":"https://oie-00.dne-okta.com/api/v1/users/00utivnuu1aaKzqqO1d7","hints":{"allow":["GET"]}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Wed, 16 Dec 2026 10:49:03 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 865.722916ms
