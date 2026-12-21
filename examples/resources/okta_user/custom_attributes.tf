@@ -1,12 +1,12 @@
 resource "okta_user_schema_property" "test" {
-  index  = "customAttribute123"
+  index  = "customAttribute123_replace_with_uuid"
   title  = "terraform acceptance test"
   type   = "string"
   master = "PROFILE_MASTER"
 }
 
 resource "okta_user_schema_property" "test_array" {
-  index      = "array123"
+  index      = "array123_replace_with_uuid"
   title      = "terraform acceptance test"
   type       = "array"
   array_type = "string"
@@ -15,7 +15,7 @@ resource "okta_user_schema_property" "test_array" {
 }
 
 resource "okta_user_schema_property" "test_number" {
-  index      = "number123"
+  index      = "number123_replace_with_uuid"
   title      = "terraform acceptance test"
   type       = "number"
   master     = "PROFILE_MASTER"
@@ -30,7 +30,7 @@ resource "okta_user" "test" {
 
   custom_profile_attributes = <<JSON
   {
-    "customAttribute123": "testing-custom-attribute"
+    "customAttribute123_replace_with_uuid": "testing-custom-attribute"
   }
 JSON
 
