@@ -12,10 +12,6 @@ type PasswordPolicyPasswordSettingsLockout struct {
 	UserLockoutNotificationChannels []string `json:"userLockoutNotificationChannels,omitempty"`
 }
 
-func NewPasswordPolicyPasswordSettingsLockout() *PasswordPolicyPasswordSettingsLockout {
-	return &PasswordPolicyPasswordSettingsLockout{}
-}
-
 func (a *PasswordPolicyPasswordSettingsLockout) IsPolicyInstance() bool {
 	return true
 }

@@ -10,10 +10,6 @@ type PasswordPolicyRuleActions struct {
 	Signon                   *OktaSignOnPolicyRuleSignonActions `json:"signon,omitempty"`
 }
 
-func NewPasswordPolicyRuleActions() *PasswordPolicyRuleActions {
-	return &PasswordPolicyRuleActions{}
-}
-
 func (a *PasswordPolicyRuleActions) IsPolicyInstance() bool {
 	return true
 }

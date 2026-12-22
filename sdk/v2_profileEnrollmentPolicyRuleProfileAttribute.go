@@ -7,10 +7,6 @@ type ProfileEnrollmentPolicyRuleProfileAttribute struct {
 	Required *bool  `json:"required,omitempty"`
 }
 
-func NewProfileEnrollmentPolicyRuleProfileAttribute() *ProfileEnrollmentPolicyRuleProfileAttribute {
-	return &ProfileEnrollmentPolicyRuleProfileAttribute{}
-}
-
 func (a *ProfileEnrollmentPolicyRuleProfileAttribute) IsPolicyInstance() bool {
 	return true
 }

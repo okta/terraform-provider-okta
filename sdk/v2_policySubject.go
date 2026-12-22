@@ -9,10 +9,6 @@ type PolicySubject struct {
 	UserNameTemplate *PolicyUserNameTemplate `json:"userNameTemplate,omitempty"`
 }
 
-func NewPolicySubject() *PolicySubject {
-	return &PolicySubject{}
-}
-
 func (a *PolicySubject) IsPolicyInstance() bool {
 	return true
 }

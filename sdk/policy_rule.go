@@ -8,20 +8,12 @@ import (
 	"time"
 )
 
-func PasswordPolicyRule() SdkPolicyRule {
-	return SdkPolicyRule{Type: PasswordPolicyType}
-}
-
 func SignOnPolicyRule() SdkPolicyRule {
 	return SdkPolicyRule{Type: SignOnPolicyRuleType}
 }
 
 func MfaPolicyRule() SdkPolicyRule {
 	return SdkPolicyRule{Type: MfaPolicyType}
-}
-
-func ProfileEnrollmentPolicyRule() SdkPolicyRule {
-	return SdkPolicyRule{Type: ProfileEnrollmentPolicyType}
 }
 
 type SdkPolicyRule struct {

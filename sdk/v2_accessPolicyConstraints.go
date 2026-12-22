@@ -59,10 +59,6 @@ func (a AccessPolicyConstraints) MarshalJSON() ([]byte, error) {
 	return json.Marshal(merged)
 }
 
-func NewAccessPolicyConstraints() *AccessPolicyConstraints {
-	return &AccessPolicyConstraints{}
-}
-
 func (a *AccessPolicyConstraints) IsPolicyInstance() bool {
 	return true
 }

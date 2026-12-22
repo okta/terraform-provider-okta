@@ -19,23 +19,6 @@ type PasswordPolicyPasswordSettingsComplexity struct {
 	MinUpperCasePtr   *int64              `json:"minUpperCase"`
 }
 
-func NewPasswordPolicyPasswordSettingsComplexity() *PasswordPolicyPasswordSettingsComplexity {
-	return &PasswordPolicyPasswordSettingsComplexity{
-		ExcludeAttributes: []string{},
-		ExcludeUsername:   boolPtr(true),
-		MinLength:         8,
-		MinLengthPtr:      Int64Ptr(8),
-		MinLowerCase:      1,
-		MinLowerCasePtr:   Int64Ptr(1),
-		MinNumber:         1,
-		MinNumberPtr:      Int64Ptr(1),
-		MinSymbol:         1,
-		MinSymbolPtr:      Int64Ptr(1),
-		MinUpperCase:      1,
-		MinUpperCasePtr:   Int64Ptr(1),
-	}
-}
-
 func (a *PasswordPolicyPasswordSettingsComplexity) IsPolicyInstance() bool {
 	return true
 }

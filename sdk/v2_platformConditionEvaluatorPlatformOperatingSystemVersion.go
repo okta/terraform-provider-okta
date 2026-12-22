@@ -6,10 +6,6 @@ type PlatformConditionEvaluatorPlatformOperatingSystemVersion struct {
 	Value     string `json:"value,omitempty"`
 }
 
-func NewPlatformConditionEvaluatorPlatformOperatingSystemVersion() *PlatformConditionEvaluatorPlatformOperatingSystemVersion {
-	return &PlatformConditionEvaluatorPlatformOperatingSystemVersion{}
-}
-
 func (a *PlatformConditionEvaluatorPlatformOperatingSystemVersion) IsPolicyInstance() bool {
 	return true
 }

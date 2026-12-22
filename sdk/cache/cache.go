@@ -2,7 +2,6 @@
 package cache
 
 import (
-	"io"
 	"net/http"
 )
 
@@ -19,11 +18,4 @@ type Cache interface {
 func CreateCacheKey(req *http.Request) string {
 	s := req.URL.Scheme + "://" + req.URL.Host + req.URL.RequestURI()
 	return s
-}
-
-func CopyResponse(resp *http.Response) *http.Response {
-	c := *resp
-	c.Body = io.NopCloser(resp.Body)
-
-	return &c
 }

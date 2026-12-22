@@ -32,10 +32,6 @@ type Policy struct {
 	Type        string                `json:"type,omitempty"`
 }
 
-func NewPolicy() *Policy {
-	return &Policy{}
-}
-
 func (a *Policy) IsPolicyInstance() bool {
 	return true
 }
@@ -55,27 +51,6 @@ func (m *PolicyResource) GetPolicy(ctx context.Context, policyId string, policyI
 	}
 
 	policy := policyInstance
-
-	resp, err := rq.Do(ctx, req, &policy)
-	if err != nil {
-		return nil, resp, err
-	}
-
-	return policy, resp, nil
-}
-
-// Updates a policy.
-func (m *PolicyResource) UpdatePolicy(ctx context.Context, policyId string, body Policies) (Policies, *Response, error) {
-	url := fmt.Sprintf("/api/v1/policies/%v", policyId)
-
-	rq := m.client.CloneRequestExecutor()
-
-	req, err := rq.WithAccept("application/json").WithContentType("application/json").NewRequest("PUT", url, body)
-	if err != nil {
-		return nil, nil, err
-	}
-
-	policy := body
 
 	resp, err := rq.Do(ctx, req, &policy)
 	if err != nil {
@@ -130,30 +105,6 @@ func (m *PolicyResource) ListPolicies(ctx context.Context, qp *query.Params) ([]
 		policies[i] = &policy[i]
 	}
 	return policies, resp, nil
-}
-
-// Creates a policy.
-func (m *PolicyResource) CreatePolicy(ctx context.Context, body Policies, qp *query.Params) (Policies, *Response, error) {
-	url := "/api/v1/policies"
-	if qp != nil {
-		url = url + qp.String()
-	}
-
-	rq := m.client.CloneRequestExecutor()
-
-	req, err := rq.WithAccept("application/json").WithContentType("application/json").NewRequest("POST", url, body)
-	if err != nil {
-		return nil, nil, err
-	}
-
-	policy := body
-
-	resp, err := rq.Do(ctx, req, &policy)
-	if err != nil {
-		return nil, resp, err
-	}
-
-	return policy, resp, nil
 }
 
 // Activates a policy.
@@ -215,27 +166,6 @@ func (m *PolicyResource) ListPolicyRules(ctx context.Context, policyId string) (
 	return policyRule, resp, nil
 }
 
-// Creates a policy rule.
-func (m *PolicyResource) CreatePolicyRule(ctx context.Context, policyId string, body SdkPolicyRule) (*SdkPolicyRule, *Response, error) {
-	url := fmt.Sprintf("/api/v1/policies/%v/rules", policyId)
-
-	rq := m.client.CloneRequestExecutor()
-
-	req, err := rq.WithAccept("application/json").WithContentType("application/json").NewRequest("POST", url, body)
-	if err != nil {
-		return nil, nil, err
-	}
-
-	var policyRule *SdkPolicyRule
-
-	resp, err := rq.Do(ctx, req, &policyRule)
-	if err != nil {
-		return nil, resp, err
-	}
-
-	return policyRule, resp, nil
-}
-
 // Removes a policy rule.
 func (m *PolicyResource) DeletePolicyRule(ctx context.Context, policyId, ruleId string) (*Response, error) {
 	url := fmt.Sprintf("/api/v1/policies/%v/rules/%v", policyId, ruleId)
@@ -253,48 +183,6 @@ func (m *PolicyResource) DeletePolicyRule(ctx context.Context, policyId, ruleId 
 	}
 
 	return resp, nil
-}
-
-// Gets a policy rule.
-func (m *PolicyResource) GetPolicyRule(ctx context.Context, policyId, ruleId string) (*SdkPolicyRule, *Response, error) {
-	url := fmt.Sprintf("/api/v1/policies/%v/rules/%v", policyId, ruleId)
-
-	rq := m.client.CloneRequestExecutor()
-
-	req, err := rq.WithAccept("application/json").WithContentType("application/json").NewRequest("GET", url, nil)
-	if err != nil {
-		return nil, nil, err
-	}
-
-	var policyRule *SdkPolicyRule
-
-	resp, err := rq.Do(ctx, req, &policyRule)
-	if err != nil {
-		return nil, resp, err
-	}
-
-	return policyRule, resp, nil
-}
-
-// Updates a policy rule.
-func (m *PolicyResource) UpdatePolicyRule(ctx context.Context, policyId, ruleId string, body SdkPolicyRule) (*SdkPolicyRule, *Response, error) {
-	url := fmt.Sprintf("/api/v1/policies/%v/rules/%v", policyId, ruleId)
-
-	rq := m.client.CloneRequestExecutor()
-
-	req, err := rq.WithAccept("application/json").WithContentType("application/json").NewRequest("PUT", url, body)
-	if err != nil {
-		return nil, nil, err
-	}
-
-	var policyRule *SdkPolicyRule
-
-	resp, err := rq.Do(ctx, req, &policyRule)
-	if err != nil {
-		return nil, resp, err
-	}
-
-	return policyRule, resp, nil
 }
 
 // Activates a policy rule.

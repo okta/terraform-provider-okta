@@ -59,12 +59,6 @@ func WithCache(cache bool) ConfigSetter {
 	}
 }
 
-func WithCacheManager(cacheManager cache.Cache) ConfigSetter {
-	return func(c *config) {
-		c.CacheManager = cacheManager
-	}
-}
-
 func WithCacheTtl(i int32) ConfigSetter {
 	return func(c *config) {
 		c.Okta.Client.Cache.DefaultTtl = i
@@ -83,30 +77,6 @@ func WithConnectionTimeout(i int64) ConfigSetter {
 	}
 }
 
-func WithProxyPort(i int32) ConfigSetter {
-	return func(c *config) {
-		c.Okta.Client.Proxy.Port = i
-	}
-}
-
-func WithProxyHost(host string) ConfigSetter {
-	return func(c *config) {
-		c.Okta.Client.Proxy.Host = host
-	}
-}
-
-func WithProxyUsername(username string) ConfigSetter {
-	return func(c *config) {
-		c.Okta.Client.Proxy.Username = username
-	}
-}
-
-func WithProxyPassword(pass string) ConfigSetter {
-	return func(c *config) {
-		c.Okta.Client.Proxy.Password = pass
-	}
-}
-
 func WithOrgUrl(url string) ConfigSetter {
 	return func(c *config) {
 		c.Okta.Client.OrgUrl = url
@@ -122,13 +92,6 @@ func WithToken(token string) ConfigSetter {
 func WithUserAgentExtra(userAgent string) ConfigSetter {
 	return func(c *config) {
 		c.UserAgentExtra = userAgent
-	}
-}
-
-// Deprecated: please use WithHttpClientPtr method
-func WithHttpClient(httpClient http.Client) ConfigSetter {
-	return func(c *config) {
-		c.HttpClient = &httpClient
 	}
 }
 
@@ -174,12 +137,6 @@ func WithClientId(clientId string) ConfigSetter {
 	}
 }
 
-func WithClientAssertion(clientAssertion string) ConfigSetter {
-	return func(c *config) {
-		c.Okta.Client.ClientAssertion = clientAssertion
-	}
-}
-
 func WithScopes(scopes []string) ConfigSetter {
 	return func(c *config) {
 		c.Okta.Client.Scopes = scopes
@@ -204,12 +161,6 @@ func WithPrivateKey(privateKey string) ConfigSetter {
 func WithPrivateKeyId(privateKeyId string) ConfigSetter {
 	return func(c *config) {
 		c.Okta.Client.PrivateKeyId = privateKeyId
-	}
-}
-
-func WithPrivateKeySigner(signer jose.Signer) ConfigSetter {
-	return func(c *config) {
-		c.PrivateKeySigner = signer
 	}
 }
 

@@ -8,10 +8,6 @@ type DevicePolicyRuleCondition struct {
 	TrustLevel string                             `json:"trustLevel,omitempty"`
 }
 
-func NewDevicePolicyRuleCondition() *DevicePolicyRuleCondition {
-	return &DevicePolicyRuleCondition{}
-}
-
 func (a *DevicePolicyRuleCondition) IsPolicyInstance() bool {
 	return true
 }
