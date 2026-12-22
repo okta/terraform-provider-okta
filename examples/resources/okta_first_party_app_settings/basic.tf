@@ -1,5 +1,4 @@
 resource "okta_first_party_app_settings" "test" {
   app_name                     = "admin-console"
-  session_idle_timeout_minutes = 30
-  session_max_lifetime_minutes = 720
+  session_idle_timeout_minutes = 45
 }

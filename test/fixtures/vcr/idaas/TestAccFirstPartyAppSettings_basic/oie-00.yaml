@@ -6,45 +6,6 @@ interactions:
         proto: HTTP/1.1
         proto_major: 1
         proto_minor: 1
-        content_length: 65
-        host: oie-00.dne-okta.com
-        body: |
-            {"sessionIdleTimeoutMinutes":30,"sessionMaxLifetimeMinutes":720}
-        headers:
-            Accept:
-                - application/json
-            Authorization:
-                - SSWS REDACTED
-            Content-Type:
-                - application/json
-        url: https://oie-00.dne-okta.com/api/v1/first-party-app-settings/admin-console
-        method: PUT
-      response:
-        proto: HTTP/2.0
-        proto_major: 2
-        proto_minor: 0
-        content_length: -1
-        uncompressed: true
-        body: '{"sessionIdleTimeoutMinutes":30,"sessionMaxLifetimeMinutes":720}'
-        headers:
-            Accept-Ch:
-                - Sec-CH-UA-Platform-Version
-            Content-Type:
-                - application/json
-            Date:
-                - Fri, 18 Dec 2026 06:34:43 GMT
-            Referrer-Policy:
-                - strict-origin-when-cross-origin
-            Report-To:
-                - '{"group":"csp","max_age":31536000,"endpoints":[{"url":"https://oktacsp.report-uri.com/a/t/g"}],"include_subdomains":true}'
-        status: 200 OK
-        code: 200
-        duration: 839.535792ms
-    - id: 1
-      request:
-        proto: HTTP/1.1
-        proto_major: 1
-        proto_minor: 1
         content_length: 0
         host: oie-00.dne-okta.com
         headers:
@@ -60,19 +21,58 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"sessionIdleTimeoutMinutes":30,"sessionMaxLifetimeMinutes":720}'
+        body: '{"sessionIdleTimeoutMinutes":30,"sessionMaxLifetimeMinutes":1440}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Fri, 18 Dec 2026 06:34:44 GMT
+                - Tue, 22 Dec 2026 05:29:42 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 830.822625ms
+        duration: 926.502333ms
+    - id: 1
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 66
+        host: oie-00.dne-okta.com
+        body: |
+            {"sessionIdleTimeoutMinutes":45,"sessionMaxLifetimeMinutes":1440}
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+            Content-Type:
+                - application/json
+        url: https://oie-00.dne-okta.com/api/v1/first-party-app-settings/admin-console
+        method: PUT
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"sessionIdleTimeoutMinutes":45,"sessionMaxLifetimeMinutes":1440}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Tue, 22 Dec 2026 05:29:43 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+            Report-To:
+                - '{"group":"csp","max_age":31536000,"endpoints":[{"url":"https://oktacsp.report-uri.com/a/t/g"}],"include_subdomains":true}'
+        status: 200 OK
+        code: 200
+        duration: 1.191887833s
     - id: 2
       request:
         proto: HTTP/1.1
@@ -93,19 +93,19 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"sessionIdleTimeoutMinutes":30,"sessionMaxLifetimeMinutes":720}'
+        body: '{"sessionIdleTimeoutMinutes":45,"sessionMaxLifetimeMinutes":1440}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Fri, 18 Dec 2026 06:34:45 GMT
+                - Tue, 22 Dec 2026 05:29:45 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 844.119375ms
+        duration: 945.8705ms
     - id: 3
       request:
         proto: HTTP/1.1
@@ -126,19 +126,19 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"sessionIdleTimeoutMinutes":30,"sessionMaxLifetimeMinutes":720}'
+        body: '{"sessionIdleTimeoutMinutes":45,"sessionMaxLifetimeMinutes":1440}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Fri, 18 Dec 2026 06:34:47 GMT
+                - Tue, 22 Dec 2026 05:29:46 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 831.258959ms
+        duration: 952.58025ms
     - id: 4
       request:
         proto: HTTP/1.1
@@ -159,57 +159,20 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"sessionIdleTimeoutMinutes":30,"sessionMaxLifetimeMinutes":720}'
+        body: '{"sessionIdleTimeoutMinutes":45,"sessionMaxLifetimeMinutes":1440}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Fri, 18 Dec 2026 06:34:48 GMT
+                - Tue, 22 Dec 2026 05:29:47 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 840.657833ms
+        duration: 924.967209ms
     - id: 5
-      request:
-        proto: HTTP/1.1
-        proto_major: 1
-        proto_minor: 1
-        content_length: 66
-        host: oie-00.dne-okta.com
-        body: |
-            {"sessionIdleTimeoutMinutes":60,"sessionMaxLifetimeMinutes":1440}
-        headers:
-            Accept:
-                - application/json
-            Authorization:
-                - SSWS REDACTED
-            Content-Type:
-                - application/json
-        url: https://oie-00.dne-okta.com/api/v1/first-party-app-settings/admin-console
-        method: PUT
-      response:
-        proto: HTTP/2.0
-        proto_major: 2
-        proto_minor: 0
-        content_length: -1
-        uncompressed: true
-        body: '{"sessionIdleTimeoutMinutes":60,"sessionMaxLifetimeMinutes":1440}'
-        headers:
-            Accept-Ch:
-                - Sec-CH-UA-Platform-Version
-            Content-Type:
-                - application/json
-            Date:
-                - Fri, 18 Dec 2026 06:34:49 GMT
-            Referrer-Policy:
-                - strict-origin-when-cross-origin
-        status: 200 OK
-        code: 200
-        duration: 874.826375ms
-    - id: 6
       request:
         proto: HTTP/1.1
         proto_major: 1
@@ -229,19 +192,58 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"sessionIdleTimeoutMinutes":60,"sessionMaxLifetimeMinutes":1440}'
+        body: '{"sessionIdleTimeoutMinutes":45,"sessionMaxLifetimeMinutes":1440}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Fri, 18 Dec 2026 06:34:50 GMT
+                - Tue, 22 Dec 2026 05:29:49 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+            Report-To:
+                - '{"group":"csp","max_age":31536000,"endpoints":[{"url":"https://oktacsp.report-uri.com/a/t/g"}],"include_subdomains":true}'
+        status: 200 OK
+        code: 200
+        duration: 1.248085833s
+    - id: 6
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 65
+        host: oie-00.dne-okta.com
+        body: |
+            {"sessionIdleTimeoutMinutes":60,"sessionMaxLifetimeMinutes":720}
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+            Content-Type:
+                - application/json
+        url: https://oie-00.dne-okta.com/api/v1/first-party-app-settings/admin-console
+        method: PUT
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"sessionIdleTimeoutMinutes":60,"sessionMaxLifetimeMinutes":720}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Tue, 22 Dec 2026 05:29:50 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 842.468375ms
+        duration: 1.012620167s
     - id: 7
       request:
         proto: HTTP/1.1
@@ -262,20 +264,53 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"sessionIdleTimeoutMinutes":60,"sessionMaxLifetimeMinutes":1440}'
+        body: '{"sessionIdleTimeoutMinutes":60,"sessionMaxLifetimeMinutes":720}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Fri, 18 Dec 2026 06:34:52 GMT
+                - Tue, 22 Dec 2026 05:29:52 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 850.173125ms
+        duration: 946.568625ms
     - id: 8
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/first-party-app-settings/admin-console
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"sessionIdleTimeoutMinutes":60,"sessionMaxLifetimeMinutes":720}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Tue, 22 Dec 2026 05:29:53 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 928.964459ms
+    - id: 9
       request:
         proto: HTTP/1.1
         proto_major: 1
@@ -306,9 +341,9 @@ interactions:
             Content-Type:
                 - application/json
             Date:
-                - Fri, 18 Dec 2026 06:34:53 GMT
+                - Tue, 22 Dec 2026 05:29:54 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 856.911666ms
+        duration: 893.142916ms

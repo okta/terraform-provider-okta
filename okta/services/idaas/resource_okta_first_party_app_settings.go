@@ -183,6 +183,20 @@ func (r *firstPartyAppSettingsResource) Create(ctx context.Context, req resource
 	// Build request body from plan
 	createReq := client.OktaApplicationSettingsAPI.ReplaceFirstPartyAppSettings(ctx, appName)
 	body := okta.NewAdminConsoleSettingsWithDefaults()
+	// The PUT replaces the whole object, and the SDK model starts out filled with the API defaults.
+	// An attribute left out of the config is unknown here, so sending those defaults would overwrite
+	// the org's current value. Start from the current settings and override only what is configured.
+	current, _, readErr := client.OktaApplicationSettingsAPI.GetFirstPartyAppSettings(ctx, appName).Execute()
+	if readErr != nil {
+		resp.Diagnostics.AddError("Error reading current first_party_app_settings", utils.APIErrorDetail(readErr))
+		return
+	}
+	if v, ok := current.GetSessionIdleTimeoutMinutesOk(); ok && v != nil {
+		body.SetSessionIdleTimeoutMinutes(*v)
+	}
+	if v, ok := current.GetSessionMaxLifetimeMinutesOk(); ok && v != nil {
+		body.SetSessionMaxLifetimeMinutes(*v)
+	}
 	if !plan.SessionIdleTimeoutMinutes.IsNull() && !plan.SessionIdleTimeoutMinutes.IsUnknown() {
 		body.SetSessionIdleTimeoutMinutes(int32(plan.SessionIdleTimeoutMinutes.ValueInt64()))
 	}
