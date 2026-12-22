@@ -83,7 +83,7 @@ func TestMain(m *testing.M) {
 		setupSweeper("okta_*_app", sweepTestApps)
 		setupSweeper("okta_*_idp", sweepTestIdps)
 		// setupSweeper(policySignOn, sweepSignOnPolicies)
-		setupSweeper(resources.OktaIDaaSAdminRoleCustom, sweepCustomRoles)
+		setupSweeper(resources.OktaIDaaSIamRole, sweepCustomRoles)
 		setupSweeper(resources.OktaIDaaSAuthServer, sweepAuthServers)
 		setupSweeper(resources.OktaIDaaSBehavior, sweepBehaviors)
 		setupSweeper(resources.OktaIDaaSEmailCustomization, sweepEmailCustomization)

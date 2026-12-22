@@ -6,10 +6,10 @@ interactions:
         proto: HTTP/1.1
         proto_major: 1
         proto_minor: 1
-        content_length: 110
+        content_length: 106
         host: oie-00.dne-okta.com
         body: |
-            {"label":"testAcc_4093708607","description":"test custom role","permissions":["okta.apps.assignment.manage"]}
+            {"description":"terraform acceptance test","label":"testAcc_925189595","permissions":["okta.users.read"]}
         headers:
             Accept:
                 - application/json
@@ -25,56 +25,55 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"id":"cr0vua6xbycTvVZdJ1d7","label":"testAcc_4093708607","isCloneable":false,"description":"test custom role","created":"2026-03-05T13:48:56.000Z","lastUpdated":"2026-03-05T13:48:56.000Z","_links":{"permissions":{"href":"https://oie-00-admin.dne-okta.com/api/v1/iam/roles/cr0vua6xbycTvVZdJ1d7/permissions"},"self":{"href":"https://oie-00-admin.dne-okta.com/api/v1/iam/roles/cr0vua6xbycTvVZdJ1d7"}}}'
+        body: '{"id":"cr017ikskp0POYfA71d8","label":"testAcc_925189595","isCloneable":false,"description":"terraform acceptance test","created":"2026-12-21T12:53:44.000Z","lastUpdated":"2026-12-21T12:53:44.000Z","_links":{"permissions":{"href":"https://oie-00-admin.dne-okta.com/api/v1/iam/roles/cr017ikskp0POYfA71d8/permissions"},"self":{"href":"https://oie-00-admin.dne-okta.com/api/v1/iam/roles/cr017ikskp0POYfA71d8"}}}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Thu, 05 Mar 2026 13:48:56 GMT
+                - Mon, 21 Dec 2026 12:53:44 GMT
             Link:
-                - <https://oie-00-admin.dne-okta.com/api/v1/iam/roles/cr0vua6xbycTvVZdJ1d7>; rel="self"
+                - <https://oie-00-admin.dne-okta.com/api/v1/iam/roles/cr017ikskp0POYfA71d8>; rel="self"
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.281080083s
+        duration: 871.662917ms
     - id: 1
       request:
         proto: HTTP/1.1
         proto_major: 1
         proto_minor: 1
-        content_length: 0
+        content_length: 3
         host: oie-00.dne-okta.com
+        body: |
+            {}
         headers:
             Accept:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/api/v1/iam/roles/cr0vua6xbycTvVZdJ1d7
-        method: GET
+            Content-Type:
+                - application/json
+        url: https://oie-00.dne-okta.com/api/v1/iam/roles/cr017ikskp0POYfA71d8/permissions/okta.groups.read
+        method: POST
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        content_length: -1
-        uncompressed: true
-        body: '{"id":"cr0vua6xbycTvVZdJ1d7","label":"testAcc_4093708607","isCloneable":false,"description":"test custom role","created":"2026-03-05T13:48:56.000Z","lastUpdated":"2026-03-05T13:48:56.000Z","_links":{"permissions":{"href":"https://oie-00-admin.dne-okta.com/api/v1/iam/roles/cr0vua6xbycTvVZdJ1d7/permissions"},"self":{"href":"https://oie-00-admin.dne-okta.com/api/v1/iam/roles/cr0vua6xbycTvVZdJ1d7"}}}'
+        content_length: 0
+        body: ""
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
-            Content-Type:
-                - application/json
             Date:
-                - Thu, 05 Mar 2026 13:48:57 GMT
-            Link:
-                - <https://oie-00-admin.dne-okta.com/api/v1/iam/roles/cr0vua6xbycTvVZdJ1d7>; rel="self"
+                - Mon, 21 Dec 2026 12:53:45 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
-        status: 200 OK
-        code: 200
-        duration: 1.109244791s
+        status: 204 No Content
+        code: 204
+        duration: 1.066233125s
     - id: 2
       request:
         proto: HTTP/1.1
@@ -87,7 +86,7 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/api/v1/iam/roles/cr0vua6xbycTvVZdJ1d7/permissions
+        url: https://oie-00.dne-okta.com/api/v1/iam/roles/cr017ikskp0POYfA71d8/permissions/okta.groups.read
         method: GET
       response:
         proto: HTTP/2.0
@@ -95,19 +94,23 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"permissions":[{"label":"okta.apps.assignment.manage","created":"2026-03-05T13:48:56.000Z","lastUpdated":"2026-03-05T13:48:56.000Z","conditions":null,"_links":{"role":{"href":"https://oie-00-admin.dne-okta.com/api/v1/iam/roles/cr0vua6xbycTvVZdJ1d7"},"self":{"href":"https://oie-00-admin.dne-okta.com/api/v1/iam/roles/cr0vua6xbycTvVZdJ1d7/permissions/okta.apps.assignment.manage"}}}]}'
+        body: '{"label":"okta.groups.read","created":"2026-12-21T12:53:45.000Z","lastUpdated":"2026-12-21T12:53:45.000Z","conditions":null,"_links":{"role":{"href":"https://oie-00-admin.dne-okta.com/api/v1/iam/roles/cr017ikskp0POYfA71d8"},"self":{"href":"https://oie-00-admin.dne-okta.com/api/v1/iam/roles/cr017ikskp0POYfA71d8/permissions/okta.groups.read"}}}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
+            Content-Disposition:
+                - inline;filename=f.txt
             Content-Type:
                 - application/json
             Date:
-                - Thu, 05 Mar 2026 13:48:58 GMT
+                - Mon, 21 Dec 2026 12:53:46 GMT
+            Link:
+                - <https://oie-00-admin.dne-okta.com/api/v1/iam/roles/cr017ikskp0POYfA71d8/permissions/okta.groups.read>; rel="self"
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.094394667s
+        duration: 853.014959ms
     - id: 3
       request:
         proto: HTTP/1.1
@@ -120,7 +123,7 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/api/v1/iam/roles/cr0vua6xbycTvVZdJ1d7
+        url: https://oie-00.dne-okta.com/api/v1/iam/roles/cr017ikskp0POYfA71d8
         method: GET
       response:
         proto: HTTP/2.0
@@ -128,21 +131,21 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"id":"cr0vua6xbycTvVZdJ1d7","label":"testAcc_4093708607","isCloneable":false,"description":"test custom role","created":"2026-03-05T13:48:56.000Z","lastUpdated":"2026-03-05T13:48:56.000Z","_links":{"permissions":{"href":"https://oie-00-admin.dne-okta.com/api/v1/iam/roles/cr0vua6xbycTvVZdJ1d7/permissions"},"self":{"href":"https://oie-00-admin.dne-okta.com/api/v1/iam/roles/cr0vua6xbycTvVZdJ1d7"}}}'
+        body: '{"id":"cr017ikskp0POYfA71d8","label":"testAcc_925189595","isCloneable":false,"description":"terraform acceptance test","created":"2026-12-21T12:53:44.000Z","lastUpdated":"2026-12-21T12:53:44.000Z","_links":{"permissions":{"href":"https://oie-00-admin.dne-okta.com/api/v1/iam/roles/cr017ikskp0POYfA71d8/permissions"},"self":{"href":"https://oie-00-admin.dne-okta.com/api/v1/iam/roles/cr017ikskp0POYfA71d8"}}}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Thu, 05 Mar 2026 13:48:59 GMT
+                - Mon, 21 Dec 2026 12:53:47 GMT
             Link:
-                - <https://oie-00-admin.dne-okta.com/api/v1/iam/roles/cr0vua6xbycTvVZdJ1d7>; rel="self"
+                - <https://oie-00-admin.dne-okta.com/api/v1/iam/roles/cr017ikskp0POYfA71d8>; rel="self"
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.080489084s
+        duration: 863.279709ms
     - id: 4
       request:
         proto: HTTP/1.1
@@ -155,7 +158,7 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/api/v1/iam/roles/cr0vua6xbycTvVZdJ1d7/permissions
+        url: https://oie-00.dne-okta.com/api/v1/iam/roles/cr017ikskp0POYfA71d8/permissions/okta.groups.read
         method: GET
       response:
         proto: HTTP/2.0
@@ -163,19 +166,23 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"permissions":[{"label":"okta.apps.assignment.manage","created":"2026-03-05T13:48:56.000Z","lastUpdated":"2026-03-05T13:48:56.000Z","conditions":null,"_links":{"role":{"href":"https://oie-00-admin.dne-okta.com/api/v1/iam/roles/cr0vua6xbycTvVZdJ1d7"},"self":{"href":"https://oie-00-admin.dne-okta.com/api/v1/iam/roles/cr0vua6xbycTvVZdJ1d7/permissions/okta.apps.assignment.manage"}}}]}'
+        body: '{"label":"okta.groups.read","created":"2026-12-21T12:53:45.000Z","lastUpdated":"2026-12-21T12:53:45.000Z","conditions":null,"_links":{"role":{"href":"https://oie-00-admin.dne-okta.com/api/v1/iam/roles/cr017ikskp0POYfA71d8"},"self":{"href":"https://oie-00-admin.dne-okta.com/api/v1/iam/roles/cr017ikskp0POYfA71d8/permissions/okta.groups.read"}}}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
+            Content-Disposition:
+                - inline;filename=f.txt
             Content-Type:
                 - application/json
             Date:
-                - Thu, 05 Mar 2026 13:49:00 GMT
+                - Mon, 21 Dec 2026 12:53:48 GMT
+            Link:
+                - <https://oie-00-admin.dne-okta.com/api/v1/iam/roles/cr017ikskp0POYfA71d8/permissions/okta.groups.read>; rel="self"
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.119973583s
+        duration: 905.500167ms
     - id: 5
       request:
         proto: HTTP/1.1
@@ -188,7 +195,7 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/api/v1/iam/roles/cr0vua6xbycTvVZdJ1d7
+        url: https://oie-00.dne-okta.com/api/v1/iam/roles/cr017ikskp0POYfA71d8
         method: GET
       response:
         proto: HTTP/2.0
@@ -196,21 +203,21 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"id":"cr0vua6xbycTvVZdJ1d7","label":"testAcc_4093708607","isCloneable":false,"description":"test custom role","created":"2026-03-05T13:48:56.000Z","lastUpdated":"2026-03-05T13:48:56.000Z","_links":{"permissions":{"href":"https://oie-00-admin.dne-okta.com/api/v1/iam/roles/cr0vua6xbycTvVZdJ1d7/permissions"},"self":{"href":"https://oie-00-admin.dne-okta.com/api/v1/iam/roles/cr0vua6xbycTvVZdJ1d7"}}}'
+        body: '{"id":"cr017ikskp0POYfA71d8","label":"testAcc_925189595","isCloneable":false,"description":"terraform acceptance test","created":"2026-12-21T12:53:44.000Z","lastUpdated":"2026-12-21T12:53:44.000Z","_links":{"permissions":{"href":"https://oie-00-admin.dne-okta.com/api/v1/iam/roles/cr017ikskp0POYfA71d8/permissions"},"self":{"href":"https://oie-00-admin.dne-okta.com/api/v1/iam/roles/cr017ikskp0POYfA71d8"}}}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Thu, 05 Mar 2026 13:49:02 GMT
+                - Mon, 21 Dec 2026 12:53:49 GMT
             Link:
-                - <https://oie-00-admin.dne-okta.com/api/v1/iam/roles/cr0vua6xbycTvVZdJ1d7>; rel="self"
+                - <https://oie-00-admin.dne-okta.com/api/v1/iam/roles/cr017ikskp0POYfA71d8>; rel="self"
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.117156875s
+        duration: 822.343125ms
     - id: 6
       request:
         proto: HTTP/1.1
@@ -223,7 +230,7 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/api/v1/iam/roles/cr0vua6xbycTvVZdJ1d7/permissions
+        url: https://oie-00.dne-okta.com/api/v1/iam/roles/cr017ikskp0POYfA71d8/permissions/okta.groups.read
         method: GET
       response:
         proto: HTTP/2.0
@@ -231,19 +238,23 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"permissions":[{"label":"okta.apps.assignment.manage","created":"2026-03-05T13:48:56.000Z","lastUpdated":"2026-03-05T13:48:56.000Z","conditions":null,"_links":{"role":{"href":"https://oie-00-admin.dne-okta.com/api/v1/iam/roles/cr0vua6xbycTvVZdJ1d7"},"self":{"href":"https://oie-00-admin.dne-okta.com/api/v1/iam/roles/cr0vua6xbycTvVZdJ1d7/permissions/okta.apps.assignment.manage"}}}]}'
+        body: '{"label":"okta.groups.read","created":"2026-12-21T12:53:45.000Z","lastUpdated":"2026-12-21T12:53:45.000Z","conditions":null,"_links":{"role":{"href":"https://oie-00-admin.dne-okta.com/api/v1/iam/roles/cr017ikskp0POYfA71d8"},"self":{"href":"https://oie-00-admin.dne-okta.com/api/v1/iam/roles/cr017ikskp0POYfA71d8/permissions/okta.groups.read"}}}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
+            Content-Disposition:
+                - inline;filename=f.txt
             Content-Type:
                 - application/json
             Date:
-                - Thu, 05 Mar 2026 13:49:03 GMT
+                - Mon, 21 Dec 2026 12:53:50 GMT
+            Link:
+                - <https://oie-00-admin.dne-okta.com/api/v1/iam/roles/cr017ikskp0POYfA71d8/permissions/okta.groups.read>; rel="self"
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.152610834s
+        duration: 888.326459ms
     - id: 7
       request:
         proto: HTTP/1.1
@@ -256,7 +267,7 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/api/v1/iam/roles/cr0vua6xbycTvVZdJ1d7
+        url: https://oie-00.dne-okta.com/api/v1/iam/roles/cr017ikskp0POYfA71d8
         method: GET
       response:
         proto: HTTP/2.0
@@ -264,21 +275,21 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"id":"cr0vua6xbycTvVZdJ1d7","label":"testAcc_4093708607","isCloneable":false,"description":"test custom role","created":"2026-03-05T13:48:56.000Z","lastUpdated":"2026-03-05T13:48:56.000Z","_links":{"permissions":{"href":"https://oie-00-admin.dne-okta.com/api/v1/iam/roles/cr0vua6xbycTvVZdJ1d7/permissions"},"self":{"href":"https://oie-00-admin.dne-okta.com/api/v1/iam/roles/cr0vua6xbycTvVZdJ1d7"}}}'
+        body: '{"id":"cr017ikskp0POYfA71d8","label":"testAcc_925189595","isCloneable":false,"description":"terraform acceptance test","created":"2026-12-21T12:53:44.000Z","lastUpdated":"2026-12-21T12:53:44.000Z","_links":{"permissions":{"href":"https://oie-00-admin.dne-okta.com/api/v1/iam/roles/cr017ikskp0POYfA71d8/permissions"},"self":{"href":"https://oie-00-admin.dne-okta.com/api/v1/iam/roles/cr017ikskp0POYfA71d8"}}}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Content-Type:
                 - application/json
             Date:
-                - Thu, 05 Mar 2026 13:49:04 GMT
+                - Mon, 21 Dec 2026 12:53:51 GMT
             Link:
-                - <https://oie-00-admin.dne-okta.com/api/v1/iam/roles/cr0vua6xbycTvVZdJ1d7>; rel="self"
+                - <https://oie-00-admin.dne-okta.com/api/v1/iam/roles/cr017ikskp0POYfA71d8>; rel="self"
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.206928625s
+        duration: 813.885709ms
     - id: 8
       request:
         proto: HTTP/1.1
@@ -291,7 +302,7 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/api/v1/iam/roles/cr0vua6xbycTvVZdJ1d7/permissions
+        url: https://oie-00.dne-okta.com/api/v1/iam/roles/cr017ikskp0POYfA71d8/permissions/okta.groups.read
         method: GET
       response:
         proto: HTTP/2.0
@@ -299,19 +310,23 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"permissions":[{"label":"okta.apps.assignment.manage","created":"2026-03-05T13:48:56.000Z","lastUpdated":"2026-03-05T13:48:56.000Z","conditions":null,"_links":{"role":{"href":"https://oie-00-admin.dne-okta.com/api/v1/iam/roles/cr0vua6xbycTvVZdJ1d7"},"self":{"href":"https://oie-00-admin.dne-okta.com/api/v1/iam/roles/cr0vua6xbycTvVZdJ1d7/permissions/okta.apps.assignment.manage"}}}]}'
+        body: '{"label":"okta.groups.read","created":"2026-12-21T12:53:45.000Z","lastUpdated":"2026-12-21T12:53:45.000Z","conditions":null,"_links":{"role":{"href":"https://oie-00-admin.dne-okta.com/api/v1/iam/roles/cr017ikskp0POYfA71d8"},"self":{"href":"https://oie-00-admin.dne-okta.com/api/v1/iam/roles/cr017ikskp0POYfA71d8/permissions/okta.groups.read"}}}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
+            Content-Disposition:
+                - inline;filename=f.txt
             Content-Type:
                 - application/json
             Date:
-                - Thu, 05 Mar 2026 13:49:05 GMT
+                - Mon, 21 Dec 2026 12:53:52 GMT
+            Link:
+                - <https://oie-00-admin.dne-okta.com/api/v1/iam/roles/cr017ikskp0POYfA71d8/permissions/okta.groups.read>; rel="self"
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.111022208s
+        duration: 887.180959ms
     - id: 9
       request:
         proto: HTTP/1.1
@@ -324,7 +339,7 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/api/v1/iam/roles/cr0vua6xbycTvVZdJ1d7
+        url: https://oie-00.dne-okta.com/api/v1/iam/roles/cr017ikskp0POYfA71d8/permissions/okta.groups.read
         method: GET
       response:
         proto: HTTP/2.0
@@ -332,21 +347,23 @@ interactions:
         proto_minor: 0
         content_length: -1
         uncompressed: true
-        body: '{"id":"cr0vua6xbycTvVZdJ1d7","label":"testAcc_4093708607","isCloneable":false,"description":"test custom role","created":"2026-03-05T13:48:56.000Z","lastUpdated":"2026-03-05T13:48:56.000Z","_links":{"permissions":{"href":"https://oie-00-admin.dne-okta.com/api/v1/iam/roles/cr0vua6xbycTvVZdJ1d7/permissions"},"self":{"href":"https://oie-00-admin.dne-okta.com/api/v1/iam/roles/cr0vua6xbycTvVZdJ1d7"}}}'
+        body: '{"label":"okta.groups.read","created":"2026-12-21T12:53:45.000Z","lastUpdated":"2026-12-21T12:53:45.000Z","conditions":null,"_links":{"role":{"href":"https://oie-00-admin.dne-okta.com/api/v1/iam/roles/cr017ikskp0POYfA71d8"},"self":{"href":"https://oie-00-admin.dne-okta.com/api/v1/iam/roles/cr017ikskp0POYfA71d8/permissions/okta.groups.read"}}}'
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
+            Content-Disposition:
+                - inline;filename=f.txt
             Content-Type:
                 - application/json
             Date:
-                - Thu, 05 Mar 2026 13:49:06 GMT
+                - Mon, 21 Dec 2026 12:53:53 GMT
             Link:
-                - <https://oie-00-admin.dne-okta.com/api/v1/iam/roles/cr0vua6xbycTvVZdJ1d7>; rel="self"
+                - <https://oie-00-admin.dne-okta.com/api/v1/iam/roles/cr017ikskp0POYfA71d8/permissions/okta.groups.read>; rel="self"
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 1.158042709s
+        duration: 900.054667ms
     - id: 10
       request:
         proto: HTTP/1.1
@@ -359,27 +376,24 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/api/v1/iam/roles/cr0vua6xbycTvVZdJ1d7/permissions
-        method: GET
+        url: https://oie-00.dne-okta.com/api/v1/iam/roles/cr017ikskp0POYfA71d8/permissions/okta.groups.read
+        method: DELETE
       response:
         proto: HTTP/2.0
         proto_major: 2
         proto_minor: 0
-        content_length: -1
-        uncompressed: true
-        body: '{"permissions":[{"label":"okta.apps.assignment.manage","created":"2026-03-05T13:48:56.000Z","lastUpdated":"2026-03-05T13:48:56.000Z","conditions":null,"_links":{"role":{"href":"https://oie-00-admin.dne-okta.com/api/v1/iam/roles/cr0vua6xbycTvVZdJ1d7"},"self":{"href":"https://oie-00-admin.dne-okta.com/api/v1/iam/roles/cr0vua6xbycTvVZdJ1d7/permissions/okta.apps.assignment.manage"}}}]}'
+        content_length: 0
+        body: ""
         headers:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
-            Content-Type:
-                - application/json
             Date:
-                - Thu, 05 Mar 2026 13:49:08 GMT
+                - Mon, 21 Dec 2026 12:53:54 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
-        status: 200 OK
-        code: 200
-        duration: 1.107846042s
+        status: 204 No Content
+        code: 204
+        duration: 903.819292ms
     - id: 11
       request:
         proto: HTTP/1.1
@@ -392,7 +406,7 @@ interactions:
                 - application/json
             Authorization:
                 - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/api/v1/iam/roles/cr0vua6xbycTvVZdJ1d7
+        url: https://oie-00.dne-okta.com/api/v1/iam/roles/cr017ikskp0POYfA71d8
         method: DELETE
       response:
         proto: HTTP/2.0
@@ -404,9 +418,9 @@ interactions:
             Accept-Ch:
                 - Sec-CH-UA-Platform-Version
             Date:
-                - Thu, 05 Mar 2026 13:49:09 GMT
+                - Mon, 21 Dec 2026 12:53:55 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 204 No Content
         code: 204
-        duration: 1.16870625s
+        duration: 932.476ms

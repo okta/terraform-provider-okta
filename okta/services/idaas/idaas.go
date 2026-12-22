@@ -186,6 +186,8 @@ func FWProviderResources() []func() resource.Resource {
 		NewBrandSignOutPageResource,
 		NewBreachedCredentialProtectionResource,
 		NewAuthenticatorAaguidResource,
+		newIamRoleResource,
+		newIamRolesPermissionResource,
 	}
 	// Wrap all resources with SafeResource for panic recovery
 	return resources.WrapResources(rawResources)
@@ -220,7 +222,6 @@ func FWProviderDataSources() []func() datasource.DataSource {
 		newAppFederatedClaimDataSource,
 		newPushGroupDataSource,
 		newPushGroupsDataSource,
-		newAdminRoleCustomDataSource,
 		newOAuthAuthorizationServerDataSource,
 		newUserRiskDataSource,
 		newPostAuthSessionPolicyDataSource,
@@ -266,6 +267,8 @@ func FWProviderDataSources() []func() datasource.DataSource {
 		NewBrandsPagesSignOutCustomizedDataSource,
 		NewBreachedCredentialProtectionConfigurationDataSource,
 		NewAuthenticatorAaguidDataSource,
+		newIamRoleDataSource,
+		newIamRolesPermissionDataSource,
 		newPolicyDeviceAssurancesDataSource,
 		newDevicePostureChecksDataSource,
 		newDevicePostureChecksDefaultDataSource,
@@ -278,7 +281,6 @@ func FWProviderDataSources() []func() datasource.DataSource {
 func ProviderResources() map[string]*schema.Resource {
 	// Wrap all SDK resources with panic recovery
 	return resources.WrapSDKResources(map[string]*schema.Resource{
-		resources.OktaIDaaSAdminRoleCustom:               resourceAdminRoleCustom(),
 		resources.OktaIDaaSAdminRoleCustomAssignments:    resourceAdminRoleCustomAssignments(),
 		resources.OktaIDaaSAdminRoleTargets:              resourceAdminRoleTargets(),
 		resources.OktaIDaaSAppAutoLogin:                  resourceAppAutoLogin(),

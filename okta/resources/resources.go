@@ -2,7 +2,6 @@ package resources
 
 const (
 	OktaIDaaSAPIToken                                 = "okta_api_token"
-	OktaIDaaSAdminRoleCustom                          = "okta_admin_role_custom"
 	OktaIDaaSAdminRoleCustomAssignments               = "okta_admin_role_custom_assignments"
 	OktaIDaaSAdminRoleTargets                         = "okta_admin_role_targets"
 	OktaIDaaSAgentPoolUpdate                          = "okta_agent_pool_update"
@@ -88,6 +87,8 @@ const (
 	OktaIDaaSGroupSchemaProperty                      = "okta_group_schema_property"
 	OktaIDaaSIamAssigneesUser                         = "okta_iam_assignees_user"
 	OktaIDaaSIamResourceSet                           = "okta_iam_resource_set"
+	OktaIDaaSIamRole                                  = "okta_iam_role"
+	OktaIDaaSIamRolesPermission                       = "okta_iam_roles_permission"
 	OktaIDaaSIdentitySourceGroup                      = "okta_identity_source_group"
 	OktaIDaaSIdentitySourceGroupMembership            = "okta_identity_source_group_membership"
 	OktaIDaaSIdentitySourceGroupMemberships           = "okta_identity_source_group_memberships"

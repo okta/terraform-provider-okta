@@ -9,10 +9,15 @@ locals {
   org_url = "https://${var.hostname}"
 }
 
-resource "okta_admin_role_custom" "test" {
+resource "okta_iam_role" "test" {
   label       = "testAcc_replace_with_uuid"
   description = "testing, testing"
   permissions = ["okta.apps.assignment.manage", "okta.users.manage", "okta.apps.manage"]
+
+  # Permissions are only set when the role is created.
+  lifecycle {
+    ignore_changes = [permissions]
+  }
 }
 
 resource "okta_resource_set" "test" {
@@ -26,7 +31,7 @@ resource "okta_resource_set" "test" {
 
 resource "okta_admin_role_custom_assignments" "test" {
   resource_set_id = okta_resource_set.test.id
-  custom_role_id  = okta_admin_role_custom.test.id
+  custom_role_id  = okta_iam_role.test.id
   members = [
     format("%s/api/v1/users/%s", local.org_url, okta_user.test.id)
   ]

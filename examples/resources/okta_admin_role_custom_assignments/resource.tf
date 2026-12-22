@@ -2,10 +2,15 @@ locals {
   org_url = "https://mycompany.okta.com"
 }
 
-resource "okta_admin_role_custom" "test" {
+resource "okta_iam_role" "test" {
   label       = "SomeUsersAndApps"
   description = "Manage apps assignments and users"
   permissions = ["okta.apps.assignment.manage", "okta.users.manage", "okta.apps.manage"]
+
+  # Permissions are only set when the role is created.
+  lifecycle {
+    ignore_changes = [permissions]
+  }
 }
 
 resource "okta_resource_set" "test" {
@@ -20,7 +25,7 @@ resource "okta_resource_set" "test" {
 // this user and group will manage the set of resources based on the permissions specified in the custom role
 resource "okta_admin_role_custom_assignments" "test" {
   resource_set_id = okta_resource_set.test.id
-  custom_role_id  = okta_admin_role_custom.test.id
+  custom_role_id  = okta_iam_role.test.id
   members = [
     format("%s/api/v1/users/%s", local.org_url, okta_user.test.id),
     format("%s/api/v1/groups/%s", local.org_url, okta_group.test.id)
