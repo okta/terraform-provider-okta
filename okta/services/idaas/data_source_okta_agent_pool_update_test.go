@@ -8,7 +8,7 @@ import (
 	"github.com/okta/terraform-provider-okta/okta/resources"
 )
 
-func TestAccDataSourceOktaAgentPool_read(t *testing.T) {
+func TestAccDataSourceOktaAgentPoolUpdate_read(t *testing.T) {
 	mgr := newFixtureManager("data-sources", resources.OktaIDaaSAgentPoolUpdate, t.Name())
 	config := mgr.GetFixtures("datasource.tf", t)
 
@@ -22,7 +22,7 @@ func TestAccDataSourceOktaAgentPool_read(t *testing.T) {
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttrSet("data.okta_agent_pool_update.example", "id"),
 					resource.TestCheckResourceAttrSet("data.okta_agent_pool_update.example", "pool_id"),
-					resource.TestCheckResourceAttr("data.okta_agent_pool_update.example", "name", "update_schedule_test"),
+					resource.TestCheckResourceAttr("data.okta_agent_pool_update.example", "name", acctest.BuildResourceName(mgr.Seed)),
 					resource.TestCheckResourceAttr("data.okta_agent_pool_update.example", "agent_type", "AD"),
 					resource.TestCheckResourceAttr("data.okta_agent_pool_update.example", "enabled", "false"),
 					resource.TestCheckResourceAttr("data.okta_agent_pool_update.example", "notify_admin", "true"),
@@ -31,8 +31,10 @@ func TestAccDataSourceOktaAgentPool_read(t *testing.T) {
 						"data.okta_agent_pool_update.example",
 						"agents.*",
 						map[string]string{
-							"operational_status": "OPERATIONAL",
-							"type":               "AD",
+							// operational_status reflects the live agent's health (e.g. DISRUPTED when the
+							// agent host is offline), which the test doesn't control, so don't assert on it.
+							"id":   "a53sm2us5z5Vyg5nb1d7",
+							"type": "AD",
 						},
 					),
 				),

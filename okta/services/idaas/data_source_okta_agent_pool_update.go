@@ -10,21 +10,21 @@ import (
 	"github.com/okta/terraform-provider-okta/okta/config"
 )
 
-var _ datasource.DataSource = &agentPoolDataSource{}
+var _ datasource.DataSource = &agentPoolUpdateDataSource{}
 
-func newAgentPoolDataSource() datasource.DataSource {
-	return &agentPoolDataSource{}
+func newAgentPoolUpdateDataSource() datasource.DataSource {
+	return &agentPoolUpdateDataSource{}
 }
 
-type agentPoolDataSource struct {
+type agentPoolUpdateDataSource struct {
 	*config.Config
 }
 
-func (d *agentPoolDataSource) Metadata(ctx context.Context, req datasource.MetadataRequest, resp *datasource.MetadataResponse) {
+func (d *agentPoolUpdateDataSource) Metadata(ctx context.Context, req datasource.MetadataRequest, resp *datasource.MetadataResponse) {
 	resp.TypeName = req.ProviderTypeName + "_agent_pool_update"
 }
 
-func (d *agentPoolDataSource) Configure(ctx context.Context, req datasource.ConfigureRequest, resp *datasource.ConfigureResponse) {
+func (d *agentPoolUpdateDataSource) Configure(ctx context.Context, req datasource.ConfigureRequest, resp *datasource.ConfigureResponse) {
 	d.Config = dataSourceConfiguration(req, resp)
 }
 
@@ -57,7 +57,7 @@ type AgentDataSourceModel struct {
 	Version             types.String `tfsdk:"version"`
 }
 
-func (d *agentPoolDataSource) Schema(ctx context.Context, req datasource.SchemaRequest, resp *datasource.SchemaResponse) {
+func (d *agentPoolUpdateDataSource) Schema(ctx context.Context, req datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
 		Description: "Retrieves an Okta Agent Pool Update. Agent pool updates allow you to schedule and manage updates for agent pools.",
 		Attributes: map[string]schema.Attribute{
@@ -183,7 +183,7 @@ func (d *agentPoolDataSource) Schema(ctx context.Context, req datasource.SchemaR
 	}
 }
 
-func (d *agentPoolDataSource) Read(ctx context.Context, req datasource.ReadRequest, resp *datasource.ReadResponse) {
+func (d *agentPoolUpdateDataSource) Read(ctx context.Context, req datasource.ReadRequest, resp *datasource.ReadResponse) {
 	var data AgentPoolUpdateDataSourceModel
 	resp.Diagnostics.Append(req.Config.Get(ctx, &data)...)
 	if resp.Diagnostics.HasError() {
