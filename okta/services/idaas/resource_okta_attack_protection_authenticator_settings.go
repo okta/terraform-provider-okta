@@ -126,6 +126,17 @@ func (r *attackProtectionAuthenticatorSettingsResource) Create(ctx context.Conte
 	// Build request body from plan
 	createReq := client.AttackProtectionAPI.ReplaceAuthenticatorSettings(ctx)
 	body := okta.NewAttackProtectionAuthenticatorSettingsWithDefaults()
+	// The PUT replaces the whole object, and the SDK model starts out filled with the API defaults.
+	// An attribute left out of the config is unknown here, so sending those defaults would overwrite
+	// the org's current value. Start from the current settings and override only what is configured.
+	current, _, readErr := client.AttackProtectionAPI.GetAuthenticatorSettings(ctx).Execute()
+	if readErr != nil {
+		resp.Diagnostics.AddError("Error reading current attack_protection_authenticator_settings", utils.APIErrorDetail(readErr))
+		return
+	}
+	if v, ok := current.GetVerifyKnowledgeSecondWhen2faRequiredOk(); ok && v != nil {
+		body.SetVerifyKnowledgeSecondWhen2faRequired(*v)
+	}
 	if !plan.VerifyKnowledgeSecondWhen2faRequired.IsNull() && !plan.VerifyKnowledgeSecondWhen2faRequired.IsUnknown() {
 		body.SetVerifyKnowledgeSecondWhen2faRequired(plan.VerifyKnowledgeSecondWhen2faRequired.ValueBool())
 	}
