@@ -6,10 +6,6 @@ type PlatformPolicyRuleCondition struct {
 	Include []*PlatformConditionEvaluatorPlatform `json:"include,omitempty"`
 }
 
-func NewPlatformPolicyRuleCondition() *PlatformPolicyRuleCondition {
-	return &PlatformPolicyRuleCondition{}
-}
-
 func (a *PlatformPolicyRuleCondition) IsPolicyInstance() bool {
 	return true
 }

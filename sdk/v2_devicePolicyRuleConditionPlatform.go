@@ -6,10 +6,6 @@ type DevicePolicyRuleConditionPlatform struct {
 	Types                  []string `json:"types,omitempty"`
 }
 
-func NewDevicePolicyRuleConditionPlatform() *DevicePolicyRuleConditionPlatform {
-	return &DevicePolicyRuleConditionPlatform{}
-}
-
 func (a *DevicePolicyRuleConditionPlatform) IsPolicyInstance() bool {
 	return true
 }

@@ -6,10 +6,6 @@ type GroupPolicyRuleCondition struct {
 	Include []string `json:"include,omitempty"`
 }
 
-func NewGroupPolicyRuleCondition() *GroupPolicyRuleCondition {
-	return &GroupPolicyRuleCondition{}
-}
-
 func (a *GroupPolicyRuleCondition) IsPolicyInstance() bool {
 	return true
 }

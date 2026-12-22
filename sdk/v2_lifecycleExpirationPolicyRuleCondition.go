@@ -10,10 +10,6 @@ type LifecycleExpirationPolicyRuleCondition struct {
 	Unit            string `json:"unit,omitempty"`
 }
 
-func NewLifecycleExpirationPolicyRuleCondition() *LifecycleExpirationPolicyRuleCondition {
-	return &LifecycleExpirationPolicyRuleCondition{}
-}
-
 func (a *LifecycleExpirationPolicyRuleCondition) IsPolicyInstance() bool {
 	return true
 }

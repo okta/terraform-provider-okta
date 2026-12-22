@@ -19,14 +19,6 @@ const (
 	OauthAuthorizationPolicyType = "OAUTH_AUTHORIZATION_POLICY"
 )
 
-// PasswordPolicy returns policy of PASSWORD type
-func PasswordPolicy() SdkPolicy {
-	// Initialize a policy with password data
-	p := SdkPolicy{}
-	p.Type = PasswordPolicyType
-	return p
-}
-
 // SignOnPolicy returns policy of OKTA_SIGN_ON type
 func SignOnPolicy() SdkPolicy {
 	p := SdkPolicy{}

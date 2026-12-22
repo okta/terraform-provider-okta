@@ -7,10 +7,6 @@ type AccessPolicyRuleApplicationSignOn struct {
 	VerificationMethod *VerificationMethod `json:"verificationMethod,omitempty"`
 }
 
-func NewAccessPolicyRuleApplicationSignOn() *AccessPolicyRuleApplicationSignOn {
-	return &AccessPolicyRuleApplicationSignOn{}
-}
-
 func (a *AccessPolicyRuleApplicationSignOn) IsPolicyInstance() bool {
 	return true
 }

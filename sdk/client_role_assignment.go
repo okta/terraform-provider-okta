@@ -24,19 +24,6 @@ type ClientRole struct {
 	Role           *string     `json:"role,omitempty"`
 }
 
-func (m *APISupplement) ListClientRoles(ctx context.Context, clientID string) ([]*ClientRole, *Response, error) {
-	var roles []*ClientRole
-
-	url := fmt.Sprintf("/oauth2/v1/clients/%s/roles", clientID)
-	re := m.cloneRequestExecutor()
-	req, err := re.WithAccept("application/json").WithContentType("application/json").NewRequest(http.MethodGet, url, nil)
-	if err != nil {
-		return nil, nil, err
-	}
-	resp, err := re.Do(ctx, req, &roles)
-	return roles, resp, err
-}
-
 type ClientRoleAssignment struct {
 	ResourceSet *string `json:"resource-set,omitempty"`
 	Role        *string `json:"role,omitempty"`

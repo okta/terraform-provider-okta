@@ -7,10 +7,6 @@ type Office365ClientCondition struct {
 	Include []string `json:"include,omitempty"`
 }
 
-func NewOffice365ClientCondition() *Office365ClientCondition {
-	return &Office365ClientCondition{}
-}
-
 func (a *Office365ClientCondition) IsPolicyInstance() bool {
 	return true
 }
