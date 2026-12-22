@@ -6,6 +6,39 @@ interactions:
         proto: HTTP/1.1
         proto_major: 1
         proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/attack-protection/api/v1/authenticator-settings
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"verifyKnowledgeSecondWhen2faRequired":true}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Tue, 22 Dec 2026 05:30:28 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 945.654833ms
+    - id: 1
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
         content_length: 46
         host: oie-00.dne-okta.com
         body: |
@@ -32,45 +65,12 @@ interactions:
             Content-Type:
                 - application/json
             Date:
-                - Fri, 18 Dec 2026 06:34:43 GMT
+                - Tue, 22 Dec 2026 05:30:29 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 898.115458ms
-    - id: 1
-      request:
-        proto: HTTP/1.1
-        proto_major: 1
-        proto_minor: 1
-        content_length: 0
-        host: oie-00.dne-okta.com
-        headers:
-            Accept:
-                - application/json
-            Authorization:
-                - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/attack-protection/api/v1/authenticator-settings
-        method: GET
-      response:
-        proto: HTTP/2.0
-        proto_major: 2
-        proto_minor: 0
-        content_length: -1
-        uncompressed: true
-        body: '{"verifyKnowledgeSecondWhen2faRequired":true}'
-        headers:
-            Accept-Ch:
-                - Sec-CH-UA-Platform-Version
-            Content-Type:
-                - application/json
-            Date:
-                - Fri, 18 Dec 2026 06:34:44 GMT
-            Referrer-Policy:
-                - strict-origin-when-cross-origin
-        status: 200 OK
-        code: 200
-        duration: 819.2525ms
+        duration: 1.065137667s
     - id: 2
       request:
         proto: HTTP/1.1
@@ -98,12 +98,12 @@ interactions:
             Content-Type:
                 - application/json
             Date:
-                - Fri, 18 Dec 2026 06:34:45 GMT
+                - Tue, 22 Dec 2026 05:30:30 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 834.693459ms
+        duration: 894.842625ms
     - id: 3
       request:
         proto: HTTP/1.1
@@ -131,12 +131,12 @@ interactions:
             Content-Type:
                 - application/json
             Date:
-                - Fri, 18 Dec 2026 06:34:46 GMT
+                - Tue, 22 Dec 2026 05:30:32 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 815.9665ms
+        duration: 938.879333ms
     - id: 4
       request:
         proto: HTTP/1.1
@@ -164,13 +164,46 @@ interactions:
             Content-Type:
                 - application/json
             Date:
-                - Fri, 18 Dec 2026 06:34:47 GMT
+                - Tue, 22 Dec 2026 05:30:33 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 813.1315ms
+        duration: 953.573417ms
     - id: 5
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/attack-protection/api/v1/authenticator-settings
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"verifyKnowledgeSecondWhen2faRequired":true}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Tue, 22 Dec 2026 05:30:34 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 966.2345ms
+    - id: 6
       request:
         proto: HTTP/1.1
         proto_major: 1
@@ -201,45 +234,12 @@ interactions:
             Content-Type:
                 - application/json
             Date:
-                - Fri, 18 Dec 2026 06:34:49 GMT
+                - Tue, 22 Dec 2026 05:30:36 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 924.550667ms
-    - id: 6
-      request:
-        proto: HTTP/1.1
-        proto_major: 1
-        proto_minor: 1
-        content_length: 0
-        host: oie-00.dne-okta.com
-        headers:
-            Accept:
-                - application/json
-            Authorization:
-                - SSWS REDACTED
-        url: https://oie-00.dne-okta.com/attack-protection/api/v1/authenticator-settings
-        method: GET
-      response:
-        proto: HTTP/2.0
-        proto_major: 2
-        proto_minor: 0
-        content_length: -1
-        uncompressed: true
-        body: '{"verifyKnowledgeSecondWhen2faRequired":false}'
-        headers:
-            Accept-Ch:
-                - Sec-CH-UA-Platform-Version
-            Content-Type:
-                - application/json
-            Date:
-                - Fri, 18 Dec 2026 06:34:50 GMT
-            Referrer-Policy:
-                - strict-origin-when-cross-origin
-        status: 200 OK
-        code: 200
-        duration: 817.947ms
+        duration: 1.003858875s
     - id: 7
       request:
         proto: HTTP/1.1
@@ -267,13 +267,46 @@ interactions:
             Content-Type:
                 - application/json
             Date:
-                - Fri, 18 Dec 2026 06:34:51 GMT
+                - Tue, 22 Dec 2026 05:30:37 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 999.5405ms
+        duration: 924.925042ms
     - id: 8
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/attack-protection/api/v1/authenticator-settings
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"verifyKnowledgeSecondWhen2faRequired":false}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Tue, 22 Dec 2026 05:30:39 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 926.535708ms
+    - id: 9
       request:
         proto: HTTP/1.1
         proto_major: 1
@@ -304,9 +337,9 @@ interactions:
             Content-Type:
                 - application/json
             Date:
-                - Fri, 18 Dec 2026 06:34:52 GMT
+                - Tue, 22 Dec 2026 05:30:40 GMT
             Referrer-Policy:
                 - strict-origin-when-cross-origin
         status: 200 OK
         code: 200
-        duration: 834.971917ms
+        duration: 943.851542ms
