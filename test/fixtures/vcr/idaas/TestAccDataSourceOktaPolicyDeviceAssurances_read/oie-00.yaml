@@ -1,0 +1,335 @@
+---
+version: 2
+interactions:
+    - id: 0
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 253
+        host: oie-00.dne-okta.com
+        body: |
+            {"name":"testAcc_windows_4004980989","osVersionConstraints":[{"dynamicVersionRequirement":{"distanceFromLatestMajor":0,"latestSecurityPatch":true,"type":"EXACT"},"majorVersionConstraint":"WINDOWS_11"}],"platform":"WINDOWS","secureHardwarePresent":true}
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+            Content-Type:
+                - application/json
+        url: https://oie-00.dne-okta.com/api/v1/device-assurances
+        method: POST
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"name":"testAcc_windows_4004980989","platform":"WINDOWS","id":"dae17fw0lz9jzywbS1d8","osVersionConstraints":[{"majorVersionConstraint":"WINDOWS_11","dynamicVersionRequirement":{"type":"EXACT","distanceFromLatestMajor":0,"latestSecurityPatch":true}}],"secureHardwarePresent":true,"displayRemediationMode":"HIDE","createdDate":"2026-12-18T08:18:53.000Z","createdBy":"00utivnuu1aaKzqqO1d7","lastUpdate":"2026-12-18T08:18:53.000Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","resourceType":"DeviceAssurancePolicyEntity","resourceId":"dae17fw0lz9jzywbS1d8","resourceDisplayName":{"value":"testAcc_windows_4004980989","sensitive":false},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/device-assurances/dae17fw0lz9jzywbS1d8","hints":{"allow":["GET","PUT","DELETE"]}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Fri, 18 Dec 2026 08:18:53 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.1884535s
+    - id: 1
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 280
+        host: oie-00.dne-okta.com
+        body: |
+            {"displayRemediationMode":"SHOW","gracePeriod":{"expiry":"P7D","type":"BY_DURATION"},"name":"testAcc_4004980989","osVersion":{"dynamicVersionRequirement":{"distanceFromLatestMajor":1,"latestSecurityPatch":true,"type":"MINIMUM"}},"platform":"ANDROID","secureHardwarePresent":true}
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+            Content-Type:
+                - application/json
+        url: https://oie-00.dne-okta.com/api/v1/device-assurances
+        method: POST
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"name":"testAcc_4004980989","platform":"ANDROID","id":"dae17fvyfejZgZE4V1d8","osVersion":{"dynamicVersionRequirement":{"type":"MINIMUM","distanceFromLatestMajor":1,"latestSecurityPatch":true}},"secureHardwarePresent":true,"displayRemediationMode":"SHOW","gracePeriod":{"type":"BY_DURATION","expiry":"PT168H"},"createdDate":"2026-12-18T08:18:54.000Z","createdBy":"00utivnuu1aaKzqqO1d7","lastUpdate":"2026-12-18T08:18:54.000Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","resourceType":"DeviceAssurancePolicyEntity","resourceId":"dae17fvyfejZgZE4V1d8","resourceDisplayName":{"value":"testAcc_4004980989","sensitive":false},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/device-assurances/dae17fvyfejZgZE4V1d8","hints":{"allow":["GET","PUT","DELETE"]}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Fri, 18 Dec 2026 08:18:54 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.838035584s
+    - id: 2
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/device-assurances
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"name":"testAcc-replace_with_uuid","platform":"ANDROID","id":"daexlcp6tivGhlvX11d7","osVersion":{"minimum":"12"},"jailbreak":false,"displayRemediationMode":"HIDE","createdDate":"2026-04-15T09:18:14.000Z","createdBy":"00utivnuu1aaKzqqO1d7","lastUpdate":"2026-04-15T09:18:14.000Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","resourceType":"DeviceAssurancePolicyEntity","resourceId":"daexlcp6tivGhlvX11d7","resourceDisplayName":{"value":"testAcc-replace_with_uuid","sensitive":false},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/device-assurances/daexlcp6tivGhlvX11d7","hints":{"allow":["GET","PUT","DELETE"]}}}},{"name":"testAcc-replace_with_uuid-11May","platform":"ANDROID","id":"daeym8dvolazzKjTI1d7","osVersion":{"minimum":"12"},"jailbreak":false,"displayRemediationMode":"HIDE","createdDate":"2026-05-11T13:06:16.000Z","createdBy":"00utivnuu1aaKzqqO1d7","lastUpdate":"2026-05-11T13:06:16.000Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","resourceType":"DeviceAssurancePolicyEntity","resourceId":"daeym8dvolazzKjTI1d7","resourceDisplayName":{"value":"testAcc-replace_with_uuid-11May","sensitive":false},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/device-assurances/daeym8dvolazzKjTI1d7","hints":{"allow":["GET","PUT","DELETE"]}}}},{"name":"testAcc-replace_with_uuid-2","platform":"ANDROID","id":"daexvr0b3kdaacSEk1d7","osVersion":{"minimum":"12"},"jailbreak":false,"displayRemediationMode":"HIDE","createdDate":"2026-04-22T15:57:05.000Z","createdBy":"00utivnuu1aaKzqqO1d7","lastUpdate":"2026-04-22T15:57:05.000Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","resourceType":"DeviceAssurancePolicyEntity","resourceId":"daexvr0b3kdaacSEk1d7","resourceDisplayName":{"value":"testAcc-replace_with_uuid-2","sensitive":false},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/device-assurances/daexvr0b3kdaacSEk1d7","hints":{"allow":["GET","PUT","DELETE"]}}}},{"name":"testAcc-replace_with_uuid-22","platform":"ANDROID","id":"dae14gq1q8nqZQc4y1d8","secureHardwarePresent":true,"jailbreak":false,"displayRemediationMode":"HIDE","createdDate":"2026-10-05T13:55:05.000Z","createdBy":"00utivnuu1aaKzqqO1d7","lastUpdate":"2026-10-05T13:55:22.000Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","resourceType":"DeviceAssurancePolicyEntity","resourceId":"dae14gq1q8nqZQc4y1d8","resourceDisplayName":{"value":"testAcc-replace_with_uuid-22","sensitive":false},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/device-assurances/dae14gq1q8nqZQc4y1d8","hints":{"allow":["GET","PUT","DELETE"]}}}},{"name":"testAcc-replace_with_uuid-chrome","platform":"CHROMEOS","id":"dae14gq36l57el1Ww1d8","thirdPartySignalProviders":{"devicePostureIdP":{"managed":true,"compliant":true}},"displayRemediationMode":"SHOW","createdDate":"2026-10-05T13:55:40.000Z","createdBy":"00utivnuu1aaKzqqO1d7","lastUpdate":"2026-10-05T13:55:40.000Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","resourceType":"DeviceAssurancePolicyEntity","resourceId":"dae14gq36l57el1Ww1d8","resourceDisplayName":{"value":"testAcc-replace_with_uuid-chrome","sensitive":false},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/device-assurances/dae14gq36l57el1Ww1d8","hints":{"allow":["GET","PUT","DELETE"]}}}},{"name":"testAcc-replace_with_uuid-windows","platform":"WINDOWS","id":"dae14gqeodcOjUpdw1d8","secureHardwarePresent":true,"thirdPartySignalProviders":{"dtc":{"builtInDnsClientEnabled":true,"antivirusEnabled":true},"devicePostureIdP":{"managed":true,"compliant":true}},"displayRemediationMode":"HIDE","createdDate":"2026-10-05T14:02:57.000Z","createdBy":"00utivnuu1aaKzqqO1d7","lastUpdate":"2026-10-05T14:03:38.000Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","resourceType":"DeviceAssurancePolicyEntity","resourceId":"dae14gqeodcOjUpdw1d8","resourceDisplayName":{"value":"testAcc-replace_with_uuid-windows","sensitive":false},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/device-assurances/dae14gqeodcOjUpdw1d8","hints":{"allow":["GET","PUT","DELETE"]}}}},{"name":"testAcc_4004980989","platform":"ANDROID","id":"dae17fvyfejZgZE4V1d8","osVersion":{"dynamicVersionRequirement":{"type":"MINIMUM","distanceFromLatestMajor":1,"latestSecurityPatch":true}},"secureHardwarePresent":true,"displayRemediationMode":"SHOW","gracePeriod":{"type":"BY_DURATION","expiry":"PT168H"},"createdDate":"2026-12-18T08:18:54.000Z","createdBy":"00utivnuu1aaKzqqO1d7","lastUpdate":"2026-12-18T08:18:54.000Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","resourceType":"DeviceAssurancePolicyEntity","resourceId":"dae17fvyfejZgZE4V1d8","resourceDisplayName":{"value":"testAcc_4004980989","sensitive":false},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/device-assurances/dae17fvyfejZgZE4V1d8","hints":{"allow":["GET","PUT","DELETE"]}}}},{"name":"testAcc_4440592848969866818","platform":"ANDROID","id":"dae14h4sq3ybUGyqF1d8","secureHardwarePresent":true,"displayRemediationMode":"HIDE","createdDate":"2026-10-05T19:50:55.000Z","createdBy":"00utivnuu1aaKzqqO1d7","lastUpdate":"2026-10-05T19:50:55.000Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","resourceType":"DeviceAssurancePolicyEntity","resourceId":"dae14h4sq3ybUGyqF1d8","resourceDisplayName":{"value":"testAcc_4440592848969866818","sensitive":false},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/device-assurances/dae14h4sq3ybUGyqF1d8","hints":{"allow":["GET","PUT","DELETE"]}}}},{"name":"testAcc_windows_4004980989","platform":"WINDOWS","id":"dae17fw0lz9jzywbS1d8","osVersionConstraints":[{"majorVersionConstraint":"WINDOWS_11","dynamicVersionRequirement":{"type":"EXACT","distanceFromLatestMajor":0,"latestSecurityPatch":true}}],"secureHardwarePresent":true,"displayRemediationMode":"HIDE","createdDate":"2026-12-18T08:18:53.000Z","createdBy":"00utivnuu1aaKzqqO1d7","lastUpdate":"2026-12-18T08:18:53.000Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","resourceType":"DeviceAssurancePolicyEntity","resourceId":"dae17fw0lz9jzywbS1d8","resourceDisplayName":{"value":"testAcc_windows_4004980989","sensitive":false},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/device-assurances/dae17fw0lz9jzywbS1d8","hints":{"allow":["GET","PUT","DELETE"]}}}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Fri, 18 Dec 2026 08:18:55 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 957.833167ms
+    - id: 3
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/device-assurances
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"name":"testAcc-replace_with_uuid","platform":"ANDROID","id":"daexlcp6tivGhlvX11d7","osVersion":{"minimum":"12"},"jailbreak":false,"displayRemediationMode":"HIDE","createdDate":"2026-04-15T09:18:14.000Z","createdBy":"00utivnuu1aaKzqqO1d7","lastUpdate":"2026-04-15T09:18:14.000Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","resourceType":"DeviceAssurancePolicyEntity","resourceId":"daexlcp6tivGhlvX11d7","resourceDisplayName":{"value":"testAcc-replace_with_uuid","sensitive":false},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/device-assurances/daexlcp6tivGhlvX11d7","hints":{"allow":["GET","PUT","DELETE"]}}}},{"name":"testAcc-replace_with_uuid-11May","platform":"ANDROID","id":"daeym8dvolazzKjTI1d7","osVersion":{"minimum":"12"},"jailbreak":false,"displayRemediationMode":"HIDE","createdDate":"2026-05-11T13:06:16.000Z","createdBy":"00utivnuu1aaKzqqO1d7","lastUpdate":"2026-05-11T13:06:16.000Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","resourceType":"DeviceAssurancePolicyEntity","resourceId":"daeym8dvolazzKjTI1d7","resourceDisplayName":{"value":"testAcc-replace_with_uuid-11May","sensitive":false},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/device-assurances/daeym8dvolazzKjTI1d7","hints":{"allow":["GET","PUT","DELETE"]}}}},{"name":"testAcc-replace_with_uuid-2","platform":"ANDROID","id":"daexvr0b3kdaacSEk1d7","osVersion":{"minimum":"12"},"jailbreak":false,"displayRemediationMode":"HIDE","createdDate":"2026-04-22T15:57:05.000Z","createdBy":"00utivnuu1aaKzqqO1d7","lastUpdate":"2026-04-22T15:57:05.000Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","resourceType":"DeviceAssurancePolicyEntity","resourceId":"daexvr0b3kdaacSEk1d7","resourceDisplayName":{"value":"testAcc-replace_with_uuid-2","sensitive":false},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/device-assurances/daexvr0b3kdaacSEk1d7","hints":{"allow":["GET","PUT","DELETE"]}}}},{"name":"testAcc-replace_with_uuid-22","platform":"ANDROID","id":"dae14gq1q8nqZQc4y1d8","secureHardwarePresent":true,"jailbreak":false,"displayRemediationMode":"HIDE","createdDate":"2026-10-05T13:55:05.000Z","createdBy":"00utivnuu1aaKzqqO1d7","lastUpdate":"2026-10-05T13:55:22.000Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","resourceType":"DeviceAssurancePolicyEntity","resourceId":"dae14gq1q8nqZQc4y1d8","resourceDisplayName":{"value":"testAcc-replace_with_uuid-22","sensitive":false},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/device-assurances/dae14gq1q8nqZQc4y1d8","hints":{"allow":["GET","PUT","DELETE"]}}}},{"name":"testAcc-replace_with_uuid-chrome","platform":"CHROMEOS","id":"dae14gq36l57el1Ww1d8","thirdPartySignalProviders":{"devicePostureIdP":{"managed":true,"compliant":true}},"displayRemediationMode":"SHOW","createdDate":"2026-10-05T13:55:40.000Z","createdBy":"00utivnuu1aaKzqqO1d7","lastUpdate":"2026-10-05T13:55:40.000Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","resourceType":"DeviceAssurancePolicyEntity","resourceId":"dae14gq36l57el1Ww1d8","resourceDisplayName":{"value":"testAcc-replace_with_uuid-chrome","sensitive":false},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/device-assurances/dae14gq36l57el1Ww1d8","hints":{"allow":["GET","PUT","DELETE"]}}}},{"name":"testAcc-replace_with_uuid-windows","platform":"WINDOWS","id":"dae14gqeodcOjUpdw1d8","secureHardwarePresent":true,"thirdPartySignalProviders":{"dtc":{"builtInDnsClientEnabled":true,"antivirusEnabled":true},"devicePostureIdP":{"managed":true,"compliant":true}},"displayRemediationMode":"HIDE","createdDate":"2026-10-05T14:02:57.000Z","createdBy":"00utivnuu1aaKzqqO1d7","lastUpdate":"2026-10-05T14:03:38.000Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","resourceType":"DeviceAssurancePolicyEntity","resourceId":"dae14gqeodcOjUpdw1d8","resourceDisplayName":{"value":"testAcc-replace_with_uuid-windows","sensitive":false},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/device-assurances/dae14gqeodcOjUpdw1d8","hints":{"allow":["GET","PUT","DELETE"]}}}},{"name":"testAcc_4004980989","platform":"ANDROID","id":"dae17fvyfejZgZE4V1d8","osVersion":{"dynamicVersionRequirement":{"type":"MINIMUM","distanceFromLatestMajor":1,"latestSecurityPatch":true}},"secureHardwarePresent":true,"displayRemediationMode":"SHOW","gracePeriod":{"type":"BY_DURATION","expiry":"PT168H"},"createdDate":"2026-12-18T08:18:54.000Z","createdBy":"00utivnuu1aaKzqqO1d7","lastUpdate":"2026-12-18T08:18:54.000Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","resourceType":"DeviceAssurancePolicyEntity","resourceId":"dae17fvyfejZgZE4V1d8","resourceDisplayName":{"value":"testAcc_4004980989","sensitive":false},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/device-assurances/dae17fvyfejZgZE4V1d8","hints":{"allow":["GET","PUT","DELETE"]}}}},{"name":"testAcc_4440592848969866818","platform":"ANDROID","id":"dae14h4sq3ybUGyqF1d8","secureHardwarePresent":true,"displayRemediationMode":"HIDE","createdDate":"2026-10-05T19:50:55.000Z","createdBy":"00utivnuu1aaKzqqO1d7","lastUpdate":"2026-10-05T19:50:55.000Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","resourceType":"DeviceAssurancePolicyEntity","resourceId":"dae14h4sq3ybUGyqF1d8","resourceDisplayName":{"value":"testAcc_4440592848969866818","sensitive":false},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/device-assurances/dae14h4sq3ybUGyqF1d8","hints":{"allow":["GET","PUT","DELETE"]}}}},{"name":"testAcc_windows_4004980989","platform":"WINDOWS","id":"dae17fw0lz9jzywbS1d8","osVersionConstraints":[{"majorVersionConstraint":"WINDOWS_11","dynamicVersionRequirement":{"type":"EXACT","distanceFromLatestMajor":0,"latestSecurityPatch":true}}],"secureHardwarePresent":true,"displayRemediationMode":"HIDE","createdDate":"2026-12-18T08:18:53.000Z","createdBy":"00utivnuu1aaKzqqO1d7","lastUpdate":"2026-12-18T08:18:53.000Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","resourceType":"DeviceAssurancePolicyEntity","resourceId":"dae17fw0lz9jzywbS1d8","resourceDisplayName":{"value":"testAcc_windows_4004980989","sensitive":false},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/device-assurances/dae17fw0lz9jzywbS1d8","hints":{"allow":["GET","PUT","DELETE"]}}}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Fri, 18 Dec 2026 08:18:56 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 917.369084ms
+    - id: 4
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/device-assurances/dae17fw0lz9jzywbS1d8
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"name":"testAcc_windows_4004980989","platform":"WINDOWS","id":"dae17fw0lz9jzywbS1d8","osVersionConstraints":[{"majorVersionConstraint":"WINDOWS_11","dynamicVersionRequirement":{"type":"EXACT","distanceFromLatestMajor":0,"latestSecurityPatch":true}}],"secureHardwarePresent":true,"displayRemediationMode":"HIDE","createdDate":"2026-12-18T08:18:53.000Z","createdBy":"00utivnuu1aaKzqqO1d7","lastUpdate":"2026-12-18T08:18:53.000Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","resourceType":"DeviceAssurancePolicyEntity","resourceId":"dae17fw0lz9jzywbS1d8","resourceDisplayName":{"value":"testAcc_windows_4004980989","sensitive":false},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/device-assurances/dae17fw0lz9jzywbS1d8","hints":{"allow":["GET","PUT","DELETE"]}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Fri, 18 Dec 2026 08:18:57 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 980.185541ms
+    - id: 5
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/device-assurances/dae17fvyfejZgZE4V1d8
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"name":"testAcc_4004980989","platform":"ANDROID","id":"dae17fvyfejZgZE4V1d8","osVersion":{"dynamicVersionRequirement":{"type":"MINIMUM","distanceFromLatestMajor":1,"latestSecurityPatch":true}},"secureHardwarePresent":true,"displayRemediationMode":"SHOW","gracePeriod":{"type":"BY_DURATION","expiry":"PT168H"},"createdDate":"2026-12-18T08:18:54.000Z","createdBy":"00utivnuu1aaKzqqO1d7","lastUpdate":"2026-12-18T08:18:54.000Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","resourceType":"DeviceAssurancePolicyEntity","resourceId":"dae17fvyfejZgZE4V1d8","resourceDisplayName":{"value":"testAcc_4004980989","sensitive":false},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/device-assurances/dae17fvyfejZgZE4V1d8","hints":{"allow":["GET","PUT","DELETE"]}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Fri, 18 Dec 2026 08:18:57 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 987.091958ms
+    - id: 6
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/device-assurances
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"name":"testAcc-replace_with_uuid","platform":"ANDROID","id":"daexlcp6tivGhlvX11d7","osVersion":{"minimum":"12"},"jailbreak":false,"displayRemediationMode":"HIDE","createdDate":"2026-04-15T09:18:14.000Z","createdBy":"00utivnuu1aaKzqqO1d7","lastUpdate":"2026-04-15T09:18:14.000Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","resourceType":"DeviceAssurancePolicyEntity","resourceId":"daexlcp6tivGhlvX11d7","resourceDisplayName":{"value":"testAcc-replace_with_uuid","sensitive":false},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/device-assurances/daexlcp6tivGhlvX11d7","hints":{"allow":["GET","PUT","DELETE"]}}}},{"name":"testAcc-replace_with_uuid-11May","platform":"ANDROID","id":"daeym8dvolazzKjTI1d7","osVersion":{"minimum":"12"},"jailbreak":false,"displayRemediationMode":"HIDE","createdDate":"2026-05-11T13:06:16.000Z","createdBy":"00utivnuu1aaKzqqO1d7","lastUpdate":"2026-05-11T13:06:16.000Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","resourceType":"DeviceAssurancePolicyEntity","resourceId":"daeym8dvolazzKjTI1d7","resourceDisplayName":{"value":"testAcc-replace_with_uuid-11May","sensitive":false},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/device-assurances/daeym8dvolazzKjTI1d7","hints":{"allow":["GET","PUT","DELETE"]}}}},{"name":"testAcc-replace_with_uuid-2","platform":"ANDROID","id":"daexvr0b3kdaacSEk1d7","osVersion":{"minimum":"12"},"jailbreak":false,"displayRemediationMode":"HIDE","createdDate":"2026-04-22T15:57:05.000Z","createdBy":"00utivnuu1aaKzqqO1d7","lastUpdate":"2026-04-22T15:57:05.000Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","resourceType":"DeviceAssurancePolicyEntity","resourceId":"daexvr0b3kdaacSEk1d7","resourceDisplayName":{"value":"testAcc-replace_with_uuid-2","sensitive":false},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/device-assurances/daexvr0b3kdaacSEk1d7","hints":{"allow":["GET","PUT","DELETE"]}}}},{"name":"testAcc-replace_with_uuid-22","platform":"ANDROID","id":"dae14gq1q8nqZQc4y1d8","secureHardwarePresent":true,"jailbreak":false,"displayRemediationMode":"HIDE","createdDate":"2026-10-05T13:55:05.000Z","createdBy":"00utivnuu1aaKzqqO1d7","lastUpdate":"2026-10-05T13:55:22.000Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","resourceType":"DeviceAssurancePolicyEntity","resourceId":"dae14gq1q8nqZQc4y1d8","resourceDisplayName":{"value":"testAcc-replace_with_uuid-22","sensitive":false},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/device-assurances/dae14gq1q8nqZQc4y1d8","hints":{"allow":["GET","PUT","DELETE"]}}}},{"name":"testAcc-replace_with_uuid-chrome","platform":"CHROMEOS","id":"dae14gq36l57el1Ww1d8","thirdPartySignalProviders":{"devicePostureIdP":{"managed":true,"compliant":true}},"displayRemediationMode":"SHOW","createdDate":"2026-10-05T13:55:40.000Z","createdBy":"00utivnuu1aaKzqqO1d7","lastUpdate":"2026-10-05T13:55:40.000Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","resourceType":"DeviceAssurancePolicyEntity","resourceId":"dae14gq36l57el1Ww1d8","resourceDisplayName":{"value":"testAcc-replace_with_uuid-chrome","sensitive":false},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/device-assurances/dae14gq36l57el1Ww1d8","hints":{"allow":["GET","PUT","DELETE"]}}}},{"name":"testAcc-replace_with_uuid-windows","platform":"WINDOWS","id":"dae14gqeodcOjUpdw1d8","secureHardwarePresent":true,"thirdPartySignalProviders":{"dtc":{"builtInDnsClientEnabled":true,"antivirusEnabled":true},"devicePostureIdP":{"managed":true,"compliant":true}},"displayRemediationMode":"HIDE","createdDate":"2026-10-05T14:02:57.000Z","createdBy":"00utivnuu1aaKzqqO1d7","lastUpdate":"2026-10-05T14:03:38.000Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","resourceType":"DeviceAssurancePolicyEntity","resourceId":"dae14gqeodcOjUpdw1d8","resourceDisplayName":{"value":"testAcc-replace_with_uuid-windows","sensitive":false},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/device-assurances/dae14gqeodcOjUpdw1d8","hints":{"allow":["GET","PUT","DELETE"]}}}},{"name":"testAcc_4004980989","platform":"ANDROID","id":"dae17fvyfejZgZE4V1d8","osVersion":{"dynamicVersionRequirement":{"type":"MINIMUM","distanceFromLatestMajor":1,"latestSecurityPatch":true}},"secureHardwarePresent":true,"displayRemediationMode":"SHOW","gracePeriod":{"type":"BY_DURATION","expiry":"PT168H"},"createdDate":"2026-12-18T08:18:54.000Z","createdBy":"00utivnuu1aaKzqqO1d7","lastUpdate":"2026-12-18T08:18:54.000Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","resourceType":"DeviceAssurancePolicyEntity","resourceId":"dae17fvyfejZgZE4V1d8","resourceDisplayName":{"value":"testAcc_4004980989","sensitive":false},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/device-assurances/dae17fvyfejZgZE4V1d8","hints":{"allow":["GET","PUT","DELETE"]}}}},{"name":"testAcc_4440592848969866818","platform":"ANDROID","id":"dae14h4sq3ybUGyqF1d8","secureHardwarePresent":true,"displayRemediationMode":"HIDE","createdDate":"2026-10-05T19:50:55.000Z","createdBy":"00utivnuu1aaKzqqO1d7","lastUpdate":"2026-10-05T19:50:55.000Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","resourceType":"DeviceAssurancePolicyEntity","resourceId":"dae14h4sq3ybUGyqF1d8","resourceDisplayName":{"value":"testAcc_4440592848969866818","sensitive":false},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/device-assurances/dae14h4sq3ybUGyqF1d8","hints":{"allow":["GET","PUT","DELETE"]}}}},{"name":"testAcc_windows_4004980989","platform":"WINDOWS","id":"dae17fw0lz9jzywbS1d8","osVersionConstraints":[{"majorVersionConstraint":"WINDOWS_11","dynamicVersionRequirement":{"type":"EXACT","distanceFromLatestMajor":0,"latestSecurityPatch":true}}],"secureHardwarePresent":true,"displayRemediationMode":"HIDE","createdDate":"2026-12-18T08:18:53.000Z","createdBy":"00utivnuu1aaKzqqO1d7","lastUpdate":"2026-12-18T08:18:53.000Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","resourceType":"DeviceAssurancePolicyEntity","resourceId":"dae17fw0lz9jzywbS1d8","resourceDisplayName":{"value":"testAcc_windows_4004980989","sensitive":false},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/device-assurances/dae17fw0lz9jzywbS1d8","hints":{"allow":["GET","PUT","DELETE"]}}}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Fri, 18 Dec 2026 08:18:58 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 949.615375ms
+    - id: 7
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/device-assurances
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"name":"testAcc-replace_with_uuid","platform":"ANDROID","id":"daexlcp6tivGhlvX11d7","osVersion":{"minimum":"12"},"jailbreak":false,"displayRemediationMode":"HIDE","createdDate":"2026-04-15T09:18:14.000Z","createdBy":"00utivnuu1aaKzqqO1d7","lastUpdate":"2026-04-15T09:18:14.000Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","resourceType":"DeviceAssurancePolicyEntity","resourceId":"daexlcp6tivGhlvX11d7","resourceDisplayName":{"value":"testAcc-replace_with_uuid","sensitive":false},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/device-assurances/daexlcp6tivGhlvX11d7","hints":{"allow":["GET","PUT","DELETE"]}}}},{"name":"testAcc-replace_with_uuid-11May","platform":"ANDROID","id":"daeym8dvolazzKjTI1d7","osVersion":{"minimum":"12"},"jailbreak":false,"displayRemediationMode":"HIDE","createdDate":"2026-05-11T13:06:16.000Z","createdBy":"00utivnuu1aaKzqqO1d7","lastUpdate":"2026-05-11T13:06:16.000Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","resourceType":"DeviceAssurancePolicyEntity","resourceId":"daeym8dvolazzKjTI1d7","resourceDisplayName":{"value":"testAcc-replace_with_uuid-11May","sensitive":false},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/device-assurances/daeym8dvolazzKjTI1d7","hints":{"allow":["GET","PUT","DELETE"]}}}},{"name":"testAcc-replace_with_uuid-2","platform":"ANDROID","id":"daexvr0b3kdaacSEk1d7","osVersion":{"minimum":"12"},"jailbreak":false,"displayRemediationMode":"HIDE","createdDate":"2026-04-22T15:57:05.000Z","createdBy":"00utivnuu1aaKzqqO1d7","lastUpdate":"2026-04-22T15:57:05.000Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","resourceType":"DeviceAssurancePolicyEntity","resourceId":"daexvr0b3kdaacSEk1d7","resourceDisplayName":{"value":"testAcc-replace_with_uuid-2","sensitive":false},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/device-assurances/daexvr0b3kdaacSEk1d7","hints":{"allow":["GET","PUT","DELETE"]}}}},{"name":"testAcc-replace_with_uuid-22","platform":"ANDROID","id":"dae14gq1q8nqZQc4y1d8","secureHardwarePresent":true,"jailbreak":false,"displayRemediationMode":"HIDE","createdDate":"2026-10-05T13:55:05.000Z","createdBy":"00utivnuu1aaKzqqO1d7","lastUpdate":"2026-10-05T13:55:22.000Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","resourceType":"DeviceAssurancePolicyEntity","resourceId":"dae14gq1q8nqZQc4y1d8","resourceDisplayName":{"value":"testAcc-replace_with_uuid-22","sensitive":false},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/device-assurances/dae14gq1q8nqZQc4y1d8","hints":{"allow":["GET","PUT","DELETE"]}}}},{"name":"testAcc-replace_with_uuid-chrome","platform":"CHROMEOS","id":"dae14gq36l57el1Ww1d8","thirdPartySignalProviders":{"devicePostureIdP":{"managed":true,"compliant":true}},"displayRemediationMode":"SHOW","createdDate":"2026-10-05T13:55:40.000Z","createdBy":"00utivnuu1aaKzqqO1d7","lastUpdate":"2026-10-05T13:55:40.000Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","resourceType":"DeviceAssurancePolicyEntity","resourceId":"dae14gq36l57el1Ww1d8","resourceDisplayName":{"value":"testAcc-replace_with_uuid-chrome","sensitive":false},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/device-assurances/dae14gq36l57el1Ww1d8","hints":{"allow":["GET","PUT","DELETE"]}}}},{"name":"testAcc-replace_with_uuid-windows","platform":"WINDOWS","id":"dae14gqeodcOjUpdw1d8","secureHardwarePresent":true,"thirdPartySignalProviders":{"dtc":{"builtInDnsClientEnabled":true,"antivirusEnabled":true},"devicePostureIdP":{"managed":true,"compliant":true}},"displayRemediationMode":"HIDE","createdDate":"2026-10-05T14:02:57.000Z","createdBy":"00utivnuu1aaKzqqO1d7","lastUpdate":"2026-10-05T14:03:38.000Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","resourceType":"DeviceAssurancePolicyEntity","resourceId":"dae14gqeodcOjUpdw1d8","resourceDisplayName":{"value":"testAcc-replace_with_uuid-windows","sensitive":false},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/device-assurances/dae14gqeodcOjUpdw1d8","hints":{"allow":["GET","PUT","DELETE"]}}}},{"name":"testAcc_4004980989","platform":"ANDROID","id":"dae17fvyfejZgZE4V1d8","osVersion":{"dynamicVersionRequirement":{"type":"MINIMUM","distanceFromLatestMajor":1,"latestSecurityPatch":true}},"secureHardwarePresent":true,"displayRemediationMode":"SHOW","gracePeriod":{"type":"BY_DURATION","expiry":"PT168H"},"createdDate":"2026-12-18T08:18:54.000Z","createdBy":"00utivnuu1aaKzqqO1d7","lastUpdate":"2026-12-18T08:18:54.000Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","resourceType":"DeviceAssurancePolicyEntity","resourceId":"dae17fvyfejZgZE4V1d8","resourceDisplayName":{"value":"testAcc_4004980989","sensitive":false},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/device-assurances/dae17fvyfejZgZE4V1d8","hints":{"allow":["GET","PUT","DELETE"]}}}},{"name":"testAcc_4440592848969866818","platform":"ANDROID","id":"dae14h4sq3ybUGyqF1d8","secureHardwarePresent":true,"displayRemediationMode":"HIDE","createdDate":"2026-10-05T19:50:55.000Z","createdBy":"00utivnuu1aaKzqqO1d7","lastUpdate":"2026-10-05T19:50:55.000Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","resourceType":"DeviceAssurancePolicyEntity","resourceId":"dae14h4sq3ybUGyqF1d8","resourceDisplayName":{"value":"testAcc_4440592848969866818","sensitive":false},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/device-assurances/dae14h4sq3ybUGyqF1d8","hints":{"allow":["GET","PUT","DELETE"]}}}},{"name":"testAcc_windows_4004980989","platform":"WINDOWS","id":"dae17fw0lz9jzywbS1d8","osVersionConstraints":[{"majorVersionConstraint":"WINDOWS_11","dynamicVersionRequirement":{"type":"EXACT","distanceFromLatestMajor":0,"latestSecurityPatch":true}}],"secureHardwarePresent":true,"displayRemediationMode":"HIDE","createdDate":"2026-12-18T08:18:53.000Z","createdBy":"00utivnuu1aaKzqqO1d7","lastUpdate":"2026-12-18T08:18:53.000Z","lastUpdatedBy":"00utivnuu1aaKzqqO1d7","resourceType":"DeviceAssurancePolicyEntity","resourceId":"dae17fw0lz9jzywbS1d8","resourceDisplayName":{"value":"testAcc_windows_4004980989","sensitive":false},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/device-assurances/dae17fw0lz9jzywbS1d8","hints":{"allow":["GET","PUT","DELETE"]}}}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Fri, 18 Dec 2026 08:18:59 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.032877375s
+    - id: 8
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/device-assurances/dae17fvyfejZgZE4V1d8
+        method: DELETE
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 0
+        body: ""
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Date:
+                - Fri, 18 Dec 2026 08:19:01 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 204 No Content
+        code: 204
+        duration: 1.308524458s
+    - id: 9
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/device-assurances/dae17fw0lz9jzywbS1d8
+        method: DELETE
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 0
+        body: ""
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Date:
+                - Fri, 18 Dec 2026 08:19:01 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 204 No Content
+        code: 204
+        duration: 1.311526125s

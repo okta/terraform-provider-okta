@@ -185,6 +185,7 @@ func FWProviderResources() []func() resource.Resource {
 		NewAppInterclientTrustResource,
 		NewBrandSignOutPageResource,
 		NewBreachedCredentialProtectionResource,
+		NewAttackProtectionAuthenticatorSettingsResource,
 		NewFirstPartyAppSettingsResource,
 		NewAuthenticatorAaguidResource,
 	}
@@ -266,8 +267,16 @@ func FWProviderDataSources() []func() datasource.DataSource {
 		NewAppsInterclientAllowedAppDataSource,
 		NewBrandsPagesSignOutCustomizedDataSource,
 		NewBreachedCredentialProtectionConfigurationDataSource,
+		NewAuthenticatorSettingDataSource,
 		NewFirstPartyAppSettingDataSource,
 		NewAuthenticatorAaguidDataSource,
+		newCaptchasDataSource,
+		newApiTokensDataSource,
+		newPolicyDeviceAssurancesDataSource,
+		newDevicePostureChecksDataSource,
+		newDevicePostureChecksDefaultDataSource,
+		newAuthorizationServersCredentialsKeysDataSource,
+		newAuthorizationServersPoliciesRulesDataSource,
 		newPushProvidersDataSource,
 	}
 }

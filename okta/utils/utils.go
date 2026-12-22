@@ -898,6 +898,29 @@ func NoChangeInObjectWithSortedSlicesFromUnmarshaledJSON(k, oldJSON, newJSON str
 	return reflect.DeepEqual(oldObj, newObj)
 }
 
+// KeepKeysFrom returns value with every object key that is not also present
+// in shape removed, recursively. It is used on read to keep only the keys of a
+// JSON attribute that the config manages, so keys the API adds on its own don't
+// show up as a diff while keys removed from the config still do. Values always
+// come from value; arrays and scalars are returned as-is.
+func KeepKeysFrom(value, shape any) any {
+	v, ok := value.(map[string]any)
+	if !ok {
+		return value
+	}
+	s, ok := shape.(map[string]any)
+	if !ok {
+		return value
+	}
+	out := make(map[string]any, len(s))
+	for key, shapeVal := range s {
+		if val, ok := v[key]; ok {
+			out[key] = KeepKeysFrom(val, shapeVal)
+		}
+	}
+	return out
+}
+
 func sortSlices(obj any) any {
 	switch v := obj.(type) {
 	case []any:
