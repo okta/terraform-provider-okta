@@ -177,6 +177,7 @@ func FWProviderResources() []func() resource.Resource {
 		newBehaviorVelocityResource,
 		newDevicePostureCheckResource,
 		NewAttackProtectionAuthenticatorSettingsResource,
+		NewFirstPartyAppSettingsResource,
 	}
 	// Wrap all resources with SafeResource for panic recovery
 	return resources.WrapResources(rawResources)
@@ -247,6 +248,7 @@ func FWProviderDataSources() []func() datasource.DataSource {
 		newBehaviorVelocityDataSource,
 		newDevicePostureCheckDataSource,
 		NewAuthenticatorSettingDataSource,
+		NewFirstPartyAppSettingDataSource,
 		newCaptchasDataSource,
 		newApiTokensDataSource,
 		newPolicyDeviceAssurancesDataSource,
