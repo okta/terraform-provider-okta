@@ -126,6 +126,17 @@ func (r *userLockoutSettingsResource) Create(ctx context.Context, req resource.C
 	// Build request body from plan
 	createReq := client.AttackProtectionAPI.ReplaceUserLockoutSettings(ctx)
 	body := okta.NewUserLockoutSettingsWithDefaults()
+	// The PUT replaces the whole object, and the SDK model starts out filled with the API defaults.
+	// An attribute left out of the config is unknown here, so sending those defaults would overwrite
+	// the org's current value. Start from the current settings and override only what is configured.
+	current, _, readErr := client.AttackProtectionAPI.GetUserLockoutSettings(ctx).Execute()
+	if readErr != nil {
+		resp.Diagnostics.AddError("Error reading current user_lockout_settings", utils.APIErrorDetail(readErr))
+		return
+	}
+	if v, ok := current.GetPreventBruteForceLockoutFromUnknownDevicesOk(); ok && v != nil {
+		body.SetPreventBruteForceLockoutFromUnknownDevices(*v)
+	}
 	if !plan.PreventBruteForceLockoutFromUnknownDevices.IsNull() && !plan.PreventBruteForceLockoutFromUnknownDevices.IsUnknown() {
 		body.SetPreventBruteForceLockoutFromUnknownDevices(plan.PreventBruteForceLockoutFromUnknownDevices.ValueBool())
 	}
