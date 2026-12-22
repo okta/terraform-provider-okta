@@ -13,7 +13,7 @@ import (
 
 // The CreateOnly* plan modifiers mark an attribute that is sent only when the resource is
 // created: the API has no way to change it afterwards (it is managed elsewhere, e.g. a role's
-// permissions by okta_iam_roles_permission). Terraform core rejects a plan that differs from a
+// permissions by okta_iam_role_permission). Terraform core rejects a plan that differs from a
 // configured value, so a provider cannot ignore a later change itself. Instead the modifier warns
 // at plan time that the change will not reach Okta and points at lifecycle ignore_changes.
 // Generated code attaches these through the codegen `create_only` property override.

@@ -189,7 +189,7 @@ func FWProviderResources() []func() resource.Resource {
 		NewAttackProtectionAuthenticatorSettingsResource,
 		NewAuthenticatorAaguidResource,
 		newIamRoleResource,
-		newIamRolesPermissionResource,
+		newIamRolePermissionResource,
 	}
 	// Wrap all resources with SafeResource for panic recovery
 	return resources.WrapResources(rawResources)
@@ -273,14 +273,14 @@ func FWProviderDataSources() []func() datasource.DataSource {
 		NewAuthenticatorSettingDataSource,
 		NewAuthenticatorAaguidDataSource,
 		newIamRoleDataSource,
-		newIamRolesPermissionDataSource,
+		newIamRolePermissionDataSource,
 		newCaptchasDataSource,
 		newApiTokensDataSource,
 		newPolicyDeviceAssurancesDataSource,
 		newDevicePostureChecksDataSource,
 		newDevicePostureChecksDefaultDataSource,
-		newAuthorizationServersCredentialsKeysDataSource,
-		newAuthorizationServersPoliciesRulesDataSource,
+		newAuthorizationServerCredentialKeysDataSource,
+		newAuthorizationServerPolicyRulesDataSource,
 		newPushProvidersDataSource,
 	}
 }

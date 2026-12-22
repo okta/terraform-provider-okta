@@ -90,7 +90,7 @@ func (r *iamRoleResource) Schema(_ context.Context, _ resource.SchemaRequest, re
 				},
 			},
 			"permissions": schema.ListAttribute{
-				Description: "Permissions the role is created with (at least one is required). Manage permissions after creation with okta_iam_roles_permission. Only sent when the resource is created; later changes are not applied to Okta (the plan shows a warning).",
+				Description: "Permissions the role is created with (at least one is required). Manage permissions after creation with okta_iam_role_permission. Only sent when the resource is created; later changes are not applied to Okta (the plan shows a warning).",
 				ElementType: types.StringType,
 				Required:    true,
 				PlanModifiers: []planmodifier.List{

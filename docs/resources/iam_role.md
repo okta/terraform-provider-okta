@@ -9,7 +9,7 @@ description: |-
 
 Manages a custom admin role. A custom role limits an admin's access to a set of permissions; assign it to admins together with a resource set.
 
-Okta requires at least one permission when the role is created, so `permissions` sets the role's **initial** permissions. The role API can't change permissions afterwards. Manage them after creation with [`okta_iam_roles_permission`](iam_roles_permission.md).
+Okta requires at least one permission when the role is created, so `permissions` sets the role's **initial** permissions. The role API can't change permissions afterwards. Manage them after creation with [`okta_iam_role_permission`](iam_role_permission.md).
 
 ## Example Usage
 
@@ -19,13 +19,13 @@ resource "okta_iam_role" "example" {
   description = "Read-only access to users"
   permissions = ["okta.users.read"]
 
-  # Permissions are managed with okta_iam_roles_permission after creation.
+  # Permissions are managed with okta_iam_role_permission after creation.
   lifecycle {
     ignore_changes = [permissions]
   }
 }
 
-resource "okta_iam_roles_permission" "groups_read" {
+resource "okta_iam_role_permission" "groups_read" {
   role_id_or_label = okta_iam_role.example.id
   permission_type  = "okta.groups.read"
 }
@@ -38,7 +38,7 @@ resource "okta_iam_roles_permission" "groups_read" {
 
 - `description` (String) Description of the role
 - `label` (String) Unique label for the role
-- `permissions` (List of String) Permissions the role is created with (at least one is required). Only sent when the role is created; changing it later updates Terraform state only and shows a plan warning. Manage permissions after creation with `okta_iam_roles_permission`. See [Permissions](https://developer.okta.com/docs/api/openapi/okta-management/guides/permissions).
+- `permissions` (List of String) Permissions the role is created with (at least one is required). Only sent when the role is created; changing it later updates Terraform state only and shows a plan warning. Manage permissions after creation with `okta_iam_role_permission`. See [Permissions](https://developer.okta.com/docs/api/openapi/okta-management/guides/permissions).
 
 ### Read-Only
 
@@ -56,9 +56,9 @@ terraform import okta_iam_role.example <role_id>
 
 ## Migrating from `okta_admin_role_custom`
 
-`okta_admin_role_custom` and its data source were removed. `okta_iam_role` and [`okta_iam_roles_permission`](iam_roles_permission.md) manage the same Okta custom roles, so existing roles can be moved without being recreated.
+`okta_admin_role_custom` and its data source were removed. `okta_iam_role` and [`okta_iam_role_permission`](iam_role_permission.md) manage the same Okta custom roles, so existing roles can be moved without being recreated.
 
-1. Replace each `okta_admin_role_custom` block with an `okta_iam_role` block that keeps the same `label` and `description`. List the role's permissions in `permissions` and ignore later changes to it. To manage permissions individually or add `conditions`, add one `okta_iam_roles_permission` per permission:
+1. Replace each `okta_admin_role_custom` block with an `okta_iam_role` block that keeps the same `label` and `description`. List the role's permissions in `permissions` and ignore later changes to it. To manage permissions individually or add `conditions`, add one `okta_iam_role_permission` per permission:
 
    ```terraform
    resource "okta_iam_role" "example" {
@@ -71,7 +71,7 @@ terraform import okta_iam_role.example <role_id>
      }
    }
 
-   resource "okta_iam_roles_permission" "apps_assignment_manage" {
+   resource "okta_iam_role_permission" "apps_assignment_manage" {
      role_id_or_label = okta_iam_role.example.id
      permission_type  = "okta.apps.assignment.manage"
    }
@@ -83,11 +83,11 @@ terraform import okta_iam_role.example <role_id>
    terraform state rm okta_admin_role_custom.example
    ```
 
-3. Import the role and each permission you manage with `okta_iam_roles_permission`:
+3. Import the role and each permission you manage with `okta_iam_role_permission`:
 
    ```shell
    terraform import okta_iam_role.example <custom_role_id>
-   terraform import okta_iam_roles_permission.apps_assignment_manage <custom_role_id>/okta.apps.assignment.manage
+   terraform import okta_iam_role_permission.apps_assignment_manage <custom_role_id>/okta.apps.assignment.manage
    ```
 
 4. Update references such as `okta_admin_role_custom.example.id` (for example in `okta_admin_role_custom_assignments`, `okta_group_role` or `okta_app_oauth_role_assignment`) to `okta_iam_role.example.id`, then run `terraform plan` and confirm it shows no changes.

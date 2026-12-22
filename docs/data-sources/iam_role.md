@@ -31,4 +31,4 @@ data "okta_iam_role" "example" {
 - `label` (String) Unique label for the role
 - `last_updated` (String) Timestamp when the role was last updated
 
-~> **Note:** The role API doesn't return the role's permissions. Read them with the `okta_iam_roles_permission` data source.
+~> **Note:** The role API doesn't return the role's permissions. Read them with the `okta_iam_role_permission` data source.
