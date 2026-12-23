@@ -282,6 +282,8 @@ func FWProviderDataSources() []func() datasource.DataSource {
 		newAuthorizationServerCredentialKeysDataSource,
 		newAuthorizationServerPolicyRulesDataSource,
 		newPushProvidersDataSource,
+		newIamRolesDataSource,
+		newIamRolesPermissionsDataSource,
 	}
 }
 

@@ -92,6 +92,8 @@ const (
 	OktaIDaaSIamResourceSet                           = "okta_iam_resource_set"
 	OktaIDaaSIamRole                                  = "okta_iam_role"
 	OktaIDaaSIamRolePermission                        = "okta_iam_role_permission"
+	OktaIDaaSIamRolePermissions                       = "okta_iam_role_permissions"
+	OktaIDaaSIamRoles                                 = "okta_iam_roles"
 	OktaIDaaSIdentitySourceGroup                      = "okta_identity_source_group"
 	OktaIDaaSIdentitySourceGroupMembership            = "okta_identity_source_group_membership"
 	OktaIDaaSIdentitySourceGroupMemberships           = "okta_identity_source_group_memberships"
