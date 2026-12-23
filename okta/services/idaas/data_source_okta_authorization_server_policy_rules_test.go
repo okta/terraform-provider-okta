@@ -9,13 +9,13 @@ import (
 	"github.com/okta/terraform-provider-okta/okta/resources"
 )
 
-// TestAccDataSourceOktaAuthorizationServersPoliciesRules_read creates an authorization server, a
+// TestAccDataSourceOktaAuthorizationServerPolicyRules_read creates an authorization server, a
 // policy and a rule, lists the policy's rules and checks that the created rule is among them,
 // including its nested conditions (an object attribute of each item).
-func TestAccDataSourceOktaAuthorizationServersPoliciesRules_read(t *testing.T) {
-	mgr := newFixtureManager("data-sources", resources.OktaIDaaSAuthorizationServersPoliciesRules, t.Name())
+func TestAccDataSourceOktaAuthorizationServerPolicyRules_read(t *testing.T) {
+	mgr := newFixtureManager("data-sources", resources.OktaIDaaSAuthorizationServerPolicyRules, t.Name())
 	config := mgr.GetFixtures("datasource.tf", t)
-	dataSourceName := fmt.Sprintf("data.%s.test", resources.OktaIDaaSAuthorizationServersPoliciesRules)
+	dataSourceName := fmt.Sprintf("data.%s.test", resources.OktaIDaaSAuthorizationServerPolicyRules)
 	ruleName := resources.OktaIDaaSAuthServerPolicyRule + ".test"
 
 	acctest.OktaResourceTest(t, resource.TestCase{
@@ -26,7 +26,7 @@ func TestAccDataSourceOktaAuthorizationServersPoliciesRules_read(t *testing.T) {
 			{
 				Config: config,
 				Check: resource.ComposeTestCheckFunc(
-					resource.TestCheckResourceAttr(dataSourceName, "id", "okta_authorization_servers_policies_rules_list"),
+					resource.TestCheckResourceAttr(dataSourceName, "id", "okta_authorization_server_policy_rules_list"),
 					resource.TestCheckTypeSetElemAttrPair(dataSourceName, "items.*.id", ruleName, "id"),
 					resource.TestCheckTypeSetElemNestedAttrs(dataSourceName, "items.*", map[string]string{
 						"name":                               "test",

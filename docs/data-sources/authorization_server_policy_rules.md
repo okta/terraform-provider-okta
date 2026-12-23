@@ -1,10 +1,10 @@
 ---
-page_title: "Data Source: okta_authorization_servers_policies_rules"
+page_title: "Data Source: okta_authorization_server_policy_rules"
 description: |-
   Lists the rules of an authorization server policy.
 ---
 
-# Data Source: okta_authorization_servers_policies_rules
+# Data Source: okta_authorization_server_policy_rules
 
 Lists all rules of an authorization server policy. Every page of results is read, and items are sorted by `id`. To read a single rule, use [`okta_authorization_servers_policies_rule`](authorization_servers_policies_rule.md).
 
@@ -12,14 +12,14 @@ Lists all rules of an authorization server policy. Every page of results is read
 
 ```terraform
 # List the rules of an authorization server policy.
-data "okta_authorization_servers_policies_rules" "example" {
+data "okta_authorization_server_policy_rules" "example" {
   auth_server_id = "aus123456789abcdefgh"
   policy_id      = "00p123456789abcdefgh"
 }
 
 output "active_rule_names" {
   value = [
-    for r in data.okta_authorization_servers_policies_rules.example.items : r.name
+    for r in data.okta_authorization_server_policy_rules.example.items : r.name
     if r.status == "ACTIVE"
   ]
 }
@@ -35,7 +35,7 @@ output "active_rule_names" {
 
 ### Read-Only
 
-- `id` (String) Identifier of this list read (always `okta_authorization_servers_policies_rules_list`).
+- `id` (String) Identifier of this list read (always `okta_authorization_server_policy_rules_list`).
 - `items` (Block List) The policy's rules, sorted by `id`. (see [below for nested schema](#nestedblock--items))
 
 <a id="nestedblock--items"></a>

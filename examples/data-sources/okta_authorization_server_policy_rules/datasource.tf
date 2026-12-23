@@ -27,7 +27,7 @@ resource "okta_auth_server_policy_rule" "test" {
 }
 
 # depends_on: nothing in the arguments references the rule, so order the list read after it.
-data "okta_authorization_servers_policies_rules" "test" {
+data "okta_authorization_server_policy_rules" "test" {
   auth_server_id = okta_auth_server.test.id
   policy_id      = okta_auth_server_policy.test.id
   depends_on     = [okta_auth_server_policy_rule.test]

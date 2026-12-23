@@ -31,17 +31,17 @@ import (
 )
 
 var (
-	_ datasource.DataSource              = &authorizationServersPoliciesRulesDataSource{}
-	_ datasource.DataSourceWithConfigure = &authorizationServersPoliciesRulesDataSource{}
+	_ datasource.DataSource              = &authorizationServerPolicyRulesDataSource{}
+	_ datasource.DataSourceWithConfigure = &authorizationServerPolicyRulesDataSource{}
 )
 
-// AuthorizationServersPoliciesRulesDataSource defines the data source implementation.
-type authorizationServersPoliciesRulesDataSource struct {
+// AuthorizationServerPolicyRulesDataSource defines the data source implementation.
+type authorizationServerPolicyRulesDataSource struct {
 	Config *config.Config
 }
 
-// AuthorizationServersPoliciesRulesItemModel is one element returned by the list endpoint.
-type authorizationServersPoliciesRulesItemModel struct {
+// AuthorizationServerPolicyRulesItemModel is one element returned by the list endpoint.
+type authorizationServerPolicyRulesItemModel struct {
 	ID          types.String `tfsdk:"id"`
 	Actions     types.Object `tfsdk:"actions"`
 	Conditions  types.Object `tfsdk:"conditions"`
@@ -54,90 +54,90 @@ type authorizationServersPoliciesRulesItemModel struct {
 	Type        types.String `tfsdk:"type"`
 }
 
-// AuthorizationServersPoliciesRulesDataSourceModelActionsModel is the nested model for actions.
-type AuthorizationServersPoliciesRulesDataSourceModelActionsModel struct {
-	Token *AuthorizationServersPoliciesRulesDataSourceModelActionsModelTokenModel `tfsdk:"token"`
+// AuthorizationServerPolicyRulesDataSourceModelActionsModel is the nested model for actions.
+type AuthorizationServerPolicyRulesDataSourceModelActionsModel struct {
+	Token *AuthorizationServerPolicyRulesDataSourceModelActionsModelTokenModel `tfsdk:"token"`
 }
 
-// AuthorizationServersPoliciesRulesDataSourceModelActionsModelTokenModel is the nested model for token.
-type AuthorizationServersPoliciesRulesDataSourceModelActionsModelTokenModel struct {
-	AccessTokenLifetimeMinutes  types.Int64                                                                            `tfsdk:"access_token_lifetime_minutes"`
-	InlineHook                  *AuthorizationServersPoliciesRulesDataSourceModelActionsModelTokenModelInlineHookModel `tfsdk:"inline_hook"`
-	RefreshTokenLifetimeMinutes types.Int64                                                                            `tfsdk:"refresh_token_lifetime_minutes"`
-	RefreshTokenWindowMinutes   types.Int64                                                                            `tfsdk:"refresh_token_window_minutes"`
+// AuthorizationServerPolicyRulesDataSourceModelActionsModelTokenModel is the nested model for token.
+type AuthorizationServerPolicyRulesDataSourceModelActionsModelTokenModel struct {
+	AccessTokenLifetimeMinutes  types.Int64                                                                         `tfsdk:"access_token_lifetime_minutes"`
+	InlineHook                  *AuthorizationServerPolicyRulesDataSourceModelActionsModelTokenModelInlineHookModel `tfsdk:"inline_hook"`
+	RefreshTokenLifetimeMinutes types.Int64                                                                         `tfsdk:"refresh_token_lifetime_minutes"`
+	RefreshTokenWindowMinutes   types.Int64                                                                         `tfsdk:"refresh_token_window_minutes"`
 }
 
-// AuthorizationServersPoliciesRulesDataSourceModelActionsModelTokenModelInlineHookModel is the nested model for inline_hook.
-type AuthorizationServersPoliciesRulesDataSourceModelActionsModelTokenModelInlineHookModel struct {
+// AuthorizationServerPolicyRulesDataSourceModelActionsModelTokenModelInlineHookModel is the nested model for inline_hook.
+type AuthorizationServerPolicyRulesDataSourceModelActionsModelTokenModelInlineHookModel struct {
 	Id types.String `tfsdk:"id"`
 }
 
-// AuthorizationServersPoliciesRulesDataSourceModelConditionsModel is the nested model for conditions.
-type AuthorizationServersPoliciesRulesDataSourceModelConditionsModel struct {
-	GrantTypes                   *AuthorizationServersPoliciesRulesDataSourceModelConditionsModelGrantTypesModel                   `tfsdk:"grant_types"`
-	People                       *AuthorizationServersPoliciesRulesDataSourceModelConditionsModelPeopleModel                       `tfsdk:"people"`
-	Scopes                       *AuthorizationServersPoliciesRulesDataSourceModelConditionsModelScopesModel                       `tfsdk:"scopes"`
-	XaaSupportedIdentityProvider *AuthorizationServersPoliciesRulesDataSourceModelConditionsModelXaaSupportedIdentityProviderModel `tfsdk:"xaa_supported_identity_provider"`
+// AuthorizationServerPolicyRulesDataSourceModelConditionsModel is the nested model for conditions.
+type AuthorizationServerPolicyRulesDataSourceModelConditionsModel struct {
+	GrantTypes                   *AuthorizationServerPolicyRulesDataSourceModelConditionsModelGrantTypesModel                   `tfsdk:"grant_types"`
+	People                       *AuthorizationServerPolicyRulesDataSourceModelConditionsModelPeopleModel                       `tfsdk:"people"`
+	Scopes                       *AuthorizationServerPolicyRulesDataSourceModelConditionsModelScopesModel                       `tfsdk:"scopes"`
+	XaaSupportedIdentityProvider *AuthorizationServerPolicyRulesDataSourceModelConditionsModelXaaSupportedIdentityProviderModel `tfsdk:"xaa_supported_identity_provider"`
 }
 
-// AuthorizationServersPoliciesRulesDataSourceModelConditionsModelGrantTypesModel is the nested model for grant_types.
-type AuthorizationServersPoliciesRulesDataSourceModelConditionsModelGrantTypesModel struct {
+// AuthorizationServerPolicyRulesDataSourceModelConditionsModelGrantTypesModel is the nested model for grant_types.
+type AuthorizationServerPolicyRulesDataSourceModelConditionsModelGrantTypesModel struct {
 	Include types.List `tfsdk:"include"`
 }
 
-// AuthorizationServersPoliciesRulesDataSourceModelConditionsModelPeopleModel is the nested model for people.
-type AuthorizationServersPoliciesRulesDataSourceModelConditionsModelPeopleModel struct {
-	Groups *AuthorizationServersPoliciesRulesDataSourceModelConditionsModelPeopleModelGroupsModel `tfsdk:"groups"`
-	Users  *AuthorizationServersPoliciesRulesDataSourceModelConditionsModelPeopleModelUsersModel  `tfsdk:"users"`
+// AuthorizationServerPolicyRulesDataSourceModelConditionsModelPeopleModel is the nested model for people.
+type AuthorizationServerPolicyRulesDataSourceModelConditionsModelPeopleModel struct {
+	Groups *AuthorizationServerPolicyRulesDataSourceModelConditionsModelPeopleModelGroupsModel `tfsdk:"groups"`
+	Users  *AuthorizationServerPolicyRulesDataSourceModelConditionsModelPeopleModelUsersModel  `tfsdk:"users"`
 }
 
-// AuthorizationServersPoliciesRulesDataSourceModelConditionsModelPeopleModelGroupsModel is the nested model for groups.
-type AuthorizationServersPoliciesRulesDataSourceModelConditionsModelPeopleModelGroupsModel struct {
+// AuthorizationServerPolicyRulesDataSourceModelConditionsModelPeopleModelGroupsModel is the nested model for groups.
+type AuthorizationServerPolicyRulesDataSourceModelConditionsModelPeopleModelGroupsModel struct {
 	Include types.List `tfsdk:"include"`
 }
 
-// AuthorizationServersPoliciesRulesDataSourceModelConditionsModelPeopleModelUsersModel is the nested model for users.
-type AuthorizationServersPoliciesRulesDataSourceModelConditionsModelPeopleModelUsersModel struct {
+// AuthorizationServerPolicyRulesDataSourceModelConditionsModelPeopleModelUsersModel is the nested model for users.
+type AuthorizationServerPolicyRulesDataSourceModelConditionsModelPeopleModelUsersModel struct {
 	Include types.List `tfsdk:"include"`
 }
 
-// AuthorizationServersPoliciesRulesDataSourceModelConditionsModelScopesModel is the nested model for scopes.
-type AuthorizationServersPoliciesRulesDataSourceModelConditionsModelScopesModel struct {
+// AuthorizationServerPolicyRulesDataSourceModelConditionsModelScopesModel is the nested model for scopes.
+type AuthorizationServerPolicyRulesDataSourceModelConditionsModelScopesModel struct {
 	Include types.List `tfsdk:"include"`
 }
 
-// AuthorizationServersPoliciesRulesDataSourceModelConditionsModelXaaSupportedIdentityProviderModel is the nested model for xaa_supported_identity_provider.
-type AuthorizationServersPoliciesRulesDataSourceModelConditionsModelXaaSupportedIdentityProviderModel struct {
+// AuthorizationServerPolicyRulesDataSourceModelConditionsModelXaaSupportedIdentityProviderModel is the nested model for xaa_supported_identity_provider.
+type AuthorizationServerPolicyRulesDataSourceModelConditionsModelXaaSupportedIdentityProviderModel struct {
 	IdpIds   types.List   `tfsdk:"idp_ids"`
 	Provider types.String `tfsdk:"provider"`
 }
 
-// AuthorizationServersPoliciesRulesDataSourceModel describes the data source data model.
-type authorizationServersPoliciesRulesDataSourceModel struct {
-	ID           types.String                                 `tfsdk:"id"`
-	AuthServerId types.String                                 `tfsdk:"auth_server_id"`
-	PolicyId     types.String                                 `tfsdk:"policy_id"`
-	Items        []authorizationServersPoliciesRulesItemModel `tfsdk:"items"`
+// AuthorizationServerPolicyRulesDataSourceModel describes the data source data model.
+type authorizationServerPolicyRulesDataSourceModel struct {
+	ID           types.String                              `tfsdk:"id"`
+	AuthServerId types.String                              `tfsdk:"auth_server_id"`
+	PolicyId     types.String                              `tfsdk:"policy_id"`
+	Items        []authorizationServerPolicyRulesItemModel `tfsdk:"items"`
 }
 
-func newAuthorizationServersPoliciesRulesDataSource() datasource.DataSource {
-	return &authorizationServersPoliciesRulesDataSource{}
+func newAuthorizationServerPolicyRulesDataSource() datasource.DataSource {
+	return &authorizationServerPolicyRulesDataSource{}
 }
 
-func (d *authorizationServersPoliciesRulesDataSource) Metadata(_ context.Context, req datasource.MetadataRequest, resp *datasource.MetadataResponse) {
-	resp.TypeName = req.ProviderTypeName + "_authorization_servers_policies_rules"
+func (d *authorizationServerPolicyRulesDataSource) Metadata(_ context.Context, req datasource.MetadataRequest, resp *datasource.MetadataResponse) {
+	resp.TypeName = req.ProviderTypeName + "_authorization_server_policy_rules"
 }
 
-func (d *authorizationServersPoliciesRulesDataSource) Configure(_ context.Context, req datasource.ConfigureRequest, resp *datasource.ConfigureResponse) {
+func (d *authorizationServerPolicyRulesDataSource) Configure(_ context.Context, req datasource.ConfigureRequest, resp *datasource.ConfigureResponse) {
 	d.Config = dataSourceConfiguration(req, resp)
 }
 
-func (d *authorizationServersPoliciesRulesDataSource) Schema(_ context.Context, _ datasource.SchemaRequest, resp *datasource.SchemaResponse) {
+func (d *authorizationServerPolicyRulesDataSource) Schema(_ context.Context, _ datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
 		MarkdownDescription: "Lists all policy rules for the specified Custom Authorization Server and Policy",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
-				MarkdownDescription: "Identifier of this list read (always okta_authorization_servers_policies_rules_list).",
+				MarkdownDescription: "Identifier of this list read (always okta_authorization_server_policy_rules_list).",
 				Computed:            true,
 			},
 			"auth_server_id": schema.StringAttribute{
@@ -151,7 +151,7 @@ func (d *authorizationServersPoliciesRulesDataSource) Schema(_ context.Context, 
 		},
 		Blocks: map[string]schema.Block{
 			"items": schema.ListNestedBlock{
-				MarkdownDescription: "List of authorization_servers_policies_rules items.",
+				MarkdownDescription: "List of authorization_server_policy_rules items.",
 				NestedObject: schema.NestedBlockObject{
 					Attributes: map[string]schema.Attribute{
 						"id": schema.StringAttribute{Computed: true},
@@ -200,8 +200,8 @@ func (d *authorizationServersPoliciesRulesDataSource) Schema(_ context.Context, 
 	}
 }
 
-func (d *authorizationServersPoliciesRulesDataSource) Read(ctx context.Context, req datasource.ReadRequest, resp *datasource.ReadResponse) {
-	var state authorizationServersPoliciesRulesDataSourceModel
+func (d *authorizationServerPolicyRulesDataSource) Read(ctx context.Context, req datasource.ReadRequest, resp *datasource.ReadResponse) {
+	var state authorizationServerPolicyRulesDataSourceModel
 
 	resp.Diagnostics.Append(req.Config.Get(ctx, &state)...)
 	if resp.Diagnostics.HasError() {
@@ -210,7 +210,7 @@ func (d *authorizationServersPoliciesRulesDataSource) Read(ctx context.Context, 
 	// dataSourceConfiguration returns nil when the provider data is not set yet; reading through a
 	// nil Config would panic instead of reporting the problem.
 	if d.Config == nil {
-		resp.Diagnostics.AddError("Provider not configured", "The Okta provider must be configured before reading authorization_servers_policies_rules.")
+		resp.Diagnostics.AddError("Provider not configured", "The Okta provider must be configured before reading authorization_server_policy_rules.")
 		return
 	}
 
@@ -222,10 +222,10 @@ func (d *authorizationServersPoliciesRulesDataSource) Read(ctx context.Context, 
 		results, httpResp, err := listReq.Execute()
 		if err != nil {
 			if httpResp != nil && httpResp.StatusCode == http.StatusNotFound {
-				resp.Diagnostics.AddError("Not Found", "No authorization_servers_policies_rules resources were found.")
+				resp.Diagnostics.AddError("Not Found", "No authorization_server_policy_rules resources were found.")
 				return
 			}
-			resp.Diagnostics.AddError("Error listing authorization_servers_policies_rules", utils.APIErrorDetail(err))
+			resp.Diagnostics.AddError("Error listing authorization_server_policy_rules", utils.APIErrorDetail(err))
 			return
 		}
 		// Follow the next-page link until the last page so items holds the whole collection.
@@ -233,7 +233,7 @@ func (d *authorizationServersPoliciesRulesDataSource) Read(ctx context.Context, 
 			nextPage := results[:0:0]
 			httpResp, err = httpResp.Next(&nextPage)
 			if err != nil {
-				resp.Diagnostics.AddError("Error listing authorization_servers_policies_rules (next page)", utils.APIErrorDetail(err))
+				resp.Diagnostics.AddError("Error listing authorization_server_policy_rules (next page)", utils.APIErrorDetail(err))
 				return
 			}
 			// An empty page ends the walk: polling endpoints (e.g. the System Log without `until`)
@@ -244,11 +244,11 @@ func (d *authorizationServersPoliciesRulesDataSource) Read(ctx context.Context, 
 			results = append(results, nextPage...)
 		}
 		allRawItems := results
-		state.Items = make([]authorizationServersPoliciesRulesItemModel, 0, len(allRawItems))
+		state.Items = make([]authorizationServerPolicyRulesItemModel, 0, len(allRawItems))
 		for _i, result := range allRawItems {
 			_ = _i
 			_ = result
-			item := authorizationServersPoliciesRulesItemModel{}
+			item := authorizationServerPolicyRulesItemModel{}
 			item.ID = types.StringValue(string(result.GetId()))
 			if t := result.GetCreated(); !t.IsZero() {
 				item.Created = types.StringValue(t.Format(time.RFC3339))
@@ -264,19 +264,19 @@ func (d *authorizationServersPoliciesRulesDataSource) Read(ctx context.Context, 
 			{
 				// actions is a Computed object attribute: fill its typed shape, then convert.
 				var actionsHolder3 struct {
-					Actions *AuthorizationServersPoliciesRulesDataSourceModelActionsModel
+					Actions *AuthorizationServerPolicyRulesDataSourceModelActionsModel
 				}
 				if actionsRaw4, ok := result.GetActionsOk(); ok && actionsRaw4 != nil {
-					actionsModel4 := &AuthorizationServersPoliciesRulesDataSourceModelActionsModel{}
+					actionsModel4 := &AuthorizationServerPolicyRulesDataSourceModelActionsModel{}
 					if tokenRaw5, ok := actionsRaw4.GetTokenOk(); ok && tokenRaw5 != nil {
-						tokenModel5 := &AuthorizationServersPoliciesRulesDataSourceModelActionsModelTokenModel{}
+						tokenModel5 := &AuthorizationServerPolicyRulesDataSourceModelActionsModelTokenModel{}
 						if v, ok := tokenRaw5.GetAccessTokenLifetimeMinutesOk(); ok && v != nil {
 							tokenModel5.AccessTokenLifetimeMinutes = types.Int64Value(int64(*v))
 						} else {
 							tokenModel5.AccessTokenLifetimeMinutes = types.Int64Null()
 						}
 						if inlineHookRaw6, ok := tokenRaw5.GetInlineHookOk(); ok && inlineHookRaw6 != nil {
-							inlineHookModel6 := &AuthorizationServersPoliciesRulesDataSourceModelActionsModelTokenModelInlineHookModel{}
+							inlineHookModel6 := &AuthorizationServerPolicyRulesDataSourceModelActionsModelTokenModelInlineHookModel{}
 							if v, ok := inlineHookRaw6.GetIdOk(); ok && v != nil {
 								inlineHookModel6.Id = types.StringValue(string(*v))
 							} else {
@@ -310,12 +310,12 @@ func (d *authorizationServersPoliciesRulesDataSource) Read(ctx context.Context, 
 			{
 				// conditions is a Computed object attribute: fill its typed shape, then convert.
 				var conditionsHolder3 struct {
-					Conditions *AuthorizationServersPoliciesRulesDataSourceModelConditionsModel
+					Conditions *AuthorizationServerPolicyRulesDataSourceModelConditionsModel
 				}
 				if conditionsRaw4, ok := result.GetConditionsOk(); ok && conditionsRaw4 != nil {
-					conditionsModel4 := &AuthorizationServersPoliciesRulesDataSourceModelConditionsModel{}
+					conditionsModel4 := &AuthorizationServerPolicyRulesDataSourceModelConditionsModel{}
 					if grantTypesRaw5, ok := conditionsRaw4.GetGrantTypesOk(); ok && grantTypesRaw5 != nil {
-						grantTypesModel5 := &AuthorizationServersPoliciesRulesDataSourceModelConditionsModelGrantTypesModel{}
+						grantTypesModel5 := &AuthorizationServerPolicyRulesDataSourceModelConditionsModelGrantTypesModel{}
 						{
 							listVal, listDiags := types.ListValueFrom(ctx, types.StringType, grantTypesRaw5.GetInclude())
 							resp.Diagnostics.Append(listDiags...)
@@ -324,9 +324,9 @@ func (d *authorizationServersPoliciesRulesDataSource) Read(ctx context.Context, 
 						conditionsModel4.GrantTypes = grantTypesModel5
 					}
 					if peopleRaw5, ok := conditionsRaw4.GetPeopleOk(); ok && peopleRaw5 != nil {
-						peopleModel5 := &AuthorizationServersPoliciesRulesDataSourceModelConditionsModelPeopleModel{}
+						peopleModel5 := &AuthorizationServerPolicyRulesDataSourceModelConditionsModelPeopleModel{}
 						if groupsRaw6, ok := peopleRaw5.GetGroupsOk(); ok && groupsRaw6 != nil {
-							groupsModel6 := &AuthorizationServersPoliciesRulesDataSourceModelConditionsModelPeopleModelGroupsModel{}
+							groupsModel6 := &AuthorizationServerPolicyRulesDataSourceModelConditionsModelPeopleModelGroupsModel{}
 							{
 								listVal, listDiags := types.ListValueFrom(ctx, types.StringType, groupsRaw6.GetInclude())
 								resp.Diagnostics.Append(listDiags...)
@@ -335,7 +335,7 @@ func (d *authorizationServersPoliciesRulesDataSource) Read(ctx context.Context, 
 							peopleModel5.Groups = groupsModel6
 						}
 						if usersRaw6, ok := peopleRaw5.GetUsersOk(); ok && usersRaw6 != nil {
-							usersModel6 := &AuthorizationServersPoliciesRulesDataSourceModelConditionsModelPeopleModelUsersModel{}
+							usersModel6 := &AuthorizationServerPolicyRulesDataSourceModelConditionsModelPeopleModelUsersModel{}
 							{
 								listVal, listDiags := types.ListValueFrom(ctx, types.StringType, usersRaw6.GetInclude())
 								resp.Diagnostics.Append(listDiags...)
@@ -346,7 +346,7 @@ func (d *authorizationServersPoliciesRulesDataSource) Read(ctx context.Context, 
 						conditionsModel4.People = peopleModel5
 					}
 					if scopesRaw5, ok := conditionsRaw4.GetScopesOk(); ok && scopesRaw5 != nil {
-						scopesModel5 := &AuthorizationServersPoliciesRulesDataSourceModelConditionsModelScopesModel{}
+						scopesModel5 := &AuthorizationServerPolicyRulesDataSourceModelConditionsModelScopesModel{}
 						{
 							listVal, listDiags := types.ListValueFrom(ctx, types.StringType, scopesRaw5.GetInclude())
 							resp.Diagnostics.Append(listDiags...)
@@ -355,7 +355,7 @@ func (d *authorizationServersPoliciesRulesDataSource) Read(ctx context.Context, 
 						conditionsModel4.Scopes = scopesModel5
 					}
 					if xaaSupportedIdentityProviderRaw5, ok := conditionsRaw4.GetXaaSupportedIdentityProviderOk(); ok && xaaSupportedIdentityProviderRaw5 != nil {
-						xaaSupportedIdentityProviderModel5 := &AuthorizationServersPoliciesRulesDataSourceModelConditionsModelXaaSupportedIdentityProviderModel{}
+						xaaSupportedIdentityProviderModel5 := &AuthorizationServerPolicyRulesDataSourceModelConditionsModelXaaSupportedIdentityProviderModel{}
 						{
 							listVal, listDiags := types.ListValueFrom(ctx, types.StringType, xaaSupportedIdentityProviderRaw5.GetIdpIds())
 							resp.Diagnostics.Append(listDiags...)
@@ -384,7 +384,7 @@ func (d *authorizationServersPoliciesRulesDataSource) Read(ctx context.Context, 
 		sort.Slice(state.Items, func(i, j int) bool {
 			return state.Items[i].ID.ValueString() < state.Items[j].ID.ValueString()
 		})
-		state.ID = types.StringValue("okta_authorization_servers_policies_rules_list")
+		state.ID = types.StringValue("okta_authorization_server_policy_rules_list")
 	}
 
 	resp.Diagnostics.Append(resp.State.Set(ctx, &state)...)

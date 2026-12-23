@@ -4,7 +4,7 @@ resource "okta_auth_server" "test" {
   audiences   = ["whatever.rise.zone"]
 }
 
-data "okta_authorization_servers_credentials_keys" "test" {
+data "okta_authorization_server_credential_keys" "test" {
   auth_server_id = okta_auth_server.test.id
 }
 
@@ -13,5 +13,5 @@ data "okta_authorization_servers_credentials_keys" "test" {
 # be indexed once the server is in state.
 data "okta_auth_server_keys" "first" {
   auth_server_id = okta_auth_server.test.id
-  key_id         = data.okta_authorization_servers_credentials_keys.test.items[0].kid
+  key_id         = data.okta_authorization_server_credential_keys.test.items[0].kid
 }

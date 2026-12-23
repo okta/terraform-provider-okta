@@ -1,10 +1,10 @@
 ---
-page_title: "Data Source: okta_authorization_servers_credentials_keys"
+page_title: "Data Source: okta_authorization_server_credential_keys"
 description: |-
   Lists the signing keys (JWKs) of an authorization server.
 ---
 
-# Data Source: okta_authorization_servers_credentials_keys
+# Data Source: okta_authorization_server_credential_keys
 
 Lists the JSON Web Keys (JWKs) an authorization server uses to sign the tokens it issues. Every page of results is read. To read a single key by its `kid`, use [`okta_auth_server_keys`](auth_server_keys.md).
 
@@ -12,14 +12,14 @@ Lists the JSON Web Keys (JWKs) an authorization server uses to sign the tokens i
 
 ```terraform
 # List the signing keys (JWKs) of an authorization server.
-data "okta_authorization_servers_credentials_keys" "example" {
+data "okta_authorization_server_credential_keys" "example" {
   auth_server_id = "aus123456789abcdefgh"
 }
 
 # For example, the kid of the key currently used to sign tokens.
 output "active_signing_kid" {
   value = one([
-    for k in data.okta_authorization_servers_credentials_keys.example.items : k.kid
+    for k in data.okta_authorization_server_credential_keys.example.items : k.kid
     if k.status == "ACTIVE"
   ])
 }
@@ -36,7 +36,7 @@ output "active_signing_kid" {
 
 ### Read-Only
 
-- `id` (String) Identifier of this list read (always `okta_authorization_servers_credentials_keys_list`).
+- `id` (String) Identifier of this list read (always `okta_authorization_server_credential_keys_list`).
 - `items` (Block List) The authorization server's keys. (see [below for nested schema](#nestedblock--items))
 
 <a id="nestedblock--items"></a>

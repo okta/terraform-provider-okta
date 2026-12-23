@@ -29,17 +29,17 @@ import (
 )
 
 var (
-	_ datasource.DataSource              = &authorizationServersCredentialsKeysDataSource{}
-	_ datasource.DataSourceWithConfigure = &authorizationServersCredentialsKeysDataSource{}
+	_ datasource.DataSource              = &authorizationServerCredentialKeysDataSource{}
+	_ datasource.DataSourceWithConfigure = &authorizationServerCredentialKeysDataSource{}
 )
 
-// AuthorizationServersCredentialsKeysDataSource defines the data source implementation.
-type authorizationServersCredentialsKeysDataSource struct {
+// AuthorizationServerCredentialKeysDataSource defines the data source implementation.
+type authorizationServerCredentialKeysDataSource struct {
 	Config *config.Config
 }
 
-// AuthorizationServersCredentialsKeysItemModel is one element returned by the list endpoint.
-type authorizationServersCredentialsKeysItemModel struct {
+// AuthorizationServerCredentialKeysItemModel is one element returned by the list endpoint.
+type authorizationServerCredentialKeysItemModel struct {
 	ID     types.String `tfsdk:"id"`
 	Alg    types.String `tfsdk:"alg"`
 	E      types.String `tfsdk:"e"`
@@ -50,31 +50,31 @@ type authorizationServersCredentialsKeysItemModel struct {
 	Use    types.String `tfsdk:"use"`
 }
 
-// AuthorizationServersCredentialsKeysDataSourceModel describes the data source data model.
-type authorizationServersCredentialsKeysDataSourceModel struct {
-	ID           types.String                                   `tfsdk:"id"`
-	AuthServerId types.String                                   `tfsdk:"auth_server_id"`
-	Items        []authorizationServersCredentialsKeysItemModel `tfsdk:"items"`
+// AuthorizationServerCredentialKeysDataSourceModel describes the data source data model.
+type authorizationServerCredentialKeysDataSourceModel struct {
+	ID           types.String                                 `tfsdk:"id"`
+	AuthServerId types.String                                 `tfsdk:"auth_server_id"`
+	Items        []authorizationServerCredentialKeysItemModel `tfsdk:"items"`
 }
 
-func newAuthorizationServersCredentialsKeysDataSource() datasource.DataSource {
-	return &authorizationServersCredentialsKeysDataSource{}
+func newAuthorizationServerCredentialKeysDataSource() datasource.DataSource {
+	return &authorizationServerCredentialKeysDataSource{}
 }
 
-func (d *authorizationServersCredentialsKeysDataSource) Metadata(_ context.Context, req datasource.MetadataRequest, resp *datasource.MetadataResponse) {
-	resp.TypeName = req.ProviderTypeName + "_authorization_servers_credentials_keys"
+func (d *authorizationServerCredentialKeysDataSource) Metadata(_ context.Context, req datasource.MetadataRequest, resp *datasource.MetadataResponse) {
+	resp.TypeName = req.ProviderTypeName + "_authorization_server_credential_keys"
 }
 
-func (d *authorizationServersCredentialsKeysDataSource) Configure(_ context.Context, req datasource.ConfigureRequest, resp *datasource.ConfigureResponse) {
+func (d *authorizationServerCredentialKeysDataSource) Configure(_ context.Context, req datasource.ConfigureRequest, resp *datasource.ConfigureResponse) {
 	d.Config = dataSourceConfiguration(req, resp)
 }
 
-func (d *authorizationServersCredentialsKeysDataSource) Schema(_ context.Context, _ datasource.SchemaRequest, resp *datasource.SchemaResponse) {
+func (d *authorizationServerCredentialKeysDataSource) Schema(_ context.Context, _ datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
 		MarkdownDescription: "Lists all of the current, future, and expired Keys used by the Custom Authorization Server",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
-				MarkdownDescription: "Identifier of this list read (always okta_authorization_servers_credentials_keys_list).",
+				MarkdownDescription: "Identifier of this list read (always okta_authorization_server_credential_keys_list).",
 				Computed:            true,
 			},
 			"auth_server_id": schema.StringAttribute{
@@ -84,7 +84,7 @@ func (d *authorizationServersCredentialsKeysDataSource) Schema(_ context.Context
 		},
 		Blocks: map[string]schema.Block{
 			"items": schema.ListNestedBlock{
-				MarkdownDescription: "List of authorization_servers_credentials_keys items.",
+				MarkdownDescription: "List of authorization_server_credential_keys items.",
 				NestedObject: schema.NestedBlockObject{
 					Attributes: map[string]schema.Attribute{
 						"id": schema.StringAttribute{Computed: true},
@@ -123,8 +123,8 @@ func (d *authorizationServersCredentialsKeysDataSource) Schema(_ context.Context
 	}
 }
 
-func (d *authorizationServersCredentialsKeysDataSource) Read(ctx context.Context, req datasource.ReadRequest, resp *datasource.ReadResponse) {
-	var state authorizationServersCredentialsKeysDataSourceModel
+func (d *authorizationServerCredentialKeysDataSource) Read(ctx context.Context, req datasource.ReadRequest, resp *datasource.ReadResponse) {
+	var state authorizationServerCredentialKeysDataSourceModel
 
 	resp.Diagnostics.Append(req.Config.Get(ctx, &state)...)
 	if resp.Diagnostics.HasError() {
@@ -133,7 +133,7 @@ func (d *authorizationServersCredentialsKeysDataSource) Read(ctx context.Context
 	// dataSourceConfiguration returns nil when the provider data is not set yet; reading through a
 	// nil Config would panic instead of reporting the problem.
 	if d.Config == nil {
-		resp.Diagnostics.AddError("Provider not configured", "The Okta provider must be configured before reading authorization_servers_credentials_keys.")
+		resp.Diagnostics.AddError("Provider not configured", "The Okta provider must be configured before reading authorization_server_credential_keys.")
 		return
 	}
 
@@ -144,10 +144,10 @@ func (d *authorizationServersCredentialsKeysDataSource) Read(ctx context.Context
 		results, httpResp, err := listReq.Execute()
 		if err != nil {
 			if httpResp != nil && httpResp.StatusCode == http.StatusNotFound {
-				resp.Diagnostics.AddError("Not Found", "No authorization_servers_credentials_keys resources were found.")
+				resp.Diagnostics.AddError("Not Found", "No authorization_server_credential_keys resources were found.")
 				return
 			}
-			resp.Diagnostics.AddError("Error listing authorization_servers_credentials_keys", utils.APIErrorDetail(err))
+			resp.Diagnostics.AddError("Error listing authorization_server_credential_keys", utils.APIErrorDetail(err))
 			return
 		}
 		// Follow the next-page link until the last page so items holds the whole collection.
@@ -155,7 +155,7 @@ func (d *authorizationServersCredentialsKeysDataSource) Read(ctx context.Context
 			nextPage := results[:0:0]
 			httpResp, err = httpResp.Next(&nextPage)
 			if err != nil {
-				resp.Diagnostics.AddError("Error listing authorization_servers_credentials_keys (next page)", utils.APIErrorDetail(err))
+				resp.Diagnostics.AddError("Error listing authorization_server_credential_keys (next page)", utils.APIErrorDetail(err))
 				return
 			}
 			// An empty page ends the walk: polling endpoints (e.g. the System Log without `until`)
@@ -166,11 +166,11 @@ func (d *authorizationServersCredentialsKeysDataSource) Read(ctx context.Context
 			results = append(results, nextPage...)
 		}
 		allRawItems := results
-		state.Items = make([]authorizationServersCredentialsKeysItemModel, 0, len(allRawItems))
+		state.Items = make([]authorizationServerCredentialKeysItemModel, 0, len(allRawItems))
 		for _i, result := range allRawItems {
 			_ = _i
 			_ = result
-			item := authorizationServersCredentialsKeysItemModel{}
+			item := authorizationServerCredentialKeysItemModel{}
 			item.ID = types.StringValue(string(result.GetKid()))
 			item.Alg = types.StringValue(string(result.GetAlg()))
 			item.E = types.StringValue(string(result.GetE()))
@@ -184,7 +184,7 @@ func (d *authorizationServersCredentialsKeysDataSource) Read(ctx context.Context
 		sort.Slice(state.Items, func(i, j int) bool {
 			return state.Items[i].ID.ValueString() < state.Items[j].ID.ValueString()
 		})
-		state.ID = types.StringValue("okta_authorization_servers_credentials_keys_list")
+		state.ID = types.StringValue("okta_authorization_server_credential_keys_list")
 	}
 
 	resp.Diagnostics.Append(resp.State.Set(ctx, &state)...)
