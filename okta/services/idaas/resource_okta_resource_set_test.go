@@ -42,6 +42,12 @@ func TestAccResourceOktaResourceSet_crud(t *testing.T) {
 						resource.TestCheckResourceAttr(resourceName, "resources.#", "2"),
 					),
 				},
+				{
+					// Import must read the set's resources back, not leave them empty.
+					ResourceName:      resourceName,
+					ImportState:       true,
+					ImportStateVerify: true,
+				},
 			},
 		})
 }

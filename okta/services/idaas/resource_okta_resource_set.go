@@ -94,8 +94,24 @@ func resourceResourceSetRead(ctx context.Context, d *schema.ResourceData, meta i
 		_ = d.Set("resources", flattenResourceSetResourcesLinks(resources))
 	} else if _, ok := d.GetOk("resources_orn"); ok {
 		_ = d.Set("resources_orn", flattenResourceSetResourcesORN(resources))
+	} else if allResourceSetResourcesHaveLinks(resources) {
+		// Neither is set yet, e.g. right after import. Fill in `resources`
+		// so the set's contents land in state and generated config.
+		_ = d.Set("resources", flattenResourceSetResourcesLinks(resources))
+	} else {
+		// Some resources have no API link, only an ORN; use ORNs so none are lost.
+		_ = d.Set("resources_orn", flattenResourceSetResourcesORN(resources))
 	}
 	return nil
+}
+
+func allResourceSetResourcesHaveLinks(resources []*sdk.ResourceSetResource) bool {
+	for _, res := range resources {
+		if res.Links == nil || utils.LinksValue(res.Links, "self", "href") == "" {
+			return false
+		}
+	}
+	return true
 }
 
 func resourceResourceSetUpdate(ctx context.Context, d *schema.ResourceData, meta interface{}) diag.Diagnostics {
