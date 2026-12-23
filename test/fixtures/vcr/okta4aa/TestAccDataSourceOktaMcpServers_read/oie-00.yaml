@@ -1,0 +1,582 @@
+---
+version: 2
+interactions:
+    - id: 0
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 228
+        host: oie-00.dne-okta.com
+        body: |
+            {"metadata":{"description":"Terraform acceptance test MCP server for okta_mcp_servers","displayName":"testAcc-mcp-servers-796653767"},"registrationType":"DISCOVERABLE","resourceUrl":"https://workspacemcp.googleapis.com/mcp/v1"}
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+            Content-Type:
+                - application/json
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers
+        method: POST
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 0
+        body: ""
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "0"
+            Date:
+                - Thu, 17 Dec 2026 22:01:56 GMT
+            Location:
+                - https://oie-00.dne-okta.com/resource-servers/api/v2/operations/rso14s3jfPWEdQEoSao6
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 202 Accepted
+        code: 202
+        duration: 1.271357917s
+    - id: 1
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v1/operations/rso14s3jfPWEdQEoSao6
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"completed":"2026-12-17T22:01:57Z","created":"2026-12-17T22:01:56Z","id":"rso14s3jfPWEdQEoSao6","resource":{"id":"ems14s91pGoeMGWkGao6","status":"ACTIVE","type":"mcp-server","_links":{"self":{"href":"https://oie-00.dne-okta.com/resource-servers/api/v1/mcp-servers/ems14s91pGoeMGWkGao6"}}},"started":"2026-12-17T22:01:56Z","status":"COMPLETED","type":"resource-server:Register"}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 22:01:58 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.228157167s
+    - id: 2
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers/ems14s91pGoeMGWkGao6
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1089
+        body: '{"authorizationServerCount":1,"created":"2026-12-17T22:01:57Z","id":"ems14s91pGoeMGWkGao6","lastUpdated":"2026-12-17T22:01:57Z","metadata":{"description":"Terraform acceptance test MCP server for okta_mcp_servers","displayName":"testAcc-mcp-servers-796653767","lastRefreshedAt":"2026-12-17T22:01:57Z","scopesSupported":["https://www.googleapis.com/auth/drive","https://www.googleapis.com/auth/drive.readonly","https://mail.google.com/","https://www.googleapis.com/auth/gmail.modify","https://www.googleapis.com/auth/gmail.readonly","https://www.googleapis.com/auth/calendar","https://www.googleapis.com/auth/calendar.readonly","https://www.googleapis.com/auth/chat.messages","https://www.googleapis.com/auth/chat.messages.readonly","https://www.googleapis.com/auth/chat.spaces.readonly","https://www.googleapis.com/auth/chat.memberships.readonly"]},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:ems14s91pGoeMGWkGao6","resourceUrl":"https://workspacemcp.googleapis.com/mcp/v1","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":1,"clientAuthSettings":0}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "1089"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 22:02:00 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+            Report-To:
+                - '{"group":"csp","max_age":31536000,"endpoints":[{"url":"https://oktacsp.report-uri.com/a/t/g"}],"include_subdomains":true}'
+        status: 200 OK
+        code: 200
+        duration: 1.191571333s
+    - id: 3
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers/ems14s91pGoeMGWkGao6/lifecycle/activate
+        method: POST
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1089
+        body: '{"authorizationServerCount":1,"created":"2026-12-17T22:01:57Z","id":"ems14s91pGoeMGWkGao6","lastUpdated":"2026-12-17T22:01:57Z","metadata":{"description":"Terraform acceptance test MCP server for okta_mcp_servers","displayName":"testAcc-mcp-servers-796653767","lastRefreshedAt":"2026-12-17T22:01:57Z","scopesSupported":["https://www.googleapis.com/auth/drive","https://www.googleapis.com/auth/drive.readonly","https://mail.google.com/","https://www.googleapis.com/auth/gmail.modify","https://www.googleapis.com/auth/gmail.readonly","https://www.googleapis.com/auth/calendar","https://www.googleapis.com/auth/calendar.readonly","https://www.googleapis.com/auth/chat.messages","https://www.googleapis.com/auth/chat.messages.readonly","https://www.googleapis.com/auth/chat.spaces.readonly","https://www.googleapis.com/auth/chat.memberships.readonly"]},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:ems14s91pGoeMGWkGao6","resourceUrl":"https://workspacemcp.googleapis.com/mcp/v1","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":1,"clientAuthSettings":0}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "1089"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 22:02:01 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.173732709s
+    - id: 4
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers/ems14s91pGoeMGWkGao6
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1089
+        body: '{"authorizationServerCount":1,"created":"2026-12-17T22:01:57Z","id":"ems14s91pGoeMGWkGao6","lastUpdated":"2026-12-17T22:01:57Z","metadata":{"description":"Terraform acceptance test MCP server for okta_mcp_servers","displayName":"testAcc-mcp-servers-796653767","lastRefreshedAt":"2026-12-17T22:01:57Z","scopesSupported":["https://www.googleapis.com/auth/drive","https://www.googleapis.com/auth/drive.readonly","https://mail.google.com/","https://www.googleapis.com/auth/gmail.modify","https://www.googleapis.com/auth/gmail.readonly","https://www.googleapis.com/auth/calendar","https://www.googleapis.com/auth/calendar.readonly","https://www.googleapis.com/auth/chat.messages","https://www.googleapis.com/auth/chat.messages.readonly","https://www.googleapis.com/auth/chat.spaces.readonly","https://www.googleapis.com/auth/chat.memberships.readonly"]},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:ems14s91pGoeMGWkGao6","resourceUrl":"https://workspacemcp.googleapis.com/mcp/v1","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":1,"clientAuthSettings":0}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "1089"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 22:02:02 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.324277708s
+    - id: 5
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            search:
+                - metadata.displayName eq "testAcc-mcp-servers-796653767"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers?search=metadata.displayName+eq+%22testAcc-mcp-servers-796653767%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1268
+        body: '{"data":[{"authorizationServerCount":1,"created":"2026-12-17T22:01:57Z","id":"ems14s91pGoeMGWkGao6","lastUpdated":"2026-12-17T22:01:57Z","metadata":{"description":"Terraform acceptance test MCP server for okta_mcp_servers","displayName":"testAcc-mcp-servers-796653767","lastRefreshedAt":"2026-12-17T22:01:57Z","scopesSupported":["https://www.googleapis.com/auth/drive","https://www.googleapis.com/auth/drive.readonly","https://mail.google.com/","https://www.googleapis.com/auth/gmail.modify","https://www.googleapis.com/auth/gmail.readonly","https://www.googleapis.com/auth/calendar","https://www.googleapis.com/auth/calendar.readonly","https://www.googleapis.com/auth/chat.messages","https://www.googleapis.com/auth/chat.messages.readonly","https://www.googleapis.com/auth/chat.spaces.readonly","https://www.googleapis.com/auth/chat.memberships.readonly"]},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:ems14s91pGoeMGWkGao6","resourceUrl":"https://workspacemcp.googleapis.com/mcp/v1","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":1,"clientAuthSettings":0}}}],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers?limit=20&search=metadata.displayName+eq+%22testAcc-mcp-servers-796653767%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "1268"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 22:02:03 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers?limit=20&search=metadata.displayName+eq+%22testAcc-mcp-servers-796653767%22>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.155522125s
+    - id: 6
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 10606
+        body: '{"data":[{"authorizationServerCount":1,"created":"2026-12-17T22:01:57Z","id":"ems14s91pGoeMGWkGao6","lastUpdated":"2026-12-17T22:01:57Z","metadata":{"description":"Terraform acceptance test MCP server for okta_mcp_servers","displayName":"testAcc-mcp-servers-796653767","lastRefreshedAt":"2026-12-17T22:01:57Z","scopesSupported":["https://www.googleapis.com/auth/drive","https://www.googleapis.com/auth/drive.readonly","https://mail.google.com/","https://www.googleapis.com/auth/gmail.modify","https://www.googleapis.com/auth/gmail.readonly","https://www.googleapis.com/auth/calendar","https://www.googleapis.com/auth/calendar.readonly","https://www.googleapis.com/auth/chat.messages","https://www.googleapis.com/auth/chat.messages.readonly","https://www.googleapis.com/auth/chat.spaces.readonly","https://www.googleapis.com/auth/chat.memberships.readonly"]},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:ems14s91pGoeMGWkGao6","resourceUrl":"https://workspacemcp.googleapis.com/mcp/v1","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":1,"clientAuthSettings":0}}},{"authorizationServerCount":0,"created":"2026-11-23T16:55:31Z","id":"emsvqjt49FrS1MHxwao5","lastUpdated":"2026-11-23T16:55:31Z","metadata":{"description":"SSRF test","displayName":"pentest-ssrf-internal-dns"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsvqjt49FrS1MHxwao5","resourceUrl":"http://10.0.0.1/","status":"INVALID","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}},{"authorizationServerCount":0,"created":"2026-11-23T16:55:30Z","id":"emsvqjt27G73Ef4p8ao5","lastUpdated":"2026-11-23T16:55:30Z","metadata":{"description":"SSRF test","displayName":"pentest-ssrf-localhost"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsvqjt27G73Ef4p8ao5","resourceUrl":"http://localhost:8080/","status":"INVALID","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}},{"authorizationServerCount":0,"created":"2026-11-23T16:55:30Z","id":"emsvqjt0PQBBo79aGao5","lastUpdated":"2026-11-23T16:55:30Z","metadata":{"description":"SSRF test","displayName":"pentest-ssrf-metadata"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsvqjt0PQBBo79aGao5","resourceUrl":"http://169.254.169.254/latest/meta-data/","status":"INVALID","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}},{"authorizationServerCount":0,"created":"2026-11-23T16:51:23Z","id":"emsvqjneB2AZsdDapao5","lastUpdated":"2026-11-23T16:51:23Z","metadata":{"description":"Security test","displayName":"pentest-ssrf-2"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsvqjneB2AZsdDapao5","resourceUrl":"https://httpbin.org/anything/psrev9280","status":"INVALID","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}},{"authorizationServerCount":0,"created":"2026-11-23T16:51:18Z","id":"emsvqjnclioa5VWqeao5","lastUpdated":"2026-11-23T16:51:18Z","metadata":{"description":"Security test","displayName":"pentest-ssrf-probe-2"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsvqjnclioa5VWqeao5","resourceUrl":"https://httpbin.org/get?probe=psrev9280-2","status":"INVALID","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}},{"authorizationServerCount":0,"created":"2026-11-23T16:49:18Z","id":"emsvqjkhxsPavMQjsao5","lastUpdated":"2026-11-23T16:49:18Z","metadata":{"description":"Security test","displayName":"pentest-ssrf-probe"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsvqjkhxsPavMQjsao5","resourceUrl":"https://httpbin.org/get?probe=psrev9280","status":"INVALID","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}},{"authorizationServerCount":2,"created":"2026-11-19T14:22:42Z","id":"emsvg0mhPNhRKBaSBao5","lastUpdated":"2026-11-19T14:22:42Z","metadata":{"description":"Microsoft Teams","displayName":"Microsoft Teams","resourceName":"Microsoft Teams","scopesSupported":["openid","profile","offline_access"]},"orgConfigPropertyValues":[{"name":"tenant_id","value":"office688"}],"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsvg0mhPNhRKBaSBao5","resourceServerGlobalId":"91c6708b-24f3-4971-8535-48394bd732cc","resourceUrl":"https://agent365.svc.cloud.microsoft/agents/tenants/office688/servers/mcp_TeamsServer","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":2,"clientAuthSettings":0}}},{"authorizationServerCount":1,"created":"2026-11-10T19:38:41Z","id":"emsuqnd7YrReTtv4iao5","lastUpdated":"2026-11-18T18:06:25Z","metadata":{"description":"Test MCP server dwdwregistered by the terraform provider acceptance tests","displayName":"Atlassian MCP Server-11Nov-updated"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsuqnd7YrReTtv4iao5","resourceUrl":"https://mcp.atlassian.com/v4/mcp","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":1,"clientAuthSettings":0}},"oauthClient":{"clientId":"wlpvcus3q6jZiYHH3ao5","connectionCount":0,"grantTypes":["urn:ietf:params:oauth:grant-type:token-exchange","urn:ietf:params:oauth:grant-type:jwt-bearer"],"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:workload-principals:mcp:wlpvcus3q6jZiYHH3ao5","status":"ACTIVE","tokenEndpointAuthMethod":"private_key_jwt"}},{"authorizationServerCount":0,"created":"2026-11-10T19:34:32Z","id":"emsuqnd5W0IbyqHBwao5","lastUpdated":"2026-11-10T19:34:32Z","metadata":{"description":"Test MCP server dwdwregistered by the terraform provider acceptance tests","displayName":"Atlassian MCP Server"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsuqnd5W0IbyqHBwao5","resourceUrl":"https://mcp.atlassian.com/v2/mcp3","status":"INVALID","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}},{"authorizationServerCount":0,"created":"2026-11-02T16:09:16Z","id":"emsu5cdedT5XNJUAGao5","lastUpdated":"2026-11-02T17:30:18Z","metadata":{"description":"Example MCP Server-manual-updated","displayName":"Example MCP Server-manual","scopesSupported":["okta.apps.read","okta.apps.write"]},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu5cdedT5XNJUAGao5","resourceUrl":"https://api.example-4.com","status":"INVALID","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}},{"authorizationServerCount":0,"created":"2026-11-02T16:07:53Z","id":"emsu76g5GSHMFhUYUao5","lastUpdated":"2026-11-02T16:07:53Z","metadata":{"description":"Example MCP Server","displayName":"Example MCP Server"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu76g5GSHMFhUYUao5","resourceUrl":"https://api.example-3.com","status":"INVALID","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}},{"authorizationServerCount":2,"created":"2026-11-02T07:41:11Z","id":"emsu6mjxY5YyMHF0zao5","lastUpdated":"2026-11-02T07:41:11Z","metadata":{"description":"atlassian Model Context Protocol Server","displayName":"Atlassian MCP","lastRefreshedAt":"2026-11-02T07:41:11Z","scopesSupported":["read:me","read:account","offline_access","email","read:jira:agent-interface","write:jira:agent-interface","search:jira:agent-interface","delete:jira:agent-interface","manage:jira:agent-interface","read:confluence:agent-interface","write:confluence:agent-interface","search:confluence:agent-interface","search:rovo:agent-interface","search:code:agent-interface","read:jsm:agent-interface","write:jsm:agent-interface","read:all:twg","write:all:twg","read:goals:agent-interface","write:goals:agent-interface","read:projects:agent-interface","write:projects:agent-interface","read:bitbucket:agent-interface","write:bitbucket:agent-interface","read:loom:agent-interface","write:loom:agent-interface","read:talent:agent-interface","write:talent:agent-interface","read:jira-align:agent-interface","write:jira-align:agent-interface","read:teams:agent-interface","write:teams:agent-interface","read:artifacts:agent-interface","write:artifacts:agent-interface","read:capacity-planning:agent-interface","write:capacity-planning:agent-interface","read:focus:agent-interface","write:focus:agent-interface","read:assets:agent-interface","write:assets:agent-interface"]},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6mjxY5YyMHF0zao5","resourceUrl":"https://mcp.atlassian.com/v2/mcp","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":2,"clientAuthSettings":2}},"oauthClient":{"clientId":"wlpughmsJqhrWcxy6ao5","connectionCount":1,"grantTypes":["urn:ietf:params:oauth:grant-type:token-exchange","urn:ietf:params:oauth:grant-type:jwt-bearer"],"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:workload-principals:mcp:wlpughmsJqhrWcxy6ao5","status":"ACTIVE","tokenEndpointAuthMethod":"private_key_jwt"}},{"authorizationServerCount":2,"created":"2026-11-02T07:24:29Z","id":"emsu6lxhqXqJBMokEao5","lastUpdated":"2026-11-02T07:24:29Z","metadata":{"description":"GitHub Copilot Model Context Protocol Server","displayName":"GitHub Copilot MCP","lastRefreshedAt":"2026-11-02T07:24:29Z","resourceName":"GitHub MCP Server","scopesSupported":["repo","read:org","read:user","user:email","read:packages","write:packages","read:project","project","gist","notifications"]},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6lxhqXqJBMokEao5","resourceUrl":"https://api.githubcopilot.com/mcp","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":2,"clientAuthSettings":1}},"oauthClient":{"clientId":"wlputxd97zgaV8w5Rao5","connectionCount":0,"grantTypes":["urn:ietf:params:oauth:grant-type:token-exchange","urn:ietf:params:oauth:grant-type:jwt-bearer"],"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:workload-principals:mcp:wlputxd97zgaV8w5Rao5","status":"ACTIVE","tokenEndpointAuthMethod":"private_key_jwt"}},{"authorizationServerCount":0,"created":"2026-11-02T07:19:50Z","id":"emsu6lruZXAfU7mPpao5","lastUpdated":"2026-11-02T07:19:50Z","metadata":{"displayName":"dummy ,cp"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6lruZXAfU7mPpao5","resourceUrl":"https://api.example-2.com","status":"INVALID","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}},"oauthClient":{"clientId":"wlpu5by8G4zaJylRoao5","connectionCount":0,"grantTypes":["urn:ietf:params:oauth:grant-type:token-exchange","urn:ietf:params:oauth:grant-type:jwt-bearer"],"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:workload-principals:mcp:wlpu5by8G4zaJylRoao5","status":"ACTIVE","tokenEndpointAuthMethod":"private_key_jwt"}}],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers?limit=20"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "10606"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 22:02:03 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers?limit=20>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.496003167s
+    - id: 7
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            search:
+                - metadata.displayName eq "testAcc-mcp-servers-796653767"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers?search=metadata.displayName+eq+%22testAcc-mcp-servers-796653767%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1268
+        body: '{"data":[{"authorizationServerCount":1,"created":"2026-12-17T22:01:57Z","id":"ems14s91pGoeMGWkGao6","lastUpdated":"2026-12-17T22:01:57Z","metadata":{"description":"Terraform acceptance test MCP server for okta_mcp_servers","displayName":"testAcc-mcp-servers-796653767","lastRefreshedAt":"2026-12-17T22:01:57Z","scopesSupported":["https://www.googleapis.com/auth/drive","https://www.googleapis.com/auth/drive.readonly","https://mail.google.com/","https://www.googleapis.com/auth/gmail.modify","https://www.googleapis.com/auth/gmail.readonly","https://www.googleapis.com/auth/calendar","https://www.googleapis.com/auth/calendar.readonly","https://www.googleapis.com/auth/chat.messages","https://www.googleapis.com/auth/chat.messages.readonly","https://www.googleapis.com/auth/chat.spaces.readonly","https://www.googleapis.com/auth/chat.memberships.readonly"]},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:ems14s91pGoeMGWkGao6","resourceUrl":"https://workspacemcp.googleapis.com/mcp/v1","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":1,"clientAuthSettings":0}}}],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers?limit=20&search=metadata.displayName+eq+%22testAcc-mcp-servers-796653767%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "1268"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 22:02:05 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers?limit=20&search=metadata.displayName+eq+%22testAcc-mcp-servers-796653767%22>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.102123125s
+    - id: 8
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 10606
+        body: '{"data":[{"authorizationServerCount":1,"created":"2026-12-17T22:01:57Z","id":"ems14s91pGoeMGWkGao6","lastUpdated":"2026-12-17T22:01:57Z","metadata":{"description":"Terraform acceptance test MCP server for okta_mcp_servers","displayName":"testAcc-mcp-servers-796653767","lastRefreshedAt":"2026-12-17T22:01:57Z","scopesSupported":["https://www.googleapis.com/auth/drive","https://www.googleapis.com/auth/drive.readonly","https://mail.google.com/","https://www.googleapis.com/auth/gmail.modify","https://www.googleapis.com/auth/gmail.readonly","https://www.googleapis.com/auth/calendar","https://www.googleapis.com/auth/calendar.readonly","https://www.googleapis.com/auth/chat.messages","https://www.googleapis.com/auth/chat.messages.readonly","https://www.googleapis.com/auth/chat.spaces.readonly","https://www.googleapis.com/auth/chat.memberships.readonly"]},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:ems14s91pGoeMGWkGao6","resourceUrl":"https://workspacemcp.googleapis.com/mcp/v1","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":1,"clientAuthSettings":0}}},{"authorizationServerCount":0,"created":"2026-11-23T16:55:31Z","id":"emsvqjt49FrS1MHxwao5","lastUpdated":"2026-11-23T16:55:31Z","metadata":{"description":"SSRF test","displayName":"pentest-ssrf-internal-dns"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsvqjt49FrS1MHxwao5","resourceUrl":"http://10.0.0.1/","status":"INVALID","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}},{"authorizationServerCount":0,"created":"2026-11-23T16:55:30Z","id":"emsvqjt27G73Ef4p8ao5","lastUpdated":"2026-11-23T16:55:30Z","metadata":{"description":"SSRF test","displayName":"pentest-ssrf-localhost"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsvqjt27G73Ef4p8ao5","resourceUrl":"http://localhost:8080/","status":"INVALID","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}},{"authorizationServerCount":0,"created":"2026-11-23T16:55:30Z","id":"emsvqjt0PQBBo79aGao5","lastUpdated":"2026-11-23T16:55:30Z","metadata":{"description":"SSRF test","displayName":"pentest-ssrf-metadata"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsvqjt0PQBBo79aGao5","resourceUrl":"http://169.254.169.254/latest/meta-data/","status":"INVALID","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}},{"authorizationServerCount":0,"created":"2026-11-23T16:51:23Z","id":"emsvqjneB2AZsdDapao5","lastUpdated":"2026-11-23T16:51:23Z","metadata":{"description":"Security test","displayName":"pentest-ssrf-2"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsvqjneB2AZsdDapao5","resourceUrl":"https://httpbin.org/anything/psrev9280","status":"INVALID","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}},{"authorizationServerCount":0,"created":"2026-11-23T16:51:18Z","id":"emsvqjnclioa5VWqeao5","lastUpdated":"2026-11-23T16:51:18Z","metadata":{"description":"Security test","displayName":"pentest-ssrf-probe-2"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsvqjnclioa5VWqeao5","resourceUrl":"https://httpbin.org/get?probe=psrev9280-2","status":"INVALID","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}},{"authorizationServerCount":0,"created":"2026-11-23T16:49:18Z","id":"emsvqjkhxsPavMQjsao5","lastUpdated":"2026-11-23T16:49:18Z","metadata":{"description":"Security test","displayName":"pentest-ssrf-probe"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsvqjkhxsPavMQjsao5","resourceUrl":"https://httpbin.org/get?probe=psrev9280","status":"INVALID","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}},{"authorizationServerCount":2,"created":"2026-11-19T14:22:42Z","id":"emsvg0mhPNhRKBaSBao5","lastUpdated":"2026-11-19T14:22:42Z","metadata":{"description":"Microsoft Teams","displayName":"Microsoft Teams","resourceName":"Microsoft Teams","scopesSupported":["openid","profile","offline_access"]},"orgConfigPropertyValues":[{"name":"tenant_id","value":"office688"}],"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsvg0mhPNhRKBaSBao5","resourceServerGlobalId":"91c6708b-24f3-4971-8535-48394bd732cc","resourceUrl":"https://agent365.svc.cloud.microsoft/agents/tenants/office688/servers/mcp_TeamsServer","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":2,"clientAuthSettings":0}}},{"authorizationServerCount":1,"created":"2026-11-10T19:38:41Z","id":"emsuqnd7YrReTtv4iao5","lastUpdated":"2026-11-18T18:06:25Z","metadata":{"description":"Test MCP server dwdwregistered by the terraform provider acceptance tests","displayName":"Atlassian MCP Server-11Nov-updated"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsuqnd7YrReTtv4iao5","resourceUrl":"https://mcp.atlassian.com/v4/mcp","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":1,"clientAuthSettings":0}},"oauthClient":{"clientId":"wlpvcus3q6jZiYHH3ao5","connectionCount":0,"grantTypes":["urn:ietf:params:oauth:grant-type:token-exchange","urn:ietf:params:oauth:grant-type:jwt-bearer"],"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:workload-principals:mcp:wlpvcus3q6jZiYHH3ao5","status":"ACTIVE","tokenEndpointAuthMethod":"private_key_jwt"}},{"authorizationServerCount":0,"created":"2026-11-10T19:34:32Z","id":"emsuqnd5W0IbyqHBwao5","lastUpdated":"2026-11-10T19:34:32Z","metadata":{"description":"Test MCP server dwdwregistered by the terraform provider acceptance tests","displayName":"Atlassian MCP Server"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsuqnd5W0IbyqHBwao5","resourceUrl":"https://mcp.atlassian.com/v2/mcp3","status":"INVALID","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}},{"authorizationServerCount":0,"created":"2026-11-02T16:09:16Z","id":"emsu5cdedT5XNJUAGao5","lastUpdated":"2026-11-02T17:30:18Z","metadata":{"description":"Example MCP Server-manual-updated","displayName":"Example MCP Server-manual","scopesSupported":["okta.apps.read","okta.apps.write"]},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu5cdedT5XNJUAGao5","resourceUrl":"https://api.example-4.com","status":"INVALID","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}},{"authorizationServerCount":0,"created":"2026-11-02T16:07:53Z","id":"emsu76g5GSHMFhUYUao5","lastUpdated":"2026-11-02T16:07:53Z","metadata":{"description":"Example MCP Server","displayName":"Example MCP Server"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu76g5GSHMFhUYUao5","resourceUrl":"https://api.example-3.com","status":"INVALID","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}},{"authorizationServerCount":2,"created":"2026-11-02T07:41:11Z","id":"emsu6mjxY5YyMHF0zao5","lastUpdated":"2026-11-02T07:41:11Z","metadata":{"description":"atlassian Model Context Protocol Server","displayName":"Atlassian MCP","lastRefreshedAt":"2026-11-02T07:41:11Z","scopesSupported":["read:me","read:account","offline_access","email","read:jira:agent-interface","write:jira:agent-interface","search:jira:agent-interface","delete:jira:agent-interface","manage:jira:agent-interface","read:confluence:agent-interface","write:confluence:agent-interface","search:confluence:agent-interface","search:rovo:agent-interface","search:code:agent-interface","read:jsm:agent-interface","write:jsm:agent-interface","read:all:twg","write:all:twg","read:goals:agent-interface","write:goals:agent-interface","read:projects:agent-interface","write:projects:agent-interface","read:bitbucket:agent-interface","write:bitbucket:agent-interface","read:loom:agent-interface","write:loom:agent-interface","read:talent:agent-interface","write:talent:agent-interface","read:jira-align:agent-interface","write:jira-align:agent-interface","read:teams:agent-interface","write:teams:agent-interface","read:artifacts:agent-interface","write:artifacts:agent-interface","read:capacity-planning:agent-interface","write:capacity-planning:agent-interface","read:focus:agent-interface","write:focus:agent-interface","read:assets:agent-interface","write:assets:agent-interface"]},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6mjxY5YyMHF0zao5","resourceUrl":"https://mcp.atlassian.com/v2/mcp","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":2,"clientAuthSettings":2}},"oauthClient":{"clientId":"wlpughmsJqhrWcxy6ao5","connectionCount":1,"grantTypes":["urn:ietf:params:oauth:grant-type:token-exchange","urn:ietf:params:oauth:grant-type:jwt-bearer"],"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:workload-principals:mcp:wlpughmsJqhrWcxy6ao5","status":"ACTIVE","tokenEndpointAuthMethod":"private_key_jwt"}},{"authorizationServerCount":2,"created":"2026-11-02T07:24:29Z","id":"emsu6lxhqXqJBMokEao5","lastUpdated":"2026-11-02T07:24:29Z","metadata":{"description":"GitHub Copilot Model Context Protocol Server","displayName":"GitHub Copilot MCP","lastRefreshedAt":"2026-11-02T07:24:29Z","resourceName":"GitHub MCP Server","scopesSupported":["repo","read:org","read:user","user:email","read:packages","write:packages","read:project","project","gist","notifications"]},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6lxhqXqJBMokEao5","resourceUrl":"https://api.githubcopilot.com/mcp","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":2,"clientAuthSettings":1}},"oauthClient":{"clientId":"wlputxd97zgaV8w5Rao5","connectionCount":0,"grantTypes":["urn:ietf:params:oauth:grant-type:token-exchange","urn:ietf:params:oauth:grant-type:jwt-bearer"],"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:workload-principals:mcp:wlputxd97zgaV8w5Rao5","status":"ACTIVE","tokenEndpointAuthMethod":"private_key_jwt"}},{"authorizationServerCount":0,"created":"2026-11-02T07:19:50Z","id":"emsu6lruZXAfU7mPpao5","lastUpdated":"2026-11-02T07:19:50Z","metadata":{"displayName":"dummy ,cp"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6lruZXAfU7mPpao5","resourceUrl":"https://api.example-2.com","status":"INVALID","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}},"oauthClient":{"clientId":"wlpu5by8G4zaJylRoao5","connectionCount":0,"grantTypes":["urn:ietf:params:oauth:grant-type:token-exchange","urn:ietf:params:oauth:grant-type:jwt-bearer"],"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:workload-principals:mcp:wlpu5by8G4zaJylRoao5","status":"ACTIVE","tokenEndpointAuthMethod":"private_key_jwt"}}],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers?limit=20"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "10606"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 22:02:05 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers?limit=20>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.500198542s
+    - id: 9
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers/ems14s91pGoeMGWkGao6
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1089
+        body: '{"authorizationServerCount":1,"created":"2026-12-17T22:01:57Z","id":"ems14s91pGoeMGWkGao6","lastUpdated":"2026-12-17T22:01:57Z","metadata":{"description":"Terraform acceptance test MCP server for okta_mcp_servers","displayName":"testAcc-mcp-servers-796653767","lastRefreshedAt":"2026-12-17T22:01:57Z","scopesSupported":["https://www.googleapis.com/auth/drive","https://www.googleapis.com/auth/drive.readonly","https://mail.google.com/","https://www.googleapis.com/auth/gmail.modify","https://www.googleapis.com/auth/gmail.readonly","https://www.googleapis.com/auth/calendar","https://www.googleapis.com/auth/calendar.readonly","https://www.googleapis.com/auth/chat.messages","https://www.googleapis.com/auth/chat.messages.readonly","https://www.googleapis.com/auth/chat.spaces.readonly","https://www.googleapis.com/auth/chat.memberships.readonly"]},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:ems14s91pGoeMGWkGao6","resourceUrl":"https://workspacemcp.googleapis.com/mcp/v1","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":1,"clientAuthSettings":0}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "1089"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 22:02:06 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+            Report-To:
+                - '{"group":"csp","max_age":31536000,"endpoints":[{"url":"https://oktacsp.report-uri.com/a/t/g"}],"include_subdomains":true}'
+        status: 200 OK
+        code: 200
+        duration: 1.120632209s
+    - id: 10
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            search:
+                - metadata.displayName eq "testAcc-mcp-servers-796653767"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers?search=metadata.displayName+eq+%22testAcc-mcp-servers-796653767%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1268
+        body: '{"data":[{"authorizationServerCount":1,"created":"2026-12-17T22:01:57Z","id":"ems14s91pGoeMGWkGao6","lastUpdated":"2026-12-17T22:01:57Z","metadata":{"description":"Terraform acceptance test MCP server for okta_mcp_servers","displayName":"testAcc-mcp-servers-796653767","lastRefreshedAt":"2026-12-17T22:01:57Z","scopesSupported":["https://www.googleapis.com/auth/drive","https://www.googleapis.com/auth/drive.readonly","https://mail.google.com/","https://www.googleapis.com/auth/gmail.modify","https://www.googleapis.com/auth/gmail.readonly","https://www.googleapis.com/auth/calendar","https://www.googleapis.com/auth/calendar.readonly","https://www.googleapis.com/auth/chat.messages","https://www.googleapis.com/auth/chat.messages.readonly","https://www.googleapis.com/auth/chat.spaces.readonly","https://www.googleapis.com/auth/chat.memberships.readonly"]},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:ems14s91pGoeMGWkGao6","resourceUrl":"https://workspacemcp.googleapis.com/mcp/v1","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":1,"clientAuthSettings":0}}}],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers?limit=20&search=metadata.displayName+eq+%22testAcc-mcp-servers-796653767%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "1268"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 22:02:08 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers?limit=20&search=metadata.displayName+eq+%22testAcc-mcp-servers-796653767%22>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.103804625s
+    - id: 11
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 10606
+        body: '{"data":[{"authorizationServerCount":1,"created":"2026-12-17T22:01:57Z","id":"ems14s91pGoeMGWkGao6","lastUpdated":"2026-12-17T22:01:57Z","metadata":{"description":"Terraform acceptance test MCP server for okta_mcp_servers","displayName":"testAcc-mcp-servers-796653767","lastRefreshedAt":"2026-12-17T22:01:57Z","scopesSupported":["https://www.googleapis.com/auth/drive","https://www.googleapis.com/auth/drive.readonly","https://mail.google.com/","https://www.googleapis.com/auth/gmail.modify","https://www.googleapis.com/auth/gmail.readonly","https://www.googleapis.com/auth/calendar","https://www.googleapis.com/auth/calendar.readonly","https://www.googleapis.com/auth/chat.messages","https://www.googleapis.com/auth/chat.messages.readonly","https://www.googleapis.com/auth/chat.spaces.readonly","https://www.googleapis.com/auth/chat.memberships.readonly"]},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:ems14s91pGoeMGWkGao6","resourceUrl":"https://workspacemcp.googleapis.com/mcp/v1","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":1,"clientAuthSettings":0}}},{"authorizationServerCount":0,"created":"2026-11-23T16:55:31Z","id":"emsvqjt49FrS1MHxwao5","lastUpdated":"2026-11-23T16:55:31Z","metadata":{"description":"SSRF test","displayName":"pentest-ssrf-internal-dns"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsvqjt49FrS1MHxwao5","resourceUrl":"http://10.0.0.1/","status":"INVALID","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}},{"authorizationServerCount":0,"created":"2026-11-23T16:55:30Z","id":"emsvqjt27G73Ef4p8ao5","lastUpdated":"2026-11-23T16:55:30Z","metadata":{"description":"SSRF test","displayName":"pentest-ssrf-localhost"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsvqjt27G73Ef4p8ao5","resourceUrl":"http://localhost:8080/","status":"INVALID","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}},{"authorizationServerCount":0,"created":"2026-11-23T16:55:30Z","id":"emsvqjt0PQBBo79aGao5","lastUpdated":"2026-11-23T16:55:30Z","metadata":{"description":"SSRF test","displayName":"pentest-ssrf-metadata"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsvqjt0PQBBo79aGao5","resourceUrl":"http://169.254.169.254/latest/meta-data/","status":"INVALID","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}},{"authorizationServerCount":0,"created":"2026-11-23T16:51:23Z","id":"emsvqjneB2AZsdDapao5","lastUpdated":"2026-11-23T16:51:23Z","metadata":{"description":"Security test","displayName":"pentest-ssrf-2"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsvqjneB2AZsdDapao5","resourceUrl":"https://httpbin.org/anything/psrev9280","status":"INVALID","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}},{"authorizationServerCount":0,"created":"2026-11-23T16:51:18Z","id":"emsvqjnclioa5VWqeao5","lastUpdated":"2026-11-23T16:51:18Z","metadata":{"description":"Security test","displayName":"pentest-ssrf-probe-2"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsvqjnclioa5VWqeao5","resourceUrl":"https://httpbin.org/get?probe=psrev9280-2","status":"INVALID","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}},{"authorizationServerCount":0,"created":"2026-11-23T16:49:18Z","id":"emsvqjkhxsPavMQjsao5","lastUpdated":"2026-11-23T16:49:18Z","metadata":{"description":"Security test","displayName":"pentest-ssrf-probe"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsvqjkhxsPavMQjsao5","resourceUrl":"https://httpbin.org/get?probe=psrev9280","status":"INVALID","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}},{"authorizationServerCount":2,"created":"2026-11-19T14:22:42Z","id":"emsvg0mhPNhRKBaSBao5","lastUpdated":"2026-11-19T14:22:42Z","metadata":{"description":"Microsoft Teams","displayName":"Microsoft Teams","resourceName":"Microsoft Teams","scopesSupported":["openid","profile","offline_access"]},"orgConfigPropertyValues":[{"name":"tenant_id","value":"office688"}],"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsvg0mhPNhRKBaSBao5","resourceServerGlobalId":"91c6708b-24f3-4971-8535-48394bd732cc","resourceUrl":"https://agent365.svc.cloud.microsoft/agents/tenants/office688/servers/mcp_TeamsServer","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":2,"clientAuthSettings":0}}},{"authorizationServerCount":1,"created":"2026-11-10T19:38:41Z","id":"emsuqnd7YrReTtv4iao5","lastUpdated":"2026-11-18T18:06:25Z","metadata":{"description":"Test MCP server dwdwregistered by the terraform provider acceptance tests","displayName":"Atlassian MCP Server-11Nov-updated"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsuqnd7YrReTtv4iao5","resourceUrl":"https://mcp.atlassian.com/v4/mcp","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":1,"clientAuthSettings":0}},"oauthClient":{"clientId":"wlpvcus3q6jZiYHH3ao5","connectionCount":0,"grantTypes":["urn:ietf:params:oauth:grant-type:token-exchange","urn:ietf:params:oauth:grant-type:jwt-bearer"],"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:workload-principals:mcp:wlpvcus3q6jZiYHH3ao5","status":"ACTIVE","tokenEndpointAuthMethod":"private_key_jwt"}},{"authorizationServerCount":0,"created":"2026-11-10T19:34:32Z","id":"emsuqnd5W0IbyqHBwao5","lastUpdated":"2026-11-10T19:34:32Z","metadata":{"description":"Test MCP server dwdwregistered by the terraform provider acceptance tests","displayName":"Atlassian MCP Server"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsuqnd5W0IbyqHBwao5","resourceUrl":"https://mcp.atlassian.com/v2/mcp3","status":"INVALID","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}},{"authorizationServerCount":0,"created":"2026-11-02T16:09:16Z","id":"emsu5cdedT5XNJUAGao5","lastUpdated":"2026-11-02T17:30:18Z","metadata":{"description":"Example MCP Server-manual-updated","displayName":"Example MCP Server-manual","scopesSupported":["okta.apps.read","okta.apps.write"]},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu5cdedT5XNJUAGao5","resourceUrl":"https://api.example-4.com","status":"INVALID","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}},{"authorizationServerCount":0,"created":"2026-11-02T16:07:53Z","id":"emsu76g5GSHMFhUYUao5","lastUpdated":"2026-11-02T16:07:53Z","metadata":{"description":"Example MCP Server","displayName":"Example MCP Server"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu76g5GSHMFhUYUao5","resourceUrl":"https://api.example-3.com","status":"INVALID","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}},{"authorizationServerCount":2,"created":"2026-11-02T07:41:11Z","id":"emsu6mjxY5YyMHF0zao5","lastUpdated":"2026-11-02T07:41:11Z","metadata":{"description":"atlassian Model Context Protocol Server","displayName":"Atlassian MCP","lastRefreshedAt":"2026-11-02T07:41:11Z","scopesSupported":["read:me","read:account","offline_access","email","read:jira:agent-interface","write:jira:agent-interface","search:jira:agent-interface","delete:jira:agent-interface","manage:jira:agent-interface","read:confluence:agent-interface","write:confluence:agent-interface","search:confluence:agent-interface","search:rovo:agent-interface","search:code:agent-interface","read:jsm:agent-interface","write:jsm:agent-interface","read:all:twg","write:all:twg","read:goals:agent-interface","write:goals:agent-interface","read:projects:agent-interface","write:projects:agent-interface","read:bitbucket:agent-interface","write:bitbucket:agent-interface","read:loom:agent-interface","write:loom:agent-interface","read:talent:agent-interface","write:talent:agent-interface","read:jira-align:agent-interface","write:jira-align:agent-interface","read:teams:agent-interface","write:teams:agent-interface","read:artifacts:agent-interface","write:artifacts:agent-interface","read:capacity-planning:agent-interface","write:capacity-planning:agent-interface","read:focus:agent-interface","write:focus:agent-interface","read:assets:agent-interface","write:assets:agent-interface"]},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6mjxY5YyMHF0zao5","resourceUrl":"https://mcp.atlassian.com/v2/mcp","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":2,"clientAuthSettings":2}},"oauthClient":{"clientId":"wlpughmsJqhrWcxy6ao5","connectionCount":1,"grantTypes":["urn:ietf:params:oauth:grant-type:token-exchange","urn:ietf:params:oauth:grant-type:jwt-bearer"],"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:workload-principals:mcp:wlpughmsJqhrWcxy6ao5","status":"ACTIVE","tokenEndpointAuthMethod":"private_key_jwt"}},{"authorizationServerCount":2,"created":"2026-11-02T07:24:29Z","id":"emsu6lxhqXqJBMokEao5","lastUpdated":"2026-11-02T07:24:29Z","metadata":{"description":"GitHub Copilot Model Context Protocol Server","displayName":"GitHub Copilot MCP","lastRefreshedAt":"2026-11-02T07:24:29Z","resourceName":"GitHub MCP Server","scopesSupported":["repo","read:org","read:user","user:email","read:packages","write:packages","read:project","project","gist","notifications"]},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6lxhqXqJBMokEao5","resourceUrl":"https://api.githubcopilot.com/mcp","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":2,"clientAuthSettings":1}},"oauthClient":{"clientId":"wlputxd97zgaV8w5Rao5","connectionCount":0,"grantTypes":["urn:ietf:params:oauth:grant-type:token-exchange","urn:ietf:params:oauth:grant-type:jwt-bearer"],"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:workload-principals:mcp:wlputxd97zgaV8w5Rao5","status":"ACTIVE","tokenEndpointAuthMethod":"private_key_jwt"}},{"authorizationServerCount":0,"created":"2026-11-02T07:19:50Z","id":"emsu6lruZXAfU7mPpao5","lastUpdated":"2026-11-02T07:19:50Z","metadata":{"displayName":"dummy ,cp"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6lruZXAfU7mPpao5","resourceUrl":"https://api.example-2.com","status":"INVALID","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}},"oauthClient":{"clientId":"wlpu5by8G4zaJylRoao5","connectionCount":0,"grantTypes":["urn:ietf:params:oauth:grant-type:token-exchange","urn:ietf:params:oauth:grant-type:jwt-bearer"],"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:workload-principals:mcp:wlpu5by8G4zaJylRoao5","status":"ACTIVE","tokenEndpointAuthMethod":"private_key_jwt"}}],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers?limit=20"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "10606"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 22:02:08 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers?limit=20>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.44828675s
+    - id: 12
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            search:
+                - metadata.displayName eq "testAcc-mcp-servers-796653767"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers?search=metadata.displayName+eq+%22testAcc-mcp-servers-796653767%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1268
+        body: '{"data":[{"authorizationServerCount":1,"created":"2026-12-17T22:01:57Z","id":"ems14s91pGoeMGWkGao6","lastUpdated":"2026-12-17T22:01:57Z","metadata":{"description":"Terraform acceptance test MCP server for okta_mcp_servers","displayName":"testAcc-mcp-servers-796653767","lastRefreshedAt":"2026-12-17T22:01:57Z","scopesSupported":["https://www.googleapis.com/auth/drive","https://www.googleapis.com/auth/drive.readonly","https://mail.google.com/","https://www.googleapis.com/auth/gmail.modify","https://www.googleapis.com/auth/gmail.readonly","https://www.googleapis.com/auth/calendar","https://www.googleapis.com/auth/calendar.readonly","https://www.googleapis.com/auth/chat.messages","https://www.googleapis.com/auth/chat.messages.readonly","https://www.googleapis.com/auth/chat.spaces.readonly","https://www.googleapis.com/auth/chat.memberships.readonly"]},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:ems14s91pGoeMGWkGao6","resourceUrl":"https://workspacemcp.googleapis.com/mcp/v1","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":1,"clientAuthSettings":0}}}],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers?limit=20&search=metadata.displayName+eq+%22testAcc-mcp-servers-796653767%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "1268"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 22:02:09 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers?limit=20&search=metadata.displayName+eq+%22testAcc-mcp-servers-796653767%22>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+            Report-To:
+                - '{"group":"csp","max_age":31536000,"endpoints":[{"url":"https://oktacsp.report-uri.com/a/t/g"}],"include_subdomains":true}'
+        status: 200 OK
+        code: 200
+        duration: 1.128151042s
+    - id: 13
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 10606
+        body: '{"data":[{"authorizationServerCount":1,"created":"2026-12-17T22:01:57Z","id":"ems14s91pGoeMGWkGao6","lastUpdated":"2026-12-17T22:01:57Z","metadata":{"description":"Terraform acceptance test MCP server for okta_mcp_servers","displayName":"testAcc-mcp-servers-796653767","lastRefreshedAt":"2026-12-17T22:01:57Z","scopesSupported":["https://www.googleapis.com/auth/drive","https://www.googleapis.com/auth/drive.readonly","https://mail.google.com/","https://www.googleapis.com/auth/gmail.modify","https://www.googleapis.com/auth/gmail.readonly","https://www.googleapis.com/auth/calendar","https://www.googleapis.com/auth/calendar.readonly","https://www.googleapis.com/auth/chat.messages","https://www.googleapis.com/auth/chat.messages.readonly","https://www.googleapis.com/auth/chat.spaces.readonly","https://www.googleapis.com/auth/chat.memberships.readonly"]},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:ems14s91pGoeMGWkGao6","resourceUrl":"https://workspacemcp.googleapis.com/mcp/v1","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":1,"clientAuthSettings":0}}},{"authorizationServerCount":0,"created":"2026-11-23T16:55:31Z","id":"emsvqjt49FrS1MHxwao5","lastUpdated":"2026-11-23T16:55:31Z","metadata":{"description":"SSRF test","displayName":"pentest-ssrf-internal-dns"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsvqjt49FrS1MHxwao5","resourceUrl":"http://10.0.0.1/","status":"INVALID","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}},{"authorizationServerCount":0,"created":"2026-11-23T16:55:30Z","id":"emsvqjt27G73Ef4p8ao5","lastUpdated":"2026-11-23T16:55:30Z","metadata":{"description":"SSRF test","displayName":"pentest-ssrf-localhost"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsvqjt27G73Ef4p8ao5","resourceUrl":"http://localhost:8080/","status":"INVALID","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}},{"authorizationServerCount":0,"created":"2026-11-23T16:55:30Z","id":"emsvqjt0PQBBo79aGao5","lastUpdated":"2026-11-23T16:55:30Z","metadata":{"description":"SSRF test","displayName":"pentest-ssrf-metadata"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsvqjt0PQBBo79aGao5","resourceUrl":"http://169.254.169.254/latest/meta-data/","status":"INVALID","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}},{"authorizationServerCount":0,"created":"2026-11-23T16:51:23Z","id":"emsvqjneB2AZsdDapao5","lastUpdated":"2026-11-23T16:51:23Z","metadata":{"description":"Security test","displayName":"pentest-ssrf-2"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsvqjneB2AZsdDapao5","resourceUrl":"https://httpbin.org/anything/psrev9280","status":"INVALID","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}},{"authorizationServerCount":0,"created":"2026-11-23T16:51:18Z","id":"emsvqjnclioa5VWqeao5","lastUpdated":"2026-11-23T16:51:18Z","metadata":{"description":"Security test","displayName":"pentest-ssrf-probe-2"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsvqjnclioa5VWqeao5","resourceUrl":"https://httpbin.org/get?probe=psrev9280-2","status":"INVALID","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}},{"authorizationServerCount":0,"created":"2026-11-23T16:49:18Z","id":"emsvqjkhxsPavMQjsao5","lastUpdated":"2026-11-23T16:49:18Z","metadata":{"description":"Security test","displayName":"pentest-ssrf-probe"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsvqjkhxsPavMQjsao5","resourceUrl":"https://httpbin.org/get?probe=psrev9280","status":"INVALID","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}},{"authorizationServerCount":2,"created":"2026-11-19T14:22:42Z","id":"emsvg0mhPNhRKBaSBao5","lastUpdated":"2026-11-19T14:22:42Z","metadata":{"description":"Microsoft Teams","displayName":"Microsoft Teams","resourceName":"Microsoft Teams","scopesSupported":["openid","profile","offline_access"]},"orgConfigPropertyValues":[{"name":"tenant_id","value":"office688"}],"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsvg0mhPNhRKBaSBao5","resourceServerGlobalId":"91c6708b-24f3-4971-8535-48394bd732cc","resourceUrl":"https://agent365.svc.cloud.microsoft/agents/tenants/office688/servers/mcp_TeamsServer","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":2,"clientAuthSettings":0}}},{"authorizationServerCount":1,"created":"2026-11-10T19:38:41Z","id":"emsuqnd7YrReTtv4iao5","lastUpdated":"2026-11-18T18:06:25Z","metadata":{"description":"Test MCP server dwdwregistered by the terraform provider acceptance tests","displayName":"Atlassian MCP Server-11Nov-updated"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsuqnd7YrReTtv4iao5","resourceUrl":"https://mcp.atlassian.com/v4/mcp","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":1,"clientAuthSettings":0}},"oauthClient":{"clientId":"wlpvcus3q6jZiYHH3ao5","connectionCount":0,"grantTypes":["urn:ietf:params:oauth:grant-type:token-exchange","urn:ietf:params:oauth:grant-type:jwt-bearer"],"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:workload-principals:mcp:wlpvcus3q6jZiYHH3ao5","status":"ACTIVE","tokenEndpointAuthMethod":"private_key_jwt"}},{"authorizationServerCount":0,"created":"2026-11-10T19:34:32Z","id":"emsuqnd5W0IbyqHBwao5","lastUpdated":"2026-11-10T19:34:32Z","metadata":{"description":"Test MCP server dwdwregistered by the terraform provider acceptance tests","displayName":"Atlassian MCP Server"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsuqnd5W0IbyqHBwao5","resourceUrl":"https://mcp.atlassian.com/v2/mcp3","status":"INVALID","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}},{"authorizationServerCount":0,"created":"2026-11-02T16:09:16Z","id":"emsu5cdedT5XNJUAGao5","lastUpdated":"2026-11-02T17:30:18Z","metadata":{"description":"Example MCP Server-manual-updated","displayName":"Example MCP Server-manual","scopesSupported":["okta.apps.read","okta.apps.write"]},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu5cdedT5XNJUAGao5","resourceUrl":"https://api.example-4.com","status":"INVALID","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}},{"authorizationServerCount":0,"created":"2026-11-02T16:07:53Z","id":"emsu76g5GSHMFhUYUao5","lastUpdated":"2026-11-02T16:07:53Z","metadata":{"description":"Example MCP Server","displayName":"Example MCP Server"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu76g5GSHMFhUYUao5","resourceUrl":"https://api.example-3.com","status":"INVALID","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}},{"authorizationServerCount":2,"created":"2026-11-02T07:41:11Z","id":"emsu6mjxY5YyMHF0zao5","lastUpdated":"2026-11-02T07:41:11Z","metadata":{"description":"atlassian Model Context Protocol Server","displayName":"Atlassian MCP","lastRefreshedAt":"2026-11-02T07:41:11Z","scopesSupported":["read:me","read:account","offline_access","email","read:jira:agent-interface","write:jira:agent-interface","search:jira:agent-interface","delete:jira:agent-interface","manage:jira:agent-interface","read:confluence:agent-interface","write:confluence:agent-interface","search:confluence:agent-interface","search:rovo:agent-interface","search:code:agent-interface","read:jsm:agent-interface","write:jsm:agent-interface","read:all:twg","write:all:twg","read:goals:agent-interface","write:goals:agent-interface","read:projects:agent-interface","write:projects:agent-interface","read:bitbucket:agent-interface","write:bitbucket:agent-interface","read:loom:agent-interface","write:loom:agent-interface","read:talent:agent-interface","write:talent:agent-interface","read:jira-align:agent-interface","write:jira-align:agent-interface","read:teams:agent-interface","write:teams:agent-interface","read:artifacts:agent-interface","write:artifacts:agent-interface","read:capacity-planning:agent-interface","write:capacity-planning:agent-interface","read:focus:agent-interface","write:focus:agent-interface","read:assets:agent-interface","write:assets:agent-interface"]},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6mjxY5YyMHF0zao5","resourceUrl":"https://mcp.atlassian.com/v2/mcp","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":2,"clientAuthSettings":2}},"oauthClient":{"clientId":"wlpughmsJqhrWcxy6ao5","connectionCount":1,"grantTypes":["urn:ietf:params:oauth:grant-type:token-exchange","urn:ietf:params:oauth:grant-type:jwt-bearer"],"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:workload-principals:mcp:wlpughmsJqhrWcxy6ao5","status":"ACTIVE","tokenEndpointAuthMethod":"private_key_jwt"}},{"authorizationServerCount":2,"created":"2026-11-02T07:24:29Z","id":"emsu6lxhqXqJBMokEao5","lastUpdated":"2026-11-02T07:24:29Z","metadata":{"description":"GitHub Copilot Model Context Protocol Server","displayName":"GitHub Copilot MCP","lastRefreshedAt":"2026-11-02T07:24:29Z","resourceName":"GitHub MCP Server","scopesSupported":["repo","read:org","read:user","user:email","read:packages","write:packages","read:project","project","gist","notifications"]},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6lxhqXqJBMokEao5","resourceUrl":"https://api.githubcopilot.com/mcp","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":2,"clientAuthSettings":1}},"oauthClient":{"clientId":"wlputxd97zgaV8w5Rao5","connectionCount":0,"grantTypes":["urn:ietf:params:oauth:grant-type:token-exchange","urn:ietf:params:oauth:grant-type:jwt-bearer"],"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:workload-principals:mcp:wlputxd97zgaV8w5Rao5","status":"ACTIVE","tokenEndpointAuthMethod":"private_key_jwt"}},{"authorizationServerCount":0,"created":"2026-11-02T07:19:50Z","id":"emsu6lruZXAfU7mPpao5","lastUpdated":"2026-11-02T07:19:50Z","metadata":{"displayName":"dummy ,cp"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6lruZXAfU7mPpao5","resourceUrl":"https://api.example-2.com","status":"INVALID","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}},"oauthClient":{"clientId":"wlpu5by8G4zaJylRoao5","connectionCount":0,"grantTypes":["urn:ietf:params:oauth:grant-type:token-exchange","urn:ietf:params:oauth:grant-type:jwt-bearer"],"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:workload-principals:mcp:wlpu5by8G4zaJylRoao5","status":"ACTIVE","tokenEndpointAuthMethod":"private_key_jwt"}}],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers?limit=20"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "10606"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 22:02:09 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers?limit=20>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+            Report-To:
+                - '{"group":"csp","max_age":31536000,"endpoints":[{"url":"https://oktacsp.report-uri.com/a/t/g"}],"include_subdomains":true}'
+        status: 200 OK
+        code: 200
+        duration: 1.4883695s
+    - id: 14
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers/ems14s91pGoeMGWkGao6/lifecycle/deactivate
+        method: POST
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1091
+        body: '{"authorizationServerCount":1,"created":"2026-12-17T22:01:57Z","id":"ems14s91pGoeMGWkGao6","lastUpdated":"2026-12-17T22:02:11Z","metadata":{"description":"Terraform acceptance test MCP server for okta_mcp_servers","displayName":"testAcc-mcp-servers-796653767","lastRefreshedAt":"2026-12-17T22:01:57Z","scopesSupported":["https://www.googleapis.com/auth/drive","https://www.googleapis.com/auth/drive.readonly","https://mail.google.com/","https://www.googleapis.com/auth/gmail.modify","https://www.googleapis.com/auth/gmail.readonly","https://www.googleapis.com/auth/calendar","https://www.googleapis.com/auth/calendar.readonly","https://www.googleapis.com/auth/chat.messages","https://www.googleapis.com/auth/chat.messages.readonly","https://www.googleapis.com/auth/chat.spaces.readonly","https://www.googleapis.com/auth/chat.memberships.readonly"]},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:ems14s91pGoeMGWkGao6","resourceUrl":"https://workspacemcp.googleapis.com/mcp/v1","status":"INACTIVE","_embedded":{"counts":{"authorizationServers":1,"clientAuthSettings":0}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "1091"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 22:02:11 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.157035417s
+    - id: 15
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers/ems14s91pGoeMGWkGao6
+        method: DELETE
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 0
+        body: ""
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Date:
+                - Thu, 17 Dec 2026 22:02:12 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 204 No Content
+        code: 204
+        duration: 1.156401583s
