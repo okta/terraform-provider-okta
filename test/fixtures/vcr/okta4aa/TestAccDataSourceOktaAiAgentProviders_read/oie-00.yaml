@@ -1,0 +1,382 @@
+---
+version: 2
+interactions:
+    - id: 0
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            search:
+                - id eq "aipued6hgSvnXYSVPao5"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers?search=id+eq+%22aipued6hgSvnXYSVPao5%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 751
+        body: '{"data":[{"configuration":{"awsRegions":["us-east-1"],"awsPlatforms":["AWS_BEDROCK_AGENTS"],"platforms":["AWS_BEDROCK_AGENTS"]},"created":"2026-11-05T16:17:33Z","id":"aipued6hgSvnXYSVPao5","lastImportDate":"2026-11-05T19:57:54Z","lastUpdated":"2026-11-05T19:57:54Z","owners":{},"sourceId":"0oaued621rdzmWhadao5","sourceName":"amazon_aws_sso","sourceOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:amazon_aws_sso:0oaued621rdzmWhadao5","sourceType":"apps","status":"ACTIVE","stage":"NEWLY_IMPORTED","deDupExpression":"target.profile.externalId eq source.profile.externalId","importInProgress":false}],"_links":{"self":"https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers?limit=20&search=id%20eq%20%22aipued6hgSvnXYSVPao5%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "751"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:36:55 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers?limit=20&search=id%20eq%20%22aipued6hgSvnXYSVPao5%22>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.234845625s
+    - id: 1
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 2448
+        body: '{"data":[{"configuration":{"awsRegions":["us-east-1"],"awsPlatforms":["AWS_BEDROCK_AGENTS"],"platforms":["AWS_BEDROCK_AGENTS"]},"created":"2026-11-05T16:17:33Z","id":"aipued6hgSvnXYSVPao5","lastImportDate":"2026-11-05T19:57:54Z","lastUpdated":"2026-11-05T19:57:54Z","owners":{},"sourceId":"0oaued621rdzmWhadao5","sourceName":"amazon_aws_sso","sourceOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:amazon_aws_sso:0oaued621rdzmWhadao5","sourceType":"apps","status":"ACTIVE","stage":"NEWLY_IMPORTED","deDupExpression":"target.profile.externalId eq source.profile.externalId","importInProgress":false},{"configuration":{"genericOAuthClientId":"gocu37qfy9Lb49EwCao5","platforms":["MICROSOFT_COPILOT_STUDIO","MICROSOFT_FOUNDRY"]},"created":"2026-11-01T18:29:20Z","id":"aipu37qgjxWmm5gMMao5","lastImportDate":"2026-11-05T16:15:14Z","lastUpdated":"2026-11-05T16:15:14Z","owners":{},"sourceId":"0oau37og8TPnobugIao5","sourceName":"office365","sourceOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:office365:0oau37og8TPnobugIao5","sourceType":"apps","status":"ACTIVE","stage":"NEWLY_IMPORTED","deDupExpression":"target.profile.externalId eq source.profile.externalId","importInProgress":false},{"configuration":{"genericOAuthClientId":"gocu37nsupomwJjlfao5","platforms":["MICROSOFT_COPILOT_STUDIO","MICROSOFT_FOUNDRY"]},"created":"2026-11-01T18:24:26Z","id":"aipu37nti6bfly2n3ao5","lastImportDate":"2026-11-01T18:27:08Z","lastUpdated":"2026-11-01T18:27:08Z","owners":{},"sourceId":"0oau37ltKnbm9tbJaao5","sourceName":"office365","sourceOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:office365:0oau37ltKnbm9tbJaao5","sourceType":"apps","status":"ACTIVE","stage":"AUTO_MERGE","deDupExpression":"target.profile.externalId eq source.profile.externalId","importInProgress":false},{"configuration":{"genericOAuthClientId":"gocty2bcIPZlbQre2ao5","platforms":["MICROSOFT_COPILOT_STUDIO","MICROSOFT_FOUNDRY"]},"created":"2026-10-30T04:37:17Z","id":"aipty2bdDsW4txI6Nao5","lastImportDate":"2026-11-01T18:13:46Z","lastUpdated":"2026-11-01T18:13:46Z","owners":{},"sourceId":"0oatxkih9HViSCKHZao5","sourceName":"office365","sourceOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:office365:0oatxkih9HViSCKHZao5","sourceType":"apps","status":"ACTIVE","stage":"AUTO_MERGE","deDupExpression":"target.profile.externalId eq source.profile.externalId","importInProgress":false}],"_links":{"self":"https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers?limit=20"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "2448"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:36:55 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers?limit=20>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.242862167s
+    - id: 2
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 2448
+        body: '{"data":[{"configuration":{"awsRegions":["us-east-1"],"awsPlatforms":["AWS_BEDROCK_AGENTS"],"platforms":["AWS_BEDROCK_AGENTS"]},"created":"2026-11-05T16:17:33Z","id":"aipued6hgSvnXYSVPao5","lastImportDate":"2026-11-05T19:57:54Z","lastUpdated":"2026-11-05T19:57:54Z","owners":{},"sourceId":"0oaued621rdzmWhadao5","sourceName":"amazon_aws_sso","sourceOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:amazon_aws_sso:0oaued621rdzmWhadao5","sourceType":"apps","status":"ACTIVE","stage":"NEWLY_IMPORTED","deDupExpression":"target.profile.externalId eq source.profile.externalId","importInProgress":false},{"configuration":{"genericOAuthClientId":"gocu37qfy9Lb49EwCao5","platforms":["MICROSOFT_COPILOT_STUDIO","MICROSOFT_FOUNDRY"]},"created":"2026-11-01T18:29:20Z","id":"aipu37qgjxWmm5gMMao5","lastImportDate":"2026-11-05T16:15:14Z","lastUpdated":"2026-11-05T16:15:14Z","owners":{},"sourceId":"0oau37og8TPnobugIao5","sourceName":"office365","sourceOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:office365:0oau37og8TPnobugIao5","sourceType":"apps","status":"ACTIVE","stage":"NEWLY_IMPORTED","deDupExpression":"target.profile.externalId eq source.profile.externalId","importInProgress":false},{"configuration":{"genericOAuthClientId":"gocu37nsupomwJjlfao5","platforms":["MICROSOFT_COPILOT_STUDIO","MICROSOFT_FOUNDRY"]},"created":"2026-11-01T18:24:26Z","id":"aipu37nti6bfly2n3ao5","lastImportDate":"2026-11-01T18:27:08Z","lastUpdated":"2026-11-01T18:27:08Z","owners":{},"sourceId":"0oau37ltKnbm9tbJaao5","sourceName":"office365","sourceOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:office365:0oau37ltKnbm9tbJaao5","sourceType":"apps","status":"ACTIVE","stage":"AUTO_MERGE","deDupExpression":"target.profile.externalId eq source.profile.externalId","importInProgress":false},{"configuration":{"genericOAuthClientId":"gocty2bcIPZlbQre2ao5","platforms":["MICROSOFT_COPILOT_STUDIO","MICROSOFT_FOUNDRY"]},"created":"2026-10-30T04:37:17Z","id":"aipty2bdDsW4txI6Nao5","lastImportDate":"2026-11-01T18:13:46Z","lastUpdated":"2026-11-01T18:13:46Z","owners":{},"sourceId":"0oatxkih9HViSCKHZao5","sourceName":"office365","sourceOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:office365:0oatxkih9HViSCKHZao5","sourceType":"apps","status":"ACTIVE","stage":"AUTO_MERGE","deDupExpression":"target.profile.externalId eq source.profile.externalId","importInProgress":false}],"_links":{"self":"https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers?limit=20"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "2448"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:36:56 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers?limit=20>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.093963667s
+    - id: 3
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            search:
+                - id eq "aipued6hgSvnXYSVPao5"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers?search=id+eq+%22aipued6hgSvnXYSVPao5%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 751
+        body: '{"data":[{"configuration":{"awsRegions":["us-east-1"],"awsPlatforms":["AWS_BEDROCK_AGENTS"],"platforms":["AWS_BEDROCK_AGENTS"]},"created":"2026-11-05T16:17:33Z","id":"aipued6hgSvnXYSVPao5","lastImportDate":"2026-11-05T19:57:54Z","lastUpdated":"2026-11-05T19:57:54Z","owners":{},"sourceId":"0oaued621rdzmWhadao5","sourceName":"amazon_aws_sso","sourceOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:amazon_aws_sso:0oaued621rdzmWhadao5","sourceType":"apps","status":"ACTIVE","stage":"NEWLY_IMPORTED","deDupExpression":"target.profile.externalId eq source.profile.externalId","importInProgress":false}],"_links":{"self":"https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers?limit=20&search=id%20eq%20%22aipued6hgSvnXYSVPao5%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "751"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:36:56 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers?limit=20&search=id%20eq%20%22aipued6hgSvnXYSVPao5%22>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.093993542s
+    - id: 4
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 2448
+        body: '{"data":[{"configuration":{"awsRegions":["us-east-1"],"awsPlatforms":["AWS_BEDROCK_AGENTS"],"platforms":["AWS_BEDROCK_AGENTS"]},"created":"2026-11-05T16:17:33Z","id":"aipued6hgSvnXYSVPao5","lastImportDate":"2026-11-05T19:57:54Z","lastUpdated":"2026-11-05T19:57:54Z","owners":{},"sourceId":"0oaued621rdzmWhadao5","sourceName":"amazon_aws_sso","sourceOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:amazon_aws_sso:0oaued621rdzmWhadao5","sourceType":"apps","status":"ACTIVE","stage":"NEWLY_IMPORTED","deDupExpression":"target.profile.externalId eq source.profile.externalId","importInProgress":false},{"configuration":{"genericOAuthClientId":"gocu37qfy9Lb49EwCao5","platforms":["MICROSOFT_COPILOT_STUDIO","MICROSOFT_FOUNDRY"]},"created":"2026-11-01T18:29:20Z","id":"aipu37qgjxWmm5gMMao5","lastImportDate":"2026-11-05T16:15:14Z","lastUpdated":"2026-11-05T16:15:14Z","owners":{},"sourceId":"0oau37og8TPnobugIao5","sourceName":"office365","sourceOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:office365:0oau37og8TPnobugIao5","sourceType":"apps","status":"ACTIVE","stage":"NEWLY_IMPORTED","deDupExpression":"target.profile.externalId eq source.profile.externalId","importInProgress":false},{"configuration":{"genericOAuthClientId":"gocu37nsupomwJjlfao5","platforms":["MICROSOFT_COPILOT_STUDIO","MICROSOFT_FOUNDRY"]},"created":"2026-11-01T18:24:26Z","id":"aipu37nti6bfly2n3ao5","lastImportDate":"2026-11-01T18:27:08Z","lastUpdated":"2026-11-01T18:27:08Z","owners":{},"sourceId":"0oau37ltKnbm9tbJaao5","sourceName":"office365","sourceOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:office365:0oau37ltKnbm9tbJaao5","sourceType":"apps","status":"ACTIVE","stage":"AUTO_MERGE","deDupExpression":"target.profile.externalId eq source.profile.externalId","importInProgress":false},{"configuration":{"genericOAuthClientId":"gocty2bcIPZlbQre2ao5","platforms":["MICROSOFT_COPILOT_STUDIO","MICROSOFT_FOUNDRY"]},"created":"2026-10-30T04:37:17Z","id":"aipty2bdDsW4txI6Nao5","lastImportDate":"2026-11-01T18:13:46Z","lastUpdated":"2026-11-01T18:13:46Z","owners":{},"sourceId":"0oatxkih9HViSCKHZao5","sourceName":"office365","sourceOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:office365:0oatxkih9HViSCKHZao5","sourceType":"apps","status":"ACTIVE","stage":"AUTO_MERGE","deDupExpression":"target.profile.externalId eq source.profile.externalId","importInProgress":false}],"_links":{"self":"https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers?limit=20"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "2448"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:36:58 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers?limit=20>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.111272084s
+    - id: 5
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            search:
+                - id eq "aipued6hgSvnXYSVPao5"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers?search=id+eq+%22aipued6hgSvnXYSVPao5%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 751
+        body: '{"data":[{"configuration":{"awsRegions":["us-east-1"],"awsPlatforms":["AWS_BEDROCK_AGENTS"],"platforms":["AWS_BEDROCK_AGENTS"]},"created":"2026-11-05T16:17:33Z","id":"aipued6hgSvnXYSVPao5","lastImportDate":"2026-11-05T19:57:54Z","lastUpdated":"2026-11-05T19:57:54Z","owners":{},"sourceId":"0oaued621rdzmWhadao5","sourceName":"amazon_aws_sso","sourceOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:amazon_aws_sso:0oaued621rdzmWhadao5","sourceType":"apps","status":"ACTIVE","stage":"NEWLY_IMPORTED","deDupExpression":"target.profile.externalId eq source.profile.externalId","importInProgress":false}],"_links":{"self":"https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers?limit=20&search=id%20eq%20%22aipued6hgSvnXYSVPao5%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "751"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:36:58 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers?limit=20&search=id%20eq%20%22aipued6hgSvnXYSVPao5%22>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+            Report-To:
+                - '{"group":"csp","max_age":31536000,"endpoints":[{"url":"https://oktacsp.report-uri.com/a/t/g"}],"include_subdomains":true}'
+        status: 200 OK
+        code: 200
+        duration: 1.12233925s
+    - id: 6
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            search:
+                - id eq "aipued6hgSvnXYSVPao5"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers?search=id+eq+%22aipued6hgSvnXYSVPao5%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 751
+        body: '{"data":[{"configuration":{"awsRegions":["us-east-1"],"awsPlatforms":["AWS_BEDROCK_AGENTS"],"platforms":["AWS_BEDROCK_AGENTS"]},"created":"2026-11-05T16:17:33Z","id":"aipued6hgSvnXYSVPao5","lastImportDate":"2026-11-05T19:57:54Z","lastUpdated":"2026-11-05T19:57:54Z","owners":{},"sourceId":"0oaued621rdzmWhadao5","sourceName":"amazon_aws_sso","sourceOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:amazon_aws_sso:0oaued621rdzmWhadao5","sourceType":"apps","status":"ACTIVE","stage":"NEWLY_IMPORTED","deDupExpression":"target.profile.externalId eq source.profile.externalId","importInProgress":false}],"_links":{"self":"https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers?limit=20&search=id%20eq%20%22aipued6hgSvnXYSVPao5%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "751"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:36:59 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers?limit=20&search=id%20eq%20%22aipued6hgSvnXYSVPao5%22>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+            Report-To:
+                - '{"group":"csp","max_age":31536000,"endpoints":[{"url":"https://oktacsp.report-uri.com/a/t/g"}],"include_subdomains":true}'
+        status: 200 OK
+        code: 200
+        duration: 1.087971583s
+    - id: 7
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 2448
+        body: '{"data":[{"configuration":{"awsRegions":["us-east-1"],"awsPlatforms":["AWS_BEDROCK_AGENTS"],"platforms":["AWS_BEDROCK_AGENTS"]},"created":"2026-11-05T16:17:33Z","id":"aipued6hgSvnXYSVPao5","lastImportDate":"2026-11-05T19:57:54Z","lastUpdated":"2026-11-05T19:57:54Z","owners":{},"sourceId":"0oaued621rdzmWhadao5","sourceName":"amazon_aws_sso","sourceOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:amazon_aws_sso:0oaued621rdzmWhadao5","sourceType":"apps","status":"ACTIVE","stage":"NEWLY_IMPORTED","deDupExpression":"target.profile.externalId eq source.profile.externalId","importInProgress":false},{"configuration":{"genericOAuthClientId":"gocu37qfy9Lb49EwCao5","platforms":["MICROSOFT_COPILOT_STUDIO","MICROSOFT_FOUNDRY"]},"created":"2026-11-01T18:29:20Z","id":"aipu37qgjxWmm5gMMao5","lastImportDate":"2026-11-05T16:15:14Z","lastUpdated":"2026-11-05T16:15:14Z","owners":{},"sourceId":"0oau37og8TPnobugIao5","sourceName":"office365","sourceOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:office365:0oau37og8TPnobugIao5","sourceType":"apps","status":"ACTIVE","stage":"NEWLY_IMPORTED","deDupExpression":"target.profile.externalId eq source.profile.externalId","importInProgress":false},{"configuration":{"genericOAuthClientId":"gocu37nsupomwJjlfao5","platforms":["MICROSOFT_COPILOT_STUDIO","MICROSOFT_FOUNDRY"]},"created":"2026-11-01T18:24:26Z","id":"aipu37nti6bfly2n3ao5","lastImportDate":"2026-11-01T18:27:08Z","lastUpdated":"2026-11-01T18:27:08Z","owners":{},"sourceId":"0oau37ltKnbm9tbJaao5","sourceName":"office365","sourceOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:office365:0oau37ltKnbm9tbJaao5","sourceType":"apps","status":"ACTIVE","stage":"AUTO_MERGE","deDupExpression":"target.profile.externalId eq source.profile.externalId","importInProgress":false},{"configuration":{"genericOAuthClientId":"gocty2bcIPZlbQre2ao5","platforms":["MICROSOFT_COPILOT_STUDIO","MICROSOFT_FOUNDRY"]},"created":"2026-10-30T04:37:17Z","id":"aipty2bdDsW4txI6Nao5","lastImportDate":"2026-11-01T18:13:46Z","lastUpdated":"2026-11-01T18:13:46Z","owners":{},"sourceId":"0oatxkih9HViSCKHZao5","sourceName":"office365","sourceOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:office365:0oatxkih9HViSCKHZao5","sourceType":"apps","status":"ACTIVE","stage":"AUTO_MERGE","deDupExpression":"target.profile.externalId eq source.profile.externalId","importInProgress":false}],"_links":{"self":"https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers?limit=20"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "2448"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:36:59 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers?limit=20>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.120755958s
+    - id: 8
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            search:
+                - id eq "aipued6hgSvnXYSVPao5"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers?search=id+eq+%22aipued6hgSvnXYSVPao5%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 751
+        body: '{"data":[{"configuration":{"awsRegions":["us-east-1"],"awsPlatforms":["AWS_BEDROCK_AGENTS"],"platforms":["AWS_BEDROCK_AGENTS"]},"created":"2026-11-05T16:17:33Z","id":"aipued6hgSvnXYSVPao5","lastImportDate":"2026-11-05T19:57:54Z","lastUpdated":"2026-11-05T19:57:54Z","owners":{},"sourceId":"0oaued621rdzmWhadao5","sourceName":"amazon_aws_sso","sourceOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:amazon_aws_sso:0oaued621rdzmWhadao5","sourceType":"apps","status":"ACTIVE","stage":"NEWLY_IMPORTED","deDupExpression":"target.profile.externalId eq source.profile.externalId","importInProgress":false}],"_links":{"self":"https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers?limit=20&search=id%20eq%20%22aipued6hgSvnXYSVPao5%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "751"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:37:00 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers?limit=20&search=id%20eq%20%22aipued6hgSvnXYSVPao5%22>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.111413834s
+    - id: 9
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 2448
+        body: '{"data":[{"configuration":{"awsRegions":["us-east-1"],"awsPlatforms":["AWS_BEDROCK_AGENTS"],"platforms":["AWS_BEDROCK_AGENTS"]},"created":"2026-11-05T16:17:33Z","id":"aipued6hgSvnXYSVPao5","lastImportDate":"2026-11-05T19:57:54Z","lastUpdated":"2026-11-05T19:57:54Z","owners":{},"sourceId":"0oaued621rdzmWhadao5","sourceName":"amazon_aws_sso","sourceOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:amazon_aws_sso:0oaued621rdzmWhadao5","sourceType":"apps","status":"ACTIVE","stage":"NEWLY_IMPORTED","deDupExpression":"target.profile.externalId eq source.profile.externalId","importInProgress":false},{"configuration":{"genericOAuthClientId":"gocu37qfy9Lb49EwCao5","platforms":["MICROSOFT_COPILOT_STUDIO","MICROSOFT_FOUNDRY"]},"created":"2026-11-01T18:29:20Z","id":"aipu37qgjxWmm5gMMao5","lastImportDate":"2026-11-05T16:15:14Z","lastUpdated":"2026-11-05T16:15:14Z","owners":{},"sourceId":"0oau37og8TPnobugIao5","sourceName":"office365","sourceOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:office365:0oau37og8TPnobugIao5","sourceType":"apps","status":"ACTIVE","stage":"NEWLY_IMPORTED","deDupExpression":"target.profile.externalId eq source.profile.externalId","importInProgress":false},{"configuration":{"genericOAuthClientId":"gocu37nsupomwJjlfao5","platforms":["MICROSOFT_COPILOT_STUDIO","MICROSOFT_FOUNDRY"]},"created":"2026-11-01T18:24:26Z","id":"aipu37nti6bfly2n3ao5","lastImportDate":"2026-11-01T18:27:08Z","lastUpdated":"2026-11-01T18:27:08Z","owners":{},"sourceId":"0oau37ltKnbm9tbJaao5","sourceName":"office365","sourceOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:office365:0oau37ltKnbm9tbJaao5","sourceType":"apps","status":"ACTIVE","stage":"AUTO_MERGE","deDupExpression":"target.profile.externalId eq source.profile.externalId","importInProgress":false},{"configuration":{"genericOAuthClientId":"gocty2bcIPZlbQre2ao5","platforms":["MICROSOFT_COPILOT_STUDIO","MICROSOFT_FOUNDRY"]},"created":"2026-10-30T04:37:17Z","id":"aipty2bdDsW4txI6Nao5","lastImportDate":"2026-11-01T18:13:46Z","lastUpdated":"2026-11-01T18:13:46Z","owners":{},"sourceId":"0oatxkih9HViSCKHZao5","sourceName":"office365","sourceOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:office365:0oatxkih9HViSCKHZao5","sourceType":"apps","status":"ACTIVE","stage":"AUTO_MERGE","deDupExpression":"target.profile.externalId eq source.profile.externalId","importInProgress":false}],"_links":{"self":"https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers?limit=20"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "2448"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:37:00 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers?limit=20>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.116625625s

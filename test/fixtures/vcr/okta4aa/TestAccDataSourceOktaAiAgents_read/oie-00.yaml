@@ -1,0 +1,663 @@
+---
+version: 2
+interactions:
+    - id: 0
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 182
+        host: oie-00.dne-okta.com
+        body: |
+            {"profile":{"description":"Terraform acceptance test agent for okta_ai_agents","name":"testAcc-agents-1733636495"},"resourceUrl":"https://testacc-agents-1733636495.example.com/api"}
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+            Content-Type:
+                - application/json
+        url: https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agents
+        method: POST
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 648
+        body: '{"created":"2026-12-17T21:37:19Z","id":"wlp14s3fiMRXPxrCRao6","lastUpdated":"2026-12-17T21:37:19Z","profile":{"description":"Terraform acceptance test agent for okta_ai_agents","name":"testAcc-agents-1733636495"},"source":"MANUAL","_links":{"resourceServer":"https://oie-00.dne-okta.com/resource-servers/api/v2/a2a-servers/wlp14s3fiMRXPxrCRao6","delegationLinks":"https://oie-00.dne-okta.com/workload-principals/api/v2/delegation-links?filter=to.resourceOrn%20eq%20%22orn:okta:directory:00otxk5i5T0Rk59Z3ao5:workload-principals:ai-agents:wlp14s3fiMRXPxrCRao6%22"},"oauthClient":{"clientId":"wlp14s3fiMRXPxrCRao6"},"status":"STAGED"}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "648"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:37:19 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 201 Created
+        code: 201
+        duration: 1.140166s
+    - id: 1
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agents/wlp14s3fiMRXPxrCRao6/lifecycle/activate
+        method: POST
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 0
+        body: ""
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Date:
+                - Thu, 17 Dec 2026 21:37:21 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 204 No Content
+        code: 204
+        duration: 1.1502875s
+    - id: 2
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agents/wlp14s3fiMRXPxrCRao6
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 311
+        body: '{"created":"2026-12-17T21:37:19Z","id":"wlp14s3fiMRXPxrCRao6","lastUpdated":"2026-12-17T21:37:21Z","profile":{"description":"Terraform acceptance test agent for okta_ai_agents","name":"testAcc-agents-1733636495"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlp14s3fiMRXPxrCRao6"},"status":"ACTIVE"}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "311"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:37:22 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+            Report-To:
+                - '{"group":"csp","max_age":31536000,"endpoints":[{"url":"https://oktacsp.report-uri.com/a/t/g"}],"include_subdomains":true}'
+        status: 200 OK
+        code: 200
+        duration: 1.116737791s
+    - id: 3
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            search:
+                - id eq "wlp14s3fiMRXPxrCRao6"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agents?search=id+eq+%22wlp14s3fiMRXPxrCRao6%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 468
+        body: '{"data":[{"created":"2026-12-17T21:37:19Z","id":"wlp14s3fiMRXPxrCRao6","lastUpdated":"2026-12-17T21:37:21Z","profile":{"description":"Terraform acceptance test agent for okta_ai_agents","name":"testAcc-agents-1733636495"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlp14s3fiMRXPxrCRao6"},"status":"ACTIVE"}],"_links":{"self":"https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agents?limit=20&search=id%20eq%20%22wlp14s3fiMRXPxrCRao6%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "468"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:37:23 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agents?limit=20&search=id%20eq%20%22wlp14s3fiMRXPxrCRao6%22>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.103161792s
+    - id: 4
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            search:
+                - profile.name eq "testAcc-agents-1733636495"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agents?search=profile.name+eq+%22testAcc-agents-1733636495%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 483
+        body: '{"data":[{"created":"2026-12-17T21:37:19Z","id":"wlp14s3fiMRXPxrCRao6","lastUpdated":"2026-12-17T21:37:21Z","profile":{"description":"Terraform acceptance test agent for okta_ai_agents","name":"testAcc-agents-1733636495"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlp14s3fiMRXPxrCRao6"},"status":"ACTIVE"}],"_links":{"self":"https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agents?limit=20&search=profile.name%20eq%20%22testAcc-agents-1733636495%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "483"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:37:23 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agents?limit=20&search=profile.name%20eq%20%22testAcc-agents-1733636495%22>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.11676025s
+    - id: 5
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agents
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 4213
+        body: '{"data":[{"created":"2026-12-17T21:37:19Z","id":"wlp14s3fiMRXPxrCRao6","lastUpdated":"2026-12-17T21:37:21Z","profile":{"description":"Terraform acceptance test agent for okta_ai_agents","name":"testAcc-agents-1733636495"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlp14s3fiMRXPxrCRao6"},"status":"ACTIVE"},{"created":"2026-12-17T21:37:02Z","id":"wlp14s3ebPXEfNDccao6","lastUpdated":"2026-12-17T21:37:04Z","profile":{"description":"Terraform acceptance test agent for okta_ai_agents_credentials_jwks","name":"testAcc-jwks-1302925066"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlp14s3ebPXEfNDccao6"},"signOnProvider":{"appInstanceId":"0oa14s3eeLQkswhlRao6"},"status":"ACTIVE"},{"created":"2026-11-23T16:43:49Z","id":"wlpvqbbkLm4tfnQH5ao5","lastUpdated":"2026-12-16T14:36:55Z","profile":{"description":"Security pentest agent - safe to delete","name":"pentest-e2e-agent"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlpvqbbkLm4tfnQH5ao5"},"status":"ACTIVE"},{"created":"2026-11-19T14:22:02Z","id":"wlpvg0m29KIBXkoPvao5","lastUpdated":"2026-12-16T14:36:55Z","profile":{"description":"Test AI Agent","name":"test-ai-agent"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlpvg0m29KIBXkoPvao5"},"status":"ACTIVE"},{"created":"2026-11-18T13:46:54Z","id":"wlpvcu82rck1izAWuao5","lastUpdated":"2026-12-16T14:36:55Z","profile":{"name":"testAcc-conn-probe"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlpvcu82rck1izAWuao5"},"status":"ACTIVE"},{"created":"2026-11-05T22:57:56Z","id":"wlpufwrpcPu5wC4xSao5","lastUpdated":"2026-12-16T14:36:55Z","profile":{"description":"Terraform acceptance test agent for the jwk-rsa data source","name":"testAcc-jwk-rsa-1898776803"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlpufwrpcPu5wC4xSao5"},"signOnProvider":{"appInstanceId":"0oaufwrsgPSd0F4zYao5"},"status":"ACTIVE"},{"created":"2026-11-05T22:27:48Z","id":"wlpufu1osqdpX0Kbaao5","lastUpdated":"2026-12-16T14:36:55Z","profile":{"description":"Terraform acceptance test agent for okta_ai_agents_credentials_jwk_rsa","name":"testAcc-jwk-rsa-618691156"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlpufu1osqdpX0Kbaao5"},"signOnProvider":{"appInstanceId":"0oaufu1rK3gxlUKPBao5"},"status":"ACTIVE"},{"created":"2026-11-05T22:23:08Z","id":"wlpufu0ljxAbdxDZdao5","lastUpdated":"2026-12-16T14:36:55Z","profile":{"description":"Terraform acceptance test agent for okta_ai_agents_credentials_jwk_rsa","name":"testAcc-jwk-rsa-618691156"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlpufu0ljxAbdxDZdao5"},"signOnProvider":{"appInstanceId":"0oaufu0oWOQwbCEECao5"},"status":"ACTIVE"},{"created":"2026-11-05T22:21:16Z","id":"wlpuftziufktQBaZGao5","lastUpdated":"2026-12-16T14:36:55Z","profile":{"description":"Terraform acceptance test agent for okta_ai_agents_credentials_jwk_rsa","name":"testAcc-jwk-rsa-618691156"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlpuftziufktQBaZGao5"},"signOnProvider":{"appInstanceId":"0oauftzllNlV5AJxmao5"},"status":"ACTIVE"},{"created":"2026-11-05T21:54:33Z","id":"wlpufttxG8zRZ6JJTao5","lastUpdated":"2026-12-16T14:36:55Z","profile":{"description":"dummy agent","name":"dummy-3"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlpufttxG8zRZ6JJTao5"},"signOnProvider":{"appInstanceId":"0oauftu00dr87jqn8ao5"},"status":"STAGED"},{"created":"2026-11-01T18:21:47Z","id":"wlpu37lfb7LQOikYDao5","lastUpdated":"2026-12-16T14:36:55Z","profile":{"name":"dummy-agent","externalId":"12345","platform":"MICROSOFT_COPILOT_STUDIO"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlpu37lfb7LQOikYDao5"},"signOnProvider":{"appInstanceId":"0oau37lijYRm9ecbyao5"},"status":"STAGED"},{"created":"2026-10-30T04:37:35Z","id":"wlptydk1UP2F0MXN8ao5","lastUpdated":"2026-12-16T14:36:55Z","profile":{"description":"Built using Microsoft Copilot Studio","name":"Dummy Agent Copilot Studio","externalId":"T_83ecee3c-3786-7e6c-f04b-8bea32ce0e86","platform":"Copilot Studio"},"source":"IMPORTED","_links":{"providers":[]},"oauthClient":{"clientId":"wlptydk1UP2F0MXN8ao5"},"status":"INACTIVE"}],"_links":{"self":"https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agents?limit=20"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "4213"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:37:23 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agents?limit=20>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.199111875s
+    - id: 6
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            search:
+                - profile.name eq "testAcc-agents-1733636495"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agents?search=profile.name+eq+%22testAcc-agents-1733636495%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 483
+        body: '{"data":[{"created":"2026-12-17T21:37:19Z","id":"wlp14s3fiMRXPxrCRao6","lastUpdated":"2026-12-17T21:37:21Z","profile":{"description":"Terraform acceptance test agent for okta_ai_agents","name":"testAcc-agents-1733636495"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlp14s3fiMRXPxrCRao6"},"status":"ACTIVE"}],"_links":{"self":"https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agents?limit=20&search=profile.name%20eq%20%22testAcc-agents-1733636495%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "483"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:37:24 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agents?limit=20&search=profile.name%20eq%20%22testAcc-agents-1733636495%22>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.099953209s
+    - id: 7
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            search:
+                - id eq "wlp14s3fiMRXPxrCRao6"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agents?search=id+eq+%22wlp14s3fiMRXPxrCRao6%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 468
+        body: '{"data":[{"created":"2026-12-17T21:37:19Z","id":"wlp14s3fiMRXPxrCRao6","lastUpdated":"2026-12-17T21:37:21Z","profile":{"description":"Terraform acceptance test agent for okta_ai_agents","name":"testAcc-agents-1733636495"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlp14s3fiMRXPxrCRao6"},"status":"ACTIVE"}],"_links":{"self":"https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agents?limit=20&search=id%20eq%20%22wlp14s3fiMRXPxrCRao6%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "468"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:37:24 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agents?limit=20&search=id%20eq%20%22wlp14s3fiMRXPxrCRao6%22>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.103140791s
+    - id: 8
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agents
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 4213
+        body: '{"data":[{"created":"2026-12-17T21:37:19Z","id":"wlp14s3fiMRXPxrCRao6","lastUpdated":"2026-12-17T21:37:21Z","profile":{"description":"Terraform acceptance test agent for okta_ai_agents","name":"testAcc-agents-1733636495"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlp14s3fiMRXPxrCRao6"},"status":"ACTIVE"},{"created":"2026-12-17T21:37:02Z","id":"wlp14s3ebPXEfNDccao6","lastUpdated":"2026-12-17T21:37:04Z","profile":{"description":"Terraform acceptance test agent for okta_ai_agents_credentials_jwks","name":"testAcc-jwks-1302925066"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlp14s3ebPXEfNDccao6"},"signOnProvider":{"appInstanceId":"0oa14s3eeLQkswhlRao6"},"status":"ACTIVE"},{"created":"2026-11-23T16:43:49Z","id":"wlpvqbbkLm4tfnQH5ao5","lastUpdated":"2026-12-16T14:36:55Z","profile":{"description":"Security pentest agent - safe to delete","name":"pentest-e2e-agent"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlpvqbbkLm4tfnQH5ao5"},"status":"ACTIVE"},{"created":"2026-11-19T14:22:02Z","id":"wlpvg0m29KIBXkoPvao5","lastUpdated":"2026-12-16T14:36:55Z","profile":{"description":"Test AI Agent","name":"test-ai-agent"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlpvg0m29KIBXkoPvao5"},"status":"ACTIVE"},{"created":"2026-11-18T13:46:54Z","id":"wlpvcu82rck1izAWuao5","lastUpdated":"2026-12-16T14:36:55Z","profile":{"name":"testAcc-conn-probe"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlpvcu82rck1izAWuao5"},"status":"ACTIVE"},{"created":"2026-11-05T22:57:56Z","id":"wlpufwrpcPu5wC4xSao5","lastUpdated":"2026-12-16T14:36:55Z","profile":{"description":"Terraform acceptance test agent for the jwk-rsa data source","name":"testAcc-jwk-rsa-1898776803"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlpufwrpcPu5wC4xSao5"},"signOnProvider":{"appInstanceId":"0oaufwrsgPSd0F4zYao5"},"status":"ACTIVE"},{"created":"2026-11-05T22:27:48Z","id":"wlpufu1osqdpX0Kbaao5","lastUpdated":"2026-12-16T14:36:55Z","profile":{"description":"Terraform acceptance test agent for okta_ai_agents_credentials_jwk_rsa","name":"testAcc-jwk-rsa-618691156"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlpufu1osqdpX0Kbaao5"},"signOnProvider":{"appInstanceId":"0oaufu1rK3gxlUKPBao5"},"status":"ACTIVE"},{"created":"2026-11-05T22:23:08Z","id":"wlpufu0ljxAbdxDZdao5","lastUpdated":"2026-12-16T14:36:55Z","profile":{"description":"Terraform acceptance test agent for okta_ai_agents_credentials_jwk_rsa","name":"testAcc-jwk-rsa-618691156"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlpufu0ljxAbdxDZdao5"},"signOnProvider":{"appInstanceId":"0oaufu0oWOQwbCEECao5"},"status":"ACTIVE"},{"created":"2026-11-05T22:21:16Z","id":"wlpuftziufktQBaZGao5","lastUpdated":"2026-12-16T14:36:55Z","profile":{"description":"Terraform acceptance test agent for okta_ai_agents_credentials_jwk_rsa","name":"testAcc-jwk-rsa-618691156"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlpuftziufktQBaZGao5"},"signOnProvider":{"appInstanceId":"0oauftzllNlV5AJxmao5"},"status":"ACTIVE"},{"created":"2026-11-05T21:54:33Z","id":"wlpufttxG8zRZ6JJTao5","lastUpdated":"2026-12-16T14:36:55Z","profile":{"description":"dummy agent","name":"dummy-3"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlpufttxG8zRZ6JJTao5"},"signOnProvider":{"appInstanceId":"0oauftu00dr87jqn8ao5"},"status":"STAGED"},{"created":"2026-11-01T18:21:47Z","id":"wlpu37lfb7LQOikYDao5","lastUpdated":"2026-12-16T14:36:55Z","profile":{"name":"dummy-agent","externalId":"12345","platform":"MICROSOFT_COPILOT_STUDIO"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlpu37lfb7LQOikYDao5"},"signOnProvider":{"appInstanceId":"0oau37lijYRm9ecbyao5"},"status":"STAGED"},{"created":"2026-10-30T04:37:35Z","id":"wlptydk1UP2F0MXN8ao5","lastUpdated":"2026-12-16T14:36:55Z","profile":{"description":"Built using Microsoft Copilot Studio","name":"Dummy Agent Copilot Studio","externalId":"T_83ecee3c-3786-7e6c-f04b-8bea32ce0e86","platform":"Copilot Studio"},"source":"IMPORTED","_links":{"providers":[]},"oauthClient":{"clientId":"wlptydk1UP2F0MXN8ao5"},"status":"INACTIVE"}],"_links":{"self":"https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agents?limit=20"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "4213"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:37:24 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agents?limit=20>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.134898292s
+    - id: 9
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agents/wlp14s3fiMRXPxrCRao6
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 311
+        body: '{"created":"2026-12-17T21:37:19Z","id":"wlp14s3fiMRXPxrCRao6","lastUpdated":"2026-12-17T21:37:21Z","profile":{"description":"Terraform acceptance test agent for okta_ai_agents","name":"testAcc-agents-1733636495"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlp14s3fiMRXPxrCRao6"},"status":"ACTIVE"}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "311"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:37:25 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+            Report-To:
+                - '{"group":"csp","max_age":31536000,"endpoints":[{"url":"https://oktacsp.report-uri.com/a/t/g"}],"include_subdomains":true}'
+        status: 200 OK
+        code: 200
+        duration: 1.113639375s
+    - id: 10
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            search:
+                - id eq "wlp14s3fiMRXPxrCRao6"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agents?search=id+eq+%22wlp14s3fiMRXPxrCRao6%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 468
+        body: '{"data":[{"created":"2026-12-17T21:37:19Z","id":"wlp14s3fiMRXPxrCRao6","lastUpdated":"2026-12-17T21:37:21Z","profile":{"description":"Terraform acceptance test agent for okta_ai_agents","name":"testAcc-agents-1733636495"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlp14s3fiMRXPxrCRao6"},"status":"ACTIVE"}],"_links":{"self":"https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agents?limit=20&search=id%20eq%20%22wlp14s3fiMRXPxrCRao6%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "468"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:37:26 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agents?limit=20&search=id%20eq%20%22wlp14s3fiMRXPxrCRao6%22>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+            Report-To:
+                - '{"group":"csp","max_age":31536000,"endpoints":[{"url":"https://oktacsp.report-uri.com/a/t/g"}],"include_subdomains":true}'
+        status: 200 OK
+        code: 200
+        duration: 1.108667625s
+    - id: 11
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            search:
+                - profile.name eq "testAcc-agents-1733636495"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agents?search=profile.name+eq+%22testAcc-agents-1733636495%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 483
+        body: '{"data":[{"created":"2026-12-17T21:37:19Z","id":"wlp14s3fiMRXPxrCRao6","lastUpdated":"2026-12-17T21:37:21Z","profile":{"description":"Terraform acceptance test agent for okta_ai_agents","name":"testAcc-agents-1733636495"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlp14s3fiMRXPxrCRao6"},"status":"ACTIVE"}],"_links":{"self":"https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agents?limit=20&search=profile.name%20eq%20%22testAcc-agents-1733636495%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "483"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:37:26 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agents?limit=20&search=profile.name%20eq%20%22testAcc-agents-1733636495%22>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.108682167s
+    - id: 12
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agents
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 4213
+        body: '{"data":[{"created":"2026-12-17T21:37:19Z","id":"wlp14s3fiMRXPxrCRao6","lastUpdated":"2026-12-17T21:37:21Z","profile":{"description":"Terraform acceptance test agent for okta_ai_agents","name":"testAcc-agents-1733636495"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlp14s3fiMRXPxrCRao6"},"status":"ACTIVE"},{"created":"2026-12-17T21:37:02Z","id":"wlp14s3ebPXEfNDccao6","lastUpdated":"2026-12-17T21:37:04Z","profile":{"description":"Terraform acceptance test agent for okta_ai_agents_credentials_jwks","name":"testAcc-jwks-1302925066"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlp14s3ebPXEfNDccao6"},"signOnProvider":{"appInstanceId":"0oa14s3eeLQkswhlRao6"},"status":"ACTIVE"},{"created":"2026-11-23T16:43:49Z","id":"wlpvqbbkLm4tfnQH5ao5","lastUpdated":"2026-12-16T14:36:55Z","profile":{"description":"Security pentest agent - safe to delete","name":"pentest-e2e-agent"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlpvqbbkLm4tfnQH5ao5"},"status":"ACTIVE"},{"created":"2026-11-19T14:22:02Z","id":"wlpvg0m29KIBXkoPvao5","lastUpdated":"2026-12-16T14:36:55Z","profile":{"description":"Test AI Agent","name":"test-ai-agent"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlpvg0m29KIBXkoPvao5"},"status":"ACTIVE"},{"created":"2026-11-18T13:46:54Z","id":"wlpvcu82rck1izAWuao5","lastUpdated":"2026-12-16T14:36:55Z","profile":{"name":"testAcc-conn-probe"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlpvcu82rck1izAWuao5"},"status":"ACTIVE"},{"created":"2026-11-05T22:57:56Z","id":"wlpufwrpcPu5wC4xSao5","lastUpdated":"2026-12-16T14:36:55Z","profile":{"description":"Terraform acceptance test agent for the jwk-rsa data source","name":"testAcc-jwk-rsa-1898776803"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlpufwrpcPu5wC4xSao5"},"signOnProvider":{"appInstanceId":"0oaufwrsgPSd0F4zYao5"},"status":"ACTIVE"},{"created":"2026-11-05T22:27:48Z","id":"wlpufu1osqdpX0Kbaao5","lastUpdated":"2026-12-16T14:36:55Z","profile":{"description":"Terraform acceptance test agent for okta_ai_agents_credentials_jwk_rsa","name":"testAcc-jwk-rsa-618691156"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlpufu1osqdpX0Kbaao5"},"signOnProvider":{"appInstanceId":"0oaufu1rK3gxlUKPBao5"},"status":"ACTIVE"},{"created":"2026-11-05T22:23:08Z","id":"wlpufu0ljxAbdxDZdao5","lastUpdated":"2026-12-16T14:36:55Z","profile":{"description":"Terraform acceptance test agent for okta_ai_agents_credentials_jwk_rsa","name":"testAcc-jwk-rsa-618691156"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlpufu0ljxAbdxDZdao5"},"signOnProvider":{"appInstanceId":"0oaufu0oWOQwbCEECao5"},"status":"ACTIVE"},{"created":"2026-11-05T22:21:16Z","id":"wlpuftziufktQBaZGao5","lastUpdated":"2026-12-16T14:36:55Z","profile":{"description":"Terraform acceptance test agent for okta_ai_agents_credentials_jwk_rsa","name":"testAcc-jwk-rsa-618691156"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlpuftziufktQBaZGao5"},"signOnProvider":{"appInstanceId":"0oauftzllNlV5AJxmao5"},"status":"ACTIVE"},{"created":"2026-11-05T21:54:33Z","id":"wlpufttxG8zRZ6JJTao5","lastUpdated":"2026-12-16T14:36:55Z","profile":{"description":"dummy agent","name":"dummy-3"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlpufttxG8zRZ6JJTao5"},"signOnProvider":{"appInstanceId":"0oauftu00dr87jqn8ao5"},"status":"STAGED"},{"created":"2026-11-01T18:21:47Z","id":"wlpu37lfb7LQOikYDao5","lastUpdated":"2026-12-16T14:36:55Z","profile":{"name":"dummy-agent","externalId":"12345","platform":"MICROSOFT_COPILOT_STUDIO"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlpu37lfb7LQOikYDao5"},"signOnProvider":{"appInstanceId":"0oau37lijYRm9ecbyao5"},"status":"STAGED"},{"created":"2026-10-30T04:37:35Z","id":"wlptydk1UP2F0MXN8ao5","lastUpdated":"2026-12-16T14:36:55Z","profile":{"description":"Built using Microsoft Copilot Studio","name":"Dummy Agent Copilot Studio","externalId":"T_83ecee3c-3786-7e6c-f04b-8bea32ce0e86","platform":"Copilot Studio"},"source":"IMPORTED","_links":{"providers":[]},"oauthClient":{"clientId":"wlptydk1UP2F0MXN8ao5"},"status":"INACTIVE"}],"_links":{"self":"https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agents?limit=20"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "4213"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:37:27 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agents?limit=20>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.160333542s
+    - id: 13
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            search:
+                - profile.name eq "testAcc-agents-1733636495"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agents?search=profile.name+eq+%22testAcc-agents-1733636495%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 483
+        body: '{"data":[{"created":"2026-12-17T21:37:19Z","id":"wlp14s3fiMRXPxrCRao6","lastUpdated":"2026-12-17T21:37:21Z","profile":{"description":"Terraform acceptance test agent for okta_ai_agents","name":"testAcc-agents-1733636495"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlp14s3fiMRXPxrCRao6"},"status":"ACTIVE"}],"_links":{"self":"https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agents?limit=20&search=profile.name%20eq%20%22testAcc-agents-1733636495%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "483"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:37:28 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agents?limit=20&search=profile.name%20eq%20%22testAcc-agents-1733636495%22>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.101425042s
+    - id: 14
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            search:
+                - id eq "wlp14s3fiMRXPxrCRao6"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agents?search=id+eq+%22wlp14s3fiMRXPxrCRao6%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 468
+        body: '{"data":[{"created":"2026-12-17T21:37:19Z","id":"wlp14s3fiMRXPxrCRao6","lastUpdated":"2026-12-17T21:37:21Z","profile":{"description":"Terraform acceptance test agent for okta_ai_agents","name":"testAcc-agents-1733636495"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlp14s3fiMRXPxrCRao6"},"status":"ACTIVE"}],"_links":{"self":"https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agents?limit=20&search=id%20eq%20%22wlp14s3fiMRXPxrCRao6%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "468"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:37:28 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agents?limit=20&search=id%20eq%20%22wlp14s3fiMRXPxrCRao6%22>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+            Report-To:
+                - '{"group":"csp","max_age":31536000,"endpoints":[{"url":"https://oktacsp.report-uri.com/a/t/g"}],"include_subdomains":true}'
+        status: 200 OK
+        code: 200
+        duration: 1.103527458s
+    - id: 15
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agents
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 4213
+        body: '{"data":[{"created":"2026-12-17T21:37:19Z","id":"wlp14s3fiMRXPxrCRao6","lastUpdated":"2026-12-17T21:37:21Z","profile":{"description":"Terraform acceptance test agent for okta_ai_agents","name":"testAcc-agents-1733636495"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlp14s3fiMRXPxrCRao6"},"status":"ACTIVE"},{"created":"2026-12-17T21:37:02Z","id":"wlp14s3ebPXEfNDccao6","lastUpdated":"2026-12-17T21:37:04Z","profile":{"description":"Terraform acceptance test agent for okta_ai_agents_credentials_jwks","name":"testAcc-jwks-1302925066"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlp14s3ebPXEfNDccao6"},"signOnProvider":{"appInstanceId":"0oa14s3eeLQkswhlRao6"},"status":"ACTIVE"},{"created":"2026-11-23T16:43:49Z","id":"wlpvqbbkLm4tfnQH5ao5","lastUpdated":"2026-12-16T14:36:55Z","profile":{"description":"Security pentest agent - safe to delete","name":"pentest-e2e-agent"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlpvqbbkLm4tfnQH5ao5"},"status":"ACTIVE"},{"created":"2026-11-19T14:22:02Z","id":"wlpvg0m29KIBXkoPvao5","lastUpdated":"2026-12-16T14:36:55Z","profile":{"description":"Test AI Agent","name":"test-ai-agent"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlpvg0m29KIBXkoPvao5"},"status":"ACTIVE"},{"created":"2026-11-18T13:46:54Z","id":"wlpvcu82rck1izAWuao5","lastUpdated":"2026-12-16T14:36:55Z","profile":{"name":"testAcc-conn-probe"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlpvcu82rck1izAWuao5"},"status":"ACTIVE"},{"created":"2026-11-05T22:57:56Z","id":"wlpufwrpcPu5wC4xSao5","lastUpdated":"2026-12-16T14:36:55Z","profile":{"description":"Terraform acceptance test agent for the jwk-rsa data source","name":"testAcc-jwk-rsa-1898776803"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlpufwrpcPu5wC4xSao5"},"signOnProvider":{"appInstanceId":"0oaufwrsgPSd0F4zYao5"},"status":"ACTIVE"},{"created":"2026-11-05T22:27:48Z","id":"wlpufu1osqdpX0Kbaao5","lastUpdated":"2026-12-16T14:36:55Z","profile":{"description":"Terraform acceptance test agent for okta_ai_agents_credentials_jwk_rsa","name":"testAcc-jwk-rsa-618691156"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlpufu1osqdpX0Kbaao5"},"signOnProvider":{"appInstanceId":"0oaufu1rK3gxlUKPBao5"},"status":"ACTIVE"},{"created":"2026-11-05T22:23:08Z","id":"wlpufu0ljxAbdxDZdao5","lastUpdated":"2026-12-16T14:36:55Z","profile":{"description":"Terraform acceptance test agent for okta_ai_agents_credentials_jwk_rsa","name":"testAcc-jwk-rsa-618691156"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlpufu0ljxAbdxDZdao5"},"signOnProvider":{"appInstanceId":"0oaufu0oWOQwbCEECao5"},"status":"ACTIVE"},{"created":"2026-11-05T22:21:16Z","id":"wlpuftziufktQBaZGao5","lastUpdated":"2026-12-16T14:36:55Z","profile":{"description":"Terraform acceptance test agent for okta_ai_agents_credentials_jwk_rsa","name":"testAcc-jwk-rsa-618691156"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlpuftziufktQBaZGao5"},"signOnProvider":{"appInstanceId":"0oauftzllNlV5AJxmao5"},"status":"ACTIVE"},{"created":"2026-11-05T21:54:33Z","id":"wlpufttxG8zRZ6JJTao5","lastUpdated":"2026-12-16T14:36:55Z","profile":{"description":"dummy agent","name":"dummy-3"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlpufttxG8zRZ6JJTao5"},"signOnProvider":{"appInstanceId":"0oauftu00dr87jqn8ao5"},"status":"STAGED"},{"created":"2026-11-01T18:21:47Z","id":"wlpu37lfb7LQOikYDao5","lastUpdated":"2026-12-16T14:36:55Z","profile":{"name":"dummy-agent","externalId":"12345","platform":"MICROSOFT_COPILOT_STUDIO"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlpu37lfb7LQOikYDao5"},"signOnProvider":{"appInstanceId":"0oau37lijYRm9ecbyao5"},"status":"STAGED"},{"created":"2026-10-30T04:37:35Z","id":"wlptydk1UP2F0MXN8ao5","lastUpdated":"2026-12-16T14:36:55Z","profile":{"description":"Built using Microsoft Copilot Studio","name":"Dummy Agent Copilot Studio","externalId":"T_83ecee3c-3786-7e6c-f04b-8bea32ce0e86","platform":"Copilot Studio"},"source":"IMPORTED","_links":{"providers":[]},"oauthClient":{"clientId":"wlptydk1UP2F0MXN8ao5"},"status":"INACTIVE"}],"_links":{"self":"https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agents?limit=20"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "4213"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:37:28 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agents?limit=20>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.1684275s
+    - id: 16
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agents/wlp14s3fiMRXPxrCRao6/lifecycle/deactivate
+        method: POST
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 0
+        body: ""
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Date:
+                - Thu, 17 Dec 2026 21:37:29 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 204 No Content
+        code: 204
+        duration: 1.312290458s
+    - id: 17
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agents/wlp14s3fiMRXPxrCRao6
+        method: DELETE
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 0
+        body: ""
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Date:
+                - Thu, 17 Dec 2026 21:37:31 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 204 No Content
+        code: 204
+        duration: 1.2781335s

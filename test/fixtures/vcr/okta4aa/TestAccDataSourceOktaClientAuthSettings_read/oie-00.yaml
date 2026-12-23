@@ -1,0 +1,427 @@
+---
+version: 2
+interactions:
+    - id: 0
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 574
+        host: oie-00.dne-okta.com
+        body: |
+            {"authorizationServerOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:external-authorization-servers:easu6mjzHxpNlehMAao5","name":"testAcc-cas-list-3280519151","oauthClientConfiguration":{"clientCredentials":{"clientId":"abcd","clientSecret":"BlxZuD-BY93TVg8uZc1Jx8dbqKJ5H74Bwot2Gon3fovQg0Yh3NxpIDr1AJG2yvWI","credentialType":"CLIENT_SECRET"},"grantTypes":["authorization_code"],"registrationMethod":"STATIC","scopes":["okta.users.read"]},"protocol":"OAUTH2","purposes":["STS"],"resourceOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6mjxY5YyMHF0zao5"}
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+            Content-Type:
+                - application/json
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/client-auth-settings
+        method: POST
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 589
+        body: '{"authorizationServerOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:external-authorization-servers:easu6mjzHxpNlehMAao5","created":"2026-12-17T21:38:01Z","id":"rsc14s3fqlOZNRYrWao6","lastUpdated":"2026-12-17T21:38:01Z","name":"testAcc-cas-list-3280519151","oauthClientConfiguration":{"registrationMethod":"STATIC","clientCredentials":{"clientId":"abcd","credentialType":"CLIENT_SECRET"},"grantTypes":["authorization_code"],"scopes":["okta.users.read"]},"protocol":"OAUTH2","purposes":["STS"],"resourceOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6mjxY5YyMHF0zao5"}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "589"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:38:01 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+            Report-To:
+                - '{"group":"csp","max_age":31536000,"endpoints":[{"url":"https://oktacsp.report-uri.com/a/t/g"}],"include_subdomains":true}'
+        status: 201 Created
+        code: 201
+        duration: 1.186704625s
+    - id: 1
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/client-auth-settings/rsc14s3fqlOZNRYrWao6
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 589
+        body: '{"authorizationServerOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:external-authorization-servers:easu6mjzHxpNlehMAao5","created":"2026-12-17T21:38:01Z","id":"rsc14s3fqlOZNRYrWao6","lastUpdated":"2026-12-17T21:38:01Z","name":"testAcc-cas-list-3280519151","oauthClientConfiguration":{"registrationMethod":"STATIC","clientCredentials":{"clientId":"abcd","credentialType":"CLIENT_SECRET"},"grantTypes":["authorization_code"],"scopes":["okta.users.read"]},"protocol":"OAUTH2","purposes":["STS"],"resourceOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6mjxY5YyMHF0zao5"}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "589"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:38:02 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.132205208s
+    - id: 2
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            search:
+                - resourceOrn eq "orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6mjxY5YyMHF0zao5" and purposes eq "STS"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/client-auth-settings?search=resourceOrn+eq+%22orn%3Aokta%3Adirectory%3A00otxk5i5T0Rk59Z3ao5%3Aresource-servers%3Amcp%3Aemsu6mjxY5YyMHF0zao5%22+and+purposes+eq+%22STS%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 3157
+        body: '{"data":[{"authorizationServerOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:external-authorization-servers:easu6mjzHxpNlehMAao5","created":"2026-12-17T21:38:01Z","id":"rsc14s3fqlOZNRYrWao6","lastUpdated":"2026-12-17T21:38:01Z","name":"testAcc-cas-list-3280519151","oauthClientConfiguration":{"registrationMethod":"STATIC","clientCredentials":{"clientId":"abcd","credentialType":"CLIENT_SECRET"},"grantTypes":["authorization_code"],"scopes":["okta.users.read"]},"protocol":"OAUTH2","purposes":["STS"],"resourceOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6mjxY5YyMHF0zao5"},{"authorizationServerOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:external-authorization-servers:easu6mjzHxpNlehMAao5","created":"2026-11-02T07:41:43Z","id":"rscu5bz7GtEeORHfLao5","lastUpdated":"2026-11-02T07:41:43Z","name":"tenp Cred","oauthClientConfiguration":{"registrationMethod":"STATIC","clientCredentials":{"clientId":"abcd","credentialType":"CLIENT_SECRET"},"grantTypes":["authorization_code"],"scopes":["write:projects:agent-interface","read:loom:agent-interface","write:confluence:agent-interface","search:jira:agent-interface","write:capacity-planning:agent-interface","search:code:agent-interface","read:confluence:agent-interface","read:projects:agent-interface","write:jsm:agent-interface","write:bitbucket:agent-interface","offline_access","write:talent:agent-interface","read:me","write:jira:agent-interface","read:jira-align:agent-interface","email","write:artifacts:agent-interface","delete:jira:agent-interface","write:all:twg","write:jira-align:agent-interface","manage:jira:agent-interface","read:jsm:agent-interface","read:talent:agent-interface","search:confluence:agent-interface","search:rovo:agent-interface","read:teams:agent-interface","read:capacity-planning:agent-interface","read:artifacts:agent-interface","read:focus:agent-interface","write:loom:agent-interface","read:jira:agent-interface","write:focus:agent-interface","read:account","read:bitbucket:agent-interface","write:goals:agent-interface","read:all:twg","read:goals:agent-interface","write:assets:agent-interface","read:assets:agent-interface","write:teams:agent-interface"]},"protocol":"OAUTH2","purposes":["STS"],"resourceOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6mjxY5YyMHF0zao5"},{"authorizationServerOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:external-authorization-servers:easu6mjzHxpNlehMAao5","created":"2026-11-09T18:00:31Z","id":"rsculvd56OPNqKbaRao5","lastUpdated":"2026-11-09T18:00:31Z","name":"tempCred-2","oauthClientConfiguration":{"registrationMethod":"STATIC","clientCredentials":{"clientId":"abcd","credentialType":"CLIENT_SECRET"},"grantTypes":["authorization_code"],"scopes":["okta.apps.read","okta.apps.write"]},"protocol":"OAUTH2","purposes":["STS"],"resourceOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6mjxY5YyMHF0zao5"}],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/client-auth-settings?limit=20&search=resourceOrn%20eq%20%22orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6mjxY5YyMHF0zao5%22%20and%20purposes%20eq%20%22STS%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "3157"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:38:03 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.082141334s
+    - id: 3
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/client-auth-settings
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 5103
+        body: '{"data":[{"authorizationServerOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:external-authorization-servers:easu6mjzHxpNlehMAao5","created":"2026-12-17T21:38:01Z","id":"rsc14s3fqlOZNRYrWao6","lastUpdated":"2026-12-17T21:38:01Z","name":"testAcc-cas-list-3280519151","oauthClientConfiguration":{"registrationMethod":"STATIC","clientCredentials":{"clientId":"abcd","credentialType":"CLIENT_SECRET"},"grantTypes":["authorization_code"],"scopes":["okta.users.read"]},"protocol":"OAUTH2","purposes":["STS"],"resourceOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6mjxY5YyMHF0zao5"},{"authorizationServerOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:external-authorization-servers:easu6lxjPvCFrLMkCao5","created":"2026-11-02T07:25:33Z","id":"rscu5bz2ftt9ZFaq3ao5","lastUpdated":"2026-11-02T07:25:33Z","name":"tempCred","oauthClientConfiguration":{"registrationMethod":"STATIC","clientCredentials":{"clientId":"abcd","credentialType":"CLIENT_SECRET"},"grantTypes":["authorization_code"]},"protocol":"OAUTH2","purposes":["STS"],"resourceOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6lxhqXqJBMokEao5"},{"authorizationServerOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:external-authorization-servers:easu6mjzHxpNlehMAao5","created":"2026-11-02T07:41:43Z","id":"rscu5bz7GtEeORHfLao5","lastUpdated":"2026-11-02T07:41:43Z","name":"tenp Cred","oauthClientConfiguration":{"registrationMethod":"STATIC","clientCredentials":{"clientId":"abcd","credentialType":"CLIENT_SECRET"},"grantTypes":["authorization_code"],"scopes":["write:projects:agent-interface","read:loom:agent-interface","write:confluence:agent-interface","search:jira:agent-interface","write:capacity-planning:agent-interface","search:code:agent-interface","read:confluence:agent-interface","read:projects:agent-interface","write:jsm:agent-interface","write:bitbucket:agent-interface","offline_access","write:talent:agent-interface","read:me","write:jira:agent-interface","read:jira-align:agent-interface","email","write:artifacts:agent-interface","delete:jira:agent-interface","write:all:twg","write:jira-align:agent-interface","manage:jira:agent-interface","read:jsm:agent-interface","read:talent:agent-interface","search:confluence:agent-interface","search:rovo:agent-interface","read:teams:agent-interface","read:capacity-planning:agent-interface","read:artifacts:agent-interface","read:focus:agent-interface","write:loom:agent-interface","read:jira:agent-interface","write:focus:agent-interface","read:account","read:bitbucket:agent-interface","write:goals:agent-interface","read:all:twg","read:goals:agent-interface","write:assets:agent-interface","read:assets:agent-interface","write:teams:agent-interface"]},"protocol":"OAUTH2","purposes":["STS"],"resourceOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6mjxY5YyMHF0zao5"},{"authorizationServerOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:external-authorization-servers:easu6mjzHxpNlehMAao5","created":"2026-11-09T18:00:31Z","id":"rsculvd56OPNqKbaRao5","lastUpdated":"2026-11-09T18:00:31Z","name":"tempCred-2","oauthClientConfiguration":{"registrationMethod":"STATIC","clientCredentials":{"clientId":"abcd","credentialType":"CLIENT_SECRET"},"grantTypes":["authorization_code"],"scopes":["okta.apps.read","okta.apps.write"]},"protocol":"OAUTH2","purposes":["STS"],"resourceOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6mjxY5YyMHF0zao5"},{"created":"2026-11-10T20:13:23Z","id":"rscuqnhmb8BgyXK3rao5","lastUpdated":"2026-11-10T20:13:38Z","oauthClientConfiguration":{"registrationMethod":"STATIC","clientCredentials":{"clientId":"1b2af17d-98de-408c-a4d3-d73f475bd222","credentialType":"CLIENT_SECRET"},"grantTypes":["client_credentials"],"scopes":["https://graph.microsoft.com/.default"]},"protocol":"OAUTH2","purposes":["AGENT_IMPORT"],"resourceOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:office365:0oauqnfmM4sUaATYUao5"},{"created":"2026-11-17T12:18:53Z","id":"rscv9vwc6BfH1iQ9nao5","lastUpdated":"2026-11-17T12:18:53Z","name":"tempCred","oauthClientConfiguration":{"registrationMethod":"STATIC","clientCredentials":{"clientId":"1b2af17d-98de-408c-a4d3-d73f475bd222","credentialType":"CLIENT_SECRET"},"grantTypes":["client_credentials"],"scopes":["https://graph.microsoft.com/.default"]},"protocol":"OAUTH2","purposes":["AGENT_IMPORT"],"resourceOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:office365:0oautxdhNWOdr5J9qao5"},{"authorizationServerOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:external-authorization-servers:easunc66aJ8oTzrsAao5","created":"2026-11-17T14:44:44Z","id":"rscv9wdzDF3pc9YIfao5","lastUpdated":"2026-11-17T14:44:44Z","name":"abcd","oauthClientConfiguration":{"registrationMethod":"STATIC","clientCredentials":{"clientId":"aaaaa","credentialType":"CLIENT_SECRET"},"grantTypes":["authorization_code"],"scopes":["okta.app.read"]},"protocol":"OAUTH2","purposes":["STS"],"resourceOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:api:apiunc3ciEUiFW0RDao5"}],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/client-auth-settings?limit=20"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "5103"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:38:03 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.095219917s
+    - id: 4
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            search:
+                - resourceOrn eq "orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6mjxY5YyMHF0zao5" and purposes eq "STS"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/client-auth-settings?search=resourceOrn+eq+%22orn%3Aokta%3Adirectory%3A00otxk5i5T0Rk59Z3ao5%3Aresource-servers%3Amcp%3Aemsu6mjxY5YyMHF0zao5%22+and+purposes+eq+%22STS%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 3157
+        body: '{"data":[{"authorizationServerOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:external-authorization-servers:easu6mjzHxpNlehMAao5","created":"2026-12-17T21:38:01Z","id":"rsc14s3fqlOZNRYrWao6","lastUpdated":"2026-12-17T21:38:01Z","name":"testAcc-cas-list-3280519151","oauthClientConfiguration":{"registrationMethod":"STATIC","clientCredentials":{"clientId":"abcd","credentialType":"CLIENT_SECRET"},"grantTypes":["authorization_code"],"scopes":["okta.users.read"]},"protocol":"OAUTH2","purposes":["STS"],"resourceOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6mjxY5YyMHF0zao5"},{"authorizationServerOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:external-authorization-servers:easu6mjzHxpNlehMAao5","created":"2026-11-02T07:41:43Z","id":"rscu5bz7GtEeORHfLao5","lastUpdated":"2026-11-02T07:41:43Z","name":"tenp Cred","oauthClientConfiguration":{"registrationMethod":"STATIC","clientCredentials":{"clientId":"abcd","credentialType":"CLIENT_SECRET"},"grantTypes":["authorization_code"],"scopes":["write:projects:agent-interface","read:loom:agent-interface","write:confluence:agent-interface","search:jira:agent-interface","write:capacity-planning:agent-interface","search:code:agent-interface","read:confluence:agent-interface","read:projects:agent-interface","write:jsm:agent-interface","write:bitbucket:agent-interface","offline_access","write:talent:agent-interface","read:me","write:jira:agent-interface","read:jira-align:agent-interface","email","write:artifacts:agent-interface","delete:jira:agent-interface","write:all:twg","write:jira-align:agent-interface","manage:jira:agent-interface","read:jsm:agent-interface","read:talent:agent-interface","search:confluence:agent-interface","search:rovo:agent-interface","read:teams:agent-interface","read:capacity-planning:agent-interface","read:artifacts:agent-interface","read:focus:agent-interface","write:loom:agent-interface","read:jira:agent-interface","write:focus:agent-interface","read:account","read:bitbucket:agent-interface","write:goals:agent-interface","read:all:twg","read:goals:agent-interface","write:assets:agent-interface","read:assets:agent-interface","write:teams:agent-interface"]},"protocol":"OAUTH2","purposes":["STS"],"resourceOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6mjxY5YyMHF0zao5"},{"authorizationServerOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:external-authorization-servers:easu6mjzHxpNlehMAao5","created":"2026-11-09T18:00:31Z","id":"rsculvd56OPNqKbaRao5","lastUpdated":"2026-11-09T18:00:31Z","name":"tempCred-2","oauthClientConfiguration":{"registrationMethod":"STATIC","clientCredentials":{"clientId":"abcd","credentialType":"CLIENT_SECRET"},"grantTypes":["authorization_code"],"scopes":["okta.apps.read","okta.apps.write"]},"protocol":"OAUTH2","purposes":["STS"],"resourceOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6mjxY5YyMHF0zao5"}],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/client-auth-settings?limit=20&search=resourceOrn%20eq%20%22orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6mjxY5YyMHF0zao5%22%20and%20purposes%20eq%20%22STS%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "3157"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:38:04 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.117069334s
+    - id: 5
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/client-auth-settings
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 5103
+        body: '{"data":[{"authorizationServerOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:external-authorization-servers:easu6mjzHxpNlehMAao5","created":"2026-12-17T21:38:01Z","id":"rsc14s3fqlOZNRYrWao6","lastUpdated":"2026-12-17T21:38:01Z","name":"testAcc-cas-list-3280519151","oauthClientConfiguration":{"registrationMethod":"STATIC","clientCredentials":{"clientId":"abcd","credentialType":"CLIENT_SECRET"},"grantTypes":["authorization_code"],"scopes":["okta.users.read"]},"protocol":"OAUTH2","purposes":["STS"],"resourceOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6mjxY5YyMHF0zao5"},{"authorizationServerOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:external-authorization-servers:easu6lxjPvCFrLMkCao5","created":"2026-11-02T07:25:33Z","id":"rscu5bz2ftt9ZFaq3ao5","lastUpdated":"2026-11-02T07:25:33Z","name":"tempCred","oauthClientConfiguration":{"registrationMethod":"STATIC","clientCredentials":{"clientId":"abcd","credentialType":"CLIENT_SECRET"},"grantTypes":["authorization_code"]},"protocol":"OAUTH2","purposes":["STS"],"resourceOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6lxhqXqJBMokEao5"},{"authorizationServerOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:external-authorization-servers:easu6mjzHxpNlehMAao5","created":"2026-11-02T07:41:43Z","id":"rscu5bz7GtEeORHfLao5","lastUpdated":"2026-11-02T07:41:43Z","name":"tenp Cred","oauthClientConfiguration":{"registrationMethod":"STATIC","clientCredentials":{"clientId":"abcd","credentialType":"CLIENT_SECRET"},"grantTypes":["authorization_code"],"scopes":["write:projects:agent-interface","read:loom:agent-interface","write:confluence:agent-interface","search:jira:agent-interface","write:capacity-planning:agent-interface","search:code:agent-interface","read:confluence:agent-interface","read:projects:agent-interface","write:jsm:agent-interface","write:bitbucket:agent-interface","offline_access","write:talent:agent-interface","read:me","write:jira:agent-interface","read:jira-align:agent-interface","email","write:artifacts:agent-interface","delete:jira:agent-interface","write:all:twg","write:jira-align:agent-interface","manage:jira:agent-interface","read:jsm:agent-interface","read:talent:agent-interface","search:confluence:agent-interface","search:rovo:agent-interface","read:teams:agent-interface","read:capacity-planning:agent-interface","read:artifacts:agent-interface","read:focus:agent-interface","write:loom:agent-interface","read:jira:agent-interface","write:focus:agent-interface","read:account","read:bitbucket:agent-interface","write:goals:agent-interface","read:all:twg","read:goals:agent-interface","write:assets:agent-interface","read:assets:agent-interface","write:teams:agent-interface"]},"protocol":"OAUTH2","purposes":["STS"],"resourceOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6mjxY5YyMHF0zao5"},{"authorizationServerOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:external-authorization-servers:easu6mjzHxpNlehMAao5","created":"2026-11-09T18:00:31Z","id":"rsculvd56OPNqKbaRao5","lastUpdated":"2026-11-09T18:00:31Z","name":"tempCred-2","oauthClientConfiguration":{"registrationMethod":"STATIC","clientCredentials":{"clientId":"abcd","credentialType":"CLIENT_SECRET"},"grantTypes":["authorization_code"],"scopes":["okta.apps.read","okta.apps.write"]},"protocol":"OAUTH2","purposes":["STS"],"resourceOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6mjxY5YyMHF0zao5"},{"created":"2026-11-10T20:13:23Z","id":"rscuqnhmb8BgyXK3rao5","lastUpdated":"2026-11-10T20:13:38Z","oauthClientConfiguration":{"registrationMethod":"STATIC","clientCredentials":{"clientId":"1b2af17d-98de-408c-a4d3-d73f475bd222","credentialType":"CLIENT_SECRET"},"grantTypes":["client_credentials"],"scopes":["https://graph.microsoft.com/.default"]},"protocol":"OAUTH2","purposes":["AGENT_IMPORT"],"resourceOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:office365:0oauqnfmM4sUaATYUao5"},{"created":"2026-11-17T12:18:53Z","id":"rscv9vwc6BfH1iQ9nao5","lastUpdated":"2026-11-17T12:18:53Z","name":"tempCred","oauthClientConfiguration":{"registrationMethod":"STATIC","clientCredentials":{"clientId":"1b2af17d-98de-408c-a4d3-d73f475bd222","credentialType":"CLIENT_SECRET"},"grantTypes":["client_credentials"],"scopes":["https://graph.microsoft.com/.default"]},"protocol":"OAUTH2","purposes":["AGENT_IMPORT"],"resourceOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:office365:0oautxdhNWOdr5J9qao5"},{"authorizationServerOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:external-authorization-servers:easunc66aJ8oTzrsAao5","created":"2026-11-17T14:44:44Z","id":"rscv9wdzDF3pc9YIfao5","lastUpdated":"2026-11-17T14:44:44Z","name":"abcd","oauthClientConfiguration":{"registrationMethod":"STATIC","clientCredentials":{"clientId":"aaaaa","credentialType":"CLIENT_SECRET"},"grantTypes":["authorization_code"],"scopes":["okta.app.read"]},"protocol":"OAUTH2","purposes":["STS"],"resourceOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:api:apiunc3ciEUiFW0RDao5"}],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/client-auth-settings?limit=20"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "5103"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:38:04 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.118540375s
+    - id: 6
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/client-auth-settings/rsc14s3fqlOZNRYrWao6
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 589
+        body: '{"authorizationServerOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:external-authorization-servers:easu6mjzHxpNlehMAao5","created":"2026-12-17T21:38:01Z","id":"rsc14s3fqlOZNRYrWao6","lastUpdated":"2026-12-17T21:38:01Z","name":"testAcc-cas-list-3280519151","oauthClientConfiguration":{"registrationMethod":"STATIC","clientCredentials":{"clientId":"abcd","credentialType":"CLIENT_SECRET"},"grantTypes":["authorization_code"],"scopes":["okta.users.read"]},"protocol":"OAUTH2","purposes":["STS"],"resourceOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6mjxY5YyMHF0zao5"}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "589"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:38:05 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.082020542s
+    - id: 7
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            search:
+                - resourceOrn eq "orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6mjxY5YyMHF0zao5" and purposes eq "STS"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/client-auth-settings?search=resourceOrn+eq+%22orn%3Aokta%3Adirectory%3A00otxk5i5T0Rk59Z3ao5%3Aresource-servers%3Amcp%3Aemsu6mjxY5YyMHF0zao5%22+and+purposes+eq+%22STS%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 3157
+        body: '{"data":[{"authorizationServerOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:external-authorization-servers:easu6mjzHxpNlehMAao5","created":"2026-12-17T21:38:01Z","id":"rsc14s3fqlOZNRYrWao6","lastUpdated":"2026-12-17T21:38:01Z","name":"testAcc-cas-list-3280519151","oauthClientConfiguration":{"registrationMethod":"STATIC","clientCredentials":{"clientId":"abcd","credentialType":"CLIENT_SECRET"},"grantTypes":["authorization_code"],"scopes":["okta.users.read"]},"protocol":"OAUTH2","purposes":["STS"],"resourceOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6mjxY5YyMHF0zao5"},{"authorizationServerOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:external-authorization-servers:easu6mjzHxpNlehMAao5","created":"2026-11-02T07:41:43Z","id":"rscu5bz7GtEeORHfLao5","lastUpdated":"2026-11-02T07:41:43Z","name":"tenp Cred","oauthClientConfiguration":{"registrationMethod":"STATIC","clientCredentials":{"clientId":"abcd","credentialType":"CLIENT_SECRET"},"grantTypes":["authorization_code"],"scopes":["write:projects:agent-interface","read:loom:agent-interface","write:confluence:agent-interface","search:jira:agent-interface","write:capacity-planning:agent-interface","search:code:agent-interface","read:confluence:agent-interface","read:projects:agent-interface","write:jsm:agent-interface","write:bitbucket:agent-interface","offline_access","write:talent:agent-interface","read:me","write:jira:agent-interface","read:jira-align:agent-interface","email","write:artifacts:agent-interface","delete:jira:agent-interface","write:all:twg","write:jira-align:agent-interface","manage:jira:agent-interface","read:jsm:agent-interface","read:talent:agent-interface","search:confluence:agent-interface","search:rovo:agent-interface","read:teams:agent-interface","read:capacity-planning:agent-interface","read:artifacts:agent-interface","read:focus:agent-interface","write:loom:agent-interface","read:jira:agent-interface","write:focus:agent-interface","read:account","read:bitbucket:agent-interface","write:goals:agent-interface","read:all:twg","read:goals:agent-interface","write:assets:agent-interface","read:assets:agent-interface","write:teams:agent-interface"]},"protocol":"OAUTH2","purposes":["STS"],"resourceOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6mjxY5YyMHF0zao5"},{"authorizationServerOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:external-authorization-servers:easu6mjzHxpNlehMAao5","created":"2026-11-09T18:00:31Z","id":"rsculvd56OPNqKbaRao5","lastUpdated":"2026-11-09T18:00:31Z","name":"tempCred-2","oauthClientConfiguration":{"registrationMethod":"STATIC","clientCredentials":{"clientId":"abcd","credentialType":"CLIENT_SECRET"},"grantTypes":["authorization_code"],"scopes":["okta.apps.read","okta.apps.write"]},"protocol":"OAUTH2","purposes":["STS"],"resourceOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6mjxY5YyMHF0zao5"}],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/client-auth-settings?limit=20&search=resourceOrn%20eq%20%22orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6mjxY5YyMHF0zao5%22%20and%20purposes%20eq%20%22STS%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "3157"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:38:06 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.103612458s
+    - id: 8
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/client-auth-settings
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 5103
+        body: '{"data":[{"authorizationServerOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:external-authorization-servers:easu6mjzHxpNlehMAao5","created":"2026-12-17T21:38:01Z","id":"rsc14s3fqlOZNRYrWao6","lastUpdated":"2026-12-17T21:38:01Z","name":"testAcc-cas-list-3280519151","oauthClientConfiguration":{"registrationMethod":"STATIC","clientCredentials":{"clientId":"abcd","credentialType":"CLIENT_SECRET"},"grantTypes":["authorization_code"],"scopes":["okta.users.read"]},"protocol":"OAUTH2","purposes":["STS"],"resourceOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6mjxY5YyMHF0zao5"},{"authorizationServerOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:external-authorization-servers:easu6lxjPvCFrLMkCao5","created":"2026-11-02T07:25:33Z","id":"rscu5bz2ftt9ZFaq3ao5","lastUpdated":"2026-11-02T07:25:33Z","name":"tempCred","oauthClientConfiguration":{"registrationMethod":"STATIC","clientCredentials":{"clientId":"abcd","credentialType":"CLIENT_SECRET"},"grantTypes":["authorization_code"]},"protocol":"OAUTH2","purposes":["STS"],"resourceOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6lxhqXqJBMokEao5"},{"authorizationServerOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:external-authorization-servers:easu6mjzHxpNlehMAao5","created":"2026-11-02T07:41:43Z","id":"rscu5bz7GtEeORHfLao5","lastUpdated":"2026-11-02T07:41:43Z","name":"tenp Cred","oauthClientConfiguration":{"registrationMethod":"STATIC","clientCredentials":{"clientId":"abcd","credentialType":"CLIENT_SECRET"},"grantTypes":["authorization_code"],"scopes":["write:projects:agent-interface","read:loom:agent-interface","write:confluence:agent-interface","search:jira:agent-interface","write:capacity-planning:agent-interface","search:code:agent-interface","read:confluence:agent-interface","read:projects:agent-interface","write:jsm:agent-interface","write:bitbucket:agent-interface","offline_access","write:talent:agent-interface","read:me","write:jira:agent-interface","read:jira-align:agent-interface","email","write:artifacts:agent-interface","delete:jira:agent-interface","write:all:twg","write:jira-align:agent-interface","manage:jira:agent-interface","read:jsm:agent-interface","read:talent:agent-interface","search:confluence:agent-interface","search:rovo:agent-interface","read:teams:agent-interface","read:capacity-planning:agent-interface","read:artifacts:agent-interface","read:focus:agent-interface","write:loom:agent-interface","read:jira:agent-interface","write:focus:agent-interface","read:account","read:bitbucket:agent-interface","write:goals:agent-interface","read:all:twg","read:goals:agent-interface","write:assets:agent-interface","read:assets:agent-interface","write:teams:agent-interface"]},"protocol":"OAUTH2","purposes":["STS"],"resourceOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6mjxY5YyMHF0zao5"},{"authorizationServerOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:external-authorization-servers:easu6mjzHxpNlehMAao5","created":"2026-11-09T18:00:31Z","id":"rsculvd56OPNqKbaRao5","lastUpdated":"2026-11-09T18:00:31Z","name":"tempCred-2","oauthClientConfiguration":{"registrationMethod":"STATIC","clientCredentials":{"clientId":"abcd","credentialType":"CLIENT_SECRET"},"grantTypes":["authorization_code"],"scopes":["okta.apps.read","okta.apps.write"]},"protocol":"OAUTH2","purposes":["STS"],"resourceOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6mjxY5YyMHF0zao5"},{"created":"2026-11-10T20:13:23Z","id":"rscuqnhmb8BgyXK3rao5","lastUpdated":"2026-11-10T20:13:38Z","oauthClientConfiguration":{"registrationMethod":"STATIC","clientCredentials":{"clientId":"1b2af17d-98de-408c-a4d3-d73f475bd222","credentialType":"CLIENT_SECRET"},"grantTypes":["client_credentials"],"scopes":["https://graph.microsoft.com/.default"]},"protocol":"OAUTH2","purposes":["AGENT_IMPORT"],"resourceOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:office365:0oauqnfmM4sUaATYUao5"},{"created":"2026-11-17T12:18:53Z","id":"rscv9vwc6BfH1iQ9nao5","lastUpdated":"2026-11-17T12:18:53Z","name":"tempCred","oauthClientConfiguration":{"registrationMethod":"STATIC","clientCredentials":{"clientId":"1b2af17d-98de-408c-a4d3-d73f475bd222","credentialType":"CLIENT_SECRET"},"grantTypes":["client_credentials"],"scopes":["https://graph.microsoft.com/.default"]},"protocol":"OAUTH2","purposes":["AGENT_IMPORT"],"resourceOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:office365:0oautxdhNWOdr5J9qao5"},{"authorizationServerOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:external-authorization-servers:easunc66aJ8oTzrsAao5","created":"2026-11-17T14:44:44Z","id":"rscv9wdzDF3pc9YIfao5","lastUpdated":"2026-11-17T14:44:44Z","name":"abcd","oauthClientConfiguration":{"registrationMethod":"STATIC","clientCredentials":{"clientId":"aaaaa","credentialType":"CLIENT_SECRET"},"grantTypes":["authorization_code"],"scopes":["okta.app.read"]},"protocol":"OAUTH2","purposes":["STS"],"resourceOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:api:apiunc3ciEUiFW0RDao5"}],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/client-auth-settings?limit=20"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "5103"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:38:06 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+            Report-To:
+                - '{"group":"csp","max_age":31536000,"endpoints":[{"url":"https://oktacsp.report-uri.com/a/t/g"}],"include_subdomains":true}'
+        status: 200 OK
+        code: 200
+        duration: 1.133025125s
+    - id: 9
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/client-auth-settings
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 5103
+        body: '{"data":[{"authorizationServerOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:external-authorization-servers:easu6mjzHxpNlehMAao5","created":"2026-12-17T21:38:01Z","id":"rsc14s3fqlOZNRYrWao6","lastUpdated":"2026-12-17T21:38:01Z","name":"testAcc-cas-list-3280519151","oauthClientConfiguration":{"registrationMethod":"STATIC","clientCredentials":{"clientId":"abcd","credentialType":"CLIENT_SECRET"},"grantTypes":["authorization_code"],"scopes":["okta.users.read"]},"protocol":"OAUTH2","purposes":["STS"],"resourceOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6mjxY5YyMHF0zao5"},{"authorizationServerOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:external-authorization-servers:easu6lxjPvCFrLMkCao5","created":"2026-11-02T07:25:33Z","id":"rscu5bz2ftt9ZFaq3ao5","lastUpdated":"2026-11-02T07:25:33Z","name":"tempCred","oauthClientConfiguration":{"registrationMethod":"STATIC","clientCredentials":{"clientId":"abcd","credentialType":"CLIENT_SECRET"},"grantTypes":["authorization_code"]},"protocol":"OAUTH2","purposes":["STS"],"resourceOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6lxhqXqJBMokEao5"},{"authorizationServerOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:external-authorization-servers:easu6mjzHxpNlehMAao5","created":"2026-11-02T07:41:43Z","id":"rscu5bz7GtEeORHfLao5","lastUpdated":"2026-11-02T07:41:43Z","name":"tenp Cred","oauthClientConfiguration":{"registrationMethod":"STATIC","clientCredentials":{"clientId":"abcd","credentialType":"CLIENT_SECRET"},"grantTypes":["authorization_code"],"scopes":["write:projects:agent-interface","read:loom:agent-interface","write:confluence:agent-interface","search:jira:agent-interface","write:capacity-planning:agent-interface","search:code:agent-interface","read:confluence:agent-interface","read:projects:agent-interface","write:jsm:agent-interface","write:bitbucket:agent-interface","offline_access","write:talent:agent-interface","read:me","write:jira:agent-interface","read:jira-align:agent-interface","email","write:artifacts:agent-interface","delete:jira:agent-interface","write:all:twg","write:jira-align:agent-interface","manage:jira:agent-interface","read:jsm:agent-interface","read:talent:agent-interface","search:confluence:agent-interface","search:rovo:agent-interface","read:teams:agent-interface","read:capacity-planning:agent-interface","read:artifacts:agent-interface","read:focus:agent-interface","write:loom:agent-interface","read:jira:agent-interface","write:focus:agent-interface","read:account","read:bitbucket:agent-interface","write:goals:agent-interface","read:all:twg","read:goals:agent-interface","write:assets:agent-interface","read:assets:agent-interface","write:teams:agent-interface"]},"protocol":"OAUTH2","purposes":["STS"],"resourceOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6mjxY5YyMHF0zao5"},{"authorizationServerOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:external-authorization-servers:easu6mjzHxpNlehMAao5","created":"2026-11-09T18:00:31Z","id":"rsculvd56OPNqKbaRao5","lastUpdated":"2026-11-09T18:00:31Z","name":"tempCred-2","oauthClientConfiguration":{"registrationMethod":"STATIC","clientCredentials":{"clientId":"abcd","credentialType":"CLIENT_SECRET"},"grantTypes":["authorization_code"],"scopes":["okta.apps.read","okta.apps.write"]},"protocol":"OAUTH2","purposes":["STS"],"resourceOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6mjxY5YyMHF0zao5"},{"created":"2026-11-10T20:13:23Z","id":"rscuqnhmb8BgyXK3rao5","lastUpdated":"2026-11-10T20:13:38Z","oauthClientConfiguration":{"registrationMethod":"STATIC","clientCredentials":{"clientId":"1b2af17d-98de-408c-a4d3-d73f475bd222","credentialType":"CLIENT_SECRET"},"grantTypes":["client_credentials"],"scopes":["https://graph.microsoft.com/.default"]},"protocol":"OAUTH2","purposes":["AGENT_IMPORT"],"resourceOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:office365:0oauqnfmM4sUaATYUao5"},{"created":"2026-11-17T12:18:53Z","id":"rscv9vwc6BfH1iQ9nao5","lastUpdated":"2026-11-17T12:18:53Z","name":"tempCred","oauthClientConfiguration":{"registrationMethod":"STATIC","clientCredentials":{"clientId":"1b2af17d-98de-408c-a4d3-d73f475bd222","credentialType":"CLIENT_SECRET"},"grantTypes":["client_credentials"],"scopes":["https://graph.microsoft.com/.default"]},"protocol":"OAUTH2","purposes":["AGENT_IMPORT"],"resourceOrn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:apps:office365:0oautxdhNWOdr5J9qao5"},{"authorizationServerOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:external-authorization-servers:easunc66aJ8oTzrsAao5","created":"2026-11-17T14:44:44Z","id":"rscv9wdzDF3pc9YIfao5","lastUpdated":"2026-11-17T14:44:44Z","name":"abcd","oauthClientConfiguration":{"registrationMethod":"STATIC","clientCredentials":{"clientId":"aaaaa","credentialType":"CLIENT_SECRET"},"grantTypes":["authorization_code"],"scopes":["okta.app.read"]},"protocol":"OAUTH2","purposes":["STS"],"resourceOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:api:apiunc3ciEUiFW0RDao5"}],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/client-auth-settings?limit=20"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "5103"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:38:08 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.102368833s
+    - id: 10
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            search:
+                - resourceOrn eq "orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6mjxY5YyMHF0zao5" and purposes eq "STS"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/client-auth-settings?search=resourceOrn+eq+%22orn%3Aokta%3Adirectory%3A00otxk5i5T0Rk59Z3ao5%3Aresource-servers%3Amcp%3Aemsu6mjxY5YyMHF0zao5%22+and+purposes+eq+%22STS%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 3157
+        body: '{"data":[{"authorizationServerOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:external-authorization-servers:easu6mjzHxpNlehMAao5","created":"2026-12-17T21:38:01Z","id":"rsc14s3fqlOZNRYrWao6","lastUpdated":"2026-12-17T21:38:01Z","name":"testAcc-cas-list-3280519151","oauthClientConfiguration":{"registrationMethod":"STATIC","clientCredentials":{"clientId":"abcd","credentialType":"CLIENT_SECRET"},"grantTypes":["authorization_code"],"scopes":["okta.users.read"]},"protocol":"OAUTH2","purposes":["STS"],"resourceOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6mjxY5YyMHF0zao5"},{"authorizationServerOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:external-authorization-servers:easu6mjzHxpNlehMAao5","created":"2026-11-02T07:41:43Z","id":"rscu5bz7GtEeORHfLao5","lastUpdated":"2026-11-02T07:41:43Z","name":"tenp Cred","oauthClientConfiguration":{"registrationMethod":"STATIC","clientCredentials":{"clientId":"abcd","credentialType":"CLIENT_SECRET"},"grantTypes":["authorization_code"],"scopes":["write:projects:agent-interface","read:loom:agent-interface","write:confluence:agent-interface","search:jira:agent-interface","write:capacity-planning:agent-interface","search:code:agent-interface","read:confluence:agent-interface","read:projects:agent-interface","write:jsm:agent-interface","write:bitbucket:agent-interface","offline_access","write:talent:agent-interface","read:me","write:jira:agent-interface","read:jira-align:agent-interface","email","write:artifacts:agent-interface","delete:jira:agent-interface","write:all:twg","write:jira-align:agent-interface","manage:jira:agent-interface","read:jsm:agent-interface","read:talent:agent-interface","search:confluence:agent-interface","search:rovo:agent-interface","read:teams:agent-interface","read:capacity-planning:agent-interface","read:artifacts:agent-interface","read:focus:agent-interface","write:loom:agent-interface","read:jira:agent-interface","write:focus:agent-interface","read:account","read:bitbucket:agent-interface","write:goals:agent-interface","read:all:twg","read:goals:agent-interface","write:assets:agent-interface","read:assets:agent-interface","write:teams:agent-interface"]},"protocol":"OAUTH2","purposes":["STS"],"resourceOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6mjxY5YyMHF0zao5"},{"authorizationServerOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:external-authorization-servers:easu6mjzHxpNlehMAao5","created":"2026-11-09T18:00:31Z","id":"rsculvd56OPNqKbaRao5","lastUpdated":"2026-11-09T18:00:31Z","name":"tempCred-2","oauthClientConfiguration":{"registrationMethod":"STATIC","clientCredentials":{"clientId":"abcd","credentialType":"CLIENT_SECRET"},"grantTypes":["authorization_code"],"scopes":["okta.apps.read","okta.apps.write"]},"protocol":"OAUTH2","purposes":["STS"],"resourceOrn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6mjxY5YyMHF0zao5"}],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/client-auth-settings?limit=20&search=resourceOrn%20eq%20%22orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6mjxY5YyMHF0zao5%22%20and%20purposes%20eq%20%22STS%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "3157"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:38:08 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.105449042s
+    - id: 11
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/client-auth-settings/rsc14s3fqlOZNRYrWao6
+        method: DELETE
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 0
+        body: ""
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Date:
+                - Thu, 17 Dec 2026 21:38:09 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 204 No Content
+        code: 204
+        duration: 1.1424655s
