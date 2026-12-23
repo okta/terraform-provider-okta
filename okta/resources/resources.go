@@ -87,7 +87,6 @@ const (
 	OktaIDaaSCaptchaOrgWide                           = "okta_org_captcha"
 	OktaIDaaSCaptchaOrgWideSettings                   = "okta_captcha_org_wide_settings"
 	OktaClientAuthSetting                             = "okta_client_auth_setting"
-	OktaIDaaSDefaultPolicy                            = "okta_default_policy"
 	OktaIDaaSDelegationLink                           = "okta_delegation_link"
 	OktaIDaaSCaptchas                                 = "okta_captchas"
 	OktaIDaaSDefaultPolicy                            = "okta_default_policy"
