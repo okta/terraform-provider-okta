@@ -39,3 +39,5 @@ jobs:
           time make test-play-vcr-acc
           echo "Running Governance tests..."
           time make test-play-vcr-acc-governance
+          echo "Running Okta4AA tests..."
+          time make test-play-vcr-acc-okta4aa

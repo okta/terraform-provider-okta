@@ -1,0 +1,384 @@
+---
+version: 2
+interactions:
+    - id: 0
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            search:
+                - resourceUrl eq "https://authenctiate.com/token"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/a2a-servers?search=resourceUrl+eq+%22https%3A%2F%2Fauthenctiate.com%2Ftoken%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 424
+        body: '{"data":[{"a2aServerId":"wlpu37lfb7LQOikYDao5","created":"2026-11-02T19:21:43Z","lastUpdated":"2026-11-02T19:21:43Z","orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:a2a:wlpu37lfb7LQOikYDao5","resourceUrl":"https://authenctiate.com/token"}],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/a2a-servers?limit=20&search=resourceUrl+eq+%22https%3A%2F%2Fauthenctiate.com%2Ftoken%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "424"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 14:32:56 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/resource-servers/api/v2/a2a-servers?limit=20&search=resourceUrl+eq+%22https%3A%2F%2Fauthenctiate.com%2Ftoken%22>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.32572975s
+    - id: 1
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/a2a-servers
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1340
+        body: '{"data":[{"a2aServerId":"wlpvg0m29KIBXkoPvao5","created":"2026-11-19T14:22:02Z","lastUpdated":"2026-11-19T14:22:02Z","orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:a2a:wlpvg0m29KIBXkoPvao5","resourceUrl":"https://example-2021.com/api"},{"a2aServerId":"wlpvcu82rck1izAWuao5","created":"2026-11-18T13:46:54Z","lastUpdated":"2026-11-18T13:46:54Z","orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:a2a:wlpvcu82rck1izAWuao5","resourceUrl":"https://testacc-conn-probe-22977.example.com/api"},{"a2aServerId":"wlpufwrpcPu5wC4xSao5","created":"2026-11-05T22:57:56Z","lastUpdated":"2026-11-05T22:57:56Z","orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:a2a:wlpufwrpcPu5wC4xSao5","resourceUrl":"https://example.com/api"},{"a2aServerId":"wlpu37lfb7LQOikYDao5","created":"2026-11-02T19:21:43Z","lastUpdated":"2026-11-02T19:21:43Z","orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:a2a:wlpu37lfb7LQOikYDao5","resourceUrl":"https://authenctiate.com/token"},{"a2aServerId":"wlptydk1UP2F0MXN8ao5","created":"2026-11-02T19:20:37Z","lastUpdated":"2026-11-02T19:20:37Z","orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:a2a:wlptydk1UP2F0MXN8ao5","resourceUrl":"https://www.auth.com"}],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/a2a-servers?limit=20"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "1340"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 14:32:57 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/resource-servers/api/v2/a2a-servers?limit=20>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+            Report-To:
+                - '{"group":"csp","max_age":31536000,"endpoints":[{"url":"https://oktacsp.report-uri.com/a/t/g"}],"include_subdomains":true}'
+        status: 200 OK
+        code: 200
+        duration: 1.994470708s
+    - id: 2
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/a2a-servers
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1340
+        body: '{"data":[{"a2aServerId":"wlpvg0m29KIBXkoPvao5","created":"2026-11-19T14:22:02Z","lastUpdated":"2026-11-19T14:22:02Z","orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:a2a:wlpvg0m29KIBXkoPvao5","resourceUrl":"https://example-2021.com/api"},{"a2aServerId":"wlpvcu82rck1izAWuao5","created":"2026-11-18T13:46:54Z","lastUpdated":"2026-11-18T13:46:54Z","orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:a2a:wlpvcu82rck1izAWuao5","resourceUrl":"https://testacc-conn-probe-22977.example.com/api"},{"a2aServerId":"wlpufwrpcPu5wC4xSao5","created":"2026-11-05T22:57:56Z","lastUpdated":"2026-11-05T22:57:56Z","orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:a2a:wlpufwrpcPu5wC4xSao5","resourceUrl":"https://example.com/api"},{"a2aServerId":"wlpu37lfb7LQOikYDao5","created":"2026-11-02T19:21:43Z","lastUpdated":"2026-11-02T19:21:43Z","orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:a2a:wlpu37lfb7LQOikYDao5","resourceUrl":"https://authenctiate.com/token"},{"a2aServerId":"wlptydk1UP2F0MXN8ao5","created":"2026-11-02T19:20:37Z","lastUpdated":"2026-11-02T19:20:37Z","orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:a2a:wlptydk1UP2F0MXN8ao5","resourceUrl":"https://www.auth.com"}],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/a2a-servers?limit=20"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "1340"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 14:32:58 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/resource-servers/api/v2/a2a-servers?limit=20>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.118005292s
+    - id: 3
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            search:
+                - resourceUrl eq "https://authenctiate.com/token"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/a2a-servers?search=resourceUrl+eq+%22https%3A%2F%2Fauthenctiate.com%2Ftoken%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 424
+        body: '{"data":[{"a2aServerId":"wlpu37lfb7LQOikYDao5","created":"2026-11-02T19:21:43Z","lastUpdated":"2026-11-02T19:21:43Z","orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:a2a:wlpu37lfb7LQOikYDao5","resourceUrl":"https://authenctiate.com/token"}],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/a2a-servers?limit=20&search=resourceUrl+eq+%22https%3A%2F%2Fauthenctiate.com%2Ftoken%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "424"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 14:32:59 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/resource-servers/api/v2/a2a-servers?limit=20&search=resourceUrl+eq+%22https%3A%2F%2Fauthenctiate.com%2Ftoken%22>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.896806041s
+    - id: 4
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/a2a-servers
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1340
+        body: '{"data":[{"a2aServerId":"wlpvg0m29KIBXkoPvao5","created":"2026-11-19T14:22:02Z","lastUpdated":"2026-11-19T14:22:02Z","orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:a2a:wlpvg0m29KIBXkoPvao5","resourceUrl":"https://example-2021.com/api"},{"a2aServerId":"wlpvcu82rck1izAWuao5","created":"2026-11-18T13:46:54Z","lastUpdated":"2026-11-18T13:46:54Z","orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:a2a:wlpvcu82rck1izAWuao5","resourceUrl":"https://testacc-conn-probe-22977.example.com/api"},{"a2aServerId":"wlpufwrpcPu5wC4xSao5","created":"2026-11-05T22:57:56Z","lastUpdated":"2026-11-05T22:57:56Z","orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:a2a:wlpufwrpcPu5wC4xSao5","resourceUrl":"https://example.com/api"},{"a2aServerId":"wlpu37lfb7LQOikYDao5","created":"2026-11-02T19:21:43Z","lastUpdated":"2026-11-02T19:21:43Z","orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:a2a:wlpu37lfb7LQOikYDao5","resourceUrl":"https://authenctiate.com/token"},{"a2aServerId":"wlptydk1UP2F0MXN8ao5","created":"2026-11-02T19:20:37Z","lastUpdated":"2026-11-02T19:20:37Z","orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:a2a:wlptydk1UP2F0MXN8ao5","resourceUrl":"https://www.auth.com"}],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/a2a-servers?limit=20"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "1340"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 14:33:00 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/resource-servers/api/v2/a2a-servers?limit=20>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.105930417s
+    - id: 5
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            search:
+                - resourceUrl eq "https://authenctiate.com/token"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/a2a-servers?search=resourceUrl+eq+%22https%3A%2F%2Fauthenctiate.com%2Ftoken%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 424
+        body: '{"data":[{"a2aServerId":"wlpu37lfb7LQOikYDao5","created":"2026-11-02T19:21:43Z","lastUpdated":"2026-11-02T19:21:43Z","orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:a2a:wlpu37lfb7LQOikYDao5","resourceUrl":"https://authenctiate.com/token"}],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/a2a-servers?limit=20&search=resourceUrl+eq+%22https%3A%2F%2Fauthenctiate.com%2Ftoken%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "424"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 14:33:00 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/resource-servers/api/v2/a2a-servers?limit=20&search=resourceUrl+eq+%22https%3A%2F%2Fauthenctiate.com%2Ftoken%22>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.111776625s
+    - id: 6
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/a2a-servers
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1340
+        body: '{"data":[{"a2aServerId":"wlpvg0m29KIBXkoPvao5","created":"2026-11-19T14:22:02Z","lastUpdated":"2026-11-19T14:22:02Z","orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:a2a:wlpvg0m29KIBXkoPvao5","resourceUrl":"https://example-2021.com/api"},{"a2aServerId":"wlpvcu82rck1izAWuao5","created":"2026-11-18T13:46:54Z","lastUpdated":"2026-11-18T13:46:54Z","orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:a2a:wlpvcu82rck1izAWuao5","resourceUrl":"https://testacc-conn-probe-22977.example.com/api"},{"a2aServerId":"wlpufwrpcPu5wC4xSao5","created":"2026-11-05T22:57:56Z","lastUpdated":"2026-11-05T22:57:56Z","orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:a2a:wlpufwrpcPu5wC4xSao5","resourceUrl":"https://example.com/api"},{"a2aServerId":"wlpu37lfb7LQOikYDao5","created":"2026-11-02T19:21:43Z","lastUpdated":"2026-11-02T19:21:43Z","orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:a2a:wlpu37lfb7LQOikYDao5","resourceUrl":"https://authenctiate.com/token"},{"a2aServerId":"wlptydk1UP2F0MXN8ao5","created":"2026-11-02T19:20:37Z","lastUpdated":"2026-11-02T19:20:37Z","orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:a2a:wlptydk1UP2F0MXN8ao5","resourceUrl":"https://www.auth.com"}],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/a2a-servers?limit=20"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "1340"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 14:33:01 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/resource-servers/api/v2/a2a-servers?limit=20>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.088413917s
+    - id: 7
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            search:
+                - resourceUrl eq "https://authenctiate.com/token"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/a2a-servers?search=resourceUrl+eq+%22https%3A%2F%2Fauthenctiate.com%2Ftoken%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 424
+        body: '{"data":[{"a2aServerId":"wlpu37lfb7LQOikYDao5","created":"2026-11-02T19:21:43Z","lastUpdated":"2026-11-02T19:21:43Z","orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:a2a:wlpu37lfb7LQOikYDao5","resourceUrl":"https://authenctiate.com/token"}],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/a2a-servers?limit=20&search=resourceUrl+eq+%22https%3A%2F%2Fauthenctiate.com%2Ftoken%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "424"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 14:33:01 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/resource-servers/api/v2/a2a-servers?limit=20&search=resourceUrl+eq+%22https%3A%2F%2Fauthenctiate.com%2Ftoken%22>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+            Report-To:
+                - '{"group":"csp","max_age":31536000,"endpoints":[{"url":"https://oktacsp.report-uri.com/a/t/g"}],"include_subdomains":true}'
+        status: 200 OK
+        code: 200
+        duration: 1.103298458s
+    - id: 8
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/a2a-servers
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 1340
+        body: '{"data":[{"a2aServerId":"wlpvg0m29KIBXkoPvao5","created":"2026-11-19T14:22:02Z","lastUpdated":"2026-11-19T14:22:02Z","orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:a2a:wlpvg0m29KIBXkoPvao5","resourceUrl":"https://example-2021.com/api"},{"a2aServerId":"wlpvcu82rck1izAWuao5","created":"2026-11-18T13:46:54Z","lastUpdated":"2026-11-18T13:46:54Z","orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:a2a:wlpvcu82rck1izAWuao5","resourceUrl":"https://testacc-conn-probe-22977.example.com/api"},{"a2aServerId":"wlpufwrpcPu5wC4xSao5","created":"2026-11-05T22:57:56Z","lastUpdated":"2026-11-05T22:57:56Z","orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:a2a:wlpufwrpcPu5wC4xSao5","resourceUrl":"https://example.com/api"},{"a2aServerId":"wlpu37lfb7LQOikYDao5","created":"2026-11-02T19:21:43Z","lastUpdated":"2026-11-02T19:21:43Z","orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:a2a:wlpu37lfb7LQOikYDao5","resourceUrl":"https://authenctiate.com/token"},{"a2aServerId":"wlptydk1UP2F0MXN8ao5","created":"2026-11-02T19:20:37Z","lastUpdated":"2026-11-02T19:20:37Z","orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:a2a:wlptydk1UP2F0MXN8ao5","resourceUrl":"https://www.auth.com"}],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/a2a-servers?limit=20"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "1340"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 14:33:03 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/resource-servers/api/v2/a2a-servers?limit=20>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+            Report-To:
+                - '{"group":"csp","max_age":31536000,"endpoints":[{"url":"https://oktacsp.report-uri.com/a/t/g"}],"include_subdomains":true}'
+        status: 200 OK
+        code: 200
+        duration: 1.105657917s
+    - id: 9
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            search:
+                - resourceUrl eq "https://authenctiate.com/token"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/a2a-servers?search=resourceUrl+eq+%22https%3A%2F%2Fauthenctiate.com%2Ftoken%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 424
+        body: '{"data":[{"a2aServerId":"wlpu37lfb7LQOikYDao5","created":"2026-11-02T19:21:43Z","lastUpdated":"2026-11-02T19:21:43Z","orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:a2a:wlpu37lfb7LQOikYDao5","resourceUrl":"https://authenctiate.com/token"}],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/a2a-servers?limit=20&search=resourceUrl+eq+%22https%3A%2F%2Fauthenctiate.com%2Ftoken%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "424"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 14:33:03 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/resource-servers/api/v2/a2a-servers?limit=20&search=resourceUrl+eq+%22https%3A%2F%2Fauthenctiate.com%2Ftoken%22>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.111301125s

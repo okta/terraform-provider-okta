@@ -1,0 +1,615 @@
+---
+version: 2
+interactions:
+    - id: 0
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 292
+        host: oie-00.dne-okta.com
+        body: |
+            {"metadata":{"description":"Terraform acceptance test API server for okta_api_servers_authorization_servers","displayName":"testAcc-api-servers-as-2682871278","scopesSupported":["read:items"]},"registrationType":"MANUAL","resourceUrl":"https://testacc-api-servers-as-2682871278.example.com"}
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+            Content-Type:
+                - application/json
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers
+        method: POST
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 542
+        body: '{"created":"2026-12-17T21:37:32Z","id":"api14s3fmkutEqLj9ao6","lastUpdated":"2026-12-17T21:37:32Z","metadata":{"description":"Terraform acceptance test API server for okta_api_servers_authorization_servers","displayName":"testAcc-api-servers-as-2682871278","scopesSupported":["read:items"]},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:api:api14s3fmkutEqLj9ao6","resourceUrl":"https://testacc-api-servers-as-2682871278.example.com","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "542"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:37:32 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 201 Created
+        code: 201
+        duration: 1.336196625s
+    - id: 1
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers/api14s3fmkutEqLj9ao6/lifecycle/activate
+        method: POST
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 542
+        body: '{"created":"2026-12-17T21:37:32Z","id":"api14s3fmkutEqLj9ao6","lastUpdated":"2026-12-17T21:37:32Z","metadata":{"description":"Terraform acceptance test API server for okta_api_servers_authorization_servers","displayName":"testAcc-api-servers-as-2682871278","scopesSupported":["read:items"]},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:api:api14s3fmkutEqLj9ao6","resourceUrl":"https://testacc-api-servers-as-2682871278.example.com","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "542"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:37:33 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.135149792s
+    - id: 2
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers/api14s3fmkutEqLj9ao6
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 542
+        body: '{"created":"2026-12-17T21:37:32Z","id":"api14s3fmkutEqLj9ao6","lastUpdated":"2026-12-17T21:37:32Z","metadata":{"description":"Terraform acceptance test API server for okta_api_servers_authorization_servers","displayName":"testAcc-api-servers-as-2682871278","scopesSupported":["read:items"]},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:api:api14s3fmkutEqLj9ao6","resourceUrl":"https://testacc-api-servers-as-2682871278.example.com","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "542"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:37:34 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.140082292s
+    - id: 3
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 102
+        host: oie-00.dne-okta.com
+        body: |
+            {"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:external-authorization-servers:easu7ekmjWxppv5PFao5"}
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+            Content-Type:
+                - application/json
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers/api14s3fmkutEqLj9ao6/authorization-servers
+        method: POST
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 574
+        body: '{"authorizationServer":{"created":"2026-11-02T19:17:08Z","id":"easu7ekmjWxppv5PFao5","issuer":"http://token.com","lastUpdated":"2026-11-02T19:17:08Z","metadata":{"authorizationEndpoint":"http://token.com/authorize","grantTypesSupported":["authorization_code","refresh_token"],"tokenEndpoint":"http://token.com/authorize","tokenEndpointAuthMethod":"client_secret_post"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:external-authorization-servers:easu7ekmjWxppv5PFao5","status":"ACTIVE","type":"MANUAL"},"created":"2026-12-17T21:37:36Z","lastUpdated":"2026-12-17T21:37:36Z"}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "574"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:37:36 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 201 Created
+        code: 201
+        duration: 1.434290708s
+    - id: 4
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            filter:
+                - status eq "ACTIVE"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers/api14s3fmkutEqLj9ao6/authorization-servers?filter=status+eq+%22ACTIVE%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 759
+        body: '{"data":[{"authorizationServer":{"created":"2026-11-02T19:17:08Z","id":"easu7ekmjWxppv5PFao5","issuer":"http://token.com","lastUpdated":"2026-11-02T19:17:08Z","metadata":{"authorizationEndpoint":"http://token.com/authorize","grantTypesSupported":["authorization_code","refresh_token"],"tokenEndpoint":"http://token.com/authorize","tokenEndpointAuthMethod":"client_secret_post"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:external-authorization-servers:easu7ekmjWxppv5PFao5","status":"ACTIVE","type":"MANUAL"},"created":"2026-12-17T21:37:36Z","lastUpdated":"2026-12-17T21:37:36Z"}],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers/api14s3fmkutEqLj9ao6/authorization-servers?limit=20&filter=status+eq+%22ACTIVE%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "759"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:37:37 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers/api14s3fmkutEqLj9ao6/authorization-servers?limit=20&filter=status+eq+%22ACTIVE%22>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.103646584s
+    - id: 5
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers/api14s3fmkutEqLj9ao6/authorization-servers
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 729
+        body: '{"data":[{"authorizationServer":{"created":"2026-11-02T19:17:08Z","id":"easu7ekmjWxppv5PFao5","issuer":"http://token.com","lastUpdated":"2026-11-02T19:17:08Z","metadata":{"authorizationEndpoint":"http://token.com/authorize","grantTypesSupported":["authorization_code","refresh_token"],"tokenEndpoint":"http://token.com/authorize","tokenEndpointAuthMethod":"client_secret_post"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:external-authorization-servers:easu7ekmjWxppv5PFao5","status":"ACTIVE","type":"MANUAL"},"created":"2026-12-17T21:37:36Z","lastUpdated":"2026-12-17T21:37:36Z"}],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers/api14s3fmkutEqLj9ao6/authorization-servers?limit=20"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "729"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:37:37 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers/api14s3fmkutEqLj9ao6/authorization-servers?limit=20>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+            Report-To:
+                - '{"group":"csp","max_age":31536000,"endpoints":[{"url":"https://oktacsp.report-uri.com/a/t/g"}],"include_subdomains":true}'
+        status: 200 OK
+        code: 200
+        duration: 1.120079834s
+    - id: 6
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            filter:
+                - status eq "ACTIVE"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers/api14s3fmkutEqLj9ao6/authorization-servers?filter=status+eq+%22ACTIVE%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 759
+        body: '{"data":[{"authorizationServer":{"created":"2026-11-02T19:17:08Z","id":"easu7ekmjWxppv5PFao5","issuer":"http://token.com","lastUpdated":"2026-11-02T19:17:08Z","metadata":{"authorizationEndpoint":"http://token.com/authorize","grantTypesSupported":["authorization_code","refresh_token"],"tokenEndpoint":"http://token.com/authorize","tokenEndpointAuthMethod":"client_secret_post"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:external-authorization-servers:easu7ekmjWxppv5PFao5","status":"ACTIVE","type":"MANUAL"},"created":"2026-12-17T21:37:36Z","lastUpdated":"2026-12-17T21:37:36Z"}],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers/api14s3fmkutEqLj9ao6/authorization-servers?limit=20&filter=status+eq+%22ACTIVE%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "759"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:37:38 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers/api14s3fmkutEqLj9ao6/authorization-servers?limit=20&filter=status+eq+%22ACTIVE%22>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.117384292s
+    - id: 7
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers/api14s3fmkutEqLj9ao6/authorization-servers
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 729
+        body: '{"data":[{"authorizationServer":{"created":"2026-11-02T19:17:08Z","id":"easu7ekmjWxppv5PFao5","issuer":"http://token.com","lastUpdated":"2026-11-02T19:17:08Z","metadata":{"authorizationEndpoint":"http://token.com/authorize","grantTypesSupported":["authorization_code","refresh_token"],"tokenEndpoint":"http://token.com/authorize","tokenEndpointAuthMethod":"client_secret_post"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:external-authorization-servers:easu7ekmjWxppv5PFao5","status":"ACTIVE","type":"MANUAL"},"created":"2026-12-17T21:37:36Z","lastUpdated":"2026-12-17T21:37:36Z"}],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers/api14s3fmkutEqLj9ao6/authorization-servers?limit=20"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "729"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:37:38 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers/api14s3fmkutEqLj9ao6/authorization-servers?limit=20>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.12289875s
+    - id: 8
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers/api14s3fmkutEqLj9ao6
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 542
+        body: '{"created":"2026-12-17T21:37:32Z","id":"api14s3fmkutEqLj9ao6","lastUpdated":"2026-12-17T21:37:32Z","metadata":{"description":"Terraform acceptance test API server for okta_api_servers_authorization_servers","displayName":"testAcc-api-servers-as-2682871278","scopesSupported":["read:items"]},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:api:api14s3fmkutEqLj9ao6","resourceUrl":"https://testacc-api-servers-as-2682871278.example.com","status":"ACTIVE","_embedded":{"counts":{"authorizationServers":1,"clientAuthSettings":0}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "542"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:37:40 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+            Report-To:
+                - '{"group":"csp","max_age":31536000,"endpoints":[{"url":"https://oktacsp.report-uri.com/a/t/g"}],"include_subdomains":true}'
+        status: 200 OK
+        code: 200
+        duration: 1.104536541s
+    - id: 9
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers/api14s3fmkutEqLj9ao6/authorization-servers/easu7ekmjWxppv5PFao5
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 574
+        body: '{"authorizationServer":{"created":"2026-11-02T19:17:08Z","id":"easu7ekmjWxppv5PFao5","issuer":"http://token.com","lastUpdated":"2026-11-02T19:17:08Z","metadata":{"authorizationEndpoint":"http://token.com/authorize","grantTypesSupported":["authorization_code","refresh_token"],"tokenEndpoint":"http://token.com/authorize","tokenEndpointAuthMethod":"client_secret_post"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:external-authorization-servers:easu7ekmjWxppv5PFao5","status":"ACTIVE","type":"MANUAL"},"created":"2026-12-17T21:37:36Z","lastUpdated":"2026-12-17T21:37:36Z"}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "574"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:37:41 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.113974375s
+    - id: 10
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers/api14s3fmkutEqLj9ao6/authorization-servers
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 729
+        body: '{"data":[{"authorizationServer":{"created":"2026-11-02T19:17:08Z","id":"easu7ekmjWxppv5PFao5","issuer":"http://token.com","lastUpdated":"2026-11-02T19:17:08Z","metadata":{"authorizationEndpoint":"http://token.com/authorize","grantTypesSupported":["authorization_code","refresh_token"],"tokenEndpoint":"http://token.com/authorize","tokenEndpointAuthMethod":"client_secret_post"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:external-authorization-servers:easu7ekmjWxppv5PFao5","status":"ACTIVE","type":"MANUAL"},"created":"2026-12-17T21:37:36Z","lastUpdated":"2026-12-17T21:37:36Z"}],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers/api14s3fmkutEqLj9ao6/authorization-servers?limit=20"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "729"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:37:42 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers/api14s3fmkutEqLj9ao6/authorization-servers?limit=20>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.095712833s
+    - id: 11
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            filter:
+                - status eq "ACTIVE"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers/api14s3fmkutEqLj9ao6/authorization-servers?filter=status+eq+%22ACTIVE%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 759
+        body: '{"data":[{"authorizationServer":{"created":"2026-11-02T19:17:08Z","id":"easu7ekmjWxppv5PFao5","issuer":"http://token.com","lastUpdated":"2026-11-02T19:17:08Z","metadata":{"authorizationEndpoint":"http://token.com/authorize","grantTypesSupported":["authorization_code","refresh_token"],"tokenEndpoint":"http://token.com/authorize","tokenEndpointAuthMethod":"client_secret_post"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:external-authorization-servers:easu7ekmjWxppv5PFao5","status":"ACTIVE","type":"MANUAL"},"created":"2026-12-17T21:37:36Z","lastUpdated":"2026-12-17T21:37:36Z"}],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers/api14s3fmkutEqLj9ao6/authorization-servers?limit=20&filter=status+eq+%22ACTIVE%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "759"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:37:42 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers/api14s3fmkutEqLj9ao6/authorization-servers?limit=20&filter=status+eq+%22ACTIVE%22>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.1029295s
+    - id: 12
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            filter:
+                - status eq "ACTIVE"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers/api14s3fmkutEqLj9ao6/authorization-servers?filter=status+eq+%22ACTIVE%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 759
+        body: '{"data":[{"authorizationServer":{"created":"2026-11-02T19:17:08Z","id":"easu7ekmjWxppv5PFao5","issuer":"http://token.com","lastUpdated":"2026-11-02T19:17:08Z","metadata":{"authorizationEndpoint":"http://token.com/authorize","grantTypesSupported":["authorization_code","refresh_token"],"tokenEndpoint":"http://token.com/authorize","tokenEndpointAuthMethod":"client_secret_post"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:external-authorization-servers:easu7ekmjWxppv5PFao5","status":"ACTIVE","type":"MANUAL"},"created":"2026-12-17T21:37:36Z","lastUpdated":"2026-12-17T21:37:36Z"}],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers/api14s3fmkutEqLj9ao6/authorization-servers?limit=20&filter=status+eq+%22ACTIVE%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "759"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:37:43 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers/api14s3fmkutEqLj9ao6/authorization-servers?limit=20&filter=status+eq+%22ACTIVE%22>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.096127334s
+    - id: 13
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers/api14s3fmkutEqLj9ao6/authorization-servers
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 729
+        body: '{"data":[{"authorizationServer":{"created":"2026-11-02T19:17:08Z","id":"easu7ekmjWxppv5PFao5","issuer":"http://token.com","lastUpdated":"2026-11-02T19:17:08Z","metadata":{"authorizationEndpoint":"http://token.com/authorize","grantTypesSupported":["authorization_code","refresh_token"],"tokenEndpoint":"http://token.com/authorize","tokenEndpointAuthMethod":"client_secret_post"},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:external-authorization-servers:easu7ekmjWxppv5PFao5","status":"ACTIVE","type":"MANUAL"},"created":"2026-12-17T21:37:36Z","lastUpdated":"2026-12-17T21:37:36Z"}],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers/api14s3fmkutEqLj9ao6/authorization-servers?limit=20"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "729"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:37:43 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers/api14s3fmkutEqLj9ao6/authorization-servers?limit=20>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+            Report-To:
+                - '{"group":"csp","max_age":31536000,"endpoints":[{"url":"https://oktacsp.report-uri.com/a/t/g"}],"include_subdomains":true}'
+        status: 200 OK
+        code: 200
+        duration: 1.123772541s
+    - id: 14
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers/api14s3fmkutEqLj9ao6/authorization-servers/easu7ekmjWxppv5PFao5
+        method: DELETE
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 0
+        body: ""
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Date:
+                - Thu, 17 Dec 2026 21:37:44 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 204 No Content
+        code: 204
+        duration: 1.107656292s
+    - id: 15
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers/api14s3fmkutEqLj9ao6/lifecycle/deactivate
+        method: POST
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 544
+        body: '{"created":"2026-12-17T21:37:32Z","id":"api14s3fmkutEqLj9ao6","lastUpdated":"2026-12-17T21:37:45Z","metadata":{"description":"Terraform acceptance test API server for okta_api_servers_authorization_servers","displayName":"testAcc-api-servers-as-2682871278","scopesSupported":["read:items"]},"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:api:api14s3fmkutEqLj9ao6","resourceUrl":"https://testacc-api-servers-as-2682871278.example.com","status":"INACTIVE","_embedded":{"counts":{"authorizationServers":0,"clientAuthSettings":0}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "544"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:37:45 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.123351416s
+    - id: 16
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/api-servers/api14s3fmkutEqLj9ao6
+        method: DELETE
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 0
+        body: ""
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Date:
+                - Thu, 17 Dec 2026 21:37:47 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 204 No Content
+        code: 204
+        duration: 1.300802209s
