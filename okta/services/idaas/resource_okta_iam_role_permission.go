@@ -214,6 +214,8 @@ func (r *iamRolePermissionResource) Read(ctx context.Context, req resource.ReadR
 				conditionsModel0.Include = types.MapNull(types.ListType{ElemType: types.StringType})
 			}
 			state.Conditions = conditionsModel0
+		} else if ok {
+			state.Conditions = nil
 		}
 	}
 

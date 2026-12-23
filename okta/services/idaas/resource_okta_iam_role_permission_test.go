@@ -10,6 +10,7 @@ import (
 
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/resource"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/terraform"
+	v9okta "github.com/okta/okta-sdk-golang/v9/okta"
 	"github.com/okta/terraform-provider-okta/okta/acctest"
 	"github.com/okta/terraform-provider-okta/okta/resources"
 )
@@ -61,6 +62,7 @@ func TestAccResourceOktaIamRolePermission_conditions(t *testing.T) {
 	updated := mgr.GetFixtures("conditions_updated.tf", t)
 	resourceName := fmt.Sprintf("%s.test", resources.OktaIDaaSIamRolePermission)
 	attr := "okta:ResourceAttribute/User/Profile"
+	var permissionID string // role_id_or_label/permission_type, captured for the out-of-band step
 
 	acctest.OktaResourceTest(t, resource.TestCase{
 		PreCheck:                 acctest.AccPreCheck(t),
@@ -91,11 +93,27 @@ func TestAccResourceOktaIamRolePermission_conditions(t *testing.T) {
 					resource.TestCheckResourceAttr(resourceName, "conditions.exclude."+attr+".0", "zipCode"),
 					resource.TestCheckNoResourceAttr(resourceName, "conditions.include.%"),
 					checkIamRolePermissionConditionsInOkta(resourceName, "exclude", []string{"zipCode"}),
+					captureIamRolePermissionID(resourceName, &permissionID),
 				),
 			},
 			{
 				Config:   updated,
 				PlanOnly: true,
+			},
+			{
+				// Conditions removed outside Terraform: refresh must pick that up and plan to
+				// re-add them, rather than keep the stale conditions in state.
+				PreConfig:          removeIamRolePermissionConditionsInOkta(t, resourceName, &permissionID),
+				Config:             updated,
+				PlanOnly:           true,
+				ExpectNonEmptyPlan: true,
+			},
+			{
+				Config: updated,
+				Check: resource.ComposeTestCheckFunc(
+					resource.TestCheckResourceAttr(resourceName, "conditions.exclude."+attr+".0", "zipCode"),
+					checkIamRolePermissionConditionsInOkta(resourceName, "exclude", []string{"zipCode"}),
+				),
 			},
 			{
 				ResourceName:      resourceName,
@@ -140,6 +158,44 @@ func checkIamRolePermissionConditionsInOkta(resourceName, kind string, want []st
 			return fmt.Errorf("Okta has conditions.%s = %v, want %v", kind, got, want)
 		}
 		return nil
+	}
+}
+
+// captureIamRolePermissionID stores the permission's ID so a later PreConfig, which has no access to
+// state, can act on it.
+func captureIamRolePermissionID(resourceName string, id *string) resource.TestCheckFunc {
+	return func(s *terraform.State) error {
+		rs, ok := s.RootModule().Resources[resourceName]
+		if !ok {
+			return fmt.Errorf("%s not found in state", resourceName)
+		}
+		*id = rs.Primary.ID
+		return nil
+	}
+}
+
+// removeIamRolePermissionConditionsInOkta clears the permission's conditions directly through the
+// API, simulating a change made outside Terraform. Skipped in playback: the recorded GET that
+// follows already returns the permission without conditions.
+func removeIamRolePermissionConditionsInOkta(t *testing.T, resourceName string, id *string) func() {
+	return func() {
+		if os.Getenv("OKTA_VCR_TF_ACC") == "play" {
+			return
+		}
+		parts := strings.SplitN(*id, "/", 2)
+		if len(parts) != 2 {
+			t.Fatalf("unexpected %s id %q", resourceName, *id)
+		}
+		body := v9okta.NewCreateUpdateIamRolePermissionRequest()
+		body.SetConditions(*v9okta.NewPermissionConditions())
+		p, _, err := iDaaSAPIClientForTestUtil.OktaSDKClientV9().RoleECustomPermissionAPI.
+			ReplaceRolePermission(context.Background(), parts[0], parts[1]).Instance(*body).Execute()
+		if err != nil {
+			t.Fatalf("removing conditions from %s: %v", *id, err)
+		}
+		if c, ok := p.GetConditionsOk(); ok && c != nil && (len(c.GetInclude()) > 0 || len(c.GetExclude()) > 0) {
+			t.Fatalf("Okta still has conditions on %s after removing them: %+v", *id, c)
+		}
 	}
 }
 
