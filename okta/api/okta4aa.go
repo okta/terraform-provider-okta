@@ -1,7 +1,7 @@
 package api
 
 import (
-	okta4AI "github.com/okta/okta-for-ai-agents-golang/okta4aa"
+	okta4AI "github.com/okta/okta-for-ai-agents-sdk-golang/okta4aa"
 )
 
 var _ Okta4AIClient = &okta4AIAPIClient{}

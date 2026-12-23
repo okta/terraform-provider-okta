@@ -24,7 +24,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 
-	okta4aa "github.com/okta/okta-for-ai-agents-golang/okta4aa"
+	okta4aa "github.com/okta/okta-for-ai-agents-sdk-golang/okta4aa"
 
 	"github.com/okta/terraform-provider-okta/okta/config"
 )

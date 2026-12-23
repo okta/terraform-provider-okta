@@ -28,7 +28,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-sdk/v2/diag"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/resource"
 	schema_sdk "github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
-	okta4AI "github.com/okta/okta-for-ai-agents-golang/okta4aa"
+	okta4AI "github.com/okta/okta-for-ai-agents-sdk-golang/okta4aa"
 	"github.com/okta/okta-governance-sdk-golang/v2/governance"
 	v4SdkOkta "github.com/okta/okta-sdk-golang/v4/okta"
 	v5SdkOkta "github.com/okta/okta-sdk-golang/v5/okta"

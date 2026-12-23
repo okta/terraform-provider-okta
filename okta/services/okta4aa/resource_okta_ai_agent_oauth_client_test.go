@@ -10,7 +10,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/tfsdk"
 	"github.com/hashicorp/terraform-plugin-go/tftypes"
-	okta4aa "github.com/okta/okta-for-ai-agents-golang/okta4aa"
+	okta4aa "github.com/okta/okta-for-ai-agents-sdk-golang/okta4aa"
 
 	"github.com/okta/terraform-provider-okta/okta/config"
 )
