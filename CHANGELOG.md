@@ -1,6 +1,6 @@
 # Changelog
 
-## 8.2.0 (Unreleased)
+## 8.2.0 (Dec 23, 2026)
 
 ### FEATURES
 
