@@ -179,6 +179,7 @@ func FWProviderResources() []func() resource.Resource {
 		NewAttackProtectionAuthenticatorSettingsResource,
 		NewFirstPartyAppSettingsResource,
 		NewUserLockoutSettingsResource,
+		NewCertificateAuthorityMappingResource,
 	}
 	// Wrap all resources with SafeResource for panic recovery
 	return resources.WrapResources(rawResources)
