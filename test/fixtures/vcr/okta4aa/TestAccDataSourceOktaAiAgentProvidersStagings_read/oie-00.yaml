@@ -1,0 +1,382 @@
+---
+version: 2
+interactions:
+    - id: 0
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers/aipued6hgSvnXYSVPao5/staging
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 4622
+        body: '{"data":[{"id":"aicufjl5wp7W2cZl5ao5","incomingAgent":{"profile":{"name":"RunscopeUnifyAgentDonotDelete-2","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/WWFD4VRK5E","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"WWFD4VRK5E","agentName":"RunscopeUnifyAgentDonotDelete-2","agentStatus":"NOT_PREPARED","updatedAt":1.7876309856995258E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/WWFD4VRK5E"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjl49XdBgCG1xao5","incomingAgent":{"profile":{"name":"RunscopeUnifyAgentDoNotDelete","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/OL58HNWMQN","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"OL58HNWMQN","agentName":"RunscopeUnifyAgentDoNotDelete","agentStatus":"NOT_PREPARED","updatedAt":1.7863936580546007E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/OL58HNWMQN"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjl30bXZnxY8Fao5","incomingAgent":{"profile":{"description":"Do not Delete ","name":"RunscopeAWSAgent","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/PUID1KFYVR","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"PUID1KFYVR","agentName":"RunscopeAWSAgent","agentStatus":"NOT_PREPARED","description":"Do not Delete ","updatedAt":1.7731830149243E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/PUID1KFYVR"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjl2CudsIjKItao5","incomingAgent":{"profile":{"name":"bhavna-test-2","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/MAO0LTYBHE","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"MAO0LTYBHE","agentName":"bhavna-test-2","agentStatus":"NOT_PREPARED","updatedAt":1.7722302146792436E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/MAO0LTYBHE"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjl1GzZMdMXpBao5","incomingAgent":{"profile":{"description":"testing on demo cell","name":"bhavna-test","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/CTAHNBZTUX","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"CTAHNBZTUX","agentName":"bhavna-test","agentStatus":"NOT_PREPARED","description":"testing on demo cell","updatedAt":1.772064358604118E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/CTAHNBZTUX"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjl0AFSEnaQjxao5","incomingAgent":{"profile":{"name":"Ashish_AI_Agent","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/AG3P4KXO89","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"AG3P4KXO89","agentName":"Ashish_AI_Agent","agentStatus":"NOT_PREPARED","updatedAt":1.772131132555511E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/AG3P4KXO89"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjkz6zdI8BecTao5","incomingAgent":{"profile":{"description":"ai-agent-multi-agent-test-updated","name":"ai-agent-multi-agent-test-updated","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/YQTQRWWKZM","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"YQTQRWWKZM","agentName":"ai-agent-multi-agent-test-updated","agentStatus":"NOT_PREPARED","description":"ai-agent-multi-agent-test-updated","updatedAt":1.7799935296719413E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/YQTQRWWKZM"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjkyCZvAEQKnRao5","incomingAgent":{"profile":{"description":"agent-quick-march-12 description","name":"agent-quick-march-12","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/2MYZ9BNEVZ","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"2MYZ9BNEVZ","agentName":"agent-quick-march-12","agentStatus":"NOT_PREPARED","description":"agent-quick-march-12 description","updatedAt":1.773353536005778E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/2MYZ9BNEVZ"}}]}},"status":"STAGED"},"type":"NEW"}],"_links":{"self":"https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers/aipued6hgSvnXYSVPao5/staging?limit=20"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "4622"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:36:46 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers/aipued6hgSvnXYSVPao5/staging?limit=20>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.232792333s
+    - id: 1
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            type:
+                - NEW
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers/aipued6hgSvnXYSVPao5/staging?type=NEW
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 4631
+        body: '{"data":[{"id":"aicufjl5wp7W2cZl5ao5","incomingAgent":{"profile":{"name":"RunscopeUnifyAgentDonotDelete-2","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/WWFD4VRK5E","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"WWFD4VRK5E","agentName":"RunscopeUnifyAgentDonotDelete-2","agentStatus":"NOT_PREPARED","updatedAt":1.7876309856995258E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/WWFD4VRK5E"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjl49XdBgCG1xao5","incomingAgent":{"profile":{"name":"RunscopeUnifyAgentDoNotDelete","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/OL58HNWMQN","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"OL58HNWMQN","agentName":"RunscopeUnifyAgentDoNotDelete","agentStatus":"NOT_PREPARED","updatedAt":1.7863936580546007E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/OL58HNWMQN"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjl30bXZnxY8Fao5","incomingAgent":{"profile":{"description":"Do not Delete ","name":"RunscopeAWSAgent","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/PUID1KFYVR","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"PUID1KFYVR","agentName":"RunscopeAWSAgent","agentStatus":"NOT_PREPARED","description":"Do not Delete ","updatedAt":1.7731830149243E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/PUID1KFYVR"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjl2CudsIjKItao5","incomingAgent":{"profile":{"name":"bhavna-test-2","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/MAO0LTYBHE","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"MAO0LTYBHE","agentName":"bhavna-test-2","agentStatus":"NOT_PREPARED","updatedAt":1.7722302146792436E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/MAO0LTYBHE"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjl1GzZMdMXpBao5","incomingAgent":{"profile":{"description":"testing on demo cell","name":"bhavna-test","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/CTAHNBZTUX","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"CTAHNBZTUX","agentName":"bhavna-test","agentStatus":"NOT_PREPARED","description":"testing on demo cell","updatedAt":1.772064358604118E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/CTAHNBZTUX"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjl0AFSEnaQjxao5","incomingAgent":{"profile":{"name":"Ashish_AI_Agent","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/AG3P4KXO89","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"AG3P4KXO89","agentName":"Ashish_AI_Agent","agentStatus":"NOT_PREPARED","updatedAt":1.772131132555511E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/AG3P4KXO89"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjkz6zdI8BecTao5","incomingAgent":{"profile":{"description":"ai-agent-multi-agent-test-updated","name":"ai-agent-multi-agent-test-updated","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/YQTQRWWKZM","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"YQTQRWWKZM","agentName":"ai-agent-multi-agent-test-updated","agentStatus":"NOT_PREPARED","description":"ai-agent-multi-agent-test-updated","updatedAt":1.7799935296719413E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/YQTQRWWKZM"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjkyCZvAEQKnRao5","incomingAgent":{"profile":{"description":"agent-quick-march-12 description","name":"agent-quick-march-12","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/2MYZ9BNEVZ","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"2MYZ9BNEVZ","agentName":"agent-quick-march-12","agentStatus":"NOT_PREPARED","description":"agent-quick-march-12 description","updatedAt":1.773353536005778E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/2MYZ9BNEVZ"}}]}},"status":"STAGED"},"type":"NEW"}],"_links":{"self":"https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers/aipued6hgSvnXYSVPao5/staging?limit=20&type=NEW"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "4631"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:36:47 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers/aipued6hgSvnXYSVPao5/staging?limit=20&type=NEW>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.42700075s
+    - id: 2
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            type:
+                - NEW
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers/aipued6hgSvnXYSVPao5/staging?type=NEW
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 4631
+        body: '{"data":[{"id":"aicufjl5wp7W2cZl5ao5","incomingAgent":{"profile":{"name":"RunscopeUnifyAgentDonotDelete-2","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/WWFD4VRK5E","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"WWFD4VRK5E","agentName":"RunscopeUnifyAgentDonotDelete-2","agentStatus":"NOT_PREPARED","updatedAt":1.7876309856995258E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/WWFD4VRK5E"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjl49XdBgCG1xao5","incomingAgent":{"profile":{"name":"RunscopeUnifyAgentDoNotDelete","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/OL58HNWMQN","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"OL58HNWMQN","agentName":"RunscopeUnifyAgentDoNotDelete","agentStatus":"NOT_PREPARED","updatedAt":1.7863936580546007E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/OL58HNWMQN"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjl30bXZnxY8Fao5","incomingAgent":{"profile":{"description":"Do not Delete ","name":"RunscopeAWSAgent","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/PUID1KFYVR","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"PUID1KFYVR","agentName":"RunscopeAWSAgent","agentStatus":"NOT_PREPARED","description":"Do not Delete ","updatedAt":1.7731830149243E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/PUID1KFYVR"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjl2CudsIjKItao5","incomingAgent":{"profile":{"name":"bhavna-test-2","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/MAO0LTYBHE","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"MAO0LTYBHE","agentName":"bhavna-test-2","agentStatus":"NOT_PREPARED","updatedAt":1.7722302146792436E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/MAO0LTYBHE"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjl1GzZMdMXpBao5","incomingAgent":{"profile":{"description":"testing on demo cell","name":"bhavna-test","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/CTAHNBZTUX","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"CTAHNBZTUX","agentName":"bhavna-test","agentStatus":"NOT_PREPARED","description":"testing on demo cell","updatedAt":1.772064358604118E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/CTAHNBZTUX"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjl0AFSEnaQjxao5","incomingAgent":{"profile":{"name":"Ashish_AI_Agent","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/AG3P4KXO89","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"AG3P4KXO89","agentName":"Ashish_AI_Agent","agentStatus":"NOT_PREPARED","updatedAt":1.772131132555511E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/AG3P4KXO89"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjkz6zdI8BecTao5","incomingAgent":{"profile":{"description":"ai-agent-multi-agent-test-updated","name":"ai-agent-multi-agent-test-updated","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/YQTQRWWKZM","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"YQTQRWWKZM","agentName":"ai-agent-multi-agent-test-updated","agentStatus":"NOT_PREPARED","description":"ai-agent-multi-agent-test-updated","updatedAt":1.7799935296719413E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/YQTQRWWKZM"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjkyCZvAEQKnRao5","incomingAgent":{"profile":{"description":"agent-quick-march-12 description","name":"agent-quick-march-12","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/2MYZ9BNEVZ","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"2MYZ9BNEVZ","agentName":"agent-quick-march-12","agentStatus":"NOT_PREPARED","description":"agent-quick-march-12 description","updatedAt":1.773353536005778E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/2MYZ9BNEVZ"}}]}},"status":"STAGED"},"type":"NEW"}],"_links":{"self":"https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers/aipued6hgSvnXYSVPao5/staging?limit=20&type=NEW"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "4631"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:36:48 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers/aipued6hgSvnXYSVPao5/staging?limit=20&type=NEW>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.204166125s
+    - id: 3
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers/aipued6hgSvnXYSVPao5/staging
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 4622
+        body: '{"data":[{"id":"aicufjl5wp7W2cZl5ao5","incomingAgent":{"profile":{"name":"RunscopeUnifyAgentDonotDelete-2","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/WWFD4VRK5E","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"WWFD4VRK5E","agentName":"RunscopeUnifyAgentDonotDelete-2","agentStatus":"NOT_PREPARED","updatedAt":1.7876309856995258E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/WWFD4VRK5E"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjl49XdBgCG1xao5","incomingAgent":{"profile":{"name":"RunscopeUnifyAgentDoNotDelete","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/OL58HNWMQN","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"OL58HNWMQN","agentName":"RunscopeUnifyAgentDoNotDelete","agentStatus":"NOT_PREPARED","updatedAt":1.7863936580546007E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/OL58HNWMQN"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjl30bXZnxY8Fao5","incomingAgent":{"profile":{"description":"Do not Delete ","name":"RunscopeAWSAgent","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/PUID1KFYVR","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"PUID1KFYVR","agentName":"RunscopeAWSAgent","agentStatus":"NOT_PREPARED","description":"Do not Delete ","updatedAt":1.7731830149243E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/PUID1KFYVR"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjl2CudsIjKItao5","incomingAgent":{"profile":{"name":"bhavna-test-2","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/MAO0LTYBHE","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"MAO0LTYBHE","agentName":"bhavna-test-2","agentStatus":"NOT_PREPARED","updatedAt":1.7722302146792436E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/MAO0LTYBHE"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjl1GzZMdMXpBao5","incomingAgent":{"profile":{"description":"testing on demo cell","name":"bhavna-test","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/CTAHNBZTUX","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"CTAHNBZTUX","agentName":"bhavna-test","agentStatus":"NOT_PREPARED","description":"testing on demo cell","updatedAt":1.772064358604118E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/CTAHNBZTUX"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjl0AFSEnaQjxao5","incomingAgent":{"profile":{"name":"Ashish_AI_Agent","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/AG3P4KXO89","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"AG3P4KXO89","agentName":"Ashish_AI_Agent","agentStatus":"NOT_PREPARED","updatedAt":1.772131132555511E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/AG3P4KXO89"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjkz6zdI8BecTao5","incomingAgent":{"profile":{"description":"ai-agent-multi-agent-test-updated","name":"ai-agent-multi-agent-test-updated","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/YQTQRWWKZM","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"YQTQRWWKZM","agentName":"ai-agent-multi-agent-test-updated","agentStatus":"NOT_PREPARED","description":"ai-agent-multi-agent-test-updated","updatedAt":1.7799935296719413E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/YQTQRWWKZM"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjkyCZvAEQKnRao5","incomingAgent":{"profile":{"description":"agent-quick-march-12 description","name":"agent-quick-march-12","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/2MYZ9BNEVZ","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"2MYZ9BNEVZ","agentName":"agent-quick-march-12","agentStatus":"NOT_PREPARED","description":"agent-quick-march-12 description","updatedAt":1.773353536005778E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/2MYZ9BNEVZ"}}]}},"status":"STAGED"},"type":"NEW"}],"_links":{"self":"https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers/aipued6hgSvnXYSVPao5/staging?limit=20"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "4622"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:36:48 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers/aipued6hgSvnXYSVPao5/staging?limit=20>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.208775458s
+    - id: 4
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers/aipued6hgSvnXYSVPao5/staging
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 4622
+        body: '{"data":[{"id":"aicufjl5wp7W2cZl5ao5","incomingAgent":{"profile":{"name":"RunscopeUnifyAgentDonotDelete-2","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/WWFD4VRK5E","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"WWFD4VRK5E","agentName":"RunscopeUnifyAgentDonotDelete-2","agentStatus":"NOT_PREPARED","updatedAt":1.7876309856995258E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/WWFD4VRK5E"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjl49XdBgCG1xao5","incomingAgent":{"profile":{"name":"RunscopeUnifyAgentDoNotDelete","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/OL58HNWMQN","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"OL58HNWMQN","agentName":"RunscopeUnifyAgentDoNotDelete","agentStatus":"NOT_PREPARED","updatedAt":1.7863936580546007E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/OL58HNWMQN"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjl30bXZnxY8Fao5","incomingAgent":{"profile":{"description":"Do not Delete ","name":"RunscopeAWSAgent","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/PUID1KFYVR","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"PUID1KFYVR","agentName":"RunscopeAWSAgent","agentStatus":"NOT_PREPARED","description":"Do not Delete ","updatedAt":1.7731830149243E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/PUID1KFYVR"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjl2CudsIjKItao5","incomingAgent":{"profile":{"name":"bhavna-test-2","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/MAO0LTYBHE","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"MAO0LTYBHE","agentName":"bhavna-test-2","agentStatus":"NOT_PREPARED","updatedAt":1.7722302146792436E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/MAO0LTYBHE"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjl1GzZMdMXpBao5","incomingAgent":{"profile":{"description":"testing on demo cell","name":"bhavna-test","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/CTAHNBZTUX","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"CTAHNBZTUX","agentName":"bhavna-test","agentStatus":"NOT_PREPARED","description":"testing on demo cell","updatedAt":1.772064358604118E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/CTAHNBZTUX"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjl0AFSEnaQjxao5","incomingAgent":{"profile":{"name":"Ashish_AI_Agent","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/AG3P4KXO89","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"AG3P4KXO89","agentName":"Ashish_AI_Agent","agentStatus":"NOT_PREPARED","updatedAt":1.772131132555511E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/AG3P4KXO89"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjkz6zdI8BecTao5","incomingAgent":{"profile":{"description":"ai-agent-multi-agent-test-updated","name":"ai-agent-multi-agent-test-updated","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/YQTQRWWKZM","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"YQTQRWWKZM","agentName":"ai-agent-multi-agent-test-updated","agentStatus":"NOT_PREPARED","description":"ai-agent-multi-agent-test-updated","updatedAt":1.7799935296719413E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/YQTQRWWKZM"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjkyCZvAEQKnRao5","incomingAgent":{"profile":{"description":"agent-quick-march-12 description","name":"agent-quick-march-12","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/2MYZ9BNEVZ","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"2MYZ9BNEVZ","agentName":"agent-quick-march-12","agentStatus":"NOT_PREPARED","description":"agent-quick-march-12 description","updatedAt":1.773353536005778E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/2MYZ9BNEVZ"}}]}},"status":"STAGED"},"type":"NEW"}],"_links":{"self":"https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers/aipued6hgSvnXYSVPao5/staging?limit=20"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "4622"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:36:49 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers/aipued6hgSvnXYSVPao5/staging?limit=20>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.214071875s
+    - id: 5
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            type:
+                - NEW
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers/aipued6hgSvnXYSVPao5/staging?type=NEW
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 4631
+        body: '{"data":[{"id":"aicufjl5wp7W2cZl5ao5","incomingAgent":{"profile":{"name":"RunscopeUnifyAgentDonotDelete-2","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/WWFD4VRK5E","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"WWFD4VRK5E","agentName":"RunscopeUnifyAgentDonotDelete-2","agentStatus":"NOT_PREPARED","updatedAt":1.7876309856995258E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/WWFD4VRK5E"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjl49XdBgCG1xao5","incomingAgent":{"profile":{"name":"RunscopeUnifyAgentDoNotDelete","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/OL58HNWMQN","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"OL58HNWMQN","agentName":"RunscopeUnifyAgentDoNotDelete","agentStatus":"NOT_PREPARED","updatedAt":1.7863936580546007E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/OL58HNWMQN"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjl30bXZnxY8Fao5","incomingAgent":{"profile":{"description":"Do not Delete ","name":"RunscopeAWSAgent","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/PUID1KFYVR","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"PUID1KFYVR","agentName":"RunscopeAWSAgent","agentStatus":"NOT_PREPARED","description":"Do not Delete ","updatedAt":1.7731830149243E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/PUID1KFYVR"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjl2CudsIjKItao5","incomingAgent":{"profile":{"name":"bhavna-test-2","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/MAO0LTYBHE","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"MAO0LTYBHE","agentName":"bhavna-test-2","agentStatus":"NOT_PREPARED","updatedAt":1.7722302146792436E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/MAO0LTYBHE"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjl1GzZMdMXpBao5","incomingAgent":{"profile":{"description":"testing on demo cell","name":"bhavna-test","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/CTAHNBZTUX","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"CTAHNBZTUX","agentName":"bhavna-test","agentStatus":"NOT_PREPARED","description":"testing on demo cell","updatedAt":1.772064358604118E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/CTAHNBZTUX"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjl0AFSEnaQjxao5","incomingAgent":{"profile":{"name":"Ashish_AI_Agent","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/AG3P4KXO89","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"AG3P4KXO89","agentName":"Ashish_AI_Agent","agentStatus":"NOT_PREPARED","updatedAt":1.772131132555511E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/AG3P4KXO89"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjkz6zdI8BecTao5","incomingAgent":{"profile":{"description":"ai-agent-multi-agent-test-updated","name":"ai-agent-multi-agent-test-updated","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/YQTQRWWKZM","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"YQTQRWWKZM","agentName":"ai-agent-multi-agent-test-updated","agentStatus":"NOT_PREPARED","description":"ai-agent-multi-agent-test-updated","updatedAt":1.7799935296719413E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/YQTQRWWKZM"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjkyCZvAEQKnRao5","incomingAgent":{"profile":{"description":"agent-quick-march-12 description","name":"agent-quick-march-12","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/2MYZ9BNEVZ","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"2MYZ9BNEVZ","agentName":"agent-quick-march-12","agentStatus":"NOT_PREPARED","description":"agent-quick-march-12 description","updatedAt":1.773353536005778E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/2MYZ9BNEVZ"}}]}},"status":"STAGED"},"type":"NEW"}],"_links":{"self":"https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers/aipued6hgSvnXYSVPao5/staging?limit=20&type=NEW"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "4631"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:36:50 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers/aipued6hgSvnXYSVPao5/staging?limit=20&type=NEW>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.417423459s
+    - id: 6
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers/aipued6hgSvnXYSVPao5/staging
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 4622
+        body: '{"data":[{"id":"aicufjl5wp7W2cZl5ao5","incomingAgent":{"profile":{"name":"RunscopeUnifyAgentDonotDelete-2","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/WWFD4VRK5E","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"WWFD4VRK5E","agentName":"RunscopeUnifyAgentDonotDelete-2","agentStatus":"NOT_PREPARED","updatedAt":1.7876309856995258E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/WWFD4VRK5E"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjl49XdBgCG1xao5","incomingAgent":{"profile":{"name":"RunscopeUnifyAgentDoNotDelete","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/OL58HNWMQN","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"OL58HNWMQN","agentName":"RunscopeUnifyAgentDoNotDelete","agentStatus":"NOT_PREPARED","updatedAt":1.7863936580546007E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/OL58HNWMQN"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjl30bXZnxY8Fao5","incomingAgent":{"profile":{"description":"Do not Delete ","name":"RunscopeAWSAgent","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/PUID1KFYVR","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"PUID1KFYVR","agentName":"RunscopeAWSAgent","agentStatus":"NOT_PREPARED","description":"Do not Delete ","updatedAt":1.7731830149243E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/PUID1KFYVR"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjl2CudsIjKItao5","incomingAgent":{"profile":{"name":"bhavna-test-2","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/MAO0LTYBHE","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"MAO0LTYBHE","agentName":"bhavna-test-2","agentStatus":"NOT_PREPARED","updatedAt":1.7722302146792436E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/MAO0LTYBHE"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjl1GzZMdMXpBao5","incomingAgent":{"profile":{"description":"testing on demo cell","name":"bhavna-test","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/CTAHNBZTUX","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"CTAHNBZTUX","agentName":"bhavna-test","agentStatus":"NOT_PREPARED","description":"testing on demo cell","updatedAt":1.772064358604118E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/CTAHNBZTUX"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjl0AFSEnaQjxao5","incomingAgent":{"profile":{"name":"Ashish_AI_Agent","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/AG3P4KXO89","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"AG3P4KXO89","agentName":"Ashish_AI_Agent","agentStatus":"NOT_PREPARED","updatedAt":1.772131132555511E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/AG3P4KXO89"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjkz6zdI8BecTao5","incomingAgent":{"profile":{"description":"ai-agent-multi-agent-test-updated","name":"ai-agent-multi-agent-test-updated","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/YQTQRWWKZM","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"YQTQRWWKZM","agentName":"ai-agent-multi-agent-test-updated","agentStatus":"NOT_PREPARED","description":"ai-agent-multi-agent-test-updated","updatedAt":1.7799935296719413E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/YQTQRWWKZM"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjkyCZvAEQKnRao5","incomingAgent":{"profile":{"description":"agent-quick-march-12 description","name":"agent-quick-march-12","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/2MYZ9BNEVZ","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"2MYZ9BNEVZ","agentName":"agent-quick-march-12","agentStatus":"NOT_PREPARED","description":"agent-quick-march-12 description","updatedAt":1.773353536005778E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/2MYZ9BNEVZ"}}]}},"status":"STAGED"},"type":"NEW"}],"_links":{"self":"https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers/aipued6hgSvnXYSVPao5/staging?limit=20"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "4622"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:36:52 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers/aipued6hgSvnXYSVPao5/staging?limit=20>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 2.007229084s
+    - id: 7
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            type:
+                - NEW
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers/aipued6hgSvnXYSVPao5/staging?type=NEW
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 4631
+        body: '{"data":[{"id":"aicufjl5wp7W2cZl5ao5","incomingAgent":{"profile":{"name":"RunscopeUnifyAgentDonotDelete-2","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/WWFD4VRK5E","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"WWFD4VRK5E","agentName":"RunscopeUnifyAgentDonotDelete-2","agentStatus":"NOT_PREPARED","updatedAt":1.7876309856995258E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/WWFD4VRK5E"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjl49XdBgCG1xao5","incomingAgent":{"profile":{"name":"RunscopeUnifyAgentDoNotDelete","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/OL58HNWMQN","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"OL58HNWMQN","agentName":"RunscopeUnifyAgentDoNotDelete","agentStatus":"NOT_PREPARED","updatedAt":1.7863936580546007E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/OL58HNWMQN"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjl30bXZnxY8Fao5","incomingAgent":{"profile":{"description":"Do not Delete ","name":"RunscopeAWSAgent","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/PUID1KFYVR","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"PUID1KFYVR","agentName":"RunscopeAWSAgent","agentStatus":"NOT_PREPARED","description":"Do not Delete ","updatedAt":1.7731830149243E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/PUID1KFYVR"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjl2CudsIjKItao5","incomingAgent":{"profile":{"name":"bhavna-test-2","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/MAO0LTYBHE","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"MAO0LTYBHE","agentName":"bhavna-test-2","agentStatus":"NOT_PREPARED","updatedAt":1.7722302146792436E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/MAO0LTYBHE"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjl1GzZMdMXpBao5","incomingAgent":{"profile":{"description":"testing on demo cell","name":"bhavna-test","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/CTAHNBZTUX","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"CTAHNBZTUX","agentName":"bhavna-test","agentStatus":"NOT_PREPARED","description":"testing on demo cell","updatedAt":1.772064358604118E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/CTAHNBZTUX"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjl0AFSEnaQjxao5","incomingAgent":{"profile":{"name":"Ashish_AI_Agent","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/AG3P4KXO89","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"AG3P4KXO89","agentName":"Ashish_AI_Agent","agentStatus":"NOT_PREPARED","updatedAt":1.772131132555511E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/AG3P4KXO89"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjkz6zdI8BecTao5","incomingAgent":{"profile":{"description":"ai-agent-multi-agent-test-updated","name":"ai-agent-multi-agent-test-updated","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/YQTQRWWKZM","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"YQTQRWWKZM","agentName":"ai-agent-multi-agent-test-updated","agentStatus":"NOT_PREPARED","description":"ai-agent-multi-agent-test-updated","updatedAt":1.7799935296719413E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/YQTQRWWKZM"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjkyCZvAEQKnRao5","incomingAgent":{"profile":{"description":"agent-quick-march-12 description","name":"agent-quick-march-12","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/2MYZ9BNEVZ","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"2MYZ9BNEVZ","agentName":"agent-quick-march-12","agentStatus":"NOT_PREPARED","description":"agent-quick-march-12 description","updatedAt":1.773353536005778E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/2MYZ9BNEVZ"}}]}},"status":"STAGED"},"type":"NEW"}],"_links":{"self":"https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers/aipued6hgSvnXYSVPao5/staging?limit=20&type=NEW"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "4631"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:36:51 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers/aipued6hgSvnXYSVPao5/staging?limit=20&type=NEW>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 2.659430625s
+    - id: 8
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers/aipued6hgSvnXYSVPao5/staging
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 4622
+        body: '{"data":[{"id":"aicufjl5wp7W2cZl5ao5","incomingAgent":{"profile":{"name":"RunscopeUnifyAgentDonotDelete-2","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/WWFD4VRK5E","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"WWFD4VRK5E","agentName":"RunscopeUnifyAgentDonotDelete-2","agentStatus":"NOT_PREPARED","updatedAt":1.7876309856995258E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/WWFD4VRK5E"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjl49XdBgCG1xao5","incomingAgent":{"profile":{"name":"RunscopeUnifyAgentDoNotDelete","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/OL58HNWMQN","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"OL58HNWMQN","agentName":"RunscopeUnifyAgentDoNotDelete","agentStatus":"NOT_PREPARED","updatedAt":1.7863936580546007E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/OL58HNWMQN"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjl30bXZnxY8Fao5","incomingAgent":{"profile":{"description":"Do not Delete ","name":"RunscopeAWSAgent","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/PUID1KFYVR","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"PUID1KFYVR","agentName":"RunscopeAWSAgent","agentStatus":"NOT_PREPARED","description":"Do not Delete ","updatedAt":1.7731830149243E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/PUID1KFYVR"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjl2CudsIjKItao5","incomingAgent":{"profile":{"name":"bhavna-test-2","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/MAO0LTYBHE","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"MAO0LTYBHE","agentName":"bhavna-test-2","agentStatus":"NOT_PREPARED","updatedAt":1.7722302146792436E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/MAO0LTYBHE"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjl1GzZMdMXpBao5","incomingAgent":{"profile":{"description":"testing on demo cell","name":"bhavna-test","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/CTAHNBZTUX","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"CTAHNBZTUX","agentName":"bhavna-test","agentStatus":"NOT_PREPARED","description":"testing on demo cell","updatedAt":1.772064358604118E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/CTAHNBZTUX"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjl0AFSEnaQjxao5","incomingAgent":{"profile":{"name":"Ashish_AI_Agent","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/AG3P4KXO89","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"AG3P4KXO89","agentName":"Ashish_AI_Agent","agentStatus":"NOT_PREPARED","updatedAt":1.772131132555511E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/AG3P4KXO89"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjkz6zdI8BecTao5","incomingAgent":{"profile":{"description":"ai-agent-multi-agent-test-updated","name":"ai-agent-multi-agent-test-updated","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/YQTQRWWKZM","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"YQTQRWWKZM","agentName":"ai-agent-multi-agent-test-updated","agentStatus":"NOT_PREPARED","description":"ai-agent-multi-agent-test-updated","updatedAt":1.7799935296719413E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/YQTQRWWKZM"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjkyCZvAEQKnRao5","incomingAgent":{"profile":{"description":"agent-quick-march-12 description","name":"agent-quick-march-12","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/2MYZ9BNEVZ","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"2MYZ9BNEVZ","agentName":"agent-quick-march-12","agentStatus":"NOT_PREPARED","description":"agent-quick-march-12 description","updatedAt":1.773353536005778E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/2MYZ9BNEVZ"}}]}},"status":"STAGED"},"type":"NEW"}],"_links":{"self":"https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers/aipued6hgSvnXYSVPao5/staging?limit=20"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "4622"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:36:54 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers/aipued6hgSvnXYSVPao5/staging?limit=20>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+            Report-To:
+                - '{"group":"csp","max_age":31536000,"endpoints":[{"url":"https://oktacsp.report-uri.com/a/t/g"}],"include_subdomains":true}'
+        status: 200 OK
+        code: 200
+        duration: 1.230147916s
+    - id: 9
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            type:
+                - NEW
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers/aipued6hgSvnXYSVPao5/staging?type=NEW
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 4631
+        body: '{"data":[{"id":"aicufjl5wp7W2cZl5ao5","incomingAgent":{"profile":{"name":"RunscopeUnifyAgentDonotDelete-2","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/WWFD4VRK5E","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"WWFD4VRK5E","agentName":"RunscopeUnifyAgentDonotDelete-2","agentStatus":"NOT_PREPARED","updatedAt":1.7876309856995258E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/WWFD4VRK5E"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjl49XdBgCG1xao5","incomingAgent":{"profile":{"name":"RunscopeUnifyAgentDoNotDelete","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/OL58HNWMQN","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"OL58HNWMQN","agentName":"RunscopeUnifyAgentDoNotDelete","agentStatus":"NOT_PREPARED","updatedAt":1.7863936580546007E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/OL58HNWMQN"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjl30bXZnxY8Fao5","incomingAgent":{"profile":{"description":"Do not Delete ","name":"RunscopeAWSAgent","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/PUID1KFYVR","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"PUID1KFYVR","agentName":"RunscopeAWSAgent","agentStatus":"NOT_PREPARED","description":"Do not Delete ","updatedAt":1.7731830149243E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/PUID1KFYVR"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjl2CudsIjKItao5","incomingAgent":{"profile":{"name":"bhavna-test-2","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/MAO0LTYBHE","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"MAO0LTYBHE","agentName":"bhavna-test-2","agentStatus":"NOT_PREPARED","updatedAt":1.7722302146792436E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/MAO0LTYBHE"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjl1GzZMdMXpBao5","incomingAgent":{"profile":{"description":"testing on demo cell","name":"bhavna-test","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/CTAHNBZTUX","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"CTAHNBZTUX","agentName":"bhavna-test","agentStatus":"NOT_PREPARED","description":"testing on demo cell","updatedAt":1.772064358604118E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/CTAHNBZTUX"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjl0AFSEnaQjxao5","incomingAgent":{"profile":{"name":"Ashish_AI_Agent","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/AG3P4KXO89","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"AG3P4KXO89","agentName":"Ashish_AI_Agent","agentStatus":"NOT_PREPARED","updatedAt":1.772131132555511E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/AG3P4KXO89"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjkz6zdI8BecTao5","incomingAgent":{"profile":{"description":"ai-agent-multi-agent-test-updated","name":"ai-agent-multi-agent-test-updated","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/YQTQRWWKZM","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"YQTQRWWKZM","agentName":"ai-agent-multi-agent-test-updated","agentStatus":"NOT_PREPARED","description":"ai-agent-multi-agent-test-updated","updatedAt":1.7799935296719413E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/YQTQRWWKZM"}}]}},"status":"STAGED"},"type":"NEW"},{"id":"aicufjkyCZvAEQKnRao5","incomingAgent":{"profile":{"description":"agent-quick-march-12 description","name":"agent-quick-march-12","externalId":"arn:aws:bedrock:us-east-1:528188784987:agent/2MYZ9BNEVZ","platform":"AWS_BEDROCK_AGENTS"},"_embedded":{"sources":{"AWS IAM Identity Center":[{"agentClassicSummary":{"agentId":"2MYZ9BNEVZ","agentName":"agent-quick-march-12","agentStatus":"NOT_PREPARED","description":"agent-quick-march-12 description","updatedAt":1.773353536005778E9},"agentClassicDetail":{"agentArn":"arn:aws:bedrock:us-east-1:528188784987:agent/2MYZ9BNEVZ"}}]}},"status":"STAGED"},"type":"NEW"}],"_links":{"self":"https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers/aipued6hgSvnXYSVPao5/staging?limit=20&type=NEW"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "4631"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:36:54 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agent-providers/aipued6hgSvnXYSVPao5/staging?limit=20&type=NEW>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+            Report-To:
+                - '{"group":"csp","max_age":31536000,"endpoints":[{"url":"https://oktacsp.report-uri.com/a/t/g"}],"include_subdomains":true}'
+        status: 200 OK
+        code: 200
+        duration: 1.243985042s

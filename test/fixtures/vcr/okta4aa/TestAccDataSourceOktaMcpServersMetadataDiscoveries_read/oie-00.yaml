@@ -1,0 +1,382 @@
+---
+version: 2
+interactions:
+    - id: 0
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers/emsu6mjxY5YyMHF0zao5/metadata/discovery
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 152
+        body: '{"data":[],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers/emsu6mjxY5YyMHF0zao5/metadata/discovery?limit=20"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "152"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:57:29 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers/emsu6mjxY5YyMHF0zao5/metadata/discovery?limit=20>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.106674333s
+    - id: 1
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            search:
+                - credential.authType eq "IDENTITY_ASSERTION"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers/emsu6mjxY5YyMHF0zao5/metadata/discovery?search=credential.authType+eq+%22IDENTITY_ASSERTION%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 207
+        body: '{"data":[],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers/emsu6mjxY5YyMHF0zao5/metadata/discovery?limit=20&search=credential.authType+eq+%22IDENTITY_ASSERTION%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "207"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:57:29 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers/emsu6mjxY5YyMHF0zao5/metadata/discovery?limit=20&search=credential.authType+eq+%22IDENTITY_ASSERTION%22>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.295555958s
+    - id: 2
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers/emsu6mjxY5YyMHF0zao5/metadata/discovery
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 152
+        body: '{"data":[],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers/emsu6mjxY5YyMHF0zao5/metadata/discovery?limit=20"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "152"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:57:30 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers/emsu6mjxY5YyMHF0zao5/metadata/discovery?limit=20>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.126258333s
+    - id: 3
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            search:
+                - credential.authType eq "IDENTITY_ASSERTION"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers/emsu6mjxY5YyMHF0zao5/metadata/discovery?search=credential.authType+eq+%22IDENTITY_ASSERTION%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 207
+        body: '{"data":[],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers/emsu6mjxY5YyMHF0zao5/metadata/discovery?limit=20&search=credential.authType+eq+%22IDENTITY_ASSERTION%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "207"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:57:30 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers/emsu6mjxY5YyMHF0zao5/metadata/discovery?limit=20&search=credential.authType+eq+%22IDENTITY_ASSERTION%22>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.127745834s
+    - id: 4
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers/emsu6mjxY5YyMHF0zao5/metadata/discovery
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 152
+        body: '{"data":[],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers/emsu6mjxY5YyMHF0zao5/metadata/discovery?limit=20"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "152"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:57:32 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers/emsu6mjxY5YyMHF0zao5/metadata/discovery?limit=20>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+            Report-To:
+                - '{"group":"csp","max_age":31536000,"endpoints":[{"url":"https://oktacsp.report-uri.com/a/t/g"}],"include_subdomains":true}'
+        status: 200 OK
+        code: 200
+        duration: 1.104133292s
+    - id: 5
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            search:
+                - credential.authType eq "IDENTITY_ASSERTION"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers/emsu6mjxY5YyMHF0zao5/metadata/discovery?search=credential.authType+eq+%22IDENTITY_ASSERTION%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 207
+        body: '{"data":[],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers/emsu6mjxY5YyMHF0zao5/metadata/discovery?limit=20&search=credential.authType+eq+%22IDENTITY_ASSERTION%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "207"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:57:32 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers/emsu6mjxY5YyMHF0zao5/metadata/discovery?limit=20&search=credential.authType+eq+%22IDENTITY_ASSERTION%22>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.110980542s
+    - id: 6
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers/emsu6mjxY5YyMHF0zao5/metadata/discovery
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 152
+        body: '{"data":[],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers/emsu6mjxY5YyMHF0zao5/metadata/discovery?limit=20"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "152"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:57:33 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers/emsu6mjxY5YyMHF0zao5/metadata/discovery?limit=20>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.100953458s
+    - id: 7
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            search:
+                - credential.authType eq "IDENTITY_ASSERTION"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers/emsu6mjxY5YyMHF0zao5/metadata/discovery?search=credential.authType+eq+%22IDENTITY_ASSERTION%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 207
+        body: '{"data":[],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers/emsu6mjxY5YyMHF0zao5/metadata/discovery?limit=20&search=credential.authType+eq+%22IDENTITY_ASSERTION%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "207"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:57:33 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers/emsu6mjxY5YyMHF0zao5/metadata/discovery?limit=20&search=credential.authType+eq+%22IDENTITY_ASSERTION%22>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.113807667s
+    - id: 8
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers/emsu6mjxY5YyMHF0zao5/metadata/discovery
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 152
+        body: '{"data":[],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers/emsu6mjxY5YyMHF0zao5/metadata/discovery?limit=20"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "152"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:57:34 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers/emsu6mjxY5YyMHF0zao5/metadata/discovery?limit=20>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+            Report-To:
+                - '{"group":"csp","max_age":31536000,"endpoints":[{"url":"https://oktacsp.report-uri.com/a/t/g"}],"include_subdomains":true}'
+        status: 200 OK
+        code: 200
+        duration: 1.087374125s
+    - id: 9
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            search:
+                - credential.authType eq "IDENTITY_ASSERTION"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers/emsu6mjxY5YyMHF0zao5/metadata/discovery?search=credential.authType+eq+%22IDENTITY_ASSERTION%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 207
+        body: '{"data":[],"_links":{"self":"https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers/emsu6mjxY5YyMHF0zao5/metadata/discovery?limit=20&search=credential.authType+eq+%22IDENTITY_ASSERTION%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "207"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:57:34 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/resource-servers/api/v2/mcp-servers/emsu6mjxY5YyMHF0zao5/metadata/discovery?limit=20&search=credential.authType+eq+%22IDENTITY_ASSERTION%22>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.105982209s

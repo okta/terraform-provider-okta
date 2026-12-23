@@ -6,10 +6,6 @@ type PasswordPolicyAuthenticationProviderCondition struct {
 	Provider string   `json:"provider,omitempty"`
 }
 
-func NewPasswordPolicyAuthenticationProviderCondition() *PasswordPolicyAuthenticationProviderCondition {
-	return &PasswordPolicyAuthenticationProviderCondition{}
-}
-
 func (a *PasswordPolicyAuthenticationProviderCondition) IsPolicyInstance() bool {
 	return true
 }

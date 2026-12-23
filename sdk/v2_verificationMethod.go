@@ -26,10 +26,6 @@ type AuthenticationMethodAccessPolicy struct {
 	UserVerificationMethods []string `json:"userVerificationMethods,omitempty"`
 }
 
-func NewVerificationMethod() *VerificationMethod {
-	return &VerificationMethod{}
-}
-
 func (a *VerificationMethod) IsPolicyInstance() bool {
 	return true
 }

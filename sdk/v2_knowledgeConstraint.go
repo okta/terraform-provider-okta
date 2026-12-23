@@ -16,10 +16,6 @@ type AuthenticationMethodObject struct {
 	Method string `json:"method,omitempty"`
 }
 
-func NewKnowledgeConstraint() *KnowledgeConstraint {
-	return &KnowledgeConstraint{}
-}
-
 func (a *KnowledgeConstraint) IsPolicyInstance() bool {
 	return true
 }

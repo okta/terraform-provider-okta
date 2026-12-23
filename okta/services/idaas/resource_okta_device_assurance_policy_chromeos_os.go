@@ -30,6 +30,7 @@ import (
 	okta "github.com/okta/okta-sdk-golang/v7/okta"
 
 	"github.com/okta/terraform-provider-okta/okta/config"
+	"github.com/okta/terraform-provider-okta/okta/utils"
 )
 
 // Ensure interface compliance
@@ -151,9 +152,6 @@ func (r *policyDeviceAssuranceChromeosResource) Schema(_ context.Context, _ reso
 			"last_updated_by": schema.StringAttribute{
 				Description: "LastUpdatedBy",
 				Computed:    true,
-				PlanModifiers: []planmodifier.String{
-					stringplanmodifier.UseStateForUnknown(),
-				},
 			},
 			"name": schema.StringAttribute{
 				Description: "Display name of the device assurance policy",
@@ -299,7 +297,7 @@ func (r *policyDeviceAssuranceChromeosResource) Read(ctx context.Context, req re
 			resp.State.RemoveResource(ctx)
 			return
 		}
-		resp.Diagnostics.AddError("Error reading policy_device_assurance_chromeos", err.Error())
+		resp.Diagnostics.AddError("Error reading policy_device_assurance_chromeos", utils.APIErrorDetail(err))
 		return
 	}
 	// Unwrap the union type to access the concrete variant's fields.
@@ -325,7 +323,11 @@ func (r *policyDeviceAssuranceChromeosResource) Read(ctx context.Context, req re
 		}
 		if state.GracePeriod == nil || !state.GracePeriod.Expiry.IsNull() {
 			if expiryRaw, ok := gracePeriodRaw0.GetExpiryOk(); ok && expiryRaw.String != nil {
-				gracePeriodModel0.Expiry = types.StringValue(*expiryRaw.String)
+				priorExpiry := ""
+				if state.GracePeriod != nil {
+					priorExpiry = state.GracePeriod.Expiry.ValueString()
+				}
+				gracePeriodModel0.Expiry = types.StringValue(utils.PreferPriorExpiry(priorExpiry, *expiryRaw.String))
 			} else {
 				gracePeriodModel0.Expiry = types.StringNull()
 			}
@@ -338,8 +340,16 @@ func (r *policyDeviceAssuranceChromeosResource) Read(ctx context.Context, req re
 		thirdPartySignalProvidersModel0 := &PolicyDeviceAssuranceChromeosModelThirdPartySignalProvidersModel{}
 		if devicePostureIdPRaw1, ok := thirdPartySignalProvidersRaw0.GetDevicePostureIdPOk(); ok && devicePostureIdPRaw1 != nil {
 			devicePostureIdPModel1 := &PolicyDeviceAssuranceChromeosModelThirdPartySignalProvidersModelDevicePostureIdPModel{}
-			devicePostureIdPModel1.Compliant = types.BoolValue(devicePostureIdPRaw1.GetCompliant())
-			devicePostureIdPModel1.Managed = types.BoolValue(devicePostureIdPRaw1.GetManaged())
+			if v, ok := devicePostureIdPRaw1.GetCompliantOk(); ok && v != nil {
+				devicePostureIdPModel1.Compliant = types.BoolValue(*v)
+			} else {
+				devicePostureIdPModel1.Compliant = types.BoolNull()
+			}
+			if v, ok := devicePostureIdPRaw1.GetManagedOk(); ok && v != nil {
+				devicePostureIdPModel1.Managed = types.BoolValue(*v)
+			} else {
+				devicePostureIdPModel1.Managed = types.BoolNull()
+			}
 			thirdPartySignalProvidersModel0.DevicePostureIdP = devicePostureIdPModel1
 		}
 		if dtcRaw1, ok := thirdPartySignalProvidersRaw0.GetDtcOk(); ok && dtcRaw1 != nil {
@@ -537,7 +547,7 @@ func (r *policyDeviceAssuranceChromeosResource) Create(ctx context.Context, req 
 	createReq = createReq.DeviceAssurance(okta.ListDeviceAssurancePolicies200ResponseInner{DeviceAssuranceChromeOSPlatform: body})
 	result, _, err := createReq.Execute()
 	if err != nil {
-		resp.Diagnostics.AddError("Error creating policy_device_assurance_chromeos", err.Error())
+		resp.Diagnostics.AddError("Error creating policy_device_assurance_chromeos", utils.APIErrorDetail(err))
 		return
 	}
 	// Unwrap the union type to access the concrete variant's fields.
@@ -562,7 +572,7 @@ func (r *policyDeviceAssuranceChromeosResource) Create(ctx context.Context, req 
 		}
 		if !plan.GracePeriod.Expiry.IsNull() {
 			if expiryRaw, ok := gracePeriodRaw0.GetExpiryOk(); ok && expiryRaw.String != nil {
-				gracePeriodModel0.Expiry = types.StringValue(*expiryRaw.String)
+				gracePeriodModel0.Expiry = types.StringValue(utils.PreferPriorExpiry(plan.GracePeriod.Expiry.ValueString(), *expiryRaw.String))
 			} else {
 				gracePeriodModel0.Expiry = types.StringNull()
 			}
@@ -575,8 +585,16 @@ func (r *policyDeviceAssuranceChromeosResource) Create(ctx context.Context, req 
 		thirdPartySignalProvidersModel0 := &PolicyDeviceAssuranceChromeosModelThirdPartySignalProvidersModel{}
 		if devicePostureIdPRaw1, ok := thirdPartySignalProvidersRaw0.GetDevicePostureIdPOk(); ok && devicePostureIdPRaw1 != nil {
 			devicePostureIdPModel1 := &PolicyDeviceAssuranceChromeosModelThirdPartySignalProvidersModelDevicePostureIdPModel{}
-			devicePostureIdPModel1.Compliant = types.BoolValue(devicePostureIdPRaw1.GetCompliant())
-			devicePostureIdPModel1.Managed = types.BoolValue(devicePostureIdPRaw1.GetManaged())
+			if v, ok := devicePostureIdPRaw1.GetCompliantOk(); ok && v != nil {
+				devicePostureIdPModel1.Compliant = types.BoolValue(*v)
+			} else {
+				devicePostureIdPModel1.Compliant = types.BoolNull()
+			}
+			if v, ok := devicePostureIdPRaw1.GetManagedOk(); ok && v != nil {
+				devicePostureIdPModel1.Managed = types.BoolValue(*v)
+			} else {
+				devicePostureIdPModel1.Managed = types.BoolNull()
+			}
 			thirdPartySignalProvidersModel0.DevicePostureIdP = devicePostureIdPModel1
 		}
 		if dtcRaw1, ok := thirdPartySignalProvidersRaw0.GetDtcOk(); ok && dtcRaw1 != nil && plan.ThirdPartySignalProviders != nil && plan.ThirdPartySignalProviders.Dtc != nil {
@@ -780,7 +798,7 @@ func (r *policyDeviceAssuranceChromeosResource) Update(ctx context.Context, req 
 	updateReq = updateReq.DeviceAssurance(okta.DeviceAssuranceChromeOSPlatformAsListDeviceAssurancePolicies200ResponseInner(updateBody))
 	result, _, err := updateReq.Execute()
 	if err != nil {
-		resp.Diagnostics.AddError("Error updating policy_device_assurance_chromeos", err.Error())
+		resp.Diagnostics.AddError("Error updating policy_device_assurance_chromeos", utils.APIErrorDetail(err))
 		return
 	}
 	// Unwrap the union type to access the concrete variant's fields.
@@ -824,7 +842,7 @@ func (r *policyDeviceAssuranceChromeosResource) Update(ctx context.Context, req 
 		}
 		if !plan.GracePeriod.Expiry.IsNull() {
 			if expiryRaw, ok := gracePeriodRaw0.GetExpiryOk(); ok && expiryRaw.String != nil {
-				gracePeriodModel0.Expiry = types.StringValue(*expiryRaw.String)
+				gracePeriodModel0.Expiry = types.StringValue(utils.PreferPriorExpiry(plan.GracePeriod.Expiry.ValueString(), *expiryRaw.String))
 			} else {
 				gracePeriodModel0.Expiry = types.StringNull()
 			}
@@ -837,8 +855,16 @@ func (r *policyDeviceAssuranceChromeosResource) Update(ctx context.Context, req 
 		thirdPartySignalProvidersModel0 := &PolicyDeviceAssuranceChromeosModelThirdPartySignalProvidersModel{}
 		if devicePostureIdPRaw1, ok := thirdPartySignalProvidersRaw0.GetDevicePostureIdPOk(); ok && devicePostureIdPRaw1 != nil {
 			devicePostureIdPModel1 := &PolicyDeviceAssuranceChromeosModelThirdPartySignalProvidersModelDevicePostureIdPModel{}
-			devicePostureIdPModel1.Compliant = types.BoolValue(devicePostureIdPRaw1.GetCompliant())
-			devicePostureIdPModel1.Managed = types.BoolValue(devicePostureIdPRaw1.GetManaged())
+			if v, ok := devicePostureIdPRaw1.GetCompliantOk(); ok && v != nil {
+				devicePostureIdPModel1.Compliant = types.BoolValue(*v)
+			} else {
+				devicePostureIdPModel1.Compliant = types.BoolNull()
+			}
+			if v, ok := devicePostureIdPRaw1.GetManagedOk(); ok && v != nil {
+				devicePostureIdPModel1.Managed = types.BoolValue(*v)
+			} else {
+				devicePostureIdPModel1.Managed = types.BoolNull()
+			}
 			thirdPartySignalProvidersModel0.DevicePostureIdP = devicePostureIdPModel1
 		}
 		if dtcRaw1, ok := thirdPartySignalProvidersRaw0.GetDtcOk(); ok && dtcRaw1 != nil && plan.ThirdPartySignalProviders != nil && plan.ThirdPartySignalProviders.Dtc != nil {
@@ -948,7 +974,7 @@ func (r *policyDeviceAssuranceChromeosResource) Delete(ctx context.Context, req 
 		if httpResp != nil && httpResp.StatusCode == http.StatusNotFound {
 			return
 		}
-		resp.Diagnostics.AddError("Error deleting policy_device_assurance_chromeos", err.Error())
+		resp.Diagnostics.AddError("Error deleting policy_device_assurance_chromeos", utils.APIErrorDetail(err))
 		return
 	}
 }

@@ -3,6 +3,7 @@ package idaas_test
 import (
 	"context"
 	"fmt"
+	"os"
 	"strings"
 	"testing"
 
@@ -342,9 +343,14 @@ func testAppUserSchemaExists(index string) (bool, error) {
 	return false, nil
 }
 
-// TestAccResourceOktaAppUserSchemas_parallel_api_calls test coverage to ensure backoff
-// in create, update, delete for okta_app_user_schema_property resource is
-// operating correctly.
+// TestAccResourceOktaAppUserSchemas_parallel_api_calls test coverage to ensure
+// concurrent create, update, delete for okta_app_user_schema_property resources
+// on the same app all take effect (GH-1972).
+//
+// Live runs apply the five properties in parallel. Under VCR they are chained
+// with depends_on: writes to one app's schema are serialized by a lock, and
+// which resource takes it first varies between runs, so the read-back GETs
+// could not be replayed from a cassette in a fixed order.
 func TestAccResourceOktaAppUserSchemas_parallel_api_calls(t *testing.T) {
 	mgr := newFixtureManager("resources", resources.OktaIDaaSAppUserSchemaProperty, t.Name())
 	config := mgr.GetFixtures("parallel_api_calls.tf", t)
@@ -360,6 +366,10 @@ func TestAccResourceOktaAppUserSchemas_parallel_api_calls(t *testing.T) {
 	roConfig = mgr.ConfigReplace(roConfig)
 	rwConfig := fmt.Sprintf(config, rw...)
 	rwConfig = mgr.ConfigReplace(rwConfig)
+	if os.Getenv("OKTA_VCR_TF_ACC") != "" {
+		roConfig = chainAppUserSchemaProperties(roConfig)
+		rwConfig = chainAppUserSchemaProperties(rwConfig)
+	}
 	acctest.OktaResourceTest(t, resource.TestCase{
 		PreCheck:                 acctest.AccPreCheck(t),
 		ErrorCheck:               testAccErrorChecks(t),
@@ -388,4 +398,16 @@ func TestAccResourceOktaAppUserSchemas_parallel_api_calls(t *testing.T) {
 			},
 		},
 	})
+}
+
+// chainAppUserSchemaProperties makes each property in parallel_api_calls.tf
+// depend on the previous one so the apply order is fixed for VCR.
+func chainAppUserSchemaProperties(config string) string {
+	names := []string{"one", "two", "three", "four", "five"}
+	for i := 1; i < len(names); i++ {
+		title := fmt.Sprintf("  title       = %q\n", names[i])
+		dep := fmt.Sprintf("  depends_on  = [okta_app_user_schema_property.%s]\n", names[i-1])
+		config = strings.Replace(config, title, title+dep, 1)
+	}
+	return config
 }

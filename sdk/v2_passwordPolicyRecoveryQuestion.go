@@ -6,10 +6,6 @@ type PasswordPolicyRecoveryQuestion struct {
 	Status     string                                    `json:"status,omitempty"`
 }
 
-func NewPasswordPolicyRecoveryQuestion() *PasswordPolicyRecoveryQuestion {
-	return &PasswordPolicyRecoveryQuestion{}
-}
-
 func (a *PasswordPolicyRecoveryQuestion) IsPolicyInstance() bool {
 	return true
 }

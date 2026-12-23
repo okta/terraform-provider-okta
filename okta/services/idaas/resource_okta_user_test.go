@@ -21,6 +21,12 @@ func TestAccResourceOktaUser_customProfileAttributes(t *testing.T) {
 	mgr := newFixtureManager("resources", resources.OktaIDaaSUser, t.Name())
 	config := mgr.GetFixtures("custom_attributes.tf", t)
 	arrayAttrConfig := mgr.GetFixtures("custom_attributes_array.tf", t)
+	// Removes array123_<seed> and number123_<seed> on their own, so the next step
+	// only creates customAttribute1234_<seed>: user schema writes are serialized,
+	// and a create racing the deletes would apply in a different order on each run.
+	// Attribute names carry the seed because Okta refuses to recreate a just-deleted
+	// attribute name until its asynchronous cleanup finishes.
+	removeArrayConfig := mgr.GetFixtures("custom_attributes_remove_array.tf", t)
 	ignoreConfig := mgr.GetFixtures("custom_attributes_to_ignore.tf", t)
 	updatedConfig := mgr.GetFixtures("remove_custom_attributes.tf", t)
 	importConfig := mgr.GetFixtures("import.tf", t)
@@ -41,7 +47,7 @@ func TestAccResourceOktaUser_customProfileAttributes(t *testing.T) {
 					resource.TestCheckResourceAttr(resourceName, "last_name", "Smith"),
 					resource.TestCheckResourceAttr(resourceName, "login", email),
 					resource.TestCheckResourceAttr(resourceName, "email", email),
-					resource.TestCheckResourceAttr(resourceName, "custom_profile_attributes", "{\"customAttribute123\":\"testing-custom-attribute\"}"),
+					resource.TestCheckResourceAttr(resourceName, "custom_profile_attributes", fmt.Sprintf("{\"customAttribute123_%d\":\"testing-custom-attribute\"}", mgr.Seed)),
 					resource.TestCheckResourceAttrSet(resourceName, "created"),
 					resource.TestCheckResourceAttrSet(resourceName, "last_updated"),
 				),
@@ -54,7 +60,14 @@ func TestAccResourceOktaUser_customProfileAttributes(t *testing.T) {
 					resource.TestCheckResourceAttr(resourceName, "last_name", "Smith"),
 					resource.TestCheckResourceAttr(resourceName, "login", email),
 					resource.TestCheckResourceAttr(resourceName, "email", email),
-					resource.TestCheckResourceAttr(resourceName, "custom_profile_attributes", "{\"array123\":[\"test\"],\"number123\":1}"),
+					resource.TestCheckResourceAttr(resourceName, "custom_profile_attributes", fmt.Sprintf("{\"array123_%d\":[\"test\"],\"number123_%d\":1}", mgr.Seed, mgr.Seed)),
+				),
+			},
+			{
+				Config:  removeArrayConfig,
+				Destroy: false,
+				Check: resource.ComposeTestCheckFunc(
+					resource.TestCheckResourceAttr(resourceName, "login", email),
 				),
 			},
 			{
@@ -65,7 +78,7 @@ func TestAccResourceOktaUser_customProfileAttributes(t *testing.T) {
 					resource.TestCheckResourceAttr(resourceName, "last_name", "Smith"),
 					resource.TestCheckResourceAttr(resourceName, "login", email),
 					resource.TestCheckResourceAttr(resourceName, "email", email),
-					resource.TestCheckResourceAttr(resourceName, "custom_profile_attributes", "{\"customAttribute1234\":\"testing-custom-attribute\"}"), // Note: "customAttribute123" is ignored and should not be present
+					resource.TestCheckResourceAttr(resourceName, "custom_profile_attributes", fmt.Sprintf("{\"customAttribute1234_%d\":\"testing-custom-attribute\"}", mgr.Seed)), // Note: "customAttribute123_<seed>" is ignored and should not be present
 				),
 			},
 			{

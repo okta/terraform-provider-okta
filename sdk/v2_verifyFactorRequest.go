@@ -12,10 +12,6 @@ type VerifyFactorRequest struct {
 	StateToken       string `json:"stateToken,omitempty"`
 }
 
-func NewVerifyFactorRequest() *VerifyFactorRequest {
-	return &VerifyFactorRequest{}
-}
-
 func (a *VerifyFactorRequest) IsUserFactorInstance() bool {
 	return true
 }

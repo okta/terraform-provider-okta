@@ -279,34 +279,6 @@ func (m *GroupResource) GetGroup(ctx context.Context, groupId string) (*Group, *
 	return group, resp, nil
 }
 
-// Enumerates all applications that are assigned to a group.
-func (m *GroupResource) ListAssignedApplicationsForGroup(ctx context.Context, groupId string, qp *query.Params) ([]App, *Response, error) {
-	url := fmt.Sprintf("/api/v1/groups/%v/apps", groupId)
-	if qp != nil {
-		url = url + qp.String()
-	}
-
-	rq := m.client.CloneRequestExecutor()
-
-	req, err := rq.WithAccept("application/json").WithContentType("application/json").NewRequest("GET", url, nil)
-	if err != nil {
-		return nil, nil, err
-	}
-
-	var application []Application
-
-	resp, err := rq.Do(ctx, req, &application)
-	if err != nil {
-		return nil, resp, err
-	}
-
-	apps := make([]App, len(application))
-	for i := range application {
-		apps[i] = &application[i]
-	}
-	return apps, resp, nil
-}
-
 func (m *GroupResource) ListGroupAssignedRoles(ctx context.Context, groupId string, qp *query.Params) ([]*Role, *Response, error) {
 	url := fmt.Sprintf("/api/v1/groups/%v/roles", groupId)
 	if qp != nil {

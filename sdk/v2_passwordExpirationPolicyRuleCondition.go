@@ -9,10 +9,6 @@ type PasswordExpirationPolicyRuleCondition struct {
 	Unit      string `json:"unit,omitempty"`
 }
 
-func NewPasswordExpirationPolicyRuleCondition() *PasswordExpirationPolicyRuleCondition {
-	return &PasswordExpirationPolicyRuleCondition{}
-}
-
 func (a *PasswordExpirationPolicyRuleCondition) IsPolicyInstance() bool {
 	return true
 }

@@ -330,7 +330,13 @@ func (r *requestConditionResource) Update(ctx context.Context, req resource.Upda
 
 	// Update API call logic
 	ctx = context.WithValue(ctx, api.RetryOnStatusCodes, []int{http.StatusConflict})
-	updatedRequestCondition, _, err := r.OktaGovernanceClient.OktaGovernanceSDKClient().RequestConditionsAPI.UpdateResourceRequestConditionV2(ctx, data.ResourceId.ValueString(), state.Id.ValueString()).RequestConditionPatchable(createRequestConditionPatch(data)).Execute()
+	patch := createRequestConditionPatch(data)
+	// Send an explicit null when the block was removed from config: omitting the field leaves the
+	// previous duration in place on Okta (see issue #3052).
+	if data.AccessDurationSettings == nil {
+		patch.SetAccessDurationSettingsNil()
+	}
+	updatedRequestCondition, _, err := r.OktaGovernanceClient.OktaGovernanceSDKClient().RequestConditionsAPI.UpdateResourceRequestConditionV2(ctx, data.ResourceId.ValueString(), state.Id.ValueString()).RequestConditionPatchable(patch).Execute()
 	if err != nil {
 		resp.Diagnostics.AddError(
 			"Error updating Request conditions",

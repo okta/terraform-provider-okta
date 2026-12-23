@@ -1,15 +1,16 @@
 resource "okta_user_schema_property" "test" {
-  index  = "customAttribute123"
+  index  = "customAttribute123_replace_with_uuid"
   title  = "terraform acceptance test"
   type   = "string"
   master = "PROFILE_MASTER"
 }
 
 resource "okta_user_schema_property" "test2" {
-  index  = "customAttribute1234"
-  title  = "terraform acceptance test"
-  type   = "string"
-  master = "PROFILE_MASTER"
+  index      = "customAttribute1234_replace_with_uuid"
+  title      = "terraform acceptance test"
+  type       = "string"
+  master     = "PROFILE_MASTER"
+  depends_on = [okta_user_schema_property.test]
 }
 
 resource "okta_user" "test" {
@@ -18,10 +19,10 @@ resource "okta_user" "test" {
   login      = "testAcc-replace_with_uuid@example.com"
   email      = "testAcc-replace_with_uuid@example.com"
 
-  custom_profile_attributes_to_ignore = ["customAttribute123"]
+  custom_profile_attributes_to_ignore = ["customAttribute123_replace_with_uuid"]
   custom_profile_attributes           = <<JSON
   {
-    "customAttribute1234": "testing-custom-attribute"
+    "customAttribute1234_replace_with_uuid": "testing-custom-attribute"
   }
 JSON
 

@@ -11,10 +11,6 @@ type DeviceAccessPolicyRuleCondition struct {
 	Registered *bool                               `json:"registered,omitempty"`
 }
 
-func NewDeviceAccessPolicyRuleCondition() *DeviceAccessPolicyRuleCondition {
-	return &DeviceAccessPolicyRuleCondition{}
-}
-
 func (a *DeviceAccessPolicyRuleCondition) IsPolicyInstance() bool {
 	return true
 }

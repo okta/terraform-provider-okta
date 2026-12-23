@@ -9,10 +9,6 @@ type Duration struct {
 	Unit      string `json:"unit,omitempty"`
 }
 
-func NewDuration() *Duration {
-	return &Duration{}
-}
-
 func (a *Duration) IsPolicyInstance() bool {
 	return true
 }

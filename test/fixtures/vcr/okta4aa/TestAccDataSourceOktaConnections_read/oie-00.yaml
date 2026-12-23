@@ -1,0 +1,667 @@
+---
+version: 2
+interactions:
+    - id: 0
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 190
+        host: oie-00.dne-okta.com
+        body: |
+            {"profile":{"description":"Terraform acceptance test agent for okta_connection","name":"testAcc-connections-474550916"},"resourceUrl":"https://testacc-connection-474550916.example.com/api"}
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+            Content-Type:
+                - application/json
+        url: https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agents
+        method: POST
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 653
+        body: '{"created":"2026-12-17T21:44:10Z","id":"wlp14s256bER8dCYHao6","lastUpdated":"2026-12-17T21:44:10Z","profile":{"description":"Terraform acceptance test agent for okta_connection","name":"testAcc-connections-474550916"},"source":"MANUAL","_links":{"resourceServer":"https://oie-00.dne-okta.com/resource-servers/api/v2/a2a-servers/wlp14s256bER8dCYHao6","delegationLinks":"https://oie-00.dne-okta.com/workload-principals/api/v2/delegation-links?filter=to.resourceOrn%20eq%20%22orn:okta:directory:00otxk5i5T0Rk59Z3ao5:workload-principals:ai-agents:wlp14s256bER8dCYHao6%22"},"oauthClient":{"clientId":"wlp14s256bER8dCYHao6"},"status":"STAGED"}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "653"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:44:10 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 201 Created
+        code: 201
+        duration: 1.22111225s
+    - id: 1
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agents/wlp14s256bER8dCYHao6/lifecycle/activate
+        method: POST
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 0
+        body: ""
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Date:
+                - Thu, 17 Dec 2026 21:44:12 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 204 No Content
+        code: 204
+        duration: 1.116131917s
+    - id: 2
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agents/wlp14s256bER8dCYHao6
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 316
+        body: '{"created":"2026-12-17T21:44:10Z","id":"wlp14s256bER8dCYHao6","lastUpdated":"2026-12-17T21:44:12Z","profile":{"description":"Terraform acceptance test agent for okta_connection","name":"testAcc-connections-474550916"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlp14s256bER8dCYHao6"},"status":"ACTIVE"}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "316"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:44:13 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.115844209s
+    - id: 3
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 402
+        host: oie-00.dne-okta.com
+        body: |
+            {"actor":{"wlpId":"wlp14s256bER8dCYHao6"},"authorizationServer":{"orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausu6ayw5WeizA26Vao5"},"protocol":{"protocolType":"IDENTITY_ASSERTION","scopeCondition":"INCLUDE_ONLY","scopes":["openid","profile","email"]},"resource":{"orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6mjxY5YyMHF0zao5","resourceType":"MCP_SERVER"}}
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+            Content-Type:
+                - application/json
+        url: https://oie-00.dne-okta.com/resource-connections/api/v2/connections
+        method: POST
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        body: '{"actor":{"displayName":"testAcc-connections-474550916","wlpId":"wlp14s256bER8dCYHao6","wlpType":"AI_AGENT"},"authorizationServer":{"displayName":"tf-auth-server","issuerUrl":"https://oie-00.dne-okta.com/oauth2/ausu6ayw5WeizA26Vao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausu6ayw5WeizA26Vao5","_links":{"web":"https://oie-00-admin.dne-okta.com/admin/oauth2/as/ausu6ayw5WeizA26Vao5"}},"id":"mcn14s25bf0NRxTCBao6","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:connections:mcn14s25bf0NRxTCBao6","protocol":{"protocolType":"IDENTITY_ASSERTION","scopeCondition":"INCLUDE_ONLY","scopes":["openid","profile","email"]},"resource":{"displayName":"Atlassian MCP","location":"https://mcp.atlassian.com/v2/mcp","orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6mjxY5YyMHF0zao5","resourceType":"MCP_SERVER","_links":{"web":"https://oie-00-admin.dne-okta.com/admin/apps/mcp-servers/emsu6mjxY5YyMHF0zao5"}},"resourceIdentifier":"https://mcp.atlassian.com/v2/mcp","status":"ACTIVE"}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:44:14 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 201 Created
+        code: 201
+        duration: 1.169562667s
+    - id: 4
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-connections/api/v2/connections/mcn14s25bf0NRxTCBao6/lifecycle/activate
+        method: POST
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        body: '{"actor":{"displayName":"testAcc-connections-474550916","wlpId":"wlp14s256bER8dCYHao6","wlpType":"AI_AGENT"},"authorizationServer":{"displayName":"tf-auth-server","issuerUrl":"https://oie-00.dne-okta.com/oauth2/ausu6ayw5WeizA26Vao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausu6ayw5WeizA26Vao5","_links":{"web":"https://oie-00-admin.dne-okta.com/admin/oauth2/as/ausu6ayw5WeizA26Vao5"}},"id":"mcn14s25bf0NRxTCBao6","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:connections:mcn14s25bf0NRxTCBao6","protocol":{"protocolType":"IDENTITY_ASSERTION","scopeCondition":"INCLUDE_ONLY","scopes":["openid","profile","email"]},"resource":{"displayName":"Atlassian MCP","location":"https://mcp.atlassian.com/v2/mcp","orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6mjxY5YyMHF0zao5","resourceType":"MCP_SERVER","_links":{"web":"https://oie-00-admin.dne-okta.com/admin/apps/mcp-servers/emsu6mjxY5YyMHF0zao5"}},"resourceIdentifier":"https://mcp.atlassian.com/v2/mcp","status":"ACTIVE"}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:44:15 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.312243167s
+    - id: 5
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-connections/api/v2/connections/mcn14s25bf0NRxTCBao6
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        body: '{"actor":{"displayName":"testAcc-connections-474550916","wlpId":"wlp14s256bER8dCYHao6","wlpType":"AI_AGENT"},"authorizationServer":{"displayName":"tf-auth-server","issuerUrl":"https://oie-00.dne-okta.com/oauth2/ausu6ayw5WeizA26Vao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausu6ayw5WeizA26Vao5"},"id":"mcn14s25bf0NRxTCBao6","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:connections:mcn14s25bf0NRxTCBao6","protocol":{"protocolType":"IDENTITY_ASSERTION","scopeCondition":"INCLUDE_ONLY","scopes":["openid","profile","email"]},"resource":{"displayName":"Atlassian MCP","location":"https://mcp.atlassian.com/v2/mcp","orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6mjxY5YyMHF0zao5","resourceType":"MCP_SERVER"},"resourceIdentifier":"https://mcp.atlassian.com/v2/mcp","status":"ACTIVE"}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:44:16 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.148707167s
+    - id: 6
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            search:
+                - actor.wlpId eq "wlp14s256bER8dCYHao6"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-connections/api/v2/connections?search=actor.wlpId+eq+%22wlp14s256bER8dCYHao6%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        body: '{"data":[{"actor":{"displayName":"testAcc-connections-474550916","wlpId":"wlp14s256bER8dCYHao6","wlpType":"AI_AGENT"},"authorizationServer":{"displayName":"tf-auth-server","issuerUrl":"https://oie-00.dne-okta.com/oauth2/ausu6ayw5WeizA26Vao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausu6ayw5WeizA26Vao5"},"id":"mcn14s25bf0NRxTCBao6","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:connections:mcn14s25bf0NRxTCBao6","protocol":{"protocolType":"IDENTITY_ASSERTION","scopeCondition":"INCLUDE_ONLY","scopes":["openid","profile","email"]},"resource":{"displayName":"Atlassian MCP","location":"https://mcp.atlassian.com/v2/mcp","orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6mjxY5YyMHF0zao5","resourceType":"MCP_SERVER"},"resourceIdentifier":"https://mcp.atlassian.com/v2/mcp","status":"ACTIVE"}],"_links":{"self":"https://oie-00.dne-okta.com/resource-connections/api/v2/connections?limit=20&search=actor.wlpId%20eq%20%22wlp14s256bER8dCYHao6%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:44:18 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.232839541s
+    - id: 7
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-connections/api/v2/connections
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        body: '{"data":[{"actor":{"displayName":"testAcc-connections-474550916","wlpId":"wlp14s256bER8dCYHao6","wlpType":"AI_AGENT"},"authorizationServer":{"displayName":"tf-auth-server","issuerUrl":"https://oie-00.dne-okta.com/oauth2/ausu6ayw5WeizA26Vao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausu6ayw5WeizA26Vao5"},"id":"mcn14s25bf0NRxTCBao6","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:connections:mcn14s25bf0NRxTCBao6","protocol":{"protocolType":"IDENTITY_ASSERTION","scopeCondition":"INCLUDE_ONLY","scopes":["openid","profile","email"]},"resource":{"displayName":"Atlassian MCP","location":"https://mcp.atlassian.com/v2/mcp","orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6mjxY5YyMHF0zao5","resourceType":"MCP_SERVER"},"resourceIdentifier":"https://mcp.atlassian.com/v2/mcp","status":"ACTIVE"},{"actor":{"displayName":"dummy-agent","wlpId":"wlpu37lfb7LQOikYDao5","wlpType":"AI_AGENT"},"authorizationServer":{"displayName":"default","issuerUrl":"https://oie-00.dne-okta.com/oauth2/default","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:austxkd2QR3aFfQZcao5"},"id":"mcnu6ay64DpEs1FgQao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:connections:mcnu6ay64DpEs1FgQao5","protocol":{"protocolType":"IDENTITY_ASSERTION","scopeCondition":"ALL_SCOPES","scopes":["*"]},"resource":{"displayName":"Dummy Agent Copilot Studio","location":"https://www.auth.com","orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:a2a:wlptydk1UP2F0MXN8ao5","resourceType":"A2A_SERVER"},"resourceIdentifier":"https://www.auth.com","status":"ACTIVE"},{"actor":{"displayName":"Atlassian MCP","wlpId":"wlpughmsJqhrWcxy6ao5","wlpType":"MCP_SERVER"},"authorizationServer":{"displayName":"tf-auth-server","issuerUrl":"https://oie-00.dne-okta.com/oauth2/ausu6ayw5WeizA26Vao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausu6ayw5WeizA26Vao5"},"id":"mcnughmwpUnVnztBQao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:connections:mcnughmwpUnVnztBQao5","protocol":{"protocolType":"IDENTITY_ASSERTION","scopeCondition":"ALL_SCOPES","scopes":["*"]},"status":"ACTIVE"},{"actor":{"displayName":"testAcc-jwk-rsa-618691156","wlpId":"wlpuftziufktQBaZGao5","wlpType":"AI_AGENT"},"authorizationServer":{"displayName":"tf-auth-server","issuerUrl":"https://oie-00.dne-okta.com/oauth2/ausu6ayw5WeizA26Vao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausu6ayw5WeizA26Vao5"},"id":"mcnughmyxxAaPcL8Sao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:connections:mcnughmyxxAaPcL8Sao5","protocol":{"protocolType":"IDENTITY_ASSERTION","scopeCondition":"ALL_SCOPES","scopes":["*"]},"resourceIdentifier":"abcd","status":"ACTIVE"},{"actor":{"displayName":"testAcc-jwk-rsa-618691156","wlpId":"wlpuftziufktQBaZGao5","wlpType":"AI_AGENT"},"authorizationServer":{"displayName":"tf-auth-server","issuerUrl":"https://oie-00.dne-okta.com/oauth2/ausu6ayw5WeizA26Vao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausu6ayw5WeizA26Vao5"},"id":"mcnughnhTsltiTiQEao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:connections:mcnughnhTsltiTiQEao5","protocol":{"protocolType":"IDENTITY_ASSERTION","scopeCondition":"INCLUDE_ONLY","scopes":["openid","profile","email"]},"resource":{"displayName":"GitHub Copilot MCP","location":"https://api.githubcopilot.com/mcp","orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6lxhqXqJBMokEao5","resourceType":"MCP_SERVER"},"resourceIdentifier":"https://api.githubcopilot.com/mcp","status":"ACTIVE"},{"actor":{"displayName":"testAcc-jwk-rsa-1898776803","wlpId":"wlpufwrpcPu5wC4xSao5","wlpType":"AI_AGENT"},"authorizationServer":{"displayName":"default","issuerUrl":"https://oie-00.dne-okta.com/oauth2/default","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:austxkd2QR3aFfQZcao5"},"id":"mcnulv903kbuzoZdoao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:connections:mcnulv903kbuzoZdoao5","protocol":{"protocolType":"IDENTITY_ASSERTION","scopeCondition":"ALL_SCOPES","scopes":["*"]},"resourceIdentifier":"api://default","status":"ACTIVE"},{"actor":{"displayName":"testAcc-jwk-rsa-1898776803","wlpId":"wlpufwrpcPu5wC4xSao5","wlpType":"AI_AGENT"},"authorizationServer":{"displayName":"tf-auth-server","issuerUrl":"https://oie-00.dne-okta.com/oauth2/ausu6ayw5WeizA26Vao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausu6ayw5WeizA26Vao5"},"id":"mcnumv21osarUh6ZOao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:connections:mcnumv21osarUh6ZOao5","protocol":{"protocolType":"IDENTITY_ASSERTION","scopeCondition":"INCLUDE_ONLY","scopes":["openid","profile","email"]},"resourceIdentifier":"abcd","status":"ACTIVE"},{"actor":{"displayName":"testAcc-jwk-rsa-618691156","wlpId":"wlpuftziufktQBaZGao5","wlpType":"AI_AGENT"},"authorizationServer":{"displayName":"Gateway: staging","issuerUrl":"https://oie-00.dne-okta.com/oauth2/ausv9w2engBehiZ9tao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausv9w2engBehiZ9tao5"},"id":"mcnvcum2N2vtAomxcao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:connections:mcnvcum2N2vtAomxcao5","protocol":{"protocolType":"IDENTITY_ASSERTION","scopeCondition":"ALL_SCOPES","scopes":["*"]},"resourceIdentifier":"https://oie-00.gateway.clouditude.com/mcp/servers/staging","status":"ACTIVE"}],"_links":{"self":"https://oie-00.dne-okta.com/resource-connections/api/v2/connections?limit=20"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:44:18 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 2.140920916s
+    - id: 8
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            search:
+                - actor.wlpId eq "wlp14s256bER8dCYHao6"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-connections/api/v2/connections?search=actor.wlpId+eq+%22wlp14s256bER8dCYHao6%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        body: '{"data":[{"actor":{"displayName":"testAcc-connections-474550916","wlpId":"wlp14s256bER8dCYHao6","wlpType":"AI_AGENT"},"authorizationServer":{"displayName":"tf-auth-server","issuerUrl":"https://oie-00.dne-okta.com/oauth2/ausu6ayw5WeizA26Vao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausu6ayw5WeizA26Vao5"},"id":"mcn14s25bf0NRxTCBao6","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:connections:mcn14s25bf0NRxTCBao6","protocol":{"protocolType":"IDENTITY_ASSERTION","scopeCondition":"INCLUDE_ONLY","scopes":["openid","profile","email"]},"resource":{"displayName":"Atlassian MCP","location":"https://mcp.atlassian.com/v2/mcp","orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6mjxY5YyMHF0zao5","resourceType":"MCP_SERVER"},"resourceIdentifier":"https://mcp.atlassian.com/v2/mcp","status":"ACTIVE"}],"_links":{"self":"https://oie-00.dne-okta.com/resource-connections/api/v2/connections?limit=20&search=actor.wlpId%20eq%20%22wlp14s256bER8dCYHao6%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:44:20 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.11716275s
+    - id: 9
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-connections/api/v2/connections
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        body: '{"data":[{"actor":{"displayName":"testAcc-connections-474550916","wlpId":"wlp14s256bER8dCYHao6","wlpType":"AI_AGENT"},"authorizationServer":{"displayName":"tf-auth-server","issuerUrl":"https://oie-00.dne-okta.com/oauth2/ausu6ayw5WeizA26Vao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausu6ayw5WeizA26Vao5"},"id":"mcn14s25bf0NRxTCBao6","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:connections:mcn14s25bf0NRxTCBao6","protocol":{"protocolType":"IDENTITY_ASSERTION","scopeCondition":"INCLUDE_ONLY","scopes":["openid","profile","email"]},"resource":{"displayName":"Atlassian MCP","location":"https://mcp.atlassian.com/v2/mcp","orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6mjxY5YyMHF0zao5","resourceType":"MCP_SERVER"},"resourceIdentifier":"https://mcp.atlassian.com/v2/mcp","status":"ACTIVE"},{"actor":{"displayName":"dummy-agent","wlpId":"wlpu37lfb7LQOikYDao5","wlpType":"AI_AGENT"},"authorizationServer":{"displayName":"default","issuerUrl":"https://oie-00.dne-okta.com/oauth2/default","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:austxkd2QR3aFfQZcao5"},"id":"mcnu6ay64DpEs1FgQao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:connections:mcnu6ay64DpEs1FgQao5","protocol":{"protocolType":"IDENTITY_ASSERTION","scopeCondition":"ALL_SCOPES","scopes":["*"]},"resource":{"displayName":"Dummy Agent Copilot Studio","location":"https://www.auth.com","orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:a2a:wlptydk1UP2F0MXN8ao5","resourceType":"A2A_SERVER"},"resourceIdentifier":"https://www.auth.com","status":"ACTIVE"},{"actor":{"displayName":"Atlassian MCP","wlpId":"wlpughmsJqhrWcxy6ao5","wlpType":"MCP_SERVER"},"authorizationServer":{"displayName":"tf-auth-server","issuerUrl":"https://oie-00.dne-okta.com/oauth2/ausu6ayw5WeizA26Vao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausu6ayw5WeizA26Vao5"},"id":"mcnughmwpUnVnztBQao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:connections:mcnughmwpUnVnztBQao5","protocol":{"protocolType":"IDENTITY_ASSERTION","scopeCondition":"ALL_SCOPES","scopes":["*"]},"status":"ACTIVE"},{"actor":{"displayName":"testAcc-jwk-rsa-618691156","wlpId":"wlpuftziufktQBaZGao5","wlpType":"AI_AGENT"},"authorizationServer":{"displayName":"tf-auth-server","issuerUrl":"https://oie-00.dne-okta.com/oauth2/ausu6ayw5WeizA26Vao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausu6ayw5WeizA26Vao5"},"id":"mcnughmyxxAaPcL8Sao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:connections:mcnughmyxxAaPcL8Sao5","protocol":{"protocolType":"IDENTITY_ASSERTION","scopeCondition":"ALL_SCOPES","scopes":["*"]},"resourceIdentifier":"abcd","status":"ACTIVE"},{"actor":{"displayName":"testAcc-jwk-rsa-618691156","wlpId":"wlpuftziufktQBaZGao5","wlpType":"AI_AGENT"},"authorizationServer":{"displayName":"tf-auth-server","issuerUrl":"https://oie-00.dne-okta.com/oauth2/ausu6ayw5WeizA26Vao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausu6ayw5WeizA26Vao5"},"id":"mcnughnhTsltiTiQEao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:connections:mcnughnhTsltiTiQEao5","protocol":{"protocolType":"IDENTITY_ASSERTION","scopeCondition":"INCLUDE_ONLY","scopes":["openid","profile","email"]},"resource":{"displayName":"GitHub Copilot MCP","location":"https://api.githubcopilot.com/mcp","orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6lxhqXqJBMokEao5","resourceType":"MCP_SERVER"},"resourceIdentifier":"https://api.githubcopilot.com/mcp","status":"ACTIVE"},{"actor":{"displayName":"testAcc-jwk-rsa-1898776803","wlpId":"wlpufwrpcPu5wC4xSao5","wlpType":"AI_AGENT"},"authorizationServer":{"displayName":"default","issuerUrl":"https://oie-00.dne-okta.com/oauth2/default","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:austxkd2QR3aFfQZcao5"},"id":"mcnulv903kbuzoZdoao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:connections:mcnulv903kbuzoZdoao5","protocol":{"protocolType":"IDENTITY_ASSERTION","scopeCondition":"ALL_SCOPES","scopes":["*"]},"resourceIdentifier":"api://default","status":"ACTIVE"},{"actor":{"displayName":"testAcc-jwk-rsa-1898776803","wlpId":"wlpufwrpcPu5wC4xSao5","wlpType":"AI_AGENT"},"authorizationServer":{"displayName":"tf-auth-server","issuerUrl":"https://oie-00.dne-okta.com/oauth2/ausu6ayw5WeizA26Vao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausu6ayw5WeizA26Vao5"},"id":"mcnumv21osarUh6ZOao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:connections:mcnumv21osarUh6ZOao5","protocol":{"protocolType":"IDENTITY_ASSERTION","scopeCondition":"INCLUDE_ONLY","scopes":["openid","profile","email"]},"resourceIdentifier":"abcd","status":"ACTIVE"},{"actor":{"displayName":"testAcc-jwk-rsa-618691156","wlpId":"wlpuftziufktQBaZGao5","wlpType":"AI_AGENT"},"authorizationServer":{"displayName":"Gateway: staging","issuerUrl":"https://oie-00.dne-okta.com/oauth2/ausv9w2engBehiZ9tao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausv9w2engBehiZ9tao5"},"id":"mcnvcum2N2vtAomxcao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:connections:mcnvcum2N2vtAomxcao5","protocol":{"protocolType":"IDENTITY_ASSERTION","scopeCondition":"ALL_SCOPES","scopes":["*"]},"resourceIdentifier":"https://oie-00.gateway.clouditude.com/mcp/servers/staging","status":"ACTIVE"}],"_links":{"self":"https://oie-00.dne-okta.com/resource-connections/api/v2/connections?limit=20"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:44:20 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+            Report-To:
+                - '{"group":"csp","max_age":31536000,"endpoints":[{"url":"https://oktacsp.report-uri.com/a/t/g"}],"include_subdomains":true}'
+        status: 200 OK
+        code: 200
+        duration: 1.395153209s
+    - id: 10
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agents/wlp14s256bER8dCYHao6
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 316
+        body: '{"created":"2026-12-17T21:44:10Z","id":"wlp14s256bER8dCYHao6","lastUpdated":"2026-12-17T21:44:12Z","profile":{"description":"Terraform acceptance test agent for okta_connection","name":"testAcc-connections-474550916"},"source":"MANUAL","_links":{},"oauthClient":{"clientId":"wlp14s256bER8dCYHao6"},"status":"ACTIVE"}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Length:
+                - "316"
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:44:21 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+            Report-To:
+                - '{"group":"csp","max_age":31536000,"endpoints":[{"url":"https://oktacsp.report-uri.com/a/t/g"}],"include_subdomains":true}'
+        status: 200 OK
+        code: 200
+        duration: 1.130382083s
+    - id: 11
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-connections/api/v2/connections/mcn14s25bf0NRxTCBao6
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        body: '{"actor":{"displayName":"testAcc-connections-474550916","wlpId":"wlp14s256bER8dCYHao6","wlpType":"AI_AGENT"},"authorizationServer":{"displayName":"tf-auth-server","issuerUrl":"https://oie-00.dne-okta.com/oauth2/ausu6ayw5WeizA26Vao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausu6ayw5WeizA26Vao5"},"id":"mcn14s25bf0NRxTCBao6","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:connections:mcn14s25bf0NRxTCBao6","protocol":{"protocolType":"IDENTITY_ASSERTION","scopeCondition":"INCLUDE_ONLY","scopes":["openid","profile","email"]},"resource":{"displayName":"Atlassian MCP","location":"https://mcp.atlassian.com/v2/mcp","orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6mjxY5YyMHF0zao5","resourceType":"MCP_SERVER"},"resourceIdentifier":"https://mcp.atlassian.com/v2/mcp","status":"ACTIVE"}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:44:22 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.142059459s
+    - id: 12
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            search:
+                - actor.wlpId eq "wlp14s256bER8dCYHao6"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-connections/api/v2/connections?search=actor.wlpId+eq+%22wlp14s256bER8dCYHao6%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        body: '{"data":[{"actor":{"displayName":"testAcc-connections-474550916","wlpId":"wlp14s256bER8dCYHao6","wlpType":"AI_AGENT"},"authorizationServer":{"displayName":"tf-auth-server","issuerUrl":"https://oie-00.dne-okta.com/oauth2/ausu6ayw5WeizA26Vao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausu6ayw5WeizA26Vao5"},"id":"mcn14s25bf0NRxTCBao6","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:connections:mcn14s25bf0NRxTCBao6","protocol":{"protocolType":"IDENTITY_ASSERTION","scopeCondition":"INCLUDE_ONLY","scopes":["openid","profile","email"]},"resource":{"displayName":"Atlassian MCP","location":"https://mcp.atlassian.com/v2/mcp","orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6mjxY5YyMHF0zao5","resourceType":"MCP_SERVER"},"resourceIdentifier":"https://mcp.atlassian.com/v2/mcp","status":"ACTIVE"}],"_links":{"self":"https://oie-00.dne-okta.com/resource-connections/api/v2/connections?limit=20&search=actor.wlpId%20eq%20%22wlp14s256bER8dCYHao6%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:44:24 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.155332042s
+    - id: 13
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-connections/api/v2/connections
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        body: '{"data":[{"actor":{"displayName":"testAcc-connections-474550916","wlpId":"wlp14s256bER8dCYHao6","wlpType":"AI_AGENT"},"authorizationServer":{"displayName":"tf-auth-server","issuerUrl":"https://oie-00.dne-okta.com/oauth2/ausu6ayw5WeizA26Vao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausu6ayw5WeizA26Vao5"},"id":"mcn14s25bf0NRxTCBao6","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:connections:mcn14s25bf0NRxTCBao6","protocol":{"protocolType":"IDENTITY_ASSERTION","scopeCondition":"INCLUDE_ONLY","scopes":["openid","profile","email"]},"resource":{"displayName":"Atlassian MCP","location":"https://mcp.atlassian.com/v2/mcp","orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6mjxY5YyMHF0zao5","resourceType":"MCP_SERVER"},"resourceIdentifier":"https://mcp.atlassian.com/v2/mcp","status":"ACTIVE"},{"actor":{"displayName":"dummy-agent","wlpId":"wlpu37lfb7LQOikYDao5","wlpType":"AI_AGENT"},"authorizationServer":{"displayName":"default","issuerUrl":"https://oie-00.dne-okta.com/oauth2/default","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:austxkd2QR3aFfQZcao5"},"id":"mcnu6ay64DpEs1FgQao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:connections:mcnu6ay64DpEs1FgQao5","protocol":{"protocolType":"IDENTITY_ASSERTION","scopeCondition":"ALL_SCOPES","scopes":["*"]},"resource":{"displayName":"Dummy Agent Copilot Studio","location":"https://www.auth.com","orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:a2a:wlptydk1UP2F0MXN8ao5","resourceType":"A2A_SERVER"},"resourceIdentifier":"https://www.auth.com","status":"ACTIVE"},{"actor":{"displayName":"Atlassian MCP","wlpId":"wlpughmsJqhrWcxy6ao5","wlpType":"MCP_SERVER"},"authorizationServer":{"displayName":"tf-auth-server","issuerUrl":"https://oie-00.dne-okta.com/oauth2/ausu6ayw5WeizA26Vao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausu6ayw5WeizA26Vao5"},"id":"mcnughmwpUnVnztBQao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:connections:mcnughmwpUnVnztBQao5","protocol":{"protocolType":"IDENTITY_ASSERTION","scopeCondition":"ALL_SCOPES","scopes":["*"]},"status":"ACTIVE"},{"actor":{"displayName":"testAcc-jwk-rsa-618691156","wlpId":"wlpuftziufktQBaZGao5","wlpType":"AI_AGENT"},"authorizationServer":{"displayName":"tf-auth-server","issuerUrl":"https://oie-00.dne-okta.com/oauth2/ausu6ayw5WeizA26Vao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausu6ayw5WeizA26Vao5"},"id":"mcnughmyxxAaPcL8Sao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:connections:mcnughmyxxAaPcL8Sao5","protocol":{"protocolType":"IDENTITY_ASSERTION","scopeCondition":"ALL_SCOPES","scopes":["*"]},"resourceIdentifier":"abcd","status":"ACTIVE"},{"actor":{"displayName":"testAcc-jwk-rsa-618691156","wlpId":"wlpuftziufktQBaZGao5","wlpType":"AI_AGENT"},"authorizationServer":{"displayName":"tf-auth-server","issuerUrl":"https://oie-00.dne-okta.com/oauth2/ausu6ayw5WeizA26Vao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausu6ayw5WeizA26Vao5"},"id":"mcnughnhTsltiTiQEao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:connections:mcnughnhTsltiTiQEao5","protocol":{"protocolType":"IDENTITY_ASSERTION","scopeCondition":"INCLUDE_ONLY","scopes":["openid","profile","email"]},"resource":{"displayName":"GitHub Copilot MCP","location":"https://api.githubcopilot.com/mcp","orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6lxhqXqJBMokEao5","resourceType":"MCP_SERVER"},"resourceIdentifier":"https://api.githubcopilot.com/mcp","status":"ACTIVE"},{"actor":{"displayName":"testAcc-jwk-rsa-1898776803","wlpId":"wlpufwrpcPu5wC4xSao5","wlpType":"AI_AGENT"},"authorizationServer":{"displayName":"default","issuerUrl":"https://oie-00.dne-okta.com/oauth2/default","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:austxkd2QR3aFfQZcao5"},"id":"mcnulv903kbuzoZdoao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:connections:mcnulv903kbuzoZdoao5","protocol":{"protocolType":"IDENTITY_ASSERTION","scopeCondition":"ALL_SCOPES","scopes":["*"]},"resourceIdentifier":"api://default","status":"ACTIVE"},{"actor":{"displayName":"testAcc-jwk-rsa-1898776803","wlpId":"wlpufwrpcPu5wC4xSao5","wlpType":"AI_AGENT"},"authorizationServer":{"displayName":"tf-auth-server","issuerUrl":"https://oie-00.dne-okta.com/oauth2/ausu6ayw5WeizA26Vao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausu6ayw5WeizA26Vao5"},"id":"mcnumv21osarUh6ZOao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:connections:mcnumv21osarUh6ZOao5","protocol":{"protocolType":"IDENTITY_ASSERTION","scopeCondition":"INCLUDE_ONLY","scopes":["openid","profile","email"]},"resourceIdentifier":"abcd","status":"ACTIVE"},{"actor":{"displayName":"testAcc-jwk-rsa-618691156","wlpId":"wlpuftziufktQBaZGao5","wlpType":"AI_AGENT"},"authorizationServer":{"displayName":"Gateway: staging","issuerUrl":"https://oie-00.dne-okta.com/oauth2/ausv9w2engBehiZ9tao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausv9w2engBehiZ9tao5"},"id":"mcnvcum2N2vtAomxcao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:connections:mcnvcum2N2vtAomxcao5","protocol":{"protocolType":"IDENTITY_ASSERTION","scopeCondition":"ALL_SCOPES","scopes":["*"]},"resourceIdentifier":"https://oie-00.gateway.clouditude.com/mcp/servers/staging","status":"ACTIVE"}],"_links":{"self":"https://oie-00.dne-okta.com/resource-connections/api/v2/connections?limit=20"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:44:24 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.217282458s
+    - id: 14
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-connections/api/v2/connections
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        body: '{"data":[{"actor":{"displayName":"testAcc-connections-474550916","wlpId":"wlp14s256bER8dCYHao6","wlpType":"AI_AGENT"},"authorizationServer":{"displayName":"tf-auth-server","issuerUrl":"https://oie-00.dne-okta.com/oauth2/ausu6ayw5WeizA26Vao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausu6ayw5WeizA26Vao5"},"id":"mcn14s25bf0NRxTCBao6","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:connections:mcn14s25bf0NRxTCBao6","protocol":{"protocolType":"IDENTITY_ASSERTION","scopeCondition":"INCLUDE_ONLY","scopes":["openid","profile","email"]},"resource":{"displayName":"Atlassian MCP","location":"https://mcp.atlassian.com/v2/mcp","orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6mjxY5YyMHF0zao5","resourceType":"MCP_SERVER"},"resourceIdentifier":"https://mcp.atlassian.com/v2/mcp","status":"ACTIVE"},{"actor":{"displayName":"dummy-agent","wlpId":"wlpu37lfb7LQOikYDao5","wlpType":"AI_AGENT"},"authorizationServer":{"displayName":"default","issuerUrl":"https://oie-00.dne-okta.com/oauth2/default","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:austxkd2QR3aFfQZcao5"},"id":"mcnu6ay64DpEs1FgQao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:connections:mcnu6ay64DpEs1FgQao5","protocol":{"protocolType":"IDENTITY_ASSERTION","scopeCondition":"ALL_SCOPES","scopes":["*"]},"resource":{"displayName":"Dummy Agent Copilot Studio","location":"https://www.auth.com","orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:a2a:wlptydk1UP2F0MXN8ao5","resourceType":"A2A_SERVER"},"resourceIdentifier":"https://www.auth.com","status":"ACTIVE"},{"actor":{"displayName":"Atlassian MCP","wlpId":"wlpughmsJqhrWcxy6ao5","wlpType":"MCP_SERVER"},"authorizationServer":{"displayName":"tf-auth-server","issuerUrl":"https://oie-00.dne-okta.com/oauth2/ausu6ayw5WeizA26Vao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausu6ayw5WeizA26Vao5"},"id":"mcnughmwpUnVnztBQao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:connections:mcnughmwpUnVnztBQao5","protocol":{"protocolType":"IDENTITY_ASSERTION","scopeCondition":"ALL_SCOPES","scopes":["*"]},"status":"ACTIVE"},{"actor":{"displayName":"testAcc-jwk-rsa-618691156","wlpId":"wlpuftziufktQBaZGao5","wlpType":"AI_AGENT"},"authorizationServer":{"displayName":"tf-auth-server","issuerUrl":"https://oie-00.dne-okta.com/oauth2/ausu6ayw5WeizA26Vao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausu6ayw5WeizA26Vao5"},"id":"mcnughmyxxAaPcL8Sao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:connections:mcnughmyxxAaPcL8Sao5","protocol":{"protocolType":"IDENTITY_ASSERTION","scopeCondition":"ALL_SCOPES","scopes":["*"]},"resourceIdentifier":"abcd","status":"ACTIVE"},{"actor":{"displayName":"testAcc-jwk-rsa-618691156","wlpId":"wlpuftziufktQBaZGao5","wlpType":"AI_AGENT"},"authorizationServer":{"displayName":"tf-auth-server","issuerUrl":"https://oie-00.dne-okta.com/oauth2/ausu6ayw5WeizA26Vao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausu6ayw5WeizA26Vao5"},"id":"mcnughnhTsltiTiQEao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:connections:mcnughnhTsltiTiQEao5","protocol":{"protocolType":"IDENTITY_ASSERTION","scopeCondition":"INCLUDE_ONLY","scopes":["openid","profile","email"]},"resource":{"displayName":"GitHub Copilot MCP","location":"https://api.githubcopilot.com/mcp","orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6lxhqXqJBMokEao5","resourceType":"MCP_SERVER"},"resourceIdentifier":"https://api.githubcopilot.com/mcp","status":"ACTIVE"},{"actor":{"displayName":"testAcc-jwk-rsa-1898776803","wlpId":"wlpufwrpcPu5wC4xSao5","wlpType":"AI_AGENT"},"authorizationServer":{"displayName":"default","issuerUrl":"https://oie-00.dne-okta.com/oauth2/default","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:austxkd2QR3aFfQZcao5"},"id":"mcnulv903kbuzoZdoao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:connections:mcnulv903kbuzoZdoao5","protocol":{"protocolType":"IDENTITY_ASSERTION","scopeCondition":"ALL_SCOPES","scopes":["*"]},"resourceIdentifier":"api://default","status":"ACTIVE"},{"actor":{"displayName":"testAcc-jwk-rsa-1898776803","wlpId":"wlpufwrpcPu5wC4xSao5","wlpType":"AI_AGENT"},"authorizationServer":{"displayName":"tf-auth-server","issuerUrl":"https://oie-00.dne-okta.com/oauth2/ausu6ayw5WeizA26Vao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausu6ayw5WeizA26Vao5"},"id":"mcnumv21osarUh6ZOao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:connections:mcnumv21osarUh6ZOao5","protocol":{"protocolType":"IDENTITY_ASSERTION","scopeCondition":"INCLUDE_ONLY","scopes":["openid","profile","email"]},"resourceIdentifier":"abcd","status":"ACTIVE"},{"actor":{"displayName":"testAcc-jwk-rsa-618691156","wlpId":"wlpuftziufktQBaZGao5","wlpType":"AI_AGENT"},"authorizationServer":{"displayName":"Gateway: staging","issuerUrl":"https://oie-00.dne-okta.com/oauth2/ausv9w2engBehiZ9tao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausv9w2engBehiZ9tao5"},"id":"mcnvcum2N2vtAomxcao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:connections:mcnvcum2N2vtAomxcao5","protocol":{"protocolType":"IDENTITY_ASSERTION","scopeCondition":"ALL_SCOPES","scopes":["*"]},"resourceIdentifier":"https://oie-00.gateway.clouditude.com/mcp/servers/staging","status":"ACTIVE"}],"_links":{"self":"https://oie-00.dne-okta.com/resource-connections/api/v2/connections?limit=20"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:44:25 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+            Report-To:
+                - '{"group":"csp","max_age":31536000,"endpoints":[{"url":"https://oktacsp.report-uri.com/a/t/g"}],"include_subdomains":true}'
+        status: 200 OK
+        code: 200
+        duration: 1.246065292s
+    - id: 15
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            search:
+                - actor.wlpId eq "wlp14s256bER8dCYHao6"
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-connections/api/v2/connections?search=actor.wlpId+eq+%22wlp14s256bER8dCYHao6%22
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        body: '{"data":[{"actor":{"displayName":"testAcc-connections-474550916","wlpId":"wlp14s256bER8dCYHao6","wlpType":"AI_AGENT"},"authorizationServer":{"displayName":"tf-auth-server","issuerUrl":"https://oie-00.dne-okta.com/oauth2/ausu6ayw5WeizA26Vao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausu6ayw5WeizA26Vao5"},"id":"mcn14s25bf0NRxTCBao6","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:connections:mcn14s25bf0NRxTCBao6","protocol":{"protocolType":"IDENTITY_ASSERTION","scopeCondition":"INCLUDE_ONLY","scopes":["openid","profile","email"]},"resource":{"displayName":"Atlassian MCP","location":"https://mcp.atlassian.com/v2/mcp","orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6mjxY5YyMHF0zao5","resourceType":"MCP_SERVER"},"resourceIdentifier":"https://mcp.atlassian.com/v2/mcp","status":"ACTIVE"}],"_links":{"self":"https://oie-00.dne-okta.com/resource-connections/api/v2/connections?limit=20&search=actor.wlpId%20eq%20%22wlp14s256bER8dCYHao6%22"}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:44:26 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 2.122371375s
+    - id: 16
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-connections/api/v2/connections/mcn14s25bf0NRxTCBao6/lifecycle/deactivate
+        method: POST
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        body: '{"actor":{"displayName":"testAcc-connections-474550916","wlpId":"wlp14s256bER8dCYHao6","wlpType":"AI_AGENT"},"authorizationServer":{"displayName":"tf-auth-server","issuerUrl":"https://oie-00.dne-okta.com/oauth2/ausu6ayw5WeizA26Vao5","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:authorization_servers:ausu6ayw5WeizA26Vao5","_links":{"web":"https://oie-00-admin.dne-okta.com/admin/oauth2/as/ausu6ayw5WeizA26Vao5"}},"id":"mcn14s25bf0NRxTCBao6","orn":"orn:okta:idp:00otxk5i5T0Rk59Z3ao5:connections:mcn14s25bf0NRxTCBao6","protocol":{"protocolType":"IDENTITY_ASSERTION","scopeCondition":"INCLUDE_ONLY","scopes":["openid","profile","email"]},"resource":{"displayName":"Atlassian MCP","location":"https://mcp.atlassian.com/v2/mcp","orn":"orn:okta:directory:00otxk5i5T0Rk59Z3ao5:resource-servers:mcp:emsu6mjxY5YyMHF0zao5","resourceType":"MCP_SERVER","_links":{"web":"https://oie-00-admin.dne-okta.com/admin/apps/mcp-servers/emsu6mjxY5YyMHF0zao5"}},"resourceIdentifier":"https://mcp.atlassian.com/v2/mcp","status":"INACTIVE"}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 17 Dec 2026 21:44:27 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.248659292s
+    - id: 17
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/resource-connections/api/v2/connections/mcn14s25bf0NRxTCBao6
+        method: DELETE
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 0
+        body: ""
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Date:
+                - Thu, 17 Dec 2026 21:44:29 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 204 No Content
+        code: 204
+        duration: 1.273181959s
+    - id: 18
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agents/wlp14s256bER8dCYHao6/lifecycle/deactivate
+        method: POST
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 0
+        body: ""
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Date:
+                - Thu, 17 Dec 2026 21:44:30 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 204 No Content
+        code: 204
+        duration: 1.170669958s
+    - id: 19
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/workload-principals/api/v2/ai-agents/wlp14s256bER8dCYHao6
+        method: DELETE
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 0
+        body: ""
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Date:
+                - Thu, 17 Dec 2026 21:44:31 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 204 No Content
+        code: 204
+        duration: 1.230992042s

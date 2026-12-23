@@ -154,6 +154,11 @@ func alterCustomUserSchema(ctx context.Context, meta interface{}, userType, inde
 	}
 	var schemaAttribute *sdk.UserSchemaAttribute
 
+	// Serialize writes to this user schema: concurrent POSTs to it (Terraform applies up to 10
+	// resources at once) return 200 but can silently drop one another's changes (OKTA-1342550).
+	oktaMutexKV.Lock(userSchemaMutexKey(typeSchemaID))
+	defer oktaMutexKV.Unlock(userSchemaMutexKey(typeSchemaID))
+
 	boc := utils.NewExponentialBackOffWithContext(ctx, 120*time.Second)
 	err = backoff.Retry(func() error {
 		// NOTE: Enums on the schema can be typed other than string but the

@@ -7,10 +7,6 @@ type PolicyNetworkCondition struct {
 	Include    []string `json:"include,omitempty"`
 }
 
-func NewPolicyNetworkCondition() *PolicyNetworkCondition {
-	return &PolicyNetworkCondition{}
-}
-
 func (a *PolicyNetworkCondition) IsPolicyInstance() bool {
 	return true
 }

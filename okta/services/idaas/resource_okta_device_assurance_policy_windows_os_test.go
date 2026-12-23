@@ -37,6 +37,8 @@ func TestAccDeviceAssuranceWindows_basic(t *testing.T) {
 				Config: config,
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttrSet(resourceName, "id"),
+					// Okta returns PT168H; the configured form must be kept.
+					resource.TestCheckResourceAttr(resourceName, "grace_period.expiry", "P7D"),
 				),
 			},
 			{
@@ -47,13 +49,54 @@ func TestAccDeviceAssuranceWindows_basic(t *testing.T) {
 			{
 				Config: mgr.GetFixtures("updated.tf", t),
 				Check: resource.ComposeTestCheckFunc(
-					resource.TestCheckResourceAttr(resourceName, "display_remediation_mode", "HIDE"),
+					resource.TestCheckResourceAttr(resourceName, "display_remediation_mode", "SHOW"),
+					// Okta returns PT720H; the configured form must be kept.
+					resource.TestCheckResourceAttr(resourceName, "grace_period.expiry", "P30D"),
 				),
 			},
 			{
 				ResourceName:      resourceName,
 				ImportState:       true,
 				ImportStateVerify: true,
+				// On import there is no configured value, so expiry is stored in the form Okta returns.
+				ImportStateVerifyIgnore: []string{"grace_period.expiry"},
+			},
+		},
+	})
+}
+
+func TestAccDeviceAssuranceWindows_dynamicVersionRequirement(t *testing.T) {
+	mgr := newFixtureManager("resources", "okta_device_assurance_policy_windows_os", t.Name())
+	config := mgr.GetFixtures("dynamic_version_requirement.tf", t)
+	updated := mgr.GetFixtures("dynamic_version_requirement_updated.tf", t)
+	resourceName := "okta_policy_device_assurance_windows.test"
+
+	acctest.OktaResourceTest(t, resource.TestCase{
+		PreCheck:                 acctest.AccPreCheck(t),
+		ErrorCheck:               testAccErrorChecks(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactoriesForTestAcc(t),
+		CheckDestroy:             nil, // TODO: destroy check not auto-generated (variant resource)
+		Steps: []resource.TestStep{
+			{
+				Config: config,
+				Check: resource.ComposeTestCheckFunc(
+					resource.TestCheckResourceAttrSet(resourceName, "id"),
+					resource.TestCheckResourceAttr(resourceName, "os_version_constraints.0.major_version_constraint", "WINDOWS_11"),
+				),
+			},
+			{
+				// Re-plan after apply must be empty: the server must echo the block back unchanged.
+				Config:   config,
+				PlanOnly: true,
+			},
+			{
+				// Update path (updateBody) must also send the scalar fields. The request body is pinned
+				// by the cassette (VCR matches JSON bodies on playback), so a regression to an empty
+				// dynamicVersionRequirement fails here even though flat state does not show nested blocks.
+				Config: updated,
+				Check: resource.ComposeTestCheckFunc(
+					resource.TestCheckResourceAttr(resourceName, "os_version_constraints.0.major_version_constraint", "WINDOWS_11"),
+				),
 			},
 		},
 	})

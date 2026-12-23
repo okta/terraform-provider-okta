@@ -12,12 +12,15 @@ import (
 	"github.com/hashicorp/go-hclog"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
 	"github.com/okta/terraform-provider-okta/okta/api"
+	"github.com/okta/terraform-provider-okta/okta/internal/apprefresh"
 	"github.com/okta/terraform-provider-okta/okta/utils"
 )
 
 type (
 	// Config contains our provider schema values and Okta clients
 	Config struct {
+		AppReadBatching      bool
+		AppReads             apprefresh.Cache
 		AccessToken          string
 		ApiToken             string
 		Backoff              bool
@@ -33,6 +36,7 @@ type (
 		MinWait              int
 		OktaIDaaSClient      api.OktaIDaaSClient
 		OktaGovernanceClient api.OktaGovernanceClient
+		Okta4AIClient        api.Okta4AIClient
 		OrgName              string
 		Parallelism          int
 		PrivateKey           string
@@ -143,6 +147,9 @@ func NewConfig(d *schema.ResourceData) *Config {
 		config.RequestTimeout = val.(int)
 	}
 
+	if val, ok := d.GetOk("app_read_batching"); ok {
+		config.AppReadBatching = val.(bool)
+	}
 	if val, ok := d.GetOk("max_api_capacity"); ok {
 		config.MaxAPICapacity = val.(int)
 	}
@@ -214,6 +221,7 @@ func (c *Config) SetTimeOperations(op TimeOperations) {
 // LoadAPIClient initializes the Okta SDK clients
 func (c *Config) LoadAPIClient() (err error) {
 	iDaaSConfig := &api.OktaAPIConfig{
+		AppReads:       &c.AppReads,
 		AccessToken:    c.AccessToken,
 		ApiToken:       c.ApiToken,
 		Backoff:        c.Backoff,
@@ -240,8 +248,13 @@ func (c *Config) LoadAPIClient() (err error) {
 	if err != nil {
 		return err
 	}
+	okta4aiClient, err := api.NewOkta4AIAPIClient(iDaaSConfig)
+	if err != nil {
+		return fmt.Errorf("failed to initialize Okta4AI API client: %v", err)
+	}
 	c.SetIdaasAPIClient(idaasClient)
 	c.SetGovernanceAPIClient(governanceClient)
+	c.SetOkta4AI(okta4aiClient)
 	return
 }
 
@@ -252,6 +265,10 @@ func (c *Config) SetIdaasAPIClient(client api.OktaIDaaSClient) {
 
 func (c *Config) SetGovernanceAPIClient(client api.OktaGovernanceClient) {
 	c.OktaGovernanceClient = client
+}
+
+func (c *Config) SetOkta4AI(client api.Okta4AIClient) {
+	c.Okta4AIClient = client
 }
 
 func (c *Config) VerifyCredentials(ctx context.Context) error {

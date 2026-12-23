@@ -647,3 +647,33 @@ func TestNoChangeInObjectWithSortedSlicesFromUnmarshaledJSON(t *testing.T) {
 		})
 	}
 }
+
+func TestKeepKeysFrom(t *testing.T) {
+	testCases := []struct {
+		name     string
+		value    string // from the API
+		shape    string // prior state / config
+		expected string
+	}{
+		{"same keys", `{"a":1,"b":"x"}`, `{"b":"y","a":2}`, `{"a":1,"b":"x"}`},
+		{"api-only key dropped", `{"appInstanceId":"0oa1","oauthClientId":"0oa1"}`, `{"appInstanceId":"0oa1"}`, `{"appInstanceId":"0oa1"}`},
+		{"removed key dropped", `{"allowedFor":"any","tokenSettings":{"characterSet":"NUMERIC","codeLength":6}}`, `{"allowedFor":"any"}`, `{"allowedFor":"any"}`},
+		{"nested api-only key dropped", `{"channelBinding":{"required":"ALWAYS","style":"NUMBER_CHALLENGE"}}`, `{"channelBinding":{"style":"NUMBER_CHALLENGE"}}`, `{"channelBinding":{"style":"NUMBER_CHALLENGE"}}`},
+		{"api value wins", `{"tokenSettings":{"characterSet":"NUMERIC","codeLength":6}}`, `{"tokenSettings":{"characterSet":"ALPHANUMERIC","codeLength":8}}`, `{"tokenSettings":{"characterSet":"NUMERIC","codeLength":6}}`},
+		{"key missing from api", `{"a":1}`, `{"a":1,"b":2}`, `{"a":1}`},
+		{"type mismatch keeps api value", `{"a":"x"}`, `{"a":{"b":1}}`, `{"a":"x"}`},
+		{"arrays kept as-is", `{"m":[{"id":1,"x":true}]}`, `{"m":[{"id":1}]}`, `{"m":[{"id":1,"x":true}]}`},
+		{"empty shape", `{"a":1}`, `{}`, `{}`},
+	}
+
+	for _, tc := range testCases {
+		t.Run(tc.name, func(t *testing.T) {
+			var value, shape any
+			require.NoError(t, json.Unmarshal([]byte(tc.value), &value))
+			require.NoError(t, json.Unmarshal([]byte(tc.shape), &shape))
+			got, err := json.Marshal(KeepKeysFrom(value, shape))
+			require.NoError(t, err)
+			require.JSONEq(t, tc.expected, string(got))
+		})
+	}
+}

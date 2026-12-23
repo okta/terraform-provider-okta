@@ -7,10 +7,6 @@ type AppAndInstanceConditionEvaluatorAppOrInstance struct {
 	Type string `json:"type,omitempty"`
 }
 
-func NewAppAndInstanceConditionEvaluatorAppOrInstance() *AppAndInstanceConditionEvaluatorAppOrInstance {
-	return &AppAndInstanceConditionEvaluatorAppOrInstance{}
-}
-
 func (a *AppAndInstanceConditionEvaluatorAppOrInstance) IsPolicyInstance() bool {
 	return true
 }

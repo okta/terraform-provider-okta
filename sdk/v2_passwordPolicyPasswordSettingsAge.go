@@ -14,19 +14,6 @@ type PasswordPolicyPasswordSettingsAge struct {
 	MinAgeMinutesPtr  *int64 `json:"minAgeMinutes,omitempty"`
 }
 
-func NewPasswordPolicyPasswordSettingsAge() *PasswordPolicyPasswordSettingsAge {
-	return &PasswordPolicyPasswordSettingsAge{
-		ExpireWarnDays:    0,
-		ExpireWarnDaysPtr: Int64Ptr(0),
-		HistoryCount:      0,
-		HistoryCountPtr:   Int64Ptr(0),
-		MaxAgeDays:        0,
-		MaxAgeDaysPtr:     Int64Ptr(0),
-		MinAgeMinutes:     0,
-		MinAgeMinutesPtr:  Int64Ptr(0),
-	}
-}
-
 func (a *PasswordPolicyPasswordSettingsAge) IsPolicyInstance() bool {
 	return true
 }
