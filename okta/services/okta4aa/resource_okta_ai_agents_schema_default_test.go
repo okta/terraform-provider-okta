@@ -18,6 +18,7 @@ func TestAccResourceOktaAiAgentsSchemaDefault_basic(t *testing.T) {
 		PreCheck:                 acctest.AccPreCheck(t),
 		ErrorCheck:               testAccErrorChecks(t),
 		ProtoV6ProviderFactories: acctest.ProtoV6ProviderFactoriesForTestAcc(t),
+		CheckDestroy:             checkSettingNotDeleted,
 		Steps: []resource.TestStep{
 			{
 				Config: config,

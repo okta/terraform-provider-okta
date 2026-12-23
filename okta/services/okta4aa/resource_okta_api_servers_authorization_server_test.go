@@ -20,6 +20,7 @@ func TestAccResourceOktaApiServersAuthorizationServer_basic(t *testing.T) {
 		PreCheck:                 acctest.AccPreCheck(t),
 		ErrorCheck:               testAccErrorChecks(t),
 		ProtoV6ProviderFactories: acctest.ProtoV6ProviderFactoriesForTestAcc(t),
+		CheckDestroy:             checkAPIServersAuthorizationServerDestroy,
 		Steps: []resource.TestStep{
 			{
 				Config: config,

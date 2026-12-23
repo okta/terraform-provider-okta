@@ -20,6 +20,7 @@ func TestAccResourceOktaAiAgentsCredentialsJwkEc_basic(t *testing.T) {
 		PreCheck:                 acctest.AccPreCheck(t),
 		ErrorCheck:               testAccErrorChecks(t),
 		ProtoV6ProviderFactories: acctest.ProtoV6ProviderFactoriesForTestAcc(t),
+		CheckDestroy:             checkAIAgentsCredentialsJwkEcDestroy,
 		Steps: []resource.TestStep{
 			{
 				Config: config,

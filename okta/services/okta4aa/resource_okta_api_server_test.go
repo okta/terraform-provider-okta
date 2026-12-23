@@ -20,6 +20,7 @@ func TestAccResourceOktaApiServer_basic(t *testing.T) {
 		PreCheck:                 acctest.AccPreCheck(t),
 		ErrorCheck:               testAccErrorChecks(t),
 		ProtoV6ProviderFactories: acctest.ProtoV6ProviderFactoriesForTestAcc(t),
+		CheckDestroy:             checkAPIServerDestroy,
 		Steps: []resource.TestStep{
 			{
 				Config: config,
