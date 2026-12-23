@@ -1,134 +1,105 @@
+// Copyright 2025 - Present Okta, Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
 package idaas_test
 
 import (
-	"errors"
 	"fmt"
 	"testing"
 
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/resource"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/terraform"
 	"github.com/okta/terraform-provider-okta/okta/acctest"
-	"github.com/okta/terraform-provider-okta/okta/resources"
 )
 
-func TestAccResourceOktaTheme_existing_update(t *testing.T) {
-	mgr := newFixtureManager("resources", resources.OktaIDaaSTheme, t.Name())
+func TestAccTheme_basic(t *testing.T) {
+	mgr := newFixtureManager("resources", "okta_theme", t.Name())
 	config := mgr.GetFixtures("basic.tf", t)
-	updatedConfig := mgr.GetFixtures("updated.tf", t)
-	importConfig := mgr.GetFixtures("import.tf", t)
-	deleteImagesConfig := mgr.GetFixtures("delete-images.tf", t)
-
-	// okta_theme is read and update only, so set up the test by importing the theme first
+	updated := mgr.GetFixtures("updated.tf", t)
+	resourceName := fmt.Sprintf("%s.test", "okta_theme")
 	acctest.OktaResourceTest(t, resource.TestCase{
 		PreCheck:                 acctest.AccPreCheck(t),
 		ErrorCheck:               testAccErrorChecks(t),
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactoriesForTestAcc(t),
-		CheckDestroy:             nil,
+		ProtoV6ProviderFactories: acctest.ProtoV6ProviderFactoriesForTestAcc(t),
+		// Destroy is a no-op on the API (themes have no delete endpoint); the theme goes away
+		// with the okta_brand created by the fixture.
+		CheckDestroy: nil,
 		Steps: []resource.TestStep{
 			{
-				// this is set up only for import state test, ignore check as import.tf is for testing
-				ExpectNonEmptyPlan: true,
-				Config:             importConfig,
-			},
-			{
-				ResourceName: "okta_theme.example",
-				ImportState:  true,
-				ImportStateIdFunc: func(s *terraform.State) (string, error) {
-					rs, ok := s.RootModule().Resources["okta_theme.example"]
-					if !ok {
-						return "", fmt.Errorf("failed to find %s", "okta_theme.example")
-					}
-
-					brandID := rs.Primary.Attributes["brand_id"]
-					themeID := rs.Primary.Attributes["theme_id"]
-
-					return fmt.Sprintf("%s/%s", brandID, themeID), nil
-				},
-				ImportStateCheck: func(s []*terraform.InstanceState) error {
-					// import should only net one theme
-					if len(s) != 1 {
-						return errors.New("failed to import into resource into state")
-					}
-					// simple check
-					if len(s[0].Attributes["links"]) <= 2 {
-						return fmt.Errorf("there should more than two attributes set on the instance %+v", s[0].Attributes)
-					}
-					return nil
-				},
-			},
-			{
-				Config:  config,
-				Destroy: false,
+				Config: config,
 				Check: resource.ComposeTestCheckFunc(
-					resource.TestCheckResourceAttrSet("okta_theme.example", "id"),
-					resource.TestCheckResourceAttrSet("okta_theme.example", "logo_url"),
-					resource.TestCheckResourceAttrSet("okta_theme.example", "favicon_url"),
-					// resource.TestCheckResourceAttrSet("okta_theme.example", "background_image_url"), // background image is null on new orgs, skip check
-					resource.TestCheckResourceAttrSet("okta_theme.example", "primary_color_hex"),
-					resource.TestCheckResourceAttr("okta_theme.example", "primary_color_hex", "#1662dd"),
-					resource.TestCheckResourceAttrSet("okta_theme.example", "primary_color_contrast_hex"),
-					resource.TestCheckResourceAttrSet("okta_theme.example", "secondary_color_hex"),
-					resource.TestCheckResourceAttr("okta_theme.example", "secondary_color_hex", "#ebebed"),
-					resource.TestCheckResourceAttrSet("okta_theme.example", "secondary_color_contrast_hex"),
-					resource.TestCheckResourceAttrSet("okta_theme.example", "sign_in_page_touch_point_variant"),
-					resource.TestCheckResourceAttr("okta_theme.example", "sign_in_page_touch_point_variant", "OKTA_DEFAULT"),
-					resource.TestCheckResourceAttrSet("okta_theme.example", "end_user_dashboard_touch_point_variant"),
-					resource.TestCheckResourceAttr("okta_theme.example", "end_user_dashboard_touch_point_variant", "OKTA_DEFAULT"),
-					resource.TestCheckResourceAttrSet("okta_theme.example", "error_page_touch_point_variant"),
-					resource.TestCheckResourceAttr("okta_theme.example", "error_page_touch_point_variant", "OKTA_DEFAULT"),
-					resource.TestCheckResourceAttrSet("okta_theme.example", "email_template_touch_point_variant"),
-					resource.TestCheckResourceAttr("okta_theme.example", "email_template_touch_point_variant", "OKTA_DEFAULT"),
-					resource.TestCheckResourceAttrSet("okta_theme.example", "links"),
+					resource.TestCheckResourceAttrPair(resourceName, "brand_id", "okta_brand.test", "id"),
+					resource.TestCheckResourceAttrSet(resourceName, "theme_id"),
+					testAccCheckThemeID(resourceName),
+					resource.TestCheckResourceAttr(resourceName, "primary_color_hex", "#1662dd"),
+					resource.TestCheckResourceAttr(resourceName, "primary_color_contrast_hex", "#ffffff"),
+					resource.TestCheckResourceAttr(resourceName, "secondary_color_hex", "#ebebed"),
+					resource.TestCheckResourceAttr(resourceName, "secondary_color_contrast_hex", "#000000"),
+					resource.TestCheckResourceAttr(resourceName, "sign_in_page_touch_point_variant", "OKTA_DEFAULT"),
+					resource.TestCheckResourceAttr(resourceName, "end_user_dashboard_touch_point_variant", "OKTA_DEFAULT"),
+					resource.TestCheckResourceAttr(resourceName, "error_page_touch_point_variant", "OKTA_DEFAULT"),
+					resource.TestCheckResourceAttr(resourceName, "email_template_touch_point_variant", "OKTA_DEFAULT"),
+					resource.TestCheckResourceAttr(resourceName, "loading_page_touch_point_variant", "OKTA_DEFAULT"),
+					resource.TestCheckResourceAttrSet(resourceName, "logo"),
+					resource.TestCheckResourceAttrSet(resourceName, "favicon"),
 				),
 			},
 			{
-				Config:  updatedConfig,
-				Destroy: false,
+				// R5: re-plan after apply must be empty (idempotency / no perpetual diff).
+				Config:   config,
+				PlanOnly: true,
+			},
+			{
+				// Update path: colors and variants change in place (brand_id/theme_id unchanged,
+				// so no replace). The id must stay "<brand_id>/<theme_id>" after the PUT.
+				Config: updated,
 				Check: resource.ComposeTestCheckFunc(
-					resource.TestCheckResourceAttrSet("okta_theme.example", "id"),
-					resource.TestCheckResourceAttrSet("okta_theme.example", "logo_url"),
-					resource.TestCheckResourceAttrSet("okta_theme.example", "favicon_url"),
-					// resource.TestCheckResourceAttrSet("okta_theme.example", "background_image_url"), // background_image_url not present when dashboard is OKTA_DEFAULT
-					resource.TestCheckResourceAttrSet("okta_theme.example", "primary_color_hex"),
-					resource.TestCheckResourceAttr("okta_theme.example", "primary_color_hex", "#1662ff"),
-					resource.TestCheckResourceAttrSet("okta_theme.example", "primary_color_contrast_hex"),
-					resource.TestCheckResourceAttrSet("okta_theme.example", "secondary_color_hex"),
-					resource.TestCheckResourceAttr("okta_theme.example", "secondary_color_hex", "#fbfbfd"),
-					resource.TestCheckResourceAttrSet("okta_theme.example", "secondary_color_contrast_hex"),
-					resource.TestCheckResourceAttrSet("okta_theme.example", "sign_in_page_touch_point_variant"),
-					resource.TestCheckResourceAttr("okta_theme.example", "sign_in_page_touch_point_variant", "OKTA_DEFAULT"),
-					resource.TestCheckResourceAttrSet("okta_theme.example", "end_user_dashboard_touch_point_variant"),
-					resource.TestCheckResourceAttr("okta_theme.example", "end_user_dashboard_touch_point_variant", "OKTA_DEFAULT"),
-					resource.TestCheckResourceAttrSet("okta_theme.example", "error_page_touch_point_variant"),
-					resource.TestCheckResourceAttr("okta_theme.example", "error_page_touch_point_variant", "OKTA_DEFAULT"),
-					resource.TestCheckResourceAttrSet("okta_theme.example", "email_template_touch_point_variant"),
-					resource.TestCheckResourceAttr("okta_theme.example", "email_template_touch_point_variant", "OKTA_DEFAULT"),
-					resource.TestCheckResourceAttrSet("okta_theme.example", "links"),
+					testAccCheckThemeID(resourceName),
+					resource.TestCheckResourceAttr(resourceName, "primary_color_hex", "#1662ff"),
+					resource.TestCheckResourceAttr(resourceName, "secondary_color_hex", "#fbfbfd"),
+					resource.TestCheckResourceAttr(resourceName, "sign_in_page_touch_point_variant", "BACKGROUND_SECONDARY_COLOR"),
+					resource.TestCheckResourceAttr(resourceName, "end_user_dashboard_touch_point_variant", "FULL_THEME"),
+					resource.TestCheckResourceAttr(resourceName, "error_page_touch_point_variant", "BACKGROUND_SECONDARY_COLOR"),
+					resource.TestCheckResourceAttr(resourceName, "email_template_touch_point_variant", "FULL_THEME"),
+					resource.TestCheckResourceAttr(resourceName, "loading_page_touch_point_variant", "NONE"),
 				),
 			},
 			{
-				Config:  deleteImagesConfig,
-				Destroy: false,
-				Check: resource.ComposeTestCheckFunc(
-					resource.TestCheckResourceAttrSet("okta_theme.example", "id"),
-
-					// TODO find a better way to test delete of logo, favicon, background image, given:
-					// Deletes a Theme logo. The org then uses the Okta default logo.
-					// Deletes a Theme favicon. The org then uses the Okta default favicon.
-					// Deletes a Theme background image
-					// However, this still has fair coverage of delete as if their a failure the plan will fail.
-					/*
-						resource.TestCheckResourceAttrSet("okta_theme.example", "logo_url"),
-						resource.TestCheckResourceAttr("okta_theme.example", "logo_url", ""),
-						resource.TestCheckResourceAttrSet("okta_theme.example", "favicon_url"),
-						resource.TestCheckResourceAttr("okta_theme.example", "favicon_url", ""),
-						resource.TestCheckResourceAttrSet("okta_theme.example", "background_image_url"),
-						resource.TestCheckResourceAttr("okta_theme.example", "background_image_url", ""),
-					*/
-
-					resource.TestCheckResourceAttrSet("okta_theme.example", "links"),
-				),
+				Config:   updated,
+				PlanOnly: true,
+			},
+			{
+				// Import ID format: brand_id/theme_id (equal to the resource id).
+				ResourceName:      resourceName,
+				ImportState:       true,
+				ImportStateVerify: true,
 			},
 		},
 	})
+}
+
+// testAccCheckThemeID asserts that id is the composite "<brand_id>/<theme_id>".
+func testAccCheckThemeID(resourceName string) resource.TestCheckFunc {
+	return func(s *terraform.State) error {
+		rs, ok := s.RootModule().Resources[resourceName]
+		if !ok {
+			return fmt.Errorf("not found: %s", resourceName)
+		}
+		want := rs.Primary.Attributes["brand_id"] + "/" + rs.Primary.Attributes["theme_id"]
+		if got := rs.Primary.Attributes["id"]; got != want {
+			return fmt.Errorf("%s: id = %q, want %q", resourceName, got, want)
+		}
+		return nil
+	}
 }

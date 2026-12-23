@@ -1,0 +1,1269 @@
+---
+version: 2
+interactions:
+    - id: 0
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 30
+        host: oie-00.dne-okta.com
+        body: |
+            {"name":"testAcc-2277140474"}
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+            Content-Type:
+                - application/json
+        url: https://oie-00.dne-okta.com/api/v1/brands
+        method: POST
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        body: '{"id":"bnd17hpik165npJNd1d8","name":"testAcc-2277140474","removePoweredByOkta":false,"customPrivacyPolicyUrl":null,"agreeToCustomPrivacyPolicy":false,"isDefault":false,"defaultApp":{"appInstanceId":null,"appLinkName":null,"classicApplicationUri":null},"_links":{"themes":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes","hints":{"allow":["GET"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8","hints":{"allow":["GET","PUT","DELETE"]}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Sun, 20 Dec 2026 12:48:31 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 201 Created
+        code: 201
+        duration: 1.092934583s
+    - id: 1
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 151
+        host: oie-00.dne-okta.com
+        body: |
+            {"agreeToCustomPrivacyPolicy":false,"customPrivacyPolicyUrl":"","defaultApp":{},"locale":"en","name":"testAcc-2277140474","removePoweredByOkta":false}
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+            Content-Type:
+                - application/json
+        url: https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8
+        method: PUT
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"id":"bnd17hpik165npJNd1d8","name":"testAcc-2277140474","removePoweredByOkta":false,"customPrivacyPolicyUrl":null,"agreeToCustomPrivacyPolicy":false,"isDefault":false,"locale":"en","defaultApp":{"appInstanceId":null,"appLinkName":null,"classicApplicationUri":null},"_links":{"themes":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes","hints":{"allow":["GET"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8","hints":{"allow":["GET","PUT","DELETE"]}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Sun, 20 Dec 2026 12:48:32 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.094236709s
+    - id: 2
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"id":"bnd17hpik165npJNd1d8","name":"testAcc-2277140474","removePoweredByOkta":false,"customPrivacyPolicyUrl":null,"agreeToCustomPrivacyPolicy":false,"isDefault":false,"locale":"en","defaultApp":{"appInstanceId":null,"appLinkName":null,"classicApplicationUri":null},"_links":{"themes":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes","hints":{"allow":["GET"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8","hints":{"allow":["GET","PUT","DELETE"]}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Sun, 20 Dec 2026 12:48:33 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 886.339542ms
+    - id: 3
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"id":"the17hpik17EnrW9r1d8","logo":"https://op3static2.oktacdn.com/assets/img/logos/okta-logo.1e146cad5713da744492be95eb0f7793.png","favicon":"https://oie-00.dne-okta.com/favicon.ico","backgroundImage":null,"primaryColorHex":"#1662dd","primaryColorContrastHex":"#ffffff","secondaryColorHex":"#ebebed","secondaryColorContrastHex":"#000000","signInPageTouchPointVariant":"BACKGROUND_IMAGE","endUserDashboardTouchPointVariant":"FULL_THEME","errorPageTouchPointVariant":"BACKGROUND_IMAGE","emailTemplateTouchPointVariant":"FULL_THEME","loadingPageTouchPointVariant":"NONE","_links":{"favicon":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/favicon","hints":{"allow":["POST","DELETE"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8","hints":{"allow":["GET","PUT"]}},"logo":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/logo","hints":{"allow":["POST","DELETE"]}},"background-image":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/background-image","hints":{"allow":["POST","DELETE"]}}}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Sun, 20 Dec 2026 12:48:34 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 950.988833ms
+    - id: 4
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 368
+        host: oie-00.dne-okta.com
+        body: |
+            {"emailTemplateTouchPointVariant":"OKTA_DEFAULT","endUserDashboardTouchPointVariant":"OKTA_DEFAULT","errorPageTouchPointVariant":"OKTA_DEFAULT","loadingPageTouchPointVariant":"OKTA_DEFAULT","primaryColorContrastHex":"#ffffff","primaryColorHex":"#1662dd","secondaryColorContrastHex":"#000000","secondaryColorHex":"#ebebed","signInPageTouchPointVariant":"OKTA_DEFAULT"}
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+            Content-Type:
+                - application/json
+        url: https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8
+        method: PUT
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"id":"the17hpik17EnrW9r1d8","logo":"https://op3static2.oktacdn.com/assets/img/logos/okta-logo.1e146cad5713da744492be95eb0f7793.png","favicon":"https://oie-00.dne-okta.com/favicon.ico","backgroundImage":null,"primaryColorHex":"#1662dd","primaryColorContrastHex":"#ffffff","secondaryColorHex":"#ebebed","secondaryColorContrastHex":"#000000","signInPageTouchPointVariant":"OKTA_DEFAULT","endUserDashboardTouchPointVariant":"OKTA_DEFAULT","errorPageTouchPointVariant":"OKTA_DEFAULT","emailTemplateTouchPointVariant":"OKTA_DEFAULT","loadingPageTouchPointVariant":"OKTA_DEFAULT","_links":{"favicon":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/favicon","hints":{"allow":["POST","DELETE"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8","hints":{"allow":["GET","PUT"]}},"logo":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/logo","hints":{"allow":["POST","DELETE"]}},"background-image":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/background-image","hints":{"allow":["POST","DELETE"]}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Sun, 20 Dec 2026 12:48:35 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 883.645375ms
+    - id: 5
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"id":"the17hpik17EnrW9r1d8","logo":"https://op3static2.oktacdn.com/assets/img/logos/okta-logo.1e146cad5713da744492be95eb0f7793.png","favicon":"https://oie-00.dne-okta.com/favicon.ico","backgroundImage":null,"primaryColorHex":"#1662dd","primaryColorContrastHex":"#ffffff","secondaryColorHex":"#ebebed","secondaryColorContrastHex":"#000000","signInPageTouchPointVariant":"OKTA_DEFAULT","endUserDashboardTouchPointVariant":"OKTA_DEFAULT","errorPageTouchPointVariant":"OKTA_DEFAULT","emailTemplateTouchPointVariant":"OKTA_DEFAULT","loadingPageTouchPointVariant":"OKTA_DEFAULT","_links":{"favicon":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/favicon","hints":{"allow":["POST","DELETE"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8","hints":{"allow":["GET","PUT"]}},"logo":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/logo","hints":{"allow":["POST","DELETE"]}},"background-image":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/background-image","hints":{"allow":["POST","DELETE"]}}}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Sun, 20 Dec 2026 12:48:36 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 845.831666ms
+    - id: 6
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"id":"bnd17hpik165npJNd1d8","name":"testAcc-2277140474","removePoweredByOkta":false,"customPrivacyPolicyUrl":null,"agreeToCustomPrivacyPolicy":false,"isDefault":false,"locale":"en","defaultApp":{"appInstanceId":null,"appLinkName":null,"classicApplicationUri":null},"_links":{"themes":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes","hints":{"allow":["GET"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8","hints":{"allow":["GET","PUT","DELETE"]}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Sun, 20 Dec 2026 12:48:37 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 843.512708ms
+    - id: 7
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"id":"the17hpik17EnrW9r1d8","logo":"https://op3static2.oktacdn.com/assets/img/logos/okta-logo.1e146cad5713da744492be95eb0f7793.png","favicon":"https://oie-00.dne-okta.com/favicon.ico","backgroundImage":null,"primaryColorHex":"#1662dd","primaryColorContrastHex":"#ffffff","secondaryColorHex":"#ebebed","secondaryColorContrastHex":"#000000","signInPageTouchPointVariant":"OKTA_DEFAULT","endUserDashboardTouchPointVariant":"OKTA_DEFAULT","errorPageTouchPointVariant":"OKTA_DEFAULT","emailTemplateTouchPointVariant":"OKTA_DEFAULT","loadingPageTouchPointVariant":"OKTA_DEFAULT","_links":{"favicon":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/favicon","hints":{"allow":["POST","DELETE"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8","hints":{"allow":["GET","PUT"]}},"logo":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/logo","hints":{"allow":["POST","DELETE"]}},"background-image":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/background-image","hints":{"allow":["POST","DELETE"]}}}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Sun, 20 Dec 2026 12:48:38 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 938.369584ms
+    - id: 8
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"id":"the17hpik17EnrW9r1d8","logo":"https://op3static2.oktacdn.com/assets/img/logos/okta-logo.1e146cad5713da744492be95eb0f7793.png","favicon":"https://oie-00.dne-okta.com/favicon.ico","backgroundImage":null,"primaryColorHex":"#1662dd","primaryColorContrastHex":"#ffffff","secondaryColorHex":"#ebebed","secondaryColorContrastHex":"#000000","signInPageTouchPointVariant":"OKTA_DEFAULT","endUserDashboardTouchPointVariant":"OKTA_DEFAULT","errorPageTouchPointVariant":"OKTA_DEFAULT","emailTemplateTouchPointVariant":"OKTA_DEFAULT","loadingPageTouchPointVariant":"OKTA_DEFAULT","_links":{"favicon":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/favicon","hints":{"allow":["POST","DELETE"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8","hints":{"allow":["GET","PUT"]}},"logo":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/logo","hints":{"allow":["POST","DELETE"]}},"background-image":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/background-image","hints":{"allow":["POST","DELETE"]}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Sun, 20 Dec 2026 12:48:39 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 845.973042ms
+    - id: 9
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"id":"the17hpik17EnrW9r1d8","logo":"https://op3static2.oktacdn.com/assets/img/logos/okta-logo.1e146cad5713da744492be95eb0f7793.png","favicon":"https://oie-00.dne-okta.com/favicon.ico","backgroundImage":null,"primaryColorHex":"#1662dd","primaryColorContrastHex":"#ffffff","secondaryColorHex":"#ebebed","secondaryColorContrastHex":"#000000","signInPageTouchPointVariant":"OKTA_DEFAULT","endUserDashboardTouchPointVariant":"OKTA_DEFAULT","errorPageTouchPointVariant":"OKTA_DEFAULT","emailTemplateTouchPointVariant":"OKTA_DEFAULT","loadingPageTouchPointVariant":"OKTA_DEFAULT","_links":{"favicon":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/favicon","hints":{"allow":["POST","DELETE"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8","hints":{"allow":["GET","PUT"]}},"logo":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/logo","hints":{"allow":["POST","DELETE"]}},"background-image":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/background-image","hints":{"allow":["POST","DELETE"]}}}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Sun, 20 Dec 2026 12:48:40 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 907.241291ms
+    - id: 10
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"id":"bnd17hpik165npJNd1d8","name":"testAcc-2277140474","removePoweredByOkta":false,"customPrivacyPolicyUrl":null,"agreeToCustomPrivacyPolicy":false,"isDefault":false,"locale":"en","defaultApp":{"appInstanceId":null,"appLinkName":null,"classicApplicationUri":null},"_links":{"themes":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes","hints":{"allow":["GET"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8","hints":{"allow":["GET","PUT","DELETE"]}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Sun, 20 Dec 2026 12:48:41 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 836.513542ms
+    - id: 11
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"id":"the17hpik17EnrW9r1d8","logo":"https://op3static2.oktacdn.com/assets/img/logos/okta-logo.1e146cad5713da744492be95eb0f7793.png","favicon":"https://oie-00.dne-okta.com/favicon.ico","backgroundImage":null,"primaryColorHex":"#1662dd","primaryColorContrastHex":"#ffffff","secondaryColorHex":"#ebebed","secondaryColorContrastHex":"#000000","signInPageTouchPointVariant":"OKTA_DEFAULT","endUserDashboardTouchPointVariant":"OKTA_DEFAULT","errorPageTouchPointVariant":"OKTA_DEFAULT","emailTemplateTouchPointVariant":"OKTA_DEFAULT","loadingPageTouchPointVariant":"OKTA_DEFAULT","_links":{"favicon":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/favicon","hints":{"allow":["POST","DELETE"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8","hints":{"allow":["GET","PUT"]}},"logo":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/logo","hints":{"allow":["POST","DELETE"]}},"background-image":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/background-image","hints":{"allow":["POST","DELETE"]}}}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Sun, 20 Dec 2026 12:48:41 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 843.852584ms
+    - id: 12
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"id":"the17hpik17EnrW9r1d8","logo":"https://op3static2.oktacdn.com/assets/img/logos/okta-logo.1e146cad5713da744492be95eb0f7793.png","favicon":"https://oie-00.dne-okta.com/favicon.ico","backgroundImage":null,"primaryColorHex":"#1662dd","primaryColorContrastHex":"#ffffff","secondaryColorHex":"#ebebed","secondaryColorContrastHex":"#000000","signInPageTouchPointVariant":"OKTA_DEFAULT","endUserDashboardTouchPointVariant":"OKTA_DEFAULT","errorPageTouchPointVariant":"OKTA_DEFAULT","emailTemplateTouchPointVariant":"OKTA_DEFAULT","loadingPageTouchPointVariant":"OKTA_DEFAULT","_links":{"favicon":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/favicon","hints":{"allow":["POST","DELETE"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8","hints":{"allow":["GET","PUT"]}},"logo":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/logo","hints":{"allow":["POST","DELETE"]}},"background-image":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/background-image","hints":{"allow":["POST","DELETE"]}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Sun, 20 Dec 2026 12:48:42 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 842.352083ms
+    - id: 13
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"id":"the17hpik17EnrW9r1d8","logo":"https://op3static2.oktacdn.com/assets/img/logos/okta-logo.1e146cad5713da744492be95eb0f7793.png","favicon":"https://oie-00.dne-okta.com/favicon.ico","backgroundImage":null,"primaryColorHex":"#1662dd","primaryColorContrastHex":"#ffffff","secondaryColorHex":"#ebebed","secondaryColorContrastHex":"#000000","signInPageTouchPointVariant":"OKTA_DEFAULT","endUserDashboardTouchPointVariant":"OKTA_DEFAULT","errorPageTouchPointVariant":"OKTA_DEFAULT","emailTemplateTouchPointVariant":"OKTA_DEFAULT","loadingPageTouchPointVariant":"OKTA_DEFAULT","_links":{"favicon":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/favicon","hints":{"allow":["POST","DELETE"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8","hints":{"allow":["GET","PUT"]}},"logo":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/logo","hints":{"allow":["POST","DELETE"]}},"background-image":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/background-image","hints":{"allow":["POST","DELETE"]}}}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Sun, 20 Dec 2026 12:48:43 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 844.204542ms
+    - id: 14
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"id":"bnd17hpik165npJNd1d8","name":"testAcc-2277140474","removePoweredByOkta":false,"customPrivacyPolicyUrl":null,"agreeToCustomPrivacyPolicy":false,"isDefault":false,"locale":"en","defaultApp":{"appInstanceId":null,"appLinkName":null,"classicApplicationUri":null},"_links":{"themes":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes","hints":{"allow":["GET"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8","hints":{"allow":["GET","PUT","DELETE"]}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Sun, 20 Dec 2026 12:48:44 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 847.131916ms
+    - id: 15
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"id":"the17hpik17EnrW9r1d8","logo":"https://op3static2.oktacdn.com/assets/img/logos/okta-logo.1e146cad5713da744492be95eb0f7793.png","favicon":"https://oie-00.dne-okta.com/favicon.ico","backgroundImage":null,"primaryColorHex":"#1662dd","primaryColorContrastHex":"#ffffff","secondaryColorHex":"#ebebed","secondaryColorContrastHex":"#000000","signInPageTouchPointVariant":"OKTA_DEFAULT","endUserDashboardTouchPointVariant":"OKTA_DEFAULT","errorPageTouchPointVariant":"OKTA_DEFAULT","emailTemplateTouchPointVariant":"OKTA_DEFAULT","loadingPageTouchPointVariant":"OKTA_DEFAULT","_links":{"favicon":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/favicon","hints":{"allow":["POST","DELETE"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8","hints":{"allow":["GET","PUT"]}},"logo":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/logo","hints":{"allow":["POST","DELETE"]}},"background-image":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/background-image","hints":{"allow":["POST","DELETE"]}}}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Sun, 20 Dec 2026 12:48:45 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 833.777875ms
+    - id: 16
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"id":"the17hpik17EnrW9r1d8","logo":"https://op3static2.oktacdn.com/assets/img/logos/okta-logo.1e146cad5713da744492be95eb0f7793.png","favicon":"https://oie-00.dne-okta.com/favicon.ico","backgroundImage":null,"primaryColorHex":"#1662dd","primaryColorContrastHex":"#ffffff","secondaryColorHex":"#ebebed","secondaryColorContrastHex":"#000000","signInPageTouchPointVariant":"OKTA_DEFAULT","endUserDashboardTouchPointVariant":"OKTA_DEFAULT","errorPageTouchPointVariant":"OKTA_DEFAULT","emailTemplateTouchPointVariant":"OKTA_DEFAULT","loadingPageTouchPointVariant":"OKTA_DEFAULT","_links":{"favicon":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/favicon","hints":{"allow":["POST","DELETE"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8","hints":{"allow":["GET","PUT"]}},"logo":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/logo","hints":{"allow":["POST","DELETE"]}},"background-image":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/background-image","hints":{"allow":["POST","DELETE"]}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Sun, 20 Dec 2026 12:48:46 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 846.539209ms
+    - id: 17
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"id":"the17hpik17EnrW9r1d8","logo":"https://op3static2.oktacdn.com/assets/img/logos/okta-logo.1e146cad5713da744492be95eb0f7793.png","favicon":"https://oie-00.dne-okta.com/favicon.ico","backgroundImage":null,"primaryColorHex":"#1662dd","primaryColorContrastHex":"#ffffff","secondaryColorHex":"#ebebed","secondaryColorContrastHex":"#000000","signInPageTouchPointVariant":"OKTA_DEFAULT","endUserDashboardTouchPointVariant":"OKTA_DEFAULT","errorPageTouchPointVariant":"OKTA_DEFAULT","emailTemplateTouchPointVariant":"OKTA_DEFAULT","loadingPageTouchPointVariant":"OKTA_DEFAULT","_links":{"favicon":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/favicon","hints":{"allow":["POST","DELETE"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8","hints":{"allow":["GET","PUT"]}},"logo":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/logo","hints":{"allow":["POST","DELETE"]}},"background-image":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/background-image","hints":{"allow":["POST","DELETE"]}}}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Sun, 20 Dec 2026 12:48:47 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 883.539542ms
+    - id: 18
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"id":"bnd17hpik165npJNd1d8","name":"testAcc-2277140474","removePoweredByOkta":false,"customPrivacyPolicyUrl":null,"agreeToCustomPrivacyPolicy":false,"isDefault":false,"locale":"en","defaultApp":{"appInstanceId":null,"appLinkName":null,"classicApplicationUri":null},"_links":{"themes":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes","hints":{"allow":["GET"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8","hints":{"allow":["GET","PUT","DELETE"]}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Sun, 20 Dec 2026 12:48:48 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 912.890584ms
+    - id: 19
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"id":"the17hpik17EnrW9r1d8","logo":"https://op3static2.oktacdn.com/assets/img/logos/okta-logo.1e146cad5713da744492be95eb0f7793.png","favicon":"https://oie-00.dne-okta.com/favicon.ico","backgroundImage":null,"primaryColorHex":"#1662dd","primaryColorContrastHex":"#ffffff","secondaryColorHex":"#ebebed","secondaryColorContrastHex":"#000000","signInPageTouchPointVariant":"OKTA_DEFAULT","endUserDashboardTouchPointVariant":"OKTA_DEFAULT","errorPageTouchPointVariant":"OKTA_DEFAULT","emailTemplateTouchPointVariant":"OKTA_DEFAULT","loadingPageTouchPointVariant":"OKTA_DEFAULT","_links":{"favicon":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/favicon","hints":{"allow":["POST","DELETE"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8","hints":{"allow":["GET","PUT"]}},"logo":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/logo","hints":{"allow":["POST","DELETE"]}},"background-image":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/background-image","hints":{"allow":["POST","DELETE"]}}}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Sun, 20 Dec 2026 12:48:49 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 836.062792ms
+    - id: 20
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"id":"the17hpik17EnrW9r1d8","logo":"https://op3static2.oktacdn.com/assets/img/logos/okta-logo.1e146cad5713da744492be95eb0f7793.png","favicon":"https://oie-00.dne-okta.com/favicon.ico","backgroundImage":null,"primaryColorHex":"#1662dd","primaryColorContrastHex":"#ffffff","secondaryColorHex":"#ebebed","secondaryColorContrastHex":"#000000","signInPageTouchPointVariant":"OKTA_DEFAULT","endUserDashboardTouchPointVariant":"OKTA_DEFAULT","errorPageTouchPointVariant":"OKTA_DEFAULT","emailTemplateTouchPointVariant":"OKTA_DEFAULT","loadingPageTouchPointVariant":"OKTA_DEFAULT","_links":{"favicon":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/favicon","hints":{"allow":["POST","DELETE"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8","hints":{"allow":["GET","PUT"]}},"logo":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/logo","hints":{"allow":["POST","DELETE"]}},"background-image":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/background-image","hints":{"allow":["POST","DELETE"]}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Sun, 20 Dec 2026 12:48:49 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 849.648291ms
+    - id: 21
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"id":"the17hpik17EnrW9r1d8","logo":"https://op3static2.oktacdn.com/assets/img/logos/okta-logo.1e146cad5713da744492be95eb0f7793.png","favicon":"https://oie-00.dne-okta.com/favicon.ico","backgroundImage":null,"primaryColorHex":"#1662dd","primaryColorContrastHex":"#ffffff","secondaryColorHex":"#ebebed","secondaryColorContrastHex":"#000000","signInPageTouchPointVariant":"OKTA_DEFAULT","endUserDashboardTouchPointVariant":"OKTA_DEFAULT","errorPageTouchPointVariant":"OKTA_DEFAULT","emailTemplateTouchPointVariant":"OKTA_DEFAULT","loadingPageTouchPointVariant":"OKTA_DEFAULT","_links":{"favicon":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/favicon","hints":{"allow":["POST","DELETE"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8","hints":{"allow":["GET","PUT"]}},"logo":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/logo","hints":{"allow":["POST","DELETE"]}},"background-image":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/background-image","hints":{"allow":["POST","DELETE"]}}}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Sun, 20 Dec 2026 12:48:50 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 879.022125ms
+    - id: 22
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 384
+        host: oie-00.dne-okta.com
+        body: |
+            {"emailTemplateTouchPointVariant":"FULL_THEME","endUserDashboardTouchPointVariant":"FULL_THEME","errorPageTouchPointVariant":"BACKGROUND_SECONDARY_COLOR","loadingPageTouchPointVariant":"NONE","primaryColorContrastHex":"#ffffff","primaryColorHex":"#1662ff","secondaryColorContrastHex":"#000000","secondaryColorHex":"#fbfbfd","signInPageTouchPointVariant":"BACKGROUND_SECONDARY_COLOR"}
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+            Content-Type:
+                - application/json
+        url: https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8
+        method: PUT
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"id":"the17hpik17EnrW9r1d8","logo":"https://op3static2.oktacdn.com/assets/img/logos/okta-logo.1e146cad5713da744492be95eb0f7793.png","favicon":"https://oie-00.dne-okta.com/favicon.ico","backgroundImage":null,"primaryColorHex":"#1662ff","primaryColorContrastHex":"#ffffff","secondaryColorHex":"#fbfbfd","secondaryColorContrastHex":"#000000","signInPageTouchPointVariant":"BACKGROUND_SECONDARY_COLOR","endUserDashboardTouchPointVariant":"FULL_THEME","errorPageTouchPointVariant":"BACKGROUND_SECONDARY_COLOR","emailTemplateTouchPointVariant":"FULL_THEME","loadingPageTouchPointVariant":"NONE","_links":{"favicon":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/favicon","hints":{"allow":["POST","DELETE"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8","hints":{"allow":["GET","PUT"]}},"logo":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/logo","hints":{"allow":["POST","DELETE"]}},"background-image":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/background-image","hints":{"allow":["POST","DELETE"]}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Sun, 20 Dec 2026 12:48:51 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 873.263208ms
+    - id: 23
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"id":"the17hpik17EnrW9r1d8","logo":"https://op3static2.oktacdn.com/assets/img/logos/okta-logo.1e146cad5713da744492be95eb0f7793.png","favicon":"https://oie-00.dne-okta.com/favicon.ico","backgroundImage":null,"primaryColorHex":"#1662ff","primaryColorContrastHex":"#ffffff","secondaryColorHex":"#fbfbfd","secondaryColorContrastHex":"#000000","signInPageTouchPointVariant":"BACKGROUND_SECONDARY_COLOR","endUserDashboardTouchPointVariant":"FULL_THEME","errorPageTouchPointVariant":"BACKGROUND_SECONDARY_COLOR","emailTemplateTouchPointVariant":"FULL_THEME","loadingPageTouchPointVariant":"NONE","_links":{"favicon":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/favicon","hints":{"allow":["POST","DELETE"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8","hints":{"allow":["GET","PUT"]}},"logo":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/logo","hints":{"allow":["POST","DELETE"]}},"background-image":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/background-image","hints":{"allow":["POST","DELETE"]}}}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Sun, 20 Dec 2026 12:48:52 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 852.0165ms
+    - id: 24
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"id":"bnd17hpik165npJNd1d8","name":"testAcc-2277140474","removePoweredByOkta":false,"customPrivacyPolicyUrl":null,"agreeToCustomPrivacyPolicy":false,"isDefault":false,"locale":"en","defaultApp":{"appInstanceId":null,"appLinkName":null,"classicApplicationUri":null},"_links":{"themes":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes","hints":{"allow":["GET"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8","hints":{"allow":["GET","PUT","DELETE"]}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Sun, 20 Dec 2026 12:48:53 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 838.023166ms
+    - id: 25
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"id":"the17hpik17EnrW9r1d8","logo":"https://op3static2.oktacdn.com/assets/img/logos/okta-logo.1e146cad5713da744492be95eb0f7793.png","favicon":"https://oie-00.dne-okta.com/favicon.ico","backgroundImage":null,"primaryColorHex":"#1662ff","primaryColorContrastHex":"#ffffff","secondaryColorHex":"#fbfbfd","secondaryColorContrastHex":"#000000","signInPageTouchPointVariant":"BACKGROUND_SECONDARY_COLOR","endUserDashboardTouchPointVariant":"FULL_THEME","errorPageTouchPointVariant":"BACKGROUND_SECONDARY_COLOR","emailTemplateTouchPointVariant":"FULL_THEME","loadingPageTouchPointVariant":"NONE","_links":{"favicon":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/favicon","hints":{"allow":["POST","DELETE"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8","hints":{"allow":["GET","PUT"]}},"logo":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/logo","hints":{"allow":["POST","DELETE"]}},"background-image":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/background-image","hints":{"allow":["POST","DELETE"]}}}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Sun, 20 Dec 2026 12:48:54 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 850.091125ms
+    - id: 26
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"id":"the17hpik17EnrW9r1d8","logo":"https://op3static2.oktacdn.com/assets/img/logos/okta-logo.1e146cad5713da744492be95eb0f7793.png","favicon":"https://oie-00.dne-okta.com/favicon.ico","backgroundImage":null,"primaryColorHex":"#1662ff","primaryColorContrastHex":"#ffffff","secondaryColorHex":"#fbfbfd","secondaryColorContrastHex":"#000000","signInPageTouchPointVariant":"BACKGROUND_SECONDARY_COLOR","endUserDashboardTouchPointVariant":"FULL_THEME","errorPageTouchPointVariant":"BACKGROUND_SECONDARY_COLOR","emailTemplateTouchPointVariant":"FULL_THEME","loadingPageTouchPointVariant":"NONE","_links":{"favicon":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/favicon","hints":{"allow":["POST","DELETE"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8","hints":{"allow":["GET","PUT"]}},"logo":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/logo","hints":{"allow":["POST","DELETE"]}},"background-image":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/background-image","hints":{"allow":["POST","DELETE"]}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Sun, 20 Dec 2026 12:48:55 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 857.226083ms
+    - id: 27
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"id":"the17hpik17EnrW9r1d8","logo":"https://op3static2.oktacdn.com/assets/img/logos/okta-logo.1e146cad5713da744492be95eb0f7793.png","favicon":"https://oie-00.dne-okta.com/favicon.ico","backgroundImage":null,"primaryColorHex":"#1662ff","primaryColorContrastHex":"#ffffff","secondaryColorHex":"#fbfbfd","secondaryColorContrastHex":"#000000","signInPageTouchPointVariant":"BACKGROUND_SECONDARY_COLOR","endUserDashboardTouchPointVariant":"FULL_THEME","errorPageTouchPointVariant":"BACKGROUND_SECONDARY_COLOR","emailTemplateTouchPointVariant":"FULL_THEME","loadingPageTouchPointVariant":"NONE","_links":{"favicon":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/favicon","hints":{"allow":["POST","DELETE"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8","hints":{"allow":["GET","PUT"]}},"logo":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/logo","hints":{"allow":["POST","DELETE"]}},"background-image":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/background-image","hints":{"allow":["POST","DELETE"]}}}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Sun, 20 Dec 2026 12:48:56 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 847.76075ms
+    - id: 28
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"id":"bnd17hpik165npJNd1d8","name":"testAcc-2277140474","removePoweredByOkta":false,"customPrivacyPolicyUrl":null,"agreeToCustomPrivacyPolicy":false,"isDefault":false,"locale":"en","defaultApp":{"appInstanceId":null,"appLinkName":null,"classicApplicationUri":null},"_links":{"themes":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes","hints":{"allow":["GET"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8","hints":{"allow":["GET","PUT","DELETE"]}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Sun, 20 Dec 2026 12:48:57 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 842.601875ms
+    - id: 29
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"id":"the17hpik17EnrW9r1d8","logo":"https://op3static2.oktacdn.com/assets/img/logos/okta-logo.1e146cad5713da744492be95eb0f7793.png","favicon":"https://oie-00.dne-okta.com/favicon.ico","backgroundImage":null,"primaryColorHex":"#1662ff","primaryColorContrastHex":"#ffffff","secondaryColorHex":"#fbfbfd","secondaryColorContrastHex":"#000000","signInPageTouchPointVariant":"BACKGROUND_SECONDARY_COLOR","endUserDashboardTouchPointVariant":"FULL_THEME","errorPageTouchPointVariant":"BACKGROUND_SECONDARY_COLOR","emailTemplateTouchPointVariant":"FULL_THEME","loadingPageTouchPointVariant":"NONE","_links":{"favicon":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/favicon","hints":{"allow":["POST","DELETE"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8","hints":{"allow":["GET","PUT"]}},"logo":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/logo","hints":{"allow":["POST","DELETE"]}},"background-image":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/background-image","hints":{"allow":["POST","DELETE"]}}}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Sun, 20 Dec 2026 12:48:58 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 849.357542ms
+    - id: 30
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"id":"the17hpik17EnrW9r1d8","logo":"https://op3static2.oktacdn.com/assets/img/logos/okta-logo.1e146cad5713da744492be95eb0f7793.png","favicon":"https://oie-00.dne-okta.com/favicon.ico","backgroundImage":null,"primaryColorHex":"#1662ff","primaryColorContrastHex":"#ffffff","secondaryColorHex":"#fbfbfd","secondaryColorContrastHex":"#000000","signInPageTouchPointVariant":"BACKGROUND_SECONDARY_COLOR","endUserDashboardTouchPointVariant":"FULL_THEME","errorPageTouchPointVariant":"BACKGROUND_SECONDARY_COLOR","emailTemplateTouchPointVariant":"FULL_THEME","loadingPageTouchPointVariant":"NONE","_links":{"favicon":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/favicon","hints":{"allow":["POST","DELETE"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8","hints":{"allow":["GET","PUT"]}},"logo":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/logo","hints":{"allow":["POST","DELETE"]}},"background-image":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/background-image","hints":{"allow":["POST","DELETE"]}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Sun, 20 Dec 2026 12:48:59 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 970.455958ms
+    - id: 31
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"id":"the17hpik17EnrW9r1d8","logo":"https://op3static2.oktacdn.com/assets/img/logos/okta-logo.1e146cad5713da744492be95eb0f7793.png","favicon":"https://oie-00.dne-okta.com/favicon.ico","backgroundImage":null,"primaryColorHex":"#1662ff","primaryColorContrastHex":"#ffffff","secondaryColorHex":"#fbfbfd","secondaryColorContrastHex":"#000000","signInPageTouchPointVariant":"BACKGROUND_SECONDARY_COLOR","endUserDashboardTouchPointVariant":"FULL_THEME","errorPageTouchPointVariant":"BACKGROUND_SECONDARY_COLOR","emailTemplateTouchPointVariant":"FULL_THEME","loadingPageTouchPointVariant":"NONE","_links":{"favicon":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/favicon","hints":{"allow":["POST","DELETE"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8","hints":{"allow":["GET","PUT"]}},"logo":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/logo","hints":{"allow":["POST","DELETE"]}},"background-image":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/background-image","hints":{"allow":["POST","DELETE"]}}}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Sun, 20 Dec 2026 12:49:00 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 852.635458ms
+    - id: 32
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"id":"bnd17hpik165npJNd1d8","name":"testAcc-2277140474","removePoweredByOkta":false,"customPrivacyPolicyUrl":null,"agreeToCustomPrivacyPolicy":false,"isDefault":false,"locale":"en","defaultApp":{"appInstanceId":null,"appLinkName":null,"classicApplicationUri":null},"_links":{"themes":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes","hints":{"allow":["GET"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8","hints":{"allow":["GET","PUT","DELETE"]}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Sun, 20 Dec 2026 12:49:01 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 835.758375ms
+    - id: 33
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"id":"the17hpik17EnrW9r1d8","logo":"https://op3static2.oktacdn.com/assets/img/logos/okta-logo.1e146cad5713da744492be95eb0f7793.png","favicon":"https://oie-00.dne-okta.com/favicon.ico","backgroundImage":null,"primaryColorHex":"#1662ff","primaryColorContrastHex":"#ffffff","secondaryColorHex":"#fbfbfd","secondaryColorContrastHex":"#000000","signInPageTouchPointVariant":"BACKGROUND_SECONDARY_COLOR","endUserDashboardTouchPointVariant":"FULL_THEME","errorPageTouchPointVariant":"BACKGROUND_SECONDARY_COLOR","emailTemplateTouchPointVariant":"FULL_THEME","loadingPageTouchPointVariant":"NONE","_links":{"favicon":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/favicon","hints":{"allow":["POST","DELETE"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8","hints":{"allow":["GET","PUT"]}},"logo":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/logo","hints":{"allow":["POST","DELETE"]}},"background-image":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/background-image","hints":{"allow":["POST","DELETE"]}}}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Sun, 20 Dec 2026 12:49:02 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 880.84875ms
+    - id: 34
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"id":"the17hpik17EnrW9r1d8","logo":"https://op3static2.oktacdn.com/assets/img/logos/okta-logo.1e146cad5713da744492be95eb0f7793.png","favicon":"https://oie-00.dne-okta.com/favicon.ico","backgroundImage":null,"primaryColorHex":"#1662ff","primaryColorContrastHex":"#ffffff","secondaryColorHex":"#fbfbfd","secondaryColorContrastHex":"#000000","signInPageTouchPointVariant":"BACKGROUND_SECONDARY_COLOR","endUserDashboardTouchPointVariant":"FULL_THEME","errorPageTouchPointVariant":"BACKGROUND_SECONDARY_COLOR","emailTemplateTouchPointVariant":"FULL_THEME","loadingPageTouchPointVariant":"NONE","_links":{"favicon":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/favicon","hints":{"allow":["POST","DELETE"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8","hints":{"allow":["GET","PUT"]}},"logo":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/logo","hints":{"allow":["POST","DELETE"]}},"background-image":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/background-image","hints":{"allow":["POST","DELETE"]}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Sun, 20 Dec 2026 12:49:02 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 836.092875ms
+    - id: 35
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"id":"the17hpik17EnrW9r1d8","logo":"https://op3static2.oktacdn.com/assets/img/logos/okta-logo.1e146cad5713da744492be95eb0f7793.png","favicon":"https://oie-00.dne-okta.com/favicon.ico","backgroundImage":null,"primaryColorHex":"#1662ff","primaryColorContrastHex":"#ffffff","secondaryColorHex":"#fbfbfd","secondaryColorContrastHex":"#000000","signInPageTouchPointVariant":"BACKGROUND_SECONDARY_COLOR","endUserDashboardTouchPointVariant":"FULL_THEME","errorPageTouchPointVariant":"BACKGROUND_SECONDARY_COLOR","emailTemplateTouchPointVariant":"FULL_THEME","loadingPageTouchPointVariant":"NONE","_links":{"favicon":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/favicon","hints":{"allow":["POST","DELETE"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8","hints":{"allow":["GET","PUT"]}},"logo":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/logo","hints":{"allow":["POST","DELETE"]}},"background-image":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/background-image","hints":{"allow":["POST","DELETE"]}}}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Sun, 20 Dec 2026 12:49:03 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 855.929209ms
+    - id: 36
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"id":"the17hpik17EnrW9r1d8","logo":"https://op3static2.oktacdn.com/assets/img/logos/okta-logo.1e146cad5713da744492be95eb0f7793.png","favicon":"https://oie-00.dne-okta.com/favicon.ico","backgroundImage":null,"primaryColorHex":"#1662ff","primaryColorContrastHex":"#ffffff","secondaryColorHex":"#fbfbfd","secondaryColorContrastHex":"#000000","signInPageTouchPointVariant":"BACKGROUND_SECONDARY_COLOR","endUserDashboardTouchPointVariant":"FULL_THEME","errorPageTouchPointVariant":"BACKGROUND_SECONDARY_COLOR","emailTemplateTouchPointVariant":"FULL_THEME","loadingPageTouchPointVariant":"NONE","_links":{"favicon":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/favicon","hints":{"allow":["POST","DELETE"]}},"self":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8","hints":{"allow":["GET","PUT"]}},"logo":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/logo","hints":{"allow":["POST","DELETE"]}},"background-image":{"href":"https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8/themes/the17hpik17EnrW9r1d8/background-image","hints":{"allow":["POST","DELETE"]}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Sun, 20 Dec 2026 12:49:04 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 838.08275ms
+    - id: 37
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/brands/bnd17hpik165npJNd1d8
+        method: DELETE
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 0
+        body: ""
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Date:
+                - Sun, 20 Dec 2026 12:49:05 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 204 No Content
+        code: 204
+        duration: 882.927875ms
