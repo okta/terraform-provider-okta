@@ -106,6 +106,9 @@ func updateUserBaseSubschema(ctx context.Context, d *schema.ResourceData, meta i
 		return diag.Errorf("failed to create user base schema: %v", err)
 	}
 	base := buildBaseUserSchema(d)
+	// Same schema endpoint as okta_user_schema_property: serialize with it (see userSchemaMutexKey).
+	oktaMutexKV.Lock(userSchemaMutexKey(schemaID))
+	defer oktaMutexKV.Unlock(userSchemaMutexKey(schemaID))
 	url := fmt.Sprintf("/api/v1/meta/schemas/user/%v", schemaID)
 	re := getOktaClientFromMetadata(meta).GetRequestExecutor()
 	req, err := re.WithAccept("application/json").WithContentType("application/json").

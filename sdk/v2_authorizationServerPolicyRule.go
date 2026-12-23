@@ -2,13 +2,9 @@
 package sdk
 
 import (
-	"context"
 	"encoding/json"
-	"fmt"
 	"time"
 )
-
-type AuthorizationServerPolicyRuleResource resource
 
 type AuthorizationServerPolicyRule struct {
 	Actions     *AuthorizationServerPolicyRuleActions    `json:"actions,omitempty"`
@@ -22,46 +18,6 @@ type AuthorizationServerPolicyRule struct {
 	Status      string                                   `json:"status,omitempty"`
 	System      *bool                                    `json:"system,omitempty"`
 	Type        string                                   `json:"type,omitempty"`
-}
-
-// Updates the configuration of the Policy Rule defined in the specified Custom Authorization Server and Policy.
-func (m *AuthorizationServerPolicyRuleResource) UpdateAuthorizationServerPolicyRule(ctx context.Context, authServerId, policyId, ruleId string, body AuthorizationServerPolicyRule) (*AuthorizationServerPolicyRule, *Response, error) {
-	url := fmt.Sprintf("/api/v1/authorizationServers/%v/policies/%v/rules/%v", authServerId, policyId, ruleId)
-
-	rq := m.client.CloneRequestExecutor()
-
-	req, err := rq.WithAccept("application/json").WithContentType("application/json").NewRequest("PUT", url, body)
-	if err != nil {
-		return nil, nil, err
-	}
-
-	var authorizationServerPolicyRule *AuthorizationServerPolicyRule
-
-	resp, err := rq.Do(ctx, req, &authorizationServerPolicyRule)
-	if err != nil {
-		return nil, resp, err
-	}
-
-	return authorizationServerPolicyRule, resp, nil
-}
-
-// Deletes a Policy Rule defined in the specified Custom Authorization Server and Policy.
-func (m *AuthorizationServerPolicyRuleResource) DeleteAuthorizationServerPolicyRule(ctx context.Context, authServerId, policyId, ruleId string) (*Response, error) {
-	url := fmt.Sprintf("/api/v1/authorizationServers/%v/policies/%v/rules/%v", authServerId, policyId, ruleId)
-
-	rq := m.client.CloneRequestExecutor()
-
-	req, err := rq.WithAccept("application/json").WithContentType("application/json").NewRequest("DELETE", url, nil)
-	if err != nil {
-		return nil, err
-	}
-
-	resp, err := m.client.requestExecutor.Do(ctx, req, nil)
-	if err != nil {
-		return resp, err
-	}
-
-	return resp, nil
 }
 
 func (a *AuthorizationServerPolicyRule) MarshalJSON() ([]byte, error) {

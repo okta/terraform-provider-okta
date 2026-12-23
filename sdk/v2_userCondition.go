@@ -11,10 +11,6 @@ type UserCondition struct {
 	Include []string `json:"include,omitempty"`
 }
 
-func NewUserCondition() *UserCondition {
-	return &UserCondition{}
-}
-
 func (a *UserCondition) IsPolicyInstance() bool {
 	return true
 }

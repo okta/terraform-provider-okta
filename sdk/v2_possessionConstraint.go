@@ -16,10 +16,6 @@ type PossessionConstraint struct {
 	UserVerificationMethods       []string                     `json:"userVerificationMethods,omitempty"`
 }
 
-func NewPossessionConstraint() *PossessionConstraint {
-	return &PossessionConstraint{}
-}
-
 func (a *PossessionConstraint) IsPolicyInstance() bool {
 	return true
 }

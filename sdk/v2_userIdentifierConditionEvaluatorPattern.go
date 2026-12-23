@@ -6,10 +6,6 @@ type UserIdentifierConditionEvaluatorPattern struct {
 	Value     string `json:"value,omitempty"`
 }
 
-func NewUserIdentifierConditionEvaluatorPattern() *UserIdentifierConditionEvaluatorPattern {
-	return &UserIdentifierConditionEvaluatorPattern{}
-}
-
 func (a *UserIdentifierConditionEvaluatorPattern) IsPolicyInstance() bool {
 	return true
 }

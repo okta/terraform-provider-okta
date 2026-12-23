@@ -6,10 +6,6 @@ type UserLifecycleAttributePolicyRuleCondition struct {
 	MatchingValue string `json:"matchingValue,omitempty"`
 }
 
-func NewUserLifecycleAttributePolicyRuleCondition() *UserLifecycleAttributePolicyRuleCondition {
-	return &UserLifecycleAttributePolicyRuleCondition{}
-}
-
 func (a *UserLifecycleAttributePolicyRuleCondition) IsPolicyInstance() bool {
 	return true
 }

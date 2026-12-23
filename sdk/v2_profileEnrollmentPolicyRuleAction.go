@@ -13,10 +13,6 @@ type ProfileEnrollmentPolicyRuleAction struct {
 	EnrollAuthenticatorTypes   []string                                          `json:"enrollAuthenticatorTypes,omitempty"`
 }
 
-func NewProfileEnrollmentPolicyRuleAction() *ProfileEnrollmentPolicyRuleAction {
-	return &ProfileEnrollmentPolicyRuleAction{}
-}
-
 func (a *ProfileEnrollmentPolicyRuleAction) IsPolicyInstance() bool {
 	return true
 }

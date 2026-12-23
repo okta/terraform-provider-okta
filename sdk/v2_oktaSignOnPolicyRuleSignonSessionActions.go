@@ -11,16 +11,6 @@ type OktaSignOnPolicyRuleSignonSessionActions struct {
 	UsePersistentCookie          *bool  `json:"usePersistentCookie,omitempty"`
 }
 
-func NewOktaSignOnPolicyRuleSignonSessionActions() *OktaSignOnPolicyRuleSignonSessionActions {
-	return &OktaSignOnPolicyRuleSignonSessionActions{
-		MaxSessionIdleMinutes:        120,
-		MaxSessionIdleMinutesPtr:     Int64Ptr(120),
-		MaxSessionLifetimeMinutes:    0,
-		MaxSessionLifetimeMinutesPtr: Int64Ptr(0),
-		UsePersistentCookie:          boolPtr(false),
-	}
-}
-
 func (a *OktaSignOnPolicyRuleSignonSessionActions) IsPolicyInstance() bool {
 	return true
 }

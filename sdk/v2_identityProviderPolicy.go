@@ -28,12 +28,6 @@ type IdentityProviderPolicy struct {
 	TrustClaims     *bool                 `json:"trustClaims,omitempty"`
 }
 
-func NewIdentityProviderPolicy() *IdentityProviderPolicy {
-	return &IdentityProviderPolicy{
-		Type: "IDP_DISCOVERY",
-	}
-}
-
 func (a *IdentityProviderPolicy) IsPolicyInstance() bool {
 	return true
 }

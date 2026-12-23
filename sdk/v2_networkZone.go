@@ -49,27 +49,6 @@ func (m *NetworkZoneResource) GetNetworkZone(ctx context.Context, zoneId string)
 	return networkZone, resp, nil
 }
 
-// Updates a network zone in your organization.
-func (m *NetworkZoneResource) UpdateNetworkZone(ctx context.Context, zoneId string, body NetworkZone) (*NetworkZone, *Response, error) {
-	url := fmt.Sprintf("/api/v1/zones/%v", zoneId)
-
-	rq := m.client.CloneRequestExecutor()
-
-	req, err := rq.WithAccept("application/json").WithContentType("application/json").NewRequest("PUT", url, body)
-	if err != nil {
-		return nil, nil, err
-	}
-
-	var networkZone *NetworkZone
-
-	resp, err := rq.Do(ctx, req, &networkZone)
-	if err != nil {
-		return nil, resp, err
-	}
-
-	return networkZone, resp, nil
-}
-
 // Removes network zone.
 func (m *NetworkZoneResource) DeleteNetworkZone(ctx context.Context, zoneId string) (*Response, error) {
 	url := fmt.Sprintf("/api/v1/zones/%v", zoneId)
@@ -104,69 +83,6 @@ func (m *NetworkZoneResource) ListNetworkZones(ctx context.Context, qp *query.Pa
 	}
 
 	var networkZone []*NetworkZone
-
-	resp, err := rq.Do(ctx, req, &networkZone)
-	if err != nil {
-		return nil, resp, err
-	}
-
-	return networkZone, resp, nil
-}
-
-// Adds a new network zone to your Okta organization.
-func (m *NetworkZoneResource) CreateNetworkZone(ctx context.Context, body NetworkZone) (*NetworkZone, *Response, error) {
-	url := "/api/v1/zones"
-
-	rq := m.client.CloneRequestExecutor()
-
-	req, err := rq.WithAccept("application/json").WithContentType("application/json").NewRequest("POST", url, body)
-	if err != nil {
-		return nil, nil, err
-	}
-
-	var networkZone *NetworkZone
-
-	resp, err := rq.Do(ctx, req, &networkZone)
-	if err != nil {
-		return nil, resp, err
-	}
-
-	return networkZone, resp, nil
-}
-
-// Activate Network Zone
-func (m *NetworkZoneResource) ActivateNetworkZone(ctx context.Context, zoneId string) (*NetworkZone, *Response, error) {
-	url := fmt.Sprintf("/api/v1/zones/%v/lifecycle/activate", zoneId)
-
-	rq := m.client.CloneRequestExecutor()
-
-	req, err := rq.WithAccept("application/json").WithContentType("application/json").NewRequest("POST", url, nil)
-	if err != nil {
-		return nil, nil, err
-	}
-
-	var networkZone *NetworkZone
-
-	resp, err := rq.Do(ctx, req, &networkZone)
-	if err != nil {
-		return nil, resp, err
-	}
-
-	return networkZone, resp, nil
-}
-
-// Deactivates a network zone.
-func (m *NetworkZoneResource) DeactivateNetworkZone(ctx context.Context, zoneId string) (*NetworkZone, *Response, error) {
-	url := fmt.Sprintf("/api/v1/zones/%v/lifecycle/deactivate", zoneId)
-
-	rq := m.client.CloneRequestExecutor()
-
-	req, err := rq.WithAccept("application/json").WithContentType("application/json").NewRequest("POST", url, nil)
-	if err != nil {
-		return nil, nil, err
-	}
-
-	var networkZone *NetworkZone
 
 	resp, err := rq.Do(ctx, req, &networkZone)
 	if err != nil {

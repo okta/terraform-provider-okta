@@ -6,10 +6,6 @@ type AppAndInstancePolicyRuleCondition struct {
 	Include []*AppAndInstanceConditionEvaluatorAppOrInstance `json:"include,omitempty"`
 }
 
-func NewAppAndInstancePolicyRuleCondition() *AppAndInstancePolicyRuleCondition {
-	return &AppAndInstancePolicyRuleCondition{}
-}
-
 func (a *AppAndInstancePolicyRuleCondition) IsPolicyInstance() bool {
 	return true
 }
