@@ -387,10 +387,11 @@ func TestAccResourceOktaAppOauth_serviceWithJWKS(t *testing.T) {
 				ResourceName:      resourceName,
 				ImportState:       true,
 				ImportStateVerify: true,
-				// client_secret etc. are config-only or only read for refresh tokens, so they are
-				// not set on import. Okta returns jwks sorted by kid and import has no configured
-				// order to follow, so jwks is compared by kid in ImportStateCheck instead.
-				ImportStateVerifyIgnore: []string{"client_secret", "omit_secret", "refresh_token_leeway", "refresh_token_rotation", "skip_authentication_policy", "jwks"},
+				// client_secret is never readable after creation. Okta returns jwks sorted by kid
+				// and import has no configured order to follow, so jwks is compared by kid in
+				// ImportStateCheck instead.
+				// skip_authentication_policy is provider-only and isn't set on import (see appOAuthImportDefaults).
+				ImportStateVerifyIgnore: []string{"client_secret", "skip_authentication_policy", "jwks"},
 				ImportStateCheck: checkImportedOAuthAppJwksUse(map[string]string{
 					"SIGNING_KEY_RSA":    "sig",
 					"ENCRYPTION_KEY_RSA": "enc",
@@ -665,8 +666,9 @@ func TestAccResourceOktaAppOauth_serviceWithJWKSNoKid_OKTA1243728(t *testing.T) 
 				ResourceName:      resourceName,
 				ImportState:       true,
 				ImportStateVerify: true,
-				// These are config-only or only read for refresh tokens, so they are not set on import.
-				ImportStateVerifyIgnore: []string{"client_secret", "omit_secret", "refresh_token_leeway", "refresh_token_rotation", "skip_authentication_policy"},
+				// client_secret is never readable after creation. skip_authentication_policy is
+				// provider-only and isn't set on import (see appOAuthImportDefaults).
+				ImportStateVerifyIgnore: []string{"client_secret", "skip_authentication_policy"},
 			},
 		},
 	})
@@ -1775,4 +1777,33 @@ func TestAccResourceOktaAppOauth_dpopBoundAccessTokens_OKTA1223484(t *testing.T)
 			},
 		},
 	})
+}
+
+// TestAppOAuthImporterSetsDefaults covers GH-2290: Read never sets these
+// arguments from the API, so without the importer writing their defaults the
+// first plan after `terraform import` shows a change from null to the default.
+func TestAppOAuthImporterSetsDefaults(t *testing.T) {
+	r := idaas.ProviderResources()[resources.OktaIDaaSAppOAuth]
+
+	// The generic app importer also accepts "<id>/<bool argument>"; that must
+	// keep working.
+	for importID, wantSkipAuthPolicy := range map[string]string{
+		"0oa1":                            "",
+		"0oa1/skip_authentication_policy": "true",
+	} {
+		// Data from a bare instance state has no config diff, so only values the
+		// importer sets show up in State().Attributes.
+		d := r.Data(&terraform.InstanceState{ID: importID})
+		got, err := r.Importer.StateContext(context.Background(), d, nil)
+		require.NoError(t, err, importID)
+		require.Len(t, got, 1, importID)
+
+		attrs := got[0].State().Attributes
+		require.Equal(t, "0oa1", got[0].Id(), importID)
+		require.Equal(t, "false", attrs["omit_secret"], importID)
+		require.Equal(t, "STATIC", attrs["refresh_token_rotation"], importID)
+		require.Equal(t, "0", attrs["refresh_token_leeway"], importID)
+		// Not defaulted: it ConflictsWith authentication_policy in generated config.
+		require.Equal(t, wantSkipAuthPolicy, attrs["skip_authentication_policy"], importID)
+	}
 }
