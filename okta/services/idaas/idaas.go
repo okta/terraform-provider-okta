@@ -192,6 +192,8 @@ func FWProviderResources() []func() resource.Resource {
 		NewUserLockoutSettingsResource,
 		NewCertificateAuthorityMappingResource,
 		NewAuthenticatorAaguidResource,
+		newIamRoleResource,
+		newIamRolePermissionResource,
 	}
 	// Wrap all resources with SafeResource for panic recovery
 	return resources.WrapResources(rawResources)
@@ -228,7 +230,6 @@ func FWProviderDataSources() []func() datasource.DataSource {
 		newAppFederatedClaimDataSource,
 		newPushGroupDataSource,
 		newPushGroupsDataSource,
-		newAdminRoleCustomDataSource,
 		newOAuthAuthorizationServerDataSource,
 		newUserRiskDataSource,
 		newPostAuthSessionPolicyDataSource,
@@ -277,21 +278,24 @@ func FWProviderDataSources() []func() datasource.DataSource {
 		NewFirstPartyAppSettingDataSource,
 		NewUserLockoutSettingDataSource,
 		NewAuthenticatorAaguidDataSource,
+		newIamRoleDataSource,
+		newIamRolePermissionDataSource,
 		newCaptchasDataSource,
 		newApiTokensDataSource,
 		newPolicyDeviceAssurancesDataSource,
 		newDevicePostureChecksDataSource,
 		newDevicePostureChecksDefaultDataSource,
-		newAuthorizationServersCredentialsKeysDataSource,
-		newAuthorizationServersPoliciesRulesDataSource,
+		newAuthorizationServerCredentialKeysDataSource,
+		newAuthorizationServerPolicyRulesDataSource,
 		newPushProvidersDataSource,
+		newIamRolesDataSource,
+		newIamRolesPermissionsDataSource,
 	}
 }
 
 func ProviderResources() map[string]*schema.Resource {
 	// Wrap all SDK resources with panic recovery
 	return resources.WrapSDKResources(map[string]*schema.Resource{
-		resources.OktaIDaaSAdminRoleCustom:               resourceAdminRoleCustom(),
 		resources.OktaIDaaSAdminRoleCustomAssignments:    resourceAdminRoleCustomAssignments(),
 		resources.OktaIDaaSAdminRoleTargets:              resourceAdminRoleTargets(),
 		resources.OktaIDaaSAppAutoLogin:                  resourceAppAutoLogin(),

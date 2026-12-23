@@ -13,6 +13,7 @@ import (
 	"path"
 	"reflect"
 	"regexp"
+	"sort"
 	"strconv"
 	"strings"
 	"sync"
@@ -228,7 +229,12 @@ func newVCRRecorder(mgr *vcrManager, transport http.RoundTripper) (rec *recorder
 
 	vcrOpts := []recorder.Option{
 		recorder.WithMatcher(vcrMatcher()),
-		recorder.WithHook(vcrHook(mgr), recorder.AfterCaptureHook),
+		// Scrub org hostnames only when the cassette is written. As an
+		// AfterCaptureHook the scrubbed response was also returned to the
+		// provider while recording, so URLs the API returns (resource set
+		// resources, binding members) no longer matched the real hostname in
+		// the config and the post-apply plan was never empty.
+		recorder.WithHook(vcrHook(mgr), recorder.BeforeSaveHook),
 		recorder.WithHook(vcrRedactClientSecretsHook(), recorder.BeforeSaveHook),
 		recorder.WithMode(mgr.VCRMode()),
 		recorder.WithSkipRequestLatency(true),
@@ -414,7 +420,15 @@ func vcrMatcher() func(*http.Request, cassette.Request) bool {
 				log.Printf("[DEBUG] Failed to unmarshall cassette json: %v", err)
 				return false
 			}
-			return reflect.DeepEqual(reqJson, cassetteJson)
+			if reflect.DeepEqual(reqJson, cassetteJson) {
+				return true
+			}
+			// Terraform sends set attributes in an order that depends on the
+			// hash of each element. Elements containing the org hostname (for
+			// example resource set URLs) hash differently when recording
+			// against a real org and when playing against
+			// [cassette].dne-okta.com, so compare string arrays ignoring order.
+			return reflect.DeepEqual(sortStringArrays(reqJson), sortStringArrays(cassetteJson))
 		}
 
 		return true
@@ -890,4 +904,36 @@ func currentVCRManager(name string) *vcrManager {
 	vcrMgrsLock.RUnlock()
 
 	return mgr
+}
+
+// sortStringArrays returns a copy of a decoded JSON value in which every array
+// made up only of strings is sorted. Other arrays keep their order.
+func sortStringArrays(v interface{}) interface{} {
+	switch t := v.(type) {
+	case map[string]interface{}:
+		out := make(map[string]interface{}, len(t))
+		for k, e := range t {
+			out[k] = sortStringArrays(e)
+		}
+		return out
+	case []interface{}:
+		out := make([]interface{}, len(t))
+		strs := make([]string, 0, len(t))
+		for i, e := range t {
+			out[i] = sortStringArrays(e)
+			if s, ok := e.(string); ok {
+				strs = append(strs, s)
+			}
+		}
+		if len(strs) != len(t) {
+			return out
+		}
+		sort.Strings(strs)
+		for i, s := range strs {
+			out[i] = s
+		}
+		return out
+	default:
+		return v
+	}
 }
