@@ -136,6 +136,7 @@ func FWProviderResources() []func() resource.Resource {
 		newAppFederatedClaimResource,
 		newAppSignOnPolicyRulesResource,
 		newPushGroupResource,
+		newPushGroupsResource,
 		newUserRiskResource,
 		newPostAuthSessionPolicyRuleResource,
 		newEntityRiskPolicyRuleResource,
