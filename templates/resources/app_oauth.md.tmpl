@@ -27,6 +27,20 @@ scope.
 
 {{- end }}
 
+### Preconfigured macOS Platform SSO app
+
+-> Some preconfigured apps, including `macos_platform_sso`, require
+`skip_authentication_policy = true`. Without it, the apply can fail and leave
+the resource tainted.
+
+```terraform
+resource "okta_app_oauth" "macos_platform_sso" {
+  label                      = "Platform SSO (macOS)"
+  preconfigured_app          = "macos_platform_sso"
+  skip_authentication_policy = true
+}
+```
+
 {{ .SchemaMarkdown | trimspace }}
 
 {{ if .HasImport -}}
