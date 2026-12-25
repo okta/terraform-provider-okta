@@ -1,18 +1,17 @@
 ---
 page_title: "Data Source: okta_principal_rate_limits"
 description: |-
-  Principal Entitlements represent the effective entitlements for a user and resource after evaluating all grants.
+  Retrieves a principal rate limit entity by principalRateLimitId
 ---
 
 # Data Source: okta_principal_rate_limits
 
-Get the entitlements for a user and resource after evaluating all grants.
+Retrieves a principal rate limit entity by `principalRateLimitId`
 
 ## Example Usage
 
 ```terraform
-data "okta_principal_rate_limits" "example" {
-  id = "<principal_rate_limit_id>"
+data "okta_principal_rate_limits" "test" {
 }
 ```
 
@@ -20,14 +19,19 @@ data "okta_principal_rate_limits" "example" {
 ## Schema
 
 ### Required
-- `id` (String) The unique identifier of the principle rate limit entity.
+
+- `id` (String) Unique identifier of the principal_rate_limits.
 
 ### Read-Only
-- `principal_id` (String) The unique identifier of the principal. This is the ID of the API token or OAuth 2.0 app.
-- `principal_type` (String) The type of principal, either an API token or an OAuth 2.0 app.
-- `default_concurrency_percentage` (Number) The default concurrency percentage for the principal rate limit.
-- `default_percentage` (Number) The default percentage for the principal rate limit.
-- `created_by` (String) The ID of the user who created the principal rate limit.
-- `created_date` (String) The date and time when the principal rate limit was created.
-- `last_updated_by` (String) The ID of the user who last updated the principal rate limit.
-- `org_id` (String) The unique identifier of the Okta organization.
+
+- `created_by` (String) The Okta user ID of the user who created the principle rate limit entity
+- `created_date` (String) The date and time the principle rate limit entity was created
+- `default_concurrency_percentage` (Number) The default percentage of a given concurrency limit threshold that the owning principal can consume
+- `default_percentage` (Number) The default percentage of a given rate limit threshold that the owning principal can consume
+- `last_update` (String) The date and time the principle rate limit entity was last updated
+- `last_updated_by` (String) The Okta user ID of the user who last updated the principle rate limit entity
+- `org_id` (String) The unique identifier of the Okta org
+- `principal_id` (String) The unique identifier of the principal.
+- `principal_type` (String) The type of principal, either an API token or an OAuth 2.
+
+
