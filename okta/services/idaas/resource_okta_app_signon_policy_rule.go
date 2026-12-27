@@ -311,6 +311,15 @@ func resourceAppSignOnPolicyRuleCreate(ctx context.Context, d *schema.ResourceDa
 	return resourceAppSignOnPolicyRuleRead(ctx, d, meta)
 }
 
+// appSignOnPolicyRuleCustomExpression returns the rule's EL condition, or ""
+// when it has none, so an expression removed in Okta is cleared from state.
+func appSignOnPolicyRuleCustomExpression(rule *sdk.AccessPolicyRule) string {
+	if rule.Conditions == nil || rule.Conditions.ElCondition == nil {
+		return ""
+	}
+	return rule.Conditions.ElCondition.Condition
+}
+
 func resourceAppSignOnPolicyRuleRead(ctx context.Context, d *schema.ResourceData, meta interface{}) diag.Diagnostics {
 	if providerIsClassicOrg(ctx, meta) {
 		return resourceOIEOnlyFeatureError(resources.OktaIDaaSAppSignOnPolicyRule)
@@ -360,10 +369,8 @@ func resourceAppSignOnPolicyRuleRead(ctx context.Context, d *schema.ResourceData
 		}
 		_ = d.Set("keep_me_signed_in", flattenKeepMeSignedIn(rule.Actions.AppSignOn.KeepMeSignedIn))
 	}
+	_ = d.Set("custom_expression", appSignOnPolicyRuleCustomExpression(rule))
 	if rule.Conditions != nil {
-		if rule.Conditions.ElCondition != nil {
-			_ = d.Set("custom_expression", rule.Conditions.ElCondition.Condition)
-		}
 		m := map[string]interface{}{
 			"platform_include": flattenAccessPolicyPlatformInclude(rule.Conditions.Platform),
 		}
