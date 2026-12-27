@@ -10,7 +10,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
-	v5okta "github.com/okta/okta-sdk-golang/v5/okta"
+	v6okta "github.com/okta/okta-sdk-golang/v6/okta"
 	"github.com/okta/terraform-provider-okta/okta/config"
 )
 
@@ -153,7 +153,7 @@ func (r *appConnections) Create(ctx context.Context, req resource.CreateRequest,
 	}
 
 	// Create/Update the app connection
-	updateDefaultConnection, _, err := r.OktaIDaaSClient.OktaSDKClientV5().ApplicationConnectionsAPI.UpdateDefaultProvisioningConnectionForApplication(ctx, data.ID.ValueString()).UpdateDefaultProvisioningConnectionForApplicationRequest(buildDefaultProvisioningConnections(data)).Execute()
+	updateDefaultConnection, _, err := r.OktaIDaaSClient.OktaSDKClientV6().ApplicationConnectionsAPI.UpdateDefaultProvisioningConnectionForApplication(ctx, data.ID.ValueString()).UpdateDefaultProvisioningConnectionForApplicationRequest(buildDefaultProvisioningConnections(data)).Execute()
 	if err != nil {
 		resp.Diagnostics.AddError(
 			"Error Creating App Connection",
@@ -171,7 +171,7 @@ func (r *appConnections) Create(ctx context.Context, req resource.CreateRequest,
 	}
 
 	if data.Action.ValueString() == "activate" {
-		_, err = r.OktaIDaaSClient.OktaSDKClientV5().ApplicationConnectionsAPI.ActivateDefaultProvisioningConnectionForApplication(ctx, data.ID.ValueString()).Execute()
+		_, err = r.OktaIDaaSClient.OktaSDKClientV6().ApplicationConnectionsAPI.ActivateDefaultProvisioningConnectionForApplication(ctx, data.ID.ValueString()).Execute()
 		if err != nil {
 			resp.Diagnostics.AddError(
 				"Error Activating App Connection",
@@ -193,7 +193,7 @@ func (r *appConnections) Create(ctx context.Context, req resource.CreateRequest,
 	resp.Diagnostics.Append(resp.State.Set(ctx, &data)...)
 }
 
-func updateAppConnectionState(data *AppConnectionsModel, response *v5okta.ProvisioningConnectionResponse) diag.Diagnostics {
+func updateAppConnectionState(data *AppConnectionsModel, response *v6okta.ProvisioningConnectionResponse) diag.Diagnostics {
 	var diags diag.Diagnostics
 
 	// Update base URL
@@ -207,6 +207,14 @@ func updateAppConnectionState(data *AppConnectionsModel, response *v5okta.Provis
 	// Update auth scheme
 	data.Profile.AuthScheme = types.StringValue(response.Profile.AuthScheme)
 
+	// Read back the signing rotation mode when it is configured, so a change
+	// made outside Terraform (e.g. in the Admin Console) shows up as drift.
+	if data.Profile.Signing != nil && !data.Profile.Signing.RotationMode.IsNull() {
+		if signing, ok := response.Profile.GetSigningOk(); ok && signing.RotationMode != "" {
+			data.Profile.Signing.RotationMode = types.StringValue(signing.RotationMode)
+		}
+	}
+
 	// Note: Token and other sensitive fields are typically not returned by the API for security reasons
 	// The state will maintain the values from the plan/config
 
@@ -214,23 +222,23 @@ func updateAppConnectionState(data *AppConnectionsModel, response *v5okta.Provis
 }
 
 // FIX: Return 'req' instead of 'x'
-func buildDefaultProvisioningConnections(data AppConnectionsModel) v5okta.UpdateDefaultProvisioningConnectionForApplicationRequest {
-	var req v5okta.UpdateDefaultProvisioningConnectionForApplicationRequest
+func buildDefaultProvisioningConnections(data AppConnectionsModel) v6okta.UpdateDefaultProvisioningConnectionForApplicationRequest {
+	var req v6okta.UpdateDefaultProvisioningConnectionForApplicationRequest
 	authScheme := data.Profile.AuthScheme.ValueString()
 
 	switch authScheme {
 	case "TOKEN":
-		req.ProvisioningConnectionTokenRequest = &v5okta.ProvisioningConnectionTokenRequest{
+		req.ProvisioningConnectionTokenRequest = &v6okta.ProvisioningConnectionTokenRequest{
 			BaseUrl: data.BaseURL.ValueStringPointer(),
-			Profile: v5okta.ProvisioningConnectionTokenRequestProfile{
+			Profile: v6okta.ProvisioningConnectionTokenRequestProfile{
 				AuthScheme: authScheme,
 				Token:      data.Profile.Token.ValueStringPointer(),
 			},
 		}
 
 	case "OAUTH2":
-		req.ProvisioningConnectionOauthRequest = &v5okta.ProvisioningConnectionOauthRequest{
-			Profile: v5okta.ProvisioningConnectionOauthRequestProfile{
+		req.ProvisioningConnectionOauthRequest = &v6okta.ProvisioningConnectionOauthRequest{
+			Profile: v6okta.ProvisioningConnectionOauthRequestProfile{
 				AuthScheme: authScheme,
 				ClientId:   data.Profile.ClientID.ValueStringPointer(),
 			},
@@ -238,8 +246,17 @@ func buildDefaultProvisioningConnections(data AppConnectionsModel) v5okta.Update
 
 		// Add settings if provided
 		if data.Profile.Settings != nil {
-			req.ProvisioningConnectionOauthRequest.Profile.Settings.AdminUsername = data.Profile.Settings.AdminUsername.ValueString()
-			req.ProvisioningConnectionOauthRequest.Profile.Settings.AdminPassword = data.Profile.Settings.AdminPassword.ValueString()
+			req.ProvisioningConnectionOauthRequest.Profile.Settings = &v6okta.Office365ProvisioningSettings{
+				AdminUsername: data.Profile.Settings.AdminUsername.ValueString(),
+				AdminPassword: data.Profile.Settings.AdminPassword.ValueString(),
+			}
+		}
+
+		// Add signing (Org2Org key rotation) if provided
+		if data.Profile.Signing != nil && !data.Profile.Signing.RotationMode.IsNull() && !data.Profile.Signing.RotationMode.IsUnknown() {
+			req.ProvisioningConnectionOauthRequest.Profile.Signing = &v6okta.Org2OrgProvisioningOAuthSigningSettings{
+				RotationMode: data.Profile.Signing.RotationMode.ValueString(),
+			}
 		}
 	}
 
@@ -253,7 +270,7 @@ func (r *appConnections) Read(ctx context.Context, req resource.ReadRequest, res
 		return
 	}
 
-	readDefaultProvisioningConnections, _, err := r.OktaIDaaSClient.OktaSDKClientV5().ApplicationConnectionsAPI.GetDefaultProvisioningConnectionForApplication(ctx, data.ID.ValueString()).Execute()
+	readDefaultProvisioningConnections, _, err := r.OktaIDaaSClient.OktaSDKClientV6().ApplicationConnectionsAPI.GetDefaultProvisioningConnectionForApplication(ctx, data.ID.ValueString()).Execute()
 	if err != nil {
 		resp.Diagnostics.AddError(
 			"Error Reading App Connection",
@@ -284,7 +301,7 @@ func (r *appConnections) Read(ctx context.Context, req resource.ReadRequest, res
 	resp.Diagnostics.Append(resp.State.Set(ctx, &data)...)
 }
 
-func setStatus(d *AppConnectionsModel, resp *v5okta.ProvisioningConnectionResponse) diag.Diagnostics {
+func setStatus(d *AppConnectionsModel, resp *v6okta.ProvisioningConnectionResponse) diag.Diagnostics {
 	var diags diag.Diagnostics
 
 	if resp.Status != "" {
@@ -319,7 +336,7 @@ func (r *appConnections) Update(ctx context.Context, req resource.UpdateRequest,
 		return
 	}
 
-	updateDefaultConnection, _, err := r.OktaIDaaSClient.OktaSDKClientV5().ApplicationConnectionsAPI.UpdateDefaultProvisioningConnectionForApplication(ctx, data.ID.ValueString()).UpdateDefaultProvisioningConnectionForApplicationRequest(buildDefaultProvisioningConnections(data)).Execute()
+	updateDefaultConnection, _, err := r.OktaIDaaSClient.OktaSDKClientV6().ApplicationConnectionsAPI.UpdateDefaultProvisioningConnectionForApplication(ctx, data.ID.ValueString()).UpdateDefaultProvisioningConnectionForApplicationRequest(buildDefaultProvisioningConnections(data)).Execute()
 	if err != nil {
 		resp.Diagnostics.AddError(
 			"Error Updating App Connection",
@@ -337,7 +354,7 @@ func (r *appConnections) Update(ctx context.Context, req resource.UpdateRequest,
 	}
 
 	if data.Action.ValueString() == "activate" {
-		_, err = r.OktaIDaaSClient.OktaSDKClientV5().ApplicationConnectionsAPI.ActivateDefaultProvisioningConnectionForApplication(ctx, data.ID.ValueString()).Execute()
+		_, err = r.OktaIDaaSClient.OktaSDKClientV6().ApplicationConnectionsAPI.ActivateDefaultProvisioningConnectionForApplication(ctx, data.ID.ValueString()).Execute()
 		if err != nil {
 			resp.Diagnostics.AddError(
 				"Error Activating App Connection",
@@ -348,7 +365,7 @@ func (r *appConnections) Update(ctx context.Context, req resource.UpdateRequest,
 		data.Status = types.StringValue("ENABLED")
 		data.Action = types.StringValue("activate")
 	} else if data.Action.ValueString() == "deactivate" {
-		_, err = r.OktaIDaaSClient.OktaSDKClientV5().ApplicationConnectionsAPI.DeactivateDefaultProvisioningConnectionForApplication(ctx, data.ID.ValueString()).Execute()
+		_, err = r.OktaIDaaSClient.OktaSDKClientV6().ApplicationConnectionsAPI.DeactivateDefaultProvisioningConnectionForApplication(ctx, data.ID.ValueString()).Execute()
 		if err != nil {
 			resp.Diagnostics.AddError(
 				"Error Deactivating App Connection",
