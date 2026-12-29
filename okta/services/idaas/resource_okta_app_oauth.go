@@ -130,7 +130,7 @@ func resourceAppOAuth() *schema.Resource {
 		UpdateContext: resourceAppOAuthUpdate,
 		DeleteContext: resourceAppOAuthDelete,
 		Importer: &schema.ResourceImporter{
-			StateContext: appImporter,
+			StateContext: appOAuthImporter,
 		},
 		CustomizeDiff: func(_ context.Context, d *schema.ResourceDiff, v interface{}) error {
 			// Force new if omit_secret goes from true to false
@@ -703,6 +703,30 @@ func buildGroupsClaimFromResource(groupsClaim map[string]interface{}) *sdk.AppOa
 	}
 
 	return gc
+}
+
+// appOAuthImportDefaults are arguments that Read never sets from the API, so
+// without them the first plan after an import shows a change from null to the
+// schema default. omit_secret only exists in the provider. Okta only returns
+// refresh token settings when the app has the refresh_token grant; when it
+// does, Read overwrites these defaults.
+//
+// skip_authentication_policy is left out on purpose: it ConflictsWith
+// authentication_policy, which Read always sets, so writing false here would
+// make configuration generated from the imported state fail validation.
+var appOAuthImportDefaults = map[string]interface{}{
+	"omit_secret":            false,
+	"refresh_token_rotation": "STATIC",
+	"refresh_token_leeway":   0,
+}
+
+func appOAuthImporter(ctx context.Context, d *schema.ResourceData, m interface{}) ([]*schema.ResourceData, error) {
+	for k, v := range appOAuthImportDefaults {
+		// lintignore:R001
+		_ = d.Set(k, v)
+	}
+	// Runs after the defaults, so the generic "<id>/<argument>" import form still works.
+	return appImporter(ctx, d, m)
 }
 
 func resourceAppOAuthRead(ctx context.Context, d *schema.ResourceData, meta interface{}) diag.Diagnostics {
