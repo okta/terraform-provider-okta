@@ -585,7 +585,7 @@ func vcrHook(mgr *vcrManager) func(*cassette.Interaction) error {
 	}
 }
 
-var clientSecretRegexp = regexp.MustCompile(`(\\?"client_secret\\?"\s*:\s*\\?")([^"\\]+)`)
+var clientSecretRegexp = regexp.MustCompile(`(\\?"client_?[sS]ecret\\?"\s*:\s*\\?")([^"\\]+)`)
 
 // vcrRedactClientSecretsHook replaces server generated client secrets with
 // placeholders right before the cassette is written to disk so real secrets

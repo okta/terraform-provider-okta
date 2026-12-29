@@ -1,16 +1,8 @@
-resource "okta_api_service_integration" "example" {
-  type = "anzennaapiservice"
-  granted_scopes {
-    scope = "okta.users.read"
-  }
-  granted_scopes {
-    scope = "okta.groups.read"
-  }
-  granted_scopes {
-    scope = "okta.logs.read"
-  }
+resource "okta_api_service_integration" "test" {
+  type           = "anzennaapiservice"
+  granted_scopes = ["okta.logs.read", "okta.groups.read", "okta.users.read"]
 }
 
-data "okta_api_service_integration" "example" {
-  id = okta_api_service_integration.example.id
+data "okta_api_service_integration" "test" {
+  id = okta_api_service_integration.test.id
 }
