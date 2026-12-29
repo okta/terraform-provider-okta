@@ -1,30 +1,21 @@
-                                                                                  ---
+---
 page_title: "Resource: okta_api_service_integration"
 description: |-
-  
+  This API provides operations to manage API service integration instances in your org.
 ---
 
 # Resource: okta_api_service_integration
 
-
-
 This API provides operations to manage API service integration instances in your org.
 
+Configurations and state written for versions 8.2.0 and earlier must be migrated. See [Migrating from the previous schema](#migrating-from-the-previous-schema).
 
 ## Example Usage
 
 ```terraform
-resource "okta_api_service_integration" example{
-  type = "anzennaapiservice"
-  granted_scopes{
-    scope = "okta.users.read"
-  }
-  granted_scopes{
-    scope = "okta.groups.read"
-  }
-  granted_scopes{
-    scope = "okta.logs.read"
-  }
+resource "okta_api_service_integration" "example" {
+  type           = "anzennaapiservice"
+  granted_scopes = ["okta.logs.read", "okta.groups.read", "okta.users.read"]
 }
 ```
 
@@ -33,18 +24,94 @@ resource "okta_api_service_integration" example{
 
 ### Required
 
-- `type` (String) The type of the API service integration. This string is an underscore-concatenated, lowercased API service integration name.
-- `grant_scopes` (List of String) The list of Okta management scopes granted to the API Service Integration instance(see [below for nested schema](#nestedblock--grant_scopes)).
+- `granted_scopes` (Set of String) The list of Okta management scopes granted to the API Service Integration instance.
+- `type` (String) The type of the API service integration.
 
 ### Read-Only
 
-- `id` (String) The ID of this resource.
-- `name` (String) The name of the API service integration that corresponds with the type property.
+- `config_guide_url` (String) The URL to the API service integration configuration guide
+- `created_by` (String) The user ID of the API Service Integration instance creator
+- `id` (String) The unique identifier for the resource.
+- `name` (String) The name of the API service integration that corresponds with the `type` property.
 
-<a id="nestedblock--grant_scopes"></a>
-### Nested Schema for `grant_scopes`
-Required:
-- `scope` (String) The Okta management scope granted to the API Service Integration instance. See [Okta Management Scopes](https://developer.okta.com/docs/api/oauth2/#okta-admin-management) for a list of all possible scopes.
+## Migrating from the previous schema
+
+Versions 8.2.0 and earlier implemented `okta_api_service_integration` with a different schema. The resource name is the same, but the provider **does not migrate existing state automatically**. If your state was written by an earlier version, the first `terraform plan` or `terraform apply` fails with:
+
+```text
+Error: Unable to Read Previously Saved State for UpgradeResourceState
+```
+
+To fix this, remove the integration from state and import it again, as described below. Neither step changes the integration in Okta.
+
+### Attribute mapping
+
+| Previous attribute | New attribute | Notes |
+|--------------------|---------------|-------|
+| `granted_scopes` (Block Set with `scope`) | `granted_scopes` (Set of String) | Now a list of scope strings, not repeated blocks. |
+| `type` | `type` | Unchanged, but changing it now replaces the integration. |
+| `name` | `name` | Unchanged. |
+| — | `config_guide_url`, `created_by` | New, read-only. |
+
+Changing `type` or `granted_scopes` now destroys and recreates the integration, because Okta doesn't support updating an API service integration. Earlier versions accepted these changes with a warning but didn't send them to Okta. The new integration has a new `id` and new client credentials.
+
+### Migration steps
+
+1. **Back up your state.**
+
+   ```shell
+   terraform state pull > backup.tfstate
+   ```
+
+2. **Record each integration's ID.** Run this with the earlier provider version still installed:
+
+   ```shell
+   terraform state show okta_api_service_integration.<name>
+   ```
+
+   Note the `id`. You can also find it in the Admin Console under **Applications** > **API Service Integrations**.
+
+3. **Rewrite the configuration** using the [attribute mapping](#attribute-mapping). For example:
+
+   Before:
+
+   ```terraform
+   resource "okta_api_service_integration" "example" {
+     type = "anzennaapiservice"
+     granted_scopes {
+       scope = "okta.users.read"
+     }
+     granted_scopes {
+       scope = "okta.logs.read"
+     }
+   }
+   ```
+
+   After:
+
+   ```terraform
+   resource "okta_api_service_integration" "example" {
+     type           = "anzennaapiservice"
+     granted_scopes = ["okta.users.read", "okta.logs.read"]
+   }
+   ```
+
+4. **Upgrade the provider**, then remove the old state entry and import the integration:
+
+   ```shell
+   terraform state rm okta_api_service_integration.<name>
+   terraform import okta_api_service_integration.<name> <api_service_integration_id>
+   ```
+
+   `terraform state rm` only removes the entry from state. It doesn't delete the integration in Okta.
+
+5. **Review the plan.**
+
+   ```shell
+   terraform plan
+   ```
+
+   The plan should show no changes. If it shows a replacement, the `type` or `granted_scopes` in your configuration doesn't match the integration in Okta. Fix the configuration before you apply, or the integration is recreated with a new `id` and new client credentials.
 
 ## Import
 
