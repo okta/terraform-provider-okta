@@ -195,6 +195,7 @@ func FWProviderResources() []func() resource.Resource {
 		newIamRoleResource,
 		newIamRolePermissionResource,
 		newIdpSamlKeyResource,
+		newLinkDefinitionResource,
 	}
 	// Wrap all resources with SafeResource for panic recovery
 	return resources.WrapResources(rawResources)
@@ -290,6 +291,8 @@ func FWProviderDataSources() []func() datasource.DataSource {
 		newAuthorizationServerPolicyRulesDataSource,
 		newPushProvidersDataSource,
 		newIamRolesDataSource,
+		newLinkDefinitionDataSource,
+		newLinkDefinitionsDataSource,
 		newIamRolesPermissionsDataSource,
 	}
 }
@@ -348,7 +351,6 @@ func ProviderResources() map[string]*schema.Resource {
 		resources.OktaIDaaSIdpOidc:                       resourceIdpOidc(),
 		resources.OktaIDaaSIdpSaml:                       resourceIdpSaml(),
 		resources.OktaIDaaSIdpSocial:                     resourceIdpSocial(),
-		resources.OktaIDaaSLinkDefinition:                resourceLinkDefinition(),
 		resources.OktaIDaaSLinkValue:                     resourceLinkValue(),
 		resources.OktaIDaaSNetworkZone:                   resourceNetworkZone(),
 		resources.OktaIDaaSOrgConfiguration:              resourceOrgConfiguration(),

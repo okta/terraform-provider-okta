@@ -1,8 +1,12 @@
 resource "okta_link_definition" "test" {
-  primary_name           = "testAcc_replace_with_uuid"
-  primary_title          = "Manager"
-  primary_description    = "Manager link property"
-  associated_name        = "testAcc_subordinate"
-  associated_title       = "Subordinate"
-  associated_description = "Subordinate link property"
+  primary {
+    name  = "testAcc_manager_replace_with_uuid"
+    title = "Manager"
+    type  = "USER"
+  }
+  associated {
+    name  = "testAcc_subordinate_replace_with_uuid"
+    title = "Subordinate"
+    type  = "USER"
+  }
 }
