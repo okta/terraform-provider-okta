@@ -12,12 +12,18 @@ Manages users relationships. Link value operations allow you to create relations
 
 ```terraform
 resource "okta_link_definition" "padishah" {
-  primary_name           = "emperor"
-  primary_title          = "Emperor"
-  primary_description    = "Hereditary ruler of the Imperium and the Known Universe"
-  associated_name        = "sardaukar"
-  associated_title       = "Sardaukar"
-  associated_description = "Elite military force member"
+  primary {
+    name        = "emperor"
+    title       = "Emperor"
+    description = "Hereditary ruler of the Imperium and the Known Universe"
+    type        = "USER"
+  }
+  associated {
+    name        = "sardaukar"
+    title       = "Sardaukar"
+    description = "Elite military force member"
+    type        = "USER"
+  }
 }
 
 resource "okta_user" "emperor" {
@@ -36,7 +42,7 @@ resource "okta_user" "sardaukars" {
 }
 
 resource "okta_link_value" "example" {
-  primary_name    = okta_link_definition.padishah.primary_name
+  primary_name    = okta_link_definition.padishah.primary.name
   primary_user_id = okta_user.emperor.id
   associated_user_ids = [
     okta_user.sardaukars[0].id,
