@@ -291,6 +291,8 @@ func FWProviderDataSources() []func() datasource.DataSource {
 		newPushProvidersDataSource,
 		newIamRolesDataSource,
 		newIamRolesPermissionsDataSource,
+		newMappingDataSource,
+		newMappingsDataSource,
 	}
 }
 

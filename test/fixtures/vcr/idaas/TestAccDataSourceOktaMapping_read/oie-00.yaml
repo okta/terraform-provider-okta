@@ -1,0 +1,742 @@
+---
+version: 2
+interactions:
+    - id: 0
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 559
+        host: oie-00.dne-okta.com
+        body: |
+            {"issuerMode":"ORG_URL","name":"testAcc_google_3843498817","policy":{"accountLink":{"action":"AUTO"},"maxClockSkew":0,"provisioning":{"action":"AUTO","conditions":{"deprovisioned":{"action":"NONE"},"suspended":{"action":"NONE"}},"groups":{"action":"NONE"},"profileMaster":false},"subject":{"matchType":"USERNAME","userNameTemplate":{"template":"idpuser.email"}}},"protocol":{"credentials":{"client":{"client_id":"abcd123","client_secret":"abcd123","pkce_required":null}},"scopes":["openid","profile","email"],"type":"OIDC"},"status":"ACTIVE","type":"GOOGLE"}
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+            Content-Type:
+                - application/json
+        url: https://oie-00.dne-okta.com/api/v1/idps
+        method: POST
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"id":"0oa17r1zxzd0Qkz4W1d8","issuerMode":"ORG_URL","name":"testAcc_google_3843498817","status":"ACTIVE","created":"2026-12-31T17:02:25.000Z","lastUpdated":"2026-12-31T17:02:25.000Z","protocol":{"type":"OIDC","endpoints":{"authorization":{"url":"https://accounts.google.com/o/oauth2/auth","binding":"HTTP-REDIRECT"},"token":{"url":"https://www.googleapis.com/oauth2/v3/token","binding":"HTTP-POST"}},"scopes":["openid","profile","email"],"credentials":{"client":{"client_id":"abcd123","client_secret":"REDACTED_CLIENT_SECRET_1"}}},"policy":{"provisioning":{"action":"AUTO","profileMaster":false,"groups":{"action":"NONE"},"conditions":{"deprovisioned":{"action":"NONE"},"suspended":{"action":"NONE"}}},"accountLink":{"filter":null,"action":"AUTO"},"subject":{"userNameTemplate":{"template":"idpuser.email"},"filter":null,"matchType":"USERNAME","matchAttribute":null},"maxClockSkew":0,"transformedUsernameMatchingEnabled":false},"type":"GOOGLE","_links":{"authorize":{"href":"https://oie-00.dne-okta.com/oauth2/v1/authorize?idp=0oa17r1zxzd0Qkz4W1d8&client_id={clientId}&response_type={responseType}&response_mode={responseMode}&scope={scopes}&redirect_uri={redirectUri}&state={state}&nonce={nonce}","templated":true,"hints":{"allow":["GET"]}},"clientRedirectUri":{"href":"https://oie-00.dne-okta.com/oauth2/v1/authorize/callback","hints":{"allow":["POST"]}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 31 Dec 2026 17:02:27 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 2.596882833s
+    - id: 1
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/idps/0oa17r1zxzd0Qkz4W1d8
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"id":"0oa17r1zxzd0Qkz4W1d8","issuerMode":"ORG_URL","name":"testAcc_google_3843498817","status":"ACTIVE","created":"2026-12-31T17:02:25.000Z","lastUpdated":"2026-12-31T17:02:25.000Z","protocol":{"type":"OIDC","endpoints":{"authorization":{"url":"https://accounts.google.com/o/oauth2/auth","binding":"HTTP-REDIRECT"},"token":{"url":"https://www.googleapis.com/oauth2/v3/token","binding":"HTTP-POST"}},"scopes":["openid","profile","email"],"credentials":{"client":{"client_id":"abcd123","client_secret":"REDACTED_CLIENT_SECRET_1"}}},"policy":{"provisioning":{"action":"AUTO","profileMaster":false,"groups":{"action":"NONE"},"conditions":{"deprovisioned":{"action":"NONE"},"suspended":{"action":"NONE"}}},"accountLink":{"filter":null,"action":"AUTO"},"subject":{"userNameTemplate":{"template":"idpuser.email"},"filter":null,"matchType":"USERNAME","matchAttribute":null},"maxClockSkew":0,"transformedUsernameMatchingEnabled":false},"type":"GOOGLE","_links":{"authorize":{"href":"https://oie-00.dne-okta.com/oauth2/v1/authorize?idp=0oa17r1zxzd0Qkz4W1d8&client_id={clientId}&response_type={responseType}&response_mode={responseMode}&scope={scopes}&redirect_uri={redirectUri}&state={state}&nonce={nonce}","templated":true,"hints":{"allow":["GET"]}},"clientRedirectUri":{"href":"https://oie-00.dne-okta.com/oauth2/v1/authorize/callback","hints":{"allow":["POST"]}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 31 Dec 2026 17:02:28 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.167976292s
+    - id: 2
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            sourceId:
+                - 0oa17r1zxzd0Qkz4W1d8
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/mappings?sourceId=0oa17r1zxzd0Qkz4W1d8
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"id":"prm17r1zxzk2GTsfd1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"oty140rfpkcSwD3Ly1d8","name":"SDK_TEST_user_type_8473535683911336372","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/oty140rfpkcSwD3Ly1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/osc140rfpkcSwD3Ly1d8"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zxzk2GTsfd1d8"}}},{"id":"prm17r1zxzyRXSCYc1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"oty140romvo6h66g51d8","name":"SDK_TEST_user_type_437619722123958136","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/oty140romvo6h66g51d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/osc140romvo6h66g51d8"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zxzyRXSCYc1d8"}}},{"id":"prm17r1zy0chDX0AJ1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"oty140rpagxOehZFd1d8","name":"SDK_TEST_user_type_6323243530587515138","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/oty140rpagxOehZFd1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/osc140rpagxOehZFd1d8"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy0chDX0AJ1d8"}}},{"id":"prm17r1zy0q4pmya41d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"otynkw1sdzpoFCZMq1d7","name":"user","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otynkw1sdzpoFCZMq1d7"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/oscnkw1sdzpoFCZMq1d7"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy0q4pmya41d8"}}},{"id":"prm17r1zy14svVcL31d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"otyqi5161q2sER2PB1d7","name":"python_sdk_XfloX","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otyqi5161q2sER2PB1d7"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/oscqi5161q2sER2PB1d7"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy14svVcL31d8"}}},{"id":"prm17r1zy1iGVlCMi1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"otyqi57o8eZpQCEbJ1d7","name":"python_sdk_cRuLD","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otyqi57o8eZpQCEbJ1d7"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/oscqi57o8eZpQCEbJ1d7"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy1iGVlCMi1d8"}}},{"id":"prm17r1zy1w887Gos1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"otyqi5dz28AZXBD5h1d7","name":"python_sdk_JWXbL","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otyqi5dz28AZXBD5h1d7"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/oscqi5dz28AZXBD5h1d7"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy1w887Gos1d8"}}},{"id":"prm17r1zy2aa8L4d11d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"otysrzz1n69gnJOOD1d7","name":"t","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otysrzz1n69gnJOOD1d7"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/oscsrzz1n69gnJOOD1d7"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy2aa8L4d11d8"}}},{"id":"prm17r1zy2o0rvwhn1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"otyy44oinsdE5nRHU1d7","name":"admin","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otyy44oinsdE5nRHU1d7"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/oscy44oinsdE5nRHU1d7"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy2o0rvwhn1d8"}}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 31 Dec 2026 17:02:29 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/api/v1/mappings?sourceId=0oa17r1zxzd0Qkz4W1d8&limit=20>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.029295875s
+    - id: 3
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            sourceId:
+                - 0oa17r1zxzd0Qkz4W1d8
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/mappings?sourceId=0oa17r1zxzd0Qkz4W1d8
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"id":"prm17r1zxzk2GTsfd1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"oty140rfpkcSwD3Ly1d8","name":"SDK_TEST_user_type_8473535683911336372","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/oty140rfpkcSwD3Ly1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/osc140rfpkcSwD3Ly1d8"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zxzk2GTsfd1d8"}}},{"id":"prm17r1zxzyRXSCYc1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"oty140romvo6h66g51d8","name":"SDK_TEST_user_type_437619722123958136","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/oty140romvo6h66g51d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/osc140romvo6h66g51d8"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zxzyRXSCYc1d8"}}},{"id":"prm17r1zy0chDX0AJ1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"oty140rpagxOehZFd1d8","name":"SDK_TEST_user_type_6323243530587515138","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/oty140rpagxOehZFd1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/osc140rpagxOehZFd1d8"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy0chDX0AJ1d8"}}},{"id":"prm17r1zy0q4pmya41d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"otynkw1sdzpoFCZMq1d7","name":"user","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otynkw1sdzpoFCZMq1d7"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/oscnkw1sdzpoFCZMq1d7"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy0q4pmya41d8"}}},{"id":"prm17r1zy14svVcL31d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"otyqi5161q2sER2PB1d7","name":"python_sdk_XfloX","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otyqi5161q2sER2PB1d7"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/oscqi5161q2sER2PB1d7"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy14svVcL31d8"}}},{"id":"prm17r1zy1iGVlCMi1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"otyqi57o8eZpQCEbJ1d7","name":"python_sdk_cRuLD","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otyqi57o8eZpQCEbJ1d7"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/oscqi57o8eZpQCEbJ1d7"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy1iGVlCMi1d8"}}},{"id":"prm17r1zy1w887Gos1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"otyqi5dz28AZXBD5h1d7","name":"python_sdk_JWXbL","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otyqi5dz28AZXBD5h1d7"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/oscqi5dz28AZXBD5h1d7"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy1w887Gos1d8"}}},{"id":"prm17r1zy2aa8L4d11d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"otysrzz1n69gnJOOD1d7","name":"t","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otysrzz1n69gnJOOD1d7"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/oscsrzz1n69gnJOOD1d7"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy2aa8L4d11d8"}}},{"id":"prm17r1zy2o0rvwhn1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"otyy44oinsdE5nRHU1d7","name":"admin","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otyy44oinsdE5nRHU1d7"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/oscy44oinsdE5nRHU1d7"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy2o0rvwhn1d8"}}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 31 Dec 2026 17:02:30 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/api/v1/mappings?sourceId=0oa17r1zxzd0Qkz4W1d8&limit=20>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.034357958s
+    - id: 4
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/idps/0oa17r1zxzd0Qkz4W1d8
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"id":"0oa17r1zxzd0Qkz4W1d8","issuerMode":"ORG_URL","name":"testAcc_google_3843498817","status":"ACTIVE","created":"2026-12-31T17:02:25.000Z","lastUpdated":"2026-12-31T17:02:25.000Z","protocol":{"type":"OIDC","endpoints":{"authorization":{"url":"https://accounts.google.com/o/oauth2/auth","binding":"HTTP-REDIRECT"},"token":{"url":"https://www.googleapis.com/oauth2/v3/token","binding":"HTTP-POST"}},"scopes":["openid","profile","email"],"credentials":{"client":{"client_id":"abcd123","client_secret":"REDACTED_CLIENT_SECRET_1"}}},"policy":{"provisioning":{"action":"AUTO","profileMaster":false,"groups":{"action":"NONE"},"conditions":{"deprovisioned":{"action":"NONE"},"suspended":{"action":"NONE"}}},"accountLink":{"filter":null,"action":"AUTO"},"subject":{"userNameTemplate":{"template":"idpuser.email"},"filter":null,"matchType":"USERNAME","matchAttribute":null},"maxClockSkew":0,"transformedUsernameMatchingEnabled":false},"type":"GOOGLE","_links":{"authorize":{"href":"https://oie-00.dne-okta.com/oauth2/v1/authorize?idp=0oa17r1zxzd0Qkz4W1d8&client_id={clientId}&response_type={responseType}&response_mode={responseMode}&scope={scopes}&redirect_uri={redirectUri}&state={state}&nonce={nonce}","templated":true,"hints":{"allow":["GET"]}},"clientRedirectUri":{"href":"https://oie-00.dne-okta.com/oauth2/v1/authorize/callback","hints":{"allow":["POST"]}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 31 Dec 2026 17:02:31 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.146759667s
+    - id: 5
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            sourceId:
+                - 0oa17r1zxzd0Qkz4W1d8
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/mappings?sourceId=0oa17r1zxzd0Qkz4W1d8
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"id":"prm17r1zxzk2GTsfd1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"oty140rfpkcSwD3Ly1d8","name":"SDK_TEST_user_type_8473535683911336372","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/oty140rfpkcSwD3Ly1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/osc140rfpkcSwD3Ly1d8"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zxzk2GTsfd1d8"}}},{"id":"prm17r1zxzyRXSCYc1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"oty140romvo6h66g51d8","name":"SDK_TEST_user_type_437619722123958136","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/oty140romvo6h66g51d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/osc140romvo6h66g51d8"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zxzyRXSCYc1d8"}}},{"id":"prm17r1zy0chDX0AJ1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"oty140rpagxOehZFd1d8","name":"SDK_TEST_user_type_6323243530587515138","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/oty140rpagxOehZFd1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/osc140rpagxOehZFd1d8"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy0chDX0AJ1d8"}}},{"id":"prm17r1zy0q4pmya41d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"otynkw1sdzpoFCZMq1d7","name":"user","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otynkw1sdzpoFCZMq1d7"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/oscnkw1sdzpoFCZMq1d7"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy0q4pmya41d8"}}},{"id":"prm17r1zy14svVcL31d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"otyqi5161q2sER2PB1d7","name":"python_sdk_XfloX","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otyqi5161q2sER2PB1d7"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/oscqi5161q2sER2PB1d7"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy14svVcL31d8"}}},{"id":"prm17r1zy1iGVlCMi1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"otyqi57o8eZpQCEbJ1d7","name":"python_sdk_cRuLD","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otyqi57o8eZpQCEbJ1d7"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/oscqi57o8eZpQCEbJ1d7"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy1iGVlCMi1d8"}}},{"id":"prm17r1zy1w887Gos1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"otyqi5dz28AZXBD5h1d7","name":"python_sdk_JWXbL","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otyqi5dz28AZXBD5h1d7"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/oscqi5dz28AZXBD5h1d7"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy1w887Gos1d8"}}},{"id":"prm17r1zy2aa8L4d11d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"otysrzz1n69gnJOOD1d7","name":"t","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otysrzz1n69gnJOOD1d7"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/oscsrzz1n69gnJOOD1d7"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy2aa8L4d11d8"}}},{"id":"prm17r1zy2o0rvwhn1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"otyy44oinsdE5nRHU1d7","name":"admin","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otyy44oinsdE5nRHU1d7"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/oscy44oinsdE5nRHU1d7"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy2o0rvwhn1d8"}}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 31 Dec 2026 17:02:32 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/api/v1/mappings?sourceId=0oa17r1zxzd0Qkz4W1d8&limit=20>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.042672208s
+    - id: 6
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            sourceId:
+                - 0oa17r1zxzd0Qkz4W1d8
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/mappings?sourceId=0oa17r1zxzd0Qkz4W1d8
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"id":"prm17r1zxzk2GTsfd1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"oty140rfpkcSwD3Ly1d8","name":"SDK_TEST_user_type_8473535683911336372","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/oty140rfpkcSwD3Ly1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/osc140rfpkcSwD3Ly1d8"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zxzk2GTsfd1d8"}}},{"id":"prm17r1zxzyRXSCYc1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"oty140romvo6h66g51d8","name":"SDK_TEST_user_type_437619722123958136","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/oty140romvo6h66g51d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/osc140romvo6h66g51d8"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zxzyRXSCYc1d8"}}},{"id":"prm17r1zy0chDX0AJ1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"oty140rpagxOehZFd1d8","name":"SDK_TEST_user_type_6323243530587515138","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/oty140rpagxOehZFd1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/osc140rpagxOehZFd1d8"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy0chDX0AJ1d8"}}},{"id":"prm17r1zy0q4pmya41d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"otynkw1sdzpoFCZMq1d7","name":"user","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otynkw1sdzpoFCZMq1d7"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/oscnkw1sdzpoFCZMq1d7"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy0q4pmya41d8"}}},{"id":"prm17r1zy14svVcL31d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"otyqi5161q2sER2PB1d7","name":"python_sdk_XfloX","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otyqi5161q2sER2PB1d7"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/oscqi5161q2sER2PB1d7"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy14svVcL31d8"}}},{"id":"prm17r1zy1iGVlCMi1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"otyqi57o8eZpQCEbJ1d7","name":"python_sdk_cRuLD","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otyqi57o8eZpQCEbJ1d7"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/oscqi57o8eZpQCEbJ1d7"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy1iGVlCMi1d8"}}},{"id":"prm17r1zy1w887Gos1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"otyqi5dz28AZXBD5h1d7","name":"python_sdk_JWXbL","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otyqi5dz28AZXBD5h1d7"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/oscqi5dz28AZXBD5h1d7"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy1w887Gos1d8"}}},{"id":"prm17r1zy2aa8L4d11d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"otysrzz1n69gnJOOD1d7","name":"t","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otysrzz1n69gnJOOD1d7"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/oscsrzz1n69gnJOOD1d7"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy2aa8L4d11d8"}}},{"id":"prm17r1zy2o0rvwhn1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"otyy44oinsdE5nRHU1d7","name":"admin","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otyy44oinsdE5nRHU1d7"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/oscy44oinsdE5nRHU1d7"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy2o0rvwhn1d8"}}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 31 Dec 2026 17:02:33 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/api/v1/mappings?sourceId=0oa17r1zxzd0Qkz4W1d8&limit=20>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.031942959s
+    - id: 7
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/idps/0oa17r1zxzd0Qkz4W1d8
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"id":"0oa17r1zxzd0Qkz4W1d8","issuerMode":"ORG_URL","name":"testAcc_google_3843498817","status":"ACTIVE","created":"2026-12-31T17:02:25.000Z","lastUpdated":"2026-12-31T17:02:25.000Z","protocol":{"type":"OIDC","endpoints":{"authorization":{"url":"https://accounts.google.com/o/oauth2/auth","binding":"HTTP-REDIRECT"},"token":{"url":"https://www.googleapis.com/oauth2/v3/token","binding":"HTTP-POST"}},"scopes":["openid","profile","email"],"credentials":{"client":{"client_id":"abcd123","client_secret":"REDACTED_CLIENT_SECRET_1"}}},"policy":{"provisioning":{"action":"AUTO","profileMaster":false,"groups":{"action":"NONE"},"conditions":{"deprovisioned":{"action":"NONE"},"suspended":{"action":"NONE"}}},"accountLink":{"filter":null,"action":"AUTO"},"subject":{"userNameTemplate":{"template":"idpuser.email"},"filter":null,"matchType":"USERNAME","matchAttribute":null},"maxClockSkew":0,"transformedUsernameMatchingEnabled":false},"type":"GOOGLE","_links":{"authorize":{"href":"https://oie-00.dne-okta.com/oauth2/v1/authorize?idp=0oa17r1zxzd0Qkz4W1d8&client_id={clientId}&response_type={responseType}&response_mode={responseMode}&scope={scopes}&redirect_uri={redirectUri}&state={state}&nonce={nonce}","templated":true,"hints":{"allow":["GET"]}},"clientRedirectUri":{"href":"https://oie-00.dne-okta.com/oauth2/v1/authorize/callback","hints":{"allow":["POST"]}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 31 Dec 2026 17:02:35 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.151669333s
+    - id: 8
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            sourceId:
+                - 0oa17r1zxzd0Qkz4W1d8
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/mappings?sourceId=0oa17r1zxzd0Qkz4W1d8
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"id":"prm17r1zxzk2GTsfd1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"oty140rfpkcSwD3Ly1d8","name":"SDK_TEST_user_type_8473535683911336372","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/oty140rfpkcSwD3Ly1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/osc140rfpkcSwD3Ly1d8"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zxzk2GTsfd1d8"}}},{"id":"prm17r1zxzyRXSCYc1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"oty140romvo6h66g51d8","name":"SDK_TEST_user_type_437619722123958136","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/oty140romvo6h66g51d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/osc140romvo6h66g51d8"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zxzyRXSCYc1d8"}}},{"id":"prm17r1zy0chDX0AJ1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"oty140rpagxOehZFd1d8","name":"SDK_TEST_user_type_6323243530587515138","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/oty140rpagxOehZFd1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/osc140rpagxOehZFd1d8"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy0chDX0AJ1d8"}}},{"id":"prm17r1zy0q4pmya41d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"otynkw1sdzpoFCZMq1d7","name":"user","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otynkw1sdzpoFCZMq1d7"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/oscnkw1sdzpoFCZMq1d7"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy0q4pmya41d8"}}},{"id":"prm17r1zy14svVcL31d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"otyqi5161q2sER2PB1d7","name":"python_sdk_XfloX","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otyqi5161q2sER2PB1d7"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/oscqi5161q2sER2PB1d7"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy14svVcL31d8"}}},{"id":"prm17r1zy1iGVlCMi1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"otyqi57o8eZpQCEbJ1d7","name":"python_sdk_cRuLD","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otyqi57o8eZpQCEbJ1d7"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/oscqi57o8eZpQCEbJ1d7"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy1iGVlCMi1d8"}}},{"id":"prm17r1zy1w887Gos1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"otyqi5dz28AZXBD5h1d7","name":"python_sdk_JWXbL","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otyqi5dz28AZXBD5h1d7"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/oscqi5dz28AZXBD5h1d7"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy1w887Gos1d8"}}},{"id":"prm17r1zy2aa8L4d11d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"otysrzz1n69gnJOOD1d7","name":"t","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otysrzz1n69gnJOOD1d7"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/oscsrzz1n69gnJOOD1d7"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy2aa8L4d11d8"}}},{"id":"prm17r1zy2o0rvwhn1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"otyy44oinsdE5nRHU1d7","name":"admin","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otyy44oinsdE5nRHU1d7"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/oscy44oinsdE5nRHU1d7"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy2o0rvwhn1d8"}}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 31 Dec 2026 17:02:36 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/api/v1/mappings?sourceId=0oa17r1zxzd0Qkz4W1d8&limit=20>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.042484667s
+    - id: 9
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zxzk2GTsfd1d8
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"id":"prm17r1zxzk2GTsfd1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"oty140rfpkcSwD3Ly1d8","name":"SDK_TEST_user_type_8473535683911336372","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/oty140rfpkcSwD3Ly1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/osc140rfpkcSwD3Ly1d8"}}},"properties":{"login":{"expression":"appuser.email","pushStatus":"DONT_PUSH"},"email":{"expression":"appuser.email","pushStatus":"DONT_PUSH"},"firstName":{"expression":"appuser.firstName","pushStatus":"DONT_PUSH"},"middleName":{"expression":"appuser.middleName","pushStatus":"DONT_PUSH"},"lastName":{"expression":"appuser.lastName","pushStatus":"DONT_PUSH"},"honorificPrefix":{"expression":"appuser.honorificPrefix","pushStatus":"DONT_PUSH"},"honorificSuffix":{"expression":"appuser.honorificSuffix","pushStatus":"DONT_PUSH"},"displayName":{"expression":"appuser.displayName","pushStatus":"DONT_PUSH"},"profileUrl":{"expression":"appuser.profileUrl","pushStatus":"DONT_PUSH"}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zxzk2GTsfd1d8"}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 31 Dec 2026 17:02:37 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 982.34975ms
+    - id: 10
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            sourceId:
+                - 0oa17r1zxzd0Qkz4W1d8
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/mappings?sourceId=0oa17r1zxzd0Qkz4W1d8
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"id":"prm17r1zxzk2GTsfd1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"oty140rfpkcSwD3Ly1d8","name":"SDK_TEST_user_type_8473535683911336372","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/oty140rfpkcSwD3Ly1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/osc140rfpkcSwD3Ly1d8"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zxzk2GTsfd1d8"}}},{"id":"prm17r1zxzyRXSCYc1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"oty140romvo6h66g51d8","name":"SDK_TEST_user_type_437619722123958136","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/oty140romvo6h66g51d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/osc140romvo6h66g51d8"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zxzyRXSCYc1d8"}}},{"id":"prm17r1zy0chDX0AJ1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"oty140rpagxOehZFd1d8","name":"SDK_TEST_user_type_6323243530587515138","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/oty140rpagxOehZFd1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/osc140rpagxOehZFd1d8"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy0chDX0AJ1d8"}}},{"id":"prm17r1zy0q4pmya41d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"otynkw1sdzpoFCZMq1d7","name":"user","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otynkw1sdzpoFCZMq1d7"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/oscnkw1sdzpoFCZMq1d7"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy0q4pmya41d8"}}},{"id":"prm17r1zy14svVcL31d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"otyqi5161q2sER2PB1d7","name":"python_sdk_XfloX","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otyqi5161q2sER2PB1d7"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/oscqi5161q2sER2PB1d7"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy14svVcL31d8"}}},{"id":"prm17r1zy1iGVlCMi1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"otyqi57o8eZpQCEbJ1d7","name":"python_sdk_cRuLD","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otyqi57o8eZpQCEbJ1d7"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/oscqi57o8eZpQCEbJ1d7"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy1iGVlCMi1d8"}}},{"id":"prm17r1zy1w887Gos1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"otyqi5dz28AZXBD5h1d7","name":"python_sdk_JWXbL","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otyqi5dz28AZXBD5h1d7"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/oscqi5dz28AZXBD5h1d7"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy1w887Gos1d8"}}},{"id":"prm17r1zy2aa8L4d11d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"otysrzz1n69gnJOOD1d7","name":"t","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otysrzz1n69gnJOOD1d7"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/oscsrzz1n69gnJOOD1d7"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy2aa8L4d11d8"}}},{"id":"prm17r1zy2o0rvwhn1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"otyy44oinsdE5nRHU1d7","name":"admin","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otyy44oinsdE5nRHU1d7"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/oscy44oinsdE5nRHU1d7"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy2o0rvwhn1d8"}}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 31 Dec 2026 17:02:38 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/api/v1/mappings?sourceId=0oa17r1zxzd0Qkz4W1d8&limit=20>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.013365334s
+    - id: 11
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zxzk2GTsfd1d8
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"id":"prm17r1zxzk2GTsfd1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"oty140rfpkcSwD3Ly1d8","name":"SDK_TEST_user_type_8473535683911336372","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/oty140rfpkcSwD3Ly1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/osc140rfpkcSwD3Ly1d8"}}},"properties":{"login":{"expression":"appuser.email","pushStatus":"DONT_PUSH"},"email":{"expression":"appuser.email","pushStatus":"DONT_PUSH"},"firstName":{"expression":"appuser.firstName","pushStatus":"DONT_PUSH"},"middleName":{"expression":"appuser.middleName","pushStatus":"DONT_PUSH"},"lastName":{"expression":"appuser.lastName","pushStatus":"DONT_PUSH"},"honorificPrefix":{"expression":"appuser.honorificPrefix","pushStatus":"DONT_PUSH"},"honorificSuffix":{"expression":"appuser.honorificSuffix","pushStatus":"DONT_PUSH"},"displayName":{"expression":"appuser.displayName","pushStatus":"DONT_PUSH"},"profileUrl":{"expression":"appuser.profileUrl","pushStatus":"DONT_PUSH"}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zxzk2GTsfd1d8"}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 31 Dec 2026 17:02:39 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 977.058709ms
+    - id: 12
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            sourceId:
+                - 0oa17r1zxzd0Qkz4W1d8
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/mappings?sourceId=0oa17r1zxzd0Qkz4W1d8
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"id":"prm17r1zxzk2GTsfd1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"oty140rfpkcSwD3Ly1d8","name":"SDK_TEST_user_type_8473535683911336372","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/oty140rfpkcSwD3Ly1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/osc140rfpkcSwD3Ly1d8"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zxzk2GTsfd1d8"}}},{"id":"prm17r1zxzyRXSCYc1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"oty140romvo6h66g51d8","name":"SDK_TEST_user_type_437619722123958136","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/oty140romvo6h66g51d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/osc140romvo6h66g51d8"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zxzyRXSCYc1d8"}}},{"id":"prm17r1zy0chDX0AJ1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"oty140rpagxOehZFd1d8","name":"SDK_TEST_user_type_6323243530587515138","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/oty140rpagxOehZFd1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/osc140rpagxOehZFd1d8"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy0chDX0AJ1d8"}}},{"id":"prm17r1zy0q4pmya41d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"otynkw1sdzpoFCZMq1d7","name":"user","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otynkw1sdzpoFCZMq1d7"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/oscnkw1sdzpoFCZMq1d7"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy0q4pmya41d8"}}},{"id":"prm17r1zy14svVcL31d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"otyqi5161q2sER2PB1d7","name":"python_sdk_XfloX","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otyqi5161q2sER2PB1d7"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/oscqi5161q2sER2PB1d7"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy14svVcL31d8"}}},{"id":"prm17r1zy1iGVlCMi1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"otyqi57o8eZpQCEbJ1d7","name":"python_sdk_cRuLD","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otyqi57o8eZpQCEbJ1d7"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/oscqi57o8eZpQCEbJ1d7"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy1iGVlCMi1d8"}}},{"id":"prm17r1zy1w887Gos1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"otyqi5dz28AZXBD5h1d7","name":"python_sdk_JWXbL","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otyqi5dz28AZXBD5h1d7"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/oscqi5dz28AZXBD5h1d7"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy1w887Gos1d8"}}},{"id":"prm17r1zy2aa8L4d11d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"otysrzz1n69gnJOOD1d7","name":"t","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otysrzz1n69gnJOOD1d7"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/oscsrzz1n69gnJOOD1d7"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy2aa8L4d11d8"}}},{"id":"prm17r1zy2o0rvwhn1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"otyy44oinsdE5nRHU1d7","name":"admin","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otyy44oinsdE5nRHU1d7"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/oscy44oinsdE5nRHU1d7"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy2o0rvwhn1d8"}}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 31 Dec 2026 17:02:40 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/api/v1/mappings?sourceId=0oa17r1zxzd0Qkz4W1d8&limit=20>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.045746542s
+    - id: 13
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zxzk2GTsfd1d8
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"id":"prm17r1zxzk2GTsfd1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"oty140rfpkcSwD3Ly1d8","name":"SDK_TEST_user_type_8473535683911336372","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/oty140rfpkcSwD3Ly1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/osc140rfpkcSwD3Ly1d8"}}},"properties":{"login":{"expression":"appuser.email","pushStatus":"DONT_PUSH"},"email":{"expression":"appuser.email","pushStatus":"DONT_PUSH"},"firstName":{"expression":"appuser.firstName","pushStatus":"DONT_PUSH"},"middleName":{"expression":"appuser.middleName","pushStatus":"DONT_PUSH"},"lastName":{"expression":"appuser.lastName","pushStatus":"DONT_PUSH"},"honorificPrefix":{"expression":"appuser.honorificPrefix","pushStatus":"DONT_PUSH"},"honorificSuffix":{"expression":"appuser.honorificSuffix","pushStatus":"DONT_PUSH"},"displayName":{"expression":"appuser.displayName","pushStatus":"DONT_PUSH"},"profileUrl":{"expression":"appuser.profileUrl","pushStatus":"DONT_PUSH"}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zxzk2GTsfd1d8"}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 31 Dec 2026 17:02:41 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 987.021709ms
+    - id: 14
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/idps/0oa17r1zxzd0Qkz4W1d8
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"id":"0oa17r1zxzd0Qkz4W1d8","issuerMode":"ORG_URL","name":"testAcc_google_3843498817","status":"ACTIVE","created":"2026-12-31T17:02:25.000Z","lastUpdated":"2026-12-31T17:02:25.000Z","protocol":{"type":"OIDC","endpoints":{"authorization":{"url":"https://accounts.google.com/o/oauth2/auth","binding":"HTTP-REDIRECT"},"token":{"url":"https://www.googleapis.com/oauth2/v3/token","binding":"HTTP-POST"}},"scopes":["openid","profile","email"],"credentials":{"client":{"client_id":"abcd123","client_secret":"REDACTED_CLIENT_SECRET_1"}}},"policy":{"provisioning":{"action":"AUTO","profileMaster":false,"groups":{"action":"NONE"},"conditions":{"deprovisioned":{"action":"NONE"},"suspended":{"action":"NONE"}}},"accountLink":{"filter":null,"action":"AUTO"},"subject":{"userNameTemplate":{"template":"idpuser.email"},"filter":null,"matchType":"USERNAME","matchAttribute":null},"maxClockSkew":0,"transformedUsernameMatchingEnabled":false},"type":"GOOGLE","_links":{"authorize":{"href":"https://oie-00.dne-okta.com/oauth2/v1/authorize?idp=0oa17r1zxzd0Qkz4W1d8&client_id={clientId}&response_type={responseType}&response_mode={responseMode}&scope={scopes}&redirect_uri={redirectUri}&state={state}&nonce={nonce}","templated":true,"hints":{"allow":["GET"]}},"clientRedirectUri":{"href":"https://oie-00.dne-okta.com/oauth2/v1/authorize/callback","hints":{"allow":["POST"]}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 31 Dec 2026 17:02:43 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.152684083s
+    - id: 15
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            sourceId:
+                - 0oa17r1zxzd0Qkz4W1d8
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/mappings?sourceId=0oa17r1zxzd0Qkz4W1d8
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"id":"prm17r1zxzk2GTsfd1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"oty140rfpkcSwD3Ly1d8","name":"SDK_TEST_user_type_8473535683911336372","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/oty140rfpkcSwD3Ly1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/osc140rfpkcSwD3Ly1d8"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zxzk2GTsfd1d8"}}},{"id":"prm17r1zxzyRXSCYc1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"oty140romvo6h66g51d8","name":"SDK_TEST_user_type_437619722123958136","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/oty140romvo6h66g51d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/osc140romvo6h66g51d8"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zxzyRXSCYc1d8"}}},{"id":"prm17r1zy0chDX0AJ1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"oty140rpagxOehZFd1d8","name":"SDK_TEST_user_type_6323243530587515138","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/oty140rpagxOehZFd1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/osc140rpagxOehZFd1d8"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy0chDX0AJ1d8"}}},{"id":"prm17r1zy0q4pmya41d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"otynkw1sdzpoFCZMq1d7","name":"user","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otynkw1sdzpoFCZMq1d7"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/oscnkw1sdzpoFCZMq1d7"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy0q4pmya41d8"}}},{"id":"prm17r1zy14svVcL31d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"otyqi5161q2sER2PB1d7","name":"python_sdk_XfloX","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otyqi5161q2sER2PB1d7"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/oscqi5161q2sER2PB1d7"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy14svVcL31d8"}}},{"id":"prm17r1zy1iGVlCMi1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"otyqi57o8eZpQCEbJ1d7","name":"python_sdk_cRuLD","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otyqi57o8eZpQCEbJ1d7"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/oscqi57o8eZpQCEbJ1d7"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy1iGVlCMi1d8"}}},{"id":"prm17r1zy1w887Gos1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"otyqi5dz28AZXBD5h1d7","name":"python_sdk_JWXbL","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otyqi5dz28AZXBD5h1d7"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/oscqi5dz28AZXBD5h1d7"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy1w887Gos1d8"}}},{"id":"prm17r1zy2aa8L4d11d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"otysrzz1n69gnJOOD1d7","name":"t","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otysrzz1n69gnJOOD1d7"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/oscsrzz1n69gnJOOD1d7"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy2aa8L4d11d8"}}},{"id":"prm17r1zy2o0rvwhn1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"otyy44oinsdE5nRHU1d7","name":"admin","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otyy44oinsdE5nRHU1d7"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/oscy44oinsdE5nRHU1d7"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy2o0rvwhn1d8"}}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 31 Dec 2026 17:02:44 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/api/v1/mappings?sourceId=0oa17r1zxzd0Qkz4W1d8&limit=20>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.023730583s
+    - id: 16
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zxzk2GTsfd1d8
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"id":"prm17r1zxzk2GTsfd1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"oty140rfpkcSwD3Ly1d8","name":"SDK_TEST_user_type_8473535683911336372","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/oty140rfpkcSwD3Ly1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/osc140rfpkcSwD3Ly1d8"}}},"properties":{"login":{"expression":"appuser.email","pushStatus":"DONT_PUSH"},"email":{"expression":"appuser.email","pushStatus":"DONT_PUSH"},"firstName":{"expression":"appuser.firstName","pushStatus":"DONT_PUSH"},"middleName":{"expression":"appuser.middleName","pushStatus":"DONT_PUSH"},"lastName":{"expression":"appuser.lastName","pushStatus":"DONT_PUSH"},"honorificPrefix":{"expression":"appuser.honorificPrefix","pushStatus":"DONT_PUSH"},"honorificSuffix":{"expression":"appuser.honorificSuffix","pushStatus":"DONT_PUSH"},"displayName":{"expression":"appuser.displayName","pushStatus":"DONT_PUSH"},"profileUrl":{"expression":"appuser.profileUrl","pushStatus":"DONT_PUSH"}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zxzk2GTsfd1d8"}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 31 Dec 2026 17:02:45 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 986.628625ms
+    - id: 17
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        form:
+            sourceId:
+                - 0oa17r1zxzd0Qkz4W1d8
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/mappings?sourceId=0oa17r1zxzd0Qkz4W1d8
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '[{"id":"prm17r1zxzk2GTsfd1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"oty140rfpkcSwD3Ly1d8","name":"SDK_TEST_user_type_8473535683911336372","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/oty140rfpkcSwD3Ly1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/osc140rfpkcSwD3Ly1d8"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zxzk2GTsfd1d8"}}},{"id":"prm17r1zxzyRXSCYc1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"oty140romvo6h66g51d8","name":"SDK_TEST_user_type_437619722123958136","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/oty140romvo6h66g51d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/osc140romvo6h66g51d8"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zxzyRXSCYc1d8"}}},{"id":"prm17r1zy0chDX0AJ1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"oty140rpagxOehZFd1d8","name":"SDK_TEST_user_type_6323243530587515138","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/oty140rpagxOehZFd1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/osc140rpagxOehZFd1d8"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy0chDX0AJ1d8"}}},{"id":"prm17r1zy0q4pmya41d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"otynkw1sdzpoFCZMq1d7","name":"user","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otynkw1sdzpoFCZMq1d7"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/oscnkw1sdzpoFCZMq1d7"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy0q4pmya41d8"}}},{"id":"prm17r1zy14svVcL31d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"otyqi5161q2sER2PB1d7","name":"python_sdk_XfloX","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otyqi5161q2sER2PB1d7"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/oscqi5161q2sER2PB1d7"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy14svVcL31d8"}}},{"id":"prm17r1zy1iGVlCMi1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"otyqi57o8eZpQCEbJ1d7","name":"python_sdk_cRuLD","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otyqi57o8eZpQCEbJ1d7"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/oscqi57o8eZpQCEbJ1d7"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy1iGVlCMi1d8"}}},{"id":"prm17r1zy1w887Gos1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"otyqi5dz28AZXBD5h1d7","name":"python_sdk_JWXbL","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otyqi5dz28AZXBD5h1d7"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/oscqi5dz28AZXBD5h1d7"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy1w887Gos1d8"}}},{"id":"prm17r1zy2aa8L4d11d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"otysrzz1n69gnJOOD1d7","name":"t","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otysrzz1n69gnJOOD1d7"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/oscsrzz1n69gnJOOD1d7"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy2aa8L4d11d8"}}},{"id":"prm17r1zy2o0rvwhn1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"otyy44oinsdE5nRHU1d7","name":"admin","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/otyy44oinsdE5nRHU1d7"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/oscy44oinsdE5nRHU1d7"}}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zy2o0rvwhn1d8"}}}]'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 31 Dec 2026 17:02:46 GMT
+            Link:
+                - <https://oie-00.dne-okta.com/api/v1/mappings?sourceId=0oa17r1zxzd0Qkz4W1d8&limit=20>; rel="self"
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 997.09125ms
+    - id: 18
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zxzk2GTsfd1d8
+        method: GET
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"id":"prm17r1zxzk2GTsfd1d8","source":{"id":"0oa17r1zxzd0Qkz4W1d8","name":"google_idp","type":"appuser","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/apps/0oa17r1zxzd0Qkz4W1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/apps/0oa17r1zxzd0Qkz4W1d8/default"}}},"target":{"id":"oty140rfpkcSwD3Ly1d8","name":"SDK_TEST_user_type_8473535683911336372","type":"user","_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/meta/types/user/oty140rfpkcSwD3Ly1d8"},"schema":{"href":"https://oie-00.dne-okta.com/api/v1/meta/schemas/user/osc140rfpkcSwD3Ly1d8"}}},"properties":{"login":{"expression":"appuser.email","pushStatus":"DONT_PUSH"},"email":{"expression":"appuser.email","pushStatus":"DONT_PUSH"},"firstName":{"expression":"appuser.firstName","pushStatus":"DONT_PUSH"},"middleName":{"expression":"appuser.middleName","pushStatus":"DONT_PUSH"},"lastName":{"expression":"appuser.lastName","pushStatus":"DONT_PUSH"},"honorificPrefix":{"expression":"appuser.honorificPrefix","pushStatus":"DONT_PUSH"},"honorificSuffix":{"expression":"appuser.honorificSuffix","pushStatus":"DONT_PUSH"},"displayName":{"expression":"appuser.displayName","pushStatus":"DONT_PUSH"},"profileUrl":{"expression":"appuser.profileUrl","pushStatus":"DONT_PUSH"}},"_links":{"self":{"href":"https://oie-00.dne-okta.com/api/v1/mappings/prm17r1zxzk2GTsfd1d8"}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 31 Dec 2026 17:02:47 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 983.173709ms
+    - id: 19
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/idps/0oa17r1zxzd0Qkz4W1d8/lifecycle/deactivate
+        method: POST
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: -1
+        uncompressed: true
+        body: '{"id":"0oa17r1zxzd0Qkz4W1d8","issuerMode":"ORG_URL","name":"testAcc_google_3843498817","status":"INACTIVE","created":"2026-12-31T17:02:25.000Z","lastUpdated":"2026-12-31T17:02:48.000Z","protocol":{"type":"OIDC","endpoints":{"authorization":{"url":"https://accounts.google.com/o/oauth2/auth","binding":"HTTP-REDIRECT"},"token":{"url":"https://www.googleapis.com/oauth2/v3/token","binding":"HTTP-POST"}},"scopes":["openid","profile","email"],"credentials":{"client":{"client_id":"abcd123","client_secret":"REDACTED_CLIENT_SECRET_1"}}},"policy":{"provisioning":{"action":"AUTO","profileMaster":false,"groups":{"action":"NONE"},"conditions":{"deprovisioned":{"action":"NONE"},"suspended":{"action":"NONE"}}},"accountLink":{"filter":null,"action":"AUTO"},"subject":{"userNameTemplate":{"template":"idpuser.email"},"filter":null,"matchType":"USERNAME","matchAttribute":null},"maxClockSkew":0,"transformedUsernameMatchingEnabled":false},"type":"GOOGLE","_links":{"authorize":{"href":"https://oie-00.dne-okta.com/oauth2/v1/authorize?idp=0oa17r1zxzd0Qkz4W1d8&client_id={clientId}&response_type={responseType}&response_mode={responseMode}&scope={scopes}&redirect_uri={redirectUri}&state={state}&nonce={nonce}","templated":true,"hints":{"allow":["GET"]}},"clientRedirectUri":{"href":"https://oie-00.dne-okta.com/oauth2/v1/authorize/callback","hints":{"allow":["POST"]}}}}'
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Content-Type:
+                - application/json
+            Date:
+                - Thu, 31 Dec 2026 17:02:48 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 200 OK
+        code: 200
+        duration: 1.236457083s
+    - id: 20
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        host: oie-00.dne-okta.com
+        headers:
+            Accept:
+                - application/json
+            Authorization:
+                - SSWS REDACTED
+        url: https://oie-00.dne-okta.com/api/v1/idps/0oa17r1zxzd0Qkz4W1d8
+        method: DELETE
+      response:
+        proto: HTTP/2.0
+        proto_major: 2
+        proto_minor: 0
+        content_length: 0
+        body: ""
+        headers:
+            Accept-Ch:
+                - Sec-CH-UA-Platform-Version
+            Date:
+                - Thu, 31 Dec 2026 17:02:50 GMT
+            Referrer-Policy:
+                - strict-origin-when-cross-origin
+        status: 204 No Content
+        code: 204
+        duration: 2.200121083s
