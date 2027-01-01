@@ -1,21 +1,93 @@
 ---
 page_title: "Resource: okta_policy_signon"
 description: |-
-  Creates a Sign On Policy. This resource allows you to create and configure a Sign On Policy.
+  The Okta Policy API enables an administrator to perform policy and policy rule operations.
 ---
 
 # Resource: okta_policy_signon
 
-Creates a Sign On Policy. This resource allows you to create and configure a Sign On Policy.
+The Okta Policy API enables an administrator to perform policy and policy rule operations.
 
-## Example Usage
+!> **BREAKING CHANGE**: This resource has been migrated to the Terraform Plugin Framework and Okta SDK v9, which introduces schema changes. The resource name is unchanged. Migration guide below.
+
+## Breaking Changes
+
+### 1. Resource Name Unchanged
+The resource type remains `okta_policy_signon`. No changes are required to your resource addressing (`resource "okta_policy_signon" "example" { ... }`).
+
+### 2. Schema Changes
+The resource now mirrors the Okta Policy API contract for global session policies with the following changes:
+- New **required** attribute `type`, which must be set to `"OKTA_SIGN_ON"`. Changing it forces replacement
+- `groups_included` has been removed; the groups now live in the nested `conditions { people { groups { include = [...] } } }` block (still a set of group IDs)
+- `status` no longer defaults to `ACTIVE`. When it is set, the provider applies it with the policy activate and deactivate endpoints after create and update. When it is unset, Okta's value is not tracked (new policies are active)
+- New optional attribute: `system`, whether Okta created the policy
+- The policy is now deactivated before it is deleted
+- A new `okta_policy_signon` data source reads a global session policy by ID
+
+## Migration Guide
+
+Add `type = "OKTA_SIGN_ON"` and move `groups_included` into the `conditions` block:
 
 ```terraform
+# Old schema
 resource "okta_policy_signon" "example" {
   name            = "example"
   status          = "ACTIVE"
   description     = "Example"
-  groups_included = ["${data.okta_group.everyone.id}"]
+  groups_included = [data.okta_group.everyone.id]
+}
+
+# New schema
+resource "okta_policy_signon" "example" {
+  name        = "example"
+  type        = "OKTA_SIGN_ON"
+  status      = "ACTIVE"
+  description = "Example"
+
+  conditions {
+    people {
+      groups {
+        include = [data.okta_group.everyone.id]
+      }
+    }
+  }
+}
+```
+
+Keep `status` in your configuration if you relied on the old `ACTIVE` default; removing it stops Terraform from managing the status.
+
+Existing state does not need to be recreated. Run a normal `terraform plan` (with refresh) after upgrading: the refresh fills in `type`, and the plan shows an in-place update that adds the `conditions` block, re-sending the same groups. Do not plan with `-refresh=false` for the first plan after the upgrade: the old state has no `type`, and because `type` forces replacement Terraform would plan to destroy and recreate the policy together with its rules. If a plan shows the policy must be replaced, do not apply it. Remove it from state and import it again instead:
+
+```shell
+terraform state rm okta_policy_signon.example
+terraform import okta_policy_signon.example <policy_id>
+```
+
+No changes to import are required:
+```shell
+terraform import okta_policy_signon.example <policy_id>
+```
+
+## Example Usage
+
+```terraform
+data "okta_group" "everyone" {
+  name = "Everyone"
+}
+
+resource "okta_policy_signon" "example" {
+  name        = "example"
+  type        = "OKTA_SIGN_ON"
+  status      = "ACTIVE"
+  description = "Example"
+
+  conditions {
+    people {
+      groups {
+        include = [data.okta_group.everyone.id]
+      }
+    }
+  }
 }
 ```
 
@@ -24,18 +96,41 @@ resource "okta_policy_signon" "example" {
 
 ### Required
 
-- `name` (String) Policy Name
+- `name` (String) Name of the policy
+- `type` (String) Discriminator field identifying the variant type. Must be set to "OKTA_SIGN_ON".
 
 ### Optional
 
-- `description` (String) Policy Description
-- `groups_included` (Set of String) List of Group IDs to Include
-- `priority` (Number) Policy Priority, this attribute can be set to a valid priority. To avoid endless diff situation we error if an invalid priority is provided. API defaults it to the last (lowest) if not there.
-- `status` (String) Policy Status: `ACTIVE` or `INACTIVE`. Default: `ACTIVE`
+- `conditions` (Block, Optional) Conditions (see [below for nested schema](#nestedblock--conditions))
+- `description` (String) Description of the policy
+- `priority` (Number) Specifies the order in which this policy is evaluated in relation to the other policies
+- `status` (String) Whether or not the policy is active.
+- `system` (Boolean) Specifies whether Okta created the policy
 
 ### Read-Only
 
-- `id` (String) The ID of this resource.
+- `id` (String) The unique identifier for the resource.
+
+<a id="nestedblock--conditions"></a>
+### Nested Schema for `conditions`
+
+Optional:
+
+- `people` (Block, Optional) Identifies users and groups that are used together (see [below for nested schema](#nestedblock--conditions--people))
+
+<a id="nestedblock--conditions--people"></a>
+### Nested Schema for `conditions.people`
+
+Optional:
+
+- `groups` (Block, Optional) Specifies a set of groups whose users are to be included or excluded (see [below for nested schema](#nestedblock--conditions--people--groups))
+
+<a id="nestedblock--conditions--people--groups"></a>
+### Nested Schema for `conditions.people.groups`
+
+Optional:
+
+- `include` (Set of String) Groups to be included
 
 ## Import
 

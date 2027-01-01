@@ -1,4 +1,5 @@
 resource "okta_policy_signon" "test" {
+  type        = "OKTA_SIGN_ON"
   name        = "Example Policy"
   status      = "ACTIVE"
   description = "Example Policy"
