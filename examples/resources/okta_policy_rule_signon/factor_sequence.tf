@@ -3,12 +3,17 @@ data "okta_group" "all" {
 }
 
 resource "okta_policy_signon" "test" {
+  type        = "OKTA_SIGN_ON"
   name        = "testAcc_replace_with_uuid"
   status      = "ACTIVE"
   description = "Terraform Acceptance Test SignOn Policy"
-  groups_included = [
-    data.okta_group.all.id
-  ]
+  conditions {
+    people {
+      groups {
+        include = [data.okta_group.all.id]
+      }
+    }
+  }
 }
 
 data "okta_behavior" "new_city" {
